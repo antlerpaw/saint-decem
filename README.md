@@ -230,3 +230,10 @@ Doors never clip walls/voids: placement scans for a slot whose corridor rectangl
 ## Phone UI
 
 Portrait is one-screen: no title scroll, no silhouette/iconrow overlap, compact 2x2 meta, glass-pill HUD in corners with clear center, round glass touch buttons sized to fit 320px phones, pause clear of combo/minimap.
+
+
+## Map / HUD (2026-12-29)
+- Minimap is a straight route strip on a 2x canvas: one baseline, big room glyphs (combat/branch/elite/boss/runner), current room gold with marker, cleared rooms checked, shape + kill objective in the header, next room / door direction in the footer.
+- Case pill shows only floor/room (no truncation); desktop and portrait mobile share one unified glass HUD (corners only, center clear, empty combo hidden, no duplicated floor/room text).
+
+- Playtester coherence: touch secondary buttons are icon-only with bigger gaps; palette semantics are red = danger, gold = interactive/reward, bone = structure, plum = floor (no random red/gold slabs); results stats are labelled, stamp toast/archive are readable cards; onboarding is plain numbered verbs and the objective is always clear room -> door / boss.
