@@ -320,7 +320,7 @@ function proj2(x,y,z){const m=VP,v=[x,y,z,1],o=[0,0,0,0];
  for(let r=0;r<4;r++)o[r]=m[r]*v[0]+m[4+r]*v[1]+m[8+r]*v[2]+m[12+r]*v[3];
  if(o[3]<=0.1)return null;return[(o[0]/o[3]*.5+.5)*cv2.width,(-o[1]/o[3]*.5+.5)*cv2.height,cv2.height/o[3]]}
 function draw(m,x,y,z,sx,sy,sz,ry,color,rx,rz){
- if(window.__ms){const a=window.__ms;x=a[0]+(x-a[0])*a[2];z=a[1]+(z-a[1])*a[2];y*=a[2];sx*=a[2];sy*=a[2];sz*=a[2]} // VISIBILITY FIX model scale
+ if(window.__ms){const a=window.__ms;x=a[0]+(x-a[0])*a[2];z=a[1]+(z-a[1])*a[2];y*=a[2]*.9;sx*=a[2];sy*=a[2]*.9;sz*=a[2]} // CAMERA FAR MODELS SHORTER saint squash Y
  if(!glOK){const q=proj2(x,y,z);if(!q)return;
   const w=clamp(Math.max(sx,sz)*q[2]*.9,2,cv2.width*1.2),h=clamp(sy*q[2]*.9,2,cv2.height*1.2);
   ctx2.globalAlpha=.96;ctx2.fillStyle=color;ctx2.fillRect(q[0]-w/2,q[1]-h/2,w,h);
@@ -445,7 +445,7 @@ function roomGeometry(){const L=LV(),seedN=level*10+roomIdx;
 function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.add(i);
  roomKills=0;roomSpawned=0;doorOpen=false;lootTaken=false;enemies=enemies.filter(e=>e.ally>0);shots=[];gates=[];
  chapter=roomType==="runner"?"darling":"decem";roomGeometry();const L=LV();
- P.x=0;P.z=L.bz-2.6;P.vx=P.vz=0;P.face=P.aim=-Math.PI/2;camTX=P.x*.78;camTZ=P.z*.78-1.2; // snap camera on room change only, camera closer
+ P.x=0;P.z=L.bz-2.6;P.vx=P.vz=0;P.face=P.aim=-Math.PI/2;camTX=P.x*.66;camTZ=P.z*.66-1.4; // snap camera on room change only, CAMERA FAR
  roomMod=typeof CORE!=="undefined"?CORE.room_modifier(seed,level,roomIdx):0;
  roomQuota=CORE.room_quota({combat:0,branch:1,loot:2,elite:3,boss:4,runner:5}[roomType],level,roomIdx);
  if(roomMod)caption("ROOM MODIFIER — "+ROOM_MODS[roomMod],"gold",1.8);
@@ -1055,11 +1055,11 @@ function drawArena(t){const L=LV();
    py=9-((t*.55+i*.83)%9),pz=((i*31)%24)-13;
   box(px,py,pz,.22,.05,.15,t+i,i%3?BLOOD:BONE,t*.8,i)}
 }
-function drawSaint(t){window.__ms=[P.x,P.z,1.6];const bob=Math.abs(Math.sin(P.walk))*.14+(P.y||0),
+function drawSaint(t){window.__ms=[P.x,P.z,1.32];const bob=Math.abs(Math.sin(P.walk))*.14+(P.y||0),
  inv=P.invuln>0&&Math.floor(t*18)%2===0,body=inv?GOLD:chapter==="darling"?"#cfd8ff":BONE;
  blob(P.x,P.z,.75);
  for(let i=0;i<8;i++){const a=i/8*TAU+t*4;box(P.x+Math.cos(a)*1.05,.22,P.z+Math.sin(a)*1.05,.4,.14,.4,-a,GOLD)}
- box(P.x,4.6+bob,P.z,.16,2.6,.16,0,GOLD);box(P.x,6+bob,P.z,.55,.55,.55,t*3,BONE); // outline beacon
+ box(P.x,3.95+bob,P.z,.14,1.3,.14,0,GOLD);box(P.x,4.7+bob,P.z,.45,.45,.45,t*3,BONE); // outline beacon shorter
  box(P.x,1.7+bob,P.z,1.6,1.9,.18,-P.face,"#ffffff") // white outline plate behind torso
  for(let i=1;i<=3;i++){const la=P.face+Math.PI+Math.sin(t*6-i)*.25; // scarf lag on turn
   box(P.x+Math.cos(la)*i*.55,2.5+bob-i*.28,P.z+Math.sin(la)*i*.55,.75,.22,.4,-la,BLOOD)}
@@ -1106,7 +1106,7 @@ function drawSaint(t){window.__ms=[P.x,P.z,1.6];const bob=Math.abs(Math.sin(P.wa
    box(P.x+Math.cos(a)*r,.25,P.z+Math.sin(a)*r,.4,.18,.4,-a,GOLD)}}
  window.__ms=null}
 function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smooth positions (no jump)
- const s=(e.boss?1.9:e.brute?1.5:e.runner?.95:1.15)*1.78; // VISIBILITY FIX enemies 2x bright silhouettes // peak silhouette scale // 12fps enemies, player smooth
+ const s=(e.boss?1.9:e.brute?1.5:e.runner?.95:1.15)*1.42; // MODELS SHORTER enemies 1.42 was 1.78 // VISIBILITY FIX enemies 2x bright silhouettes // peak silhouette scale // 12fps enemies, player smooth
  const bob=Math.abs(Math.sin(e.walk))*.12*s,flash=e.flash>0;
  const body=flash?"#ffffff":e.ally>0?GOLD:e.boss?"#c1121f":e.bell?"#d4a017":e.mirror?"#cfd8ff":e.lancer?"#ff7a1a":e.brute?"#d61c2e":e.shield?"#9a6a8c":"#e01e33";
  blob(e.x,e.z,.7*s);box(e.x,3.35*s+e.y+Math.sin(t*5+e.walk)*.18,e.z,.42,.42,.42,t*3,e.ally>0?GOLD:"#ff2233",0,.78); // enemy objective marker
@@ -1161,13 +1161,13 @@ function render(t){
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
  else{ctx2.globalAlpha=.88;ctx2.fillStyle=slowmo>0?"#1a1208":"#141016";
   ctx2.fillRect(0,0,cv2.width,cv2.height);ctx2.globalAlpha=1}
- const tx=mode==="title"?0:P.x*.78+Math.cos(P.aim)*.7,tz=mode==="title"?0:P.z*.78-1.2+Math.sin(P.aim)*.7; // camera smoothing target, camera lookahead .8u
+ const tx=mode==="title"?0:P.x*.66+Math.cos(P.aim)*.7,tz=mode==="title"?0:P.z*.66-1.4+Math.sin(P.aim)*.7; // CAMERA FAR smoothing target, camera lookahead .8u
  const damp=1-Math.exp(-5.5*Math.max(frameDt,.001));camTX=lerp(camTX,tx,damp);camTZ=lerp(camTZ,tz,damp);
  const orbit=mode==="title"?Math.sin(t*.16)*7:0;
  shake=Math.min(shake,.2)*Math.exp(-7*Math.max(frameDt,.001)); // capped smooth shake, dt decay
  const sx=Math.sin(t*61)*shake*.5,sy=Math.cos(t*53)*shake*.3;
- camPos=[camTX+orbit+sx,(mode==="title"?11:9.0)+sy,camTZ+(mode==="title"?11:8.4)];const tx2=camTX,tz2=camTZ; // camera closer lower
- VP=mul(persp(1.02,cv.width/cv.height,.1,140),look(camPos,[tx2,1.3,tz2-1.0]));
+ camPos=[camTX+orbit+sx,(mode==="title"?13.5:11.5)+sy,camTZ+(mode==="title"?13.5:11.2)];const tx2=camTX,tz2=camTZ; // CAMERA FAR higher farther y11.5 z11.2 was y9 z8.4
+ VP=mul(persp(1.08,cv.width/cv.height,.1,160),look(camPos,[tx2,1.0,tz2-1.2])); // CAMERA FAR fov 62deg was 58
  drawArena(t);
  for(const e of enemies)drawEnemy(e,t);
  if(mode!=="title")drawSaint(t);
@@ -1224,7 +1224,7 @@ function syncFloaters(){while(floaterEls.length<floaters.length){
   if(i>=full.length)clearInterval(iv)},24)})();
 
 /* TOMORROW-NEW WebGL Rust WASM flagship: room_modifier GOLD RUSH THORN STORM QUIET TAPE HALO RAIN lancer mirror bell PETAL MAGNET THORN ECHO SAINT STEP GOLD VEIN core x22 */
-/* VISIBILITY FIX camera closer lower low props objective marker spawn in view bright silhouettes */
+/* VISIBILITY FIX CAMERA FAR MODELS SHORTER low props objective marker spawn in view bright silhouettes readability screenshot gate */
 /* rotation 720deg/s mouse turn RS aim wedge autoaim 30deg essence purpose petal heal vacuum dopamine */
 /* ===== v4 GOD HAND core: Rust/WASM + identical JS fallback ===== */
 const CORE_FALLBACK={

@@ -98,6 +98,7 @@ Epic element numbers: see saint-decem-swarm/element-epic.md (accel/stop, chain 6
 - 5 floors (Tape/Halftone/Collage/Noise/Darling), each a multi-room level: combat rooms, branch hall (choose LOOT west or ELITE east door), combat, elite room, boss room. Collage floor has a 3D runner corridor room, same camera.
 - Room clear -> north door opens (gold) -> walk through corridor -> next room. Locked doors show red bars. Minimap + objective top-right. Floor clear -> aug draft -> next floor, different theme/layout/geometry per room (pillar, wall/gap, crate/cross, corridor, cathedral).
 - One view: 3D world is the only gameplay view; 2D is clean HUD/menu/dossier only. Collage backdrop, stickers, grain, scanlines, halftone and screen tear/chromatic are off during combat. Readability first.
+- Camera/models (Lena: too close / too tall): camera y11.5 z11.2 FOV 62deg (was y9 z8.4 58deg), looser follow 0.66, saint scale 1.32 with 0.9 Y-squash (was 1.6), enemies 1.42x (was 1.78x). Sim projection gate: saint 22.4% / imp 21.8% of frame height.
 - Jump fix: camera exponential smoothing, frame dt clamp 33ms with substeps, PS1 vertex jitter only on enemies (never player/world/HUD/camera), capped smooth shake with dt decay, gentle hitstop, render on game time.
 - One loop kept: SLASH -> GOLD ESSENCE -> HALO -> AUGMENT -> HERALD.
 
