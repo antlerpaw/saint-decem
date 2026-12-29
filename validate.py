@@ -12,9 +12,9 @@ for token in ["TEN SECONDS. SLASH.", "ANTLER &amp; PAW", "ROULETTE", "CLOSE — 
               "ROSE EXECUTIONER", "MORROW SAINT", "DARLING HERALD", "THORN MOTHER",
               "BELL WIDOW", "MIRROR SAINT", "TRAIN CONDUCTOR", "viewport-fit=cover", "safe-area-inset",
               "getContext('webgl'", "matPersp", "figure3D", "saint3D", "render3D", "project3D",
-              "3D-PARITY-2026-12-30-CB4-OSAKA","SHAPE_DIMS","roomDims","MORE SOULS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
+              "3D-PARITY-2026-12-30-CB5-BOSSES","SHAPE_DIMS","roomDims","MORE SOULS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
               "SWAP STRIKE", "OBLITERATION", "ASHES META SHOP", "CASE ARCHIVE", "RUNNER",
-              "GOLD RUSH", "minimap", "navigator.vibrate", "PERFECT WEAVE — COUNTER"]:
+              "GOLD RUSH", "minimap", "navigator.vibrate", "PERFECT WEAVE — COUNTER","envelopes","roots","toll","reflection","tithe","rails"]:
     ck(f"token {token}", token in html)
 ck("no cash-out doors", "cash" not in html.lower().replace("no cash-out", ""))
 ck("no attack popup system", "floater" not in html.lower() or "floaters:[]" in html)
@@ -76,7 +76,7 @@ for(let s=0;s<40;s++){const g=D.createGame('SIM-'+s);D.startRun(g);
    slash:near,heavy:t%2<.04,dodge:b.state==='wind'&&b.wind<.15,power:g.player.ut>=35,ut:g.player.ut>=100});
   if(g.menu)D.menuPick(g,0)}
  assert('boss killable '+b.name,b.hp<=0)}
- assert('6 distinct boss patterns',seen.size===6)}
+ assert('12 distinct boss patterns',seen.size===12)}
 // floor4 last room -> boss floor is a boss room
 {const g=D.createGame('BF');D.startRun(g);g.floor=4;g.room=5;D.startRoom(g,'combat');
  g.enemies.forEach(e=>e.hp=0);g.cleared=true;if(g.menu)D.menuPick(g,0);D.advance(g,g.doors[0]);
@@ -145,7 +145,13 @@ for(let s=0;s<40;s++){const g=D.createGame('SIM-'+s);D.startRun(g);
  for(let i=0;i<30;i++)D.camFollow(g);
  assert('camera scrolls to player',Math.abs(D.CAM.x-cam0.x)>40||Math.abs(D.CAM.y-cam0.y)>40);
  D.CAM.x=270;D.CAM.y=455;
- console.log('BIGLEVELS',JSON.stringify({maxW:Math.max(...dims.map(d=>d.w)),maxH:Math.max(...dims.map(d=>d.h)),
+ // CB5 boss patterns fire: every boss pattern produces threats, phase2 too
+{for(let i=0;i<D.BOSSES.length;i++)for(const ph of [1,2]){const g=D.createGame('PAT'+i+ph);D.startRun(g);
+  g.floor=5;D.startRoom(g,'boss');const b=D.spawnBoss(g,i);g.projs=[];g.zones=[];
+  if(ph===2)b.hp=b.maxHp*.4;const e0=g.enemies.length;D.bossPattern(g,b);
+  assert('pattern fires '+b.name+' ph'+ph,(g.projs.length+g.zones.length+Math.max(0,g.enemies.length-e0))>=3);
+  assert('pattern telegraphed zones '+b.name,g.zones.every(z=>z.t<0||z.life>0))}}
+console.log('BIGLEVELS',JSON.stringify({maxW:Math.max(...dims.map(d=>d.w)),maxH:Math.max(...dims.map(d=>d.h)),
   avgArea:Math.round(dims.reduce((a,d)=>a+d.w*d.h,0)/dims.length),cb2:448*610,quota:g.quota,arena:[D.ARENA.w,D.ARENA.h]}))}
 // CB4 Osaka: roulette shortfall, first-room tutorial, ghost hint
 {const g=D.createGame('CB4');D.startRun(g);

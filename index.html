@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="build" content="3D-PARITY-2026-12-30-CB4-OSAKA">
+<meta name="build" content="3D-PARITY-2026-12-30-CB5-BOSSES">
 <style>
 :root{--ink:#0a0908;--bone:#ece3d0;--paper:#d8cbb0;--blood:#c8102e;--blood2:#ff2a3c;--gold:#c9a227;--sick:#9aa04a;--silver:#b9bcc4;--teal:#1f6f6b;--mag:#a4135c;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -69,7 +69,7 @@ body.touch #touch{display:block}
 @media(prefers-reduced-motion:reduce){#grain{display:none}}
 </style></head><body>
 <div id="wrap"><div id="stage">
-<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB4 OSAKA</div><canvas id="minimap" width="220" height="34"></canvas>
+<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB5 BOSSES</div><canvas id="minimap" width="220" height="34"></canvas>
 <div id="vignette"></div><div id="grain"></div>
 <div class="hud"><div class="stamp"><b id="floorLbl">FILE 001 · F1</b><small id="seedLbl">SEED —</small><div id="hpbar"><div id="hpfill"></div></div><div id="resbar"><div id="resfill"></div></div><small id="resLbl">RESONANCE — slash to feed it</small></div>
 <div id="clock"><i id="clockN">10</i></div>
@@ -157,12 +157,12 @@ const BOSSES=[
  {id:'clock',name:'BROKEN CLOCK',hp:660,col:'#101418',accent:'#b9bcc4',sym:'◷',pattern:'hands',desc:'Its halo is a stopped hour.'},
  {id:'rose',name:'ROSE EXECUTIONER',hp:600,col:'#20060c',accent:'#ff2a3c',sym:'❀',pattern:'thorns',desc:'She prunes saints.'},
  {id:'morrow',name:'MORROW SAINT',hp:700,col:'#1a1c12',accent:'#9aa04a',sym:'☾',pattern:'summon',desc:'Tomorrow, wearing a crown.'},
- {id:'herald',name:'DARLING HERALD',hp:640,col:'#241a08',accent:'#d4a017',sym:'✉',pattern:'stamps',adds:'shield',desc:'File the herald.'},
- {id:'thornmother',name:'THORN MOTHER',hp:720,col:'#20060c',accent:'#ff2233',sym:'♣',pattern:'thorns',adds:'husk',desc:'Cut the roots.'},
- {id:'bellwidow',name:'BELL WIDOW',hp:560,col:'#14161f',accent:'#cfd8ff',sym:'♩',pattern:'hands',adds:'sniper',desc:'Silence the bell.'},
- {id:'mirror',name:'MIRROR SAINT',hp:540,col:'#ece3d0',accent:'#171310',sym:'◇',pattern:'petals',adds:'mirror',desc:'Break your face.'},
- {id:'tithe',name:'GOLD TITHE',hp:650,col:'#241c08',accent:'#ffdf3d',sym:'◆',pattern:'static',adds:'runner',desc:'Refuse the tax.'},
- {id:'conductor',name:'TRAIN CONDUCTOR',hp:600,col:'#1c1208',accent:'#ff7a1a',sym:'═',pattern:'hands',adds:'lancer',desc:'Miss the train.'}];
+ {id:'herald',name:'DARLING HERALD',hp:640,col:'#241a08',accent:'#d4a017',sym:'✉',pattern:'envelopes',adds:'shield',desc:'File the herald.'},
+ {id:'thornmother',name:'THORN MOTHER',hp:720,col:'#20060c',accent:'#ff2233',sym:'♣',pattern:'roots',adds:'husk',desc:'Cut the roots.'},
+ {id:'bellwidow',name:'BELL WIDOW',hp:560,col:'#14161f',accent:'#cfd8ff',sym:'♩',pattern:'toll',adds:'sniper',desc:'Silence the bell.'},
+ {id:'mirror',name:'MIRROR SAINT',hp:540,col:'#ece3d0',accent:'#171310',sym:'◇',pattern:'reflection',adds:'mirror',desc:'Break your face.'},
+ {id:'tithe',name:'GOLD TITHE',hp:650,col:'#241c08',accent:'#ffdf3d',sym:'◆',pattern:'tithe',adds:'runner',desc:'Refuse the tax.'},
+ {id:'conductor',name:'TRAIN CONDUCTOR',hp:600,col:'#1c1208',accent:'#ff7a1a',sym:'═',pattern:'rails',adds:'lancer',desc:'Miss the train.'}];
 const NODE={
  combat:{label:'SLASH',sym:'†',desc:'A room that wants blood.'},
  elite:{label:'ELITE',sym:'✕',desc:'Harder. Richer. An aug waits.'},
@@ -204,7 +204,7 @@ const META=[
  {id:'hands',name:'OLD HANDS',cost:40,desc:'+8% damage forever'},
  {id:'memory',name:'ASH MEMORY',cost:35,desc:'Start with ◆60 essence'}];
 const MOVES=['THORN JAB','HALO UPPERCUT','DECEM RUSH','PETAL BREAKER','CROWN KICK'];
-const BUILD='3D-PARITY-2026-12-30-CB4-OSAKA';
+const BUILD='3D-PARITY-2026-12-30-CB5-BOSSES';
 /* ===== CORE SIM ===== */
 function newPlayer(){return{x:W/2,y:640,vx:0,vy:0,r:19,face:-Math.PI/2,hp:120,maxHp:120,essence:0,
  weapon:0,power:0,dmgMul:1,speedMul:1,essMul:1,dodgeCdMul:1,resDecayMul:1,stars:1,starMul:1,utMul:1,
@@ -528,6 +528,33 @@ function bossPattern(g,e){
  else if(e.pattern==='thorns'){for(let i=0;i<5+ph*2;i++){const x=ARENA.x+40+g.rng.next()*(ARENA.w-80);
    g.zones.push({x,y:clamp(p.y+g.rng.range(-70,70),ARENA.y+50,ARENA.y+ARENA.h-40),r:44,t:-.6,life:.6,col:'#ff2a3c',dmg:e.dmg,src:e})}
   const a=Math.atan2(p.y-e.y,p.x-e.x);e.vx=Math.cos(a)*430;e.vy=Math.sin(a)*430}
+ else if(e.pattern==='envelopes'){const base=Math.atan2(p.y-e.y,p.x-e.x);
+  for(let i=-1;i<=1;i++)shoot(base+i*.18,295,e.dmg*.8,'#d4a017','✉');
+  for(let i=1;i<=3+ph;i++)g.zones.push({x:clamp(e.x+(p.x-e.x)*i/(4+ph),ARENA.x+46,ARENA.x+ARENA.w-46),
+   y:clamp(e.y+(p.y-e.y)*i/(4+ph),ARENA.y+56,ARENA.y+ARENA.h-46),r:52,t:-.55-i*.12,life:.45,col:'#d4a017',dmg:e.dmg*.95,src:e,square:true})}
+ else if(e.pattern==='roots'){for(let i=-2;i<=2;i++){
+   g.zones.push({x:clamp(p.x+i*86,ARENA.x+40,ARENA.x+ARENA.w-40),y:p.y,r:42,t:-.7,life:.55,col:'#ff2233',dmg:e.dmg,src:e});
+   g.zones.push({x:p.x,y:clamp(p.y+i*86,ARENA.y+50,ARENA.y+ARENA.h-40),r:42,t:-.7,life:.55,col:'#ff2233',dmg:e.dmg,src:e})}
+  if(ph===2)for(let i=0;i<8;i++)shoot(i/8*6.283+.4,175,e.dmg*.65,'#ff2233','♣')}
+ else if(e.pattern==='toll'){const n=ph===2?16:12,off=g.time%6.283;
+  for(let i=0;i<n;i++)shoot(off+i/n*6.283,185,e.dmg*.7,'#cfd8ff','♩');
+  shoot(Math.atan2(p.y-e.y,p.x-e.x),360,e.dmg,'#ece3d0','●')}
+ else if(e.pattern==='reflection'){const base=Math.atan2(p.y-e.y,p.x-e.x);
+  for(let i=-2;i<=2;i++)shoot(base+i*.16,285,e.dmg*.75,'#ece3d0','◇');
+  const mx=clamp(2*p.x-e.x,ARENA.x+40,ARENA.x+ARENA.w-40),my=clamp(2*p.y-e.y,ARENA.y+50,ARENA.y+ARENA.h-40);
+  const mb=Math.atan2(p.y-my,p.x-mx);
+  for(let i=-(ph);i<=ph;i++)g.projs.push({x:mx,y:my-60,vx:Math.cos(mb+i*.2)*260,vy:Math.sin(mb+i*.2)*260,
+   r:9,dmg:e.dmg*.75,friendly:false,t:0,col:'#171310',sym:'◇',src:e});
+  burst(g,mx,my-60,'#ece3d0',10,160)}
+ else if(e.pattern==='tithe'){for(let i=0;i<6+ph*3;i++)
+   g.zones.push({x:clamp(p.x+g.rng.range(-190,190),ARENA.x+40,ARENA.x+ARENA.w-40),
+    y:clamp(p.y+g.rng.range(-150,150),ARENA.y+50,ARENA.y+ARENA.h-40),r:46,t:-.75,life:.5,col:'#ffdf3d',dmg:e.dmg*.9,src:e});
+  for(let i=-1;i<=1;i++)shoot(Math.atan2(p.y-e.y,p.x-e.x)+i*.3,240,e.dmg*.7,'#ffdf3d','◆')}
+ else if(e.pattern==='rails'){const dir=p.x>=e.x?1:-1;
+  for(const lane of [p.y,p.y+(ph===2?150:-150)])for(let i=0;i<7;i++)
+   g.zones.push({x:ARENA.x+60+i*(ARENA.w-120)/6,y:clamp(lane,ARENA.y+56,ARENA.y+ARENA.h-46),
+    r:48,t:-.65,life:.5,col:'#ff7a1a',dmg:e.dmg,src:e,square:true});
+  e.vx=dir*520;e.vy=0}
  else if(e.pattern==='summon'){const kinds=['husk','runner','dog'];
   for(let i=0;i<2+ph;i++)if(g.enemies.filter(x=>x.hp>0).length<7)
    spawnEnemy(g,g.rng.pick(kinds),spawnPos(g,i,4),false);
@@ -1204,6 +1231,6 @@ function boot(){
   step:(dt,inp)=>{step(G,dt,inp);return snapshot(G)}};
  requestAnimationFrame(frame)}
 if(typeof document!=='undefined')boot();
-if(typeof module!=='undefined')module.exports={createGame,startRun,startRoom,step,snapshot,spawnBoss,
+if(typeof module!=='undefined')module.exports={createGame,startRun,startRoom,step,snapshot,spawnBoss,bossPattern,
  openRoulette,roulettePick,rouletteCostNow,tutorialHint,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,SHAPE_DIMS,roomDims,CAM,camFollow,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
 </script></body></html>

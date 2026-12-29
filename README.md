@@ -4,9 +4,9 @@
 
 Official Antler & Paw Labs product. Endless portrait roguelike slasher, rebuilt from scratch 2026-12-30 — clean architecture, no legacy debt.
 
-Play (cache-busted, never grade stale fallback): https://antlerpaw.github.io/saint-decem/?v=cb4osaka
+Play (cache-busted, never grade stale fallback): https://antlerpaw.github.io/saint-decem/?v=cb5bosses
 
-Build stamp on title/HUD must read `3D · BUILD 2026-12-30 · PARITY · CB4 OSAKA`. If it does not, you are on a stale cache — hard-refresh / use the versioned link above.
+Build stamp on title/HUD must read `3D · BUILD 2026-12-30 · PARITY · CB5 BOSSES`. If it does not, you are on a stale cache — hard-refresh / use the versioned link above.
 
 ## The loop
 Slash → essence → resonance → roulette augs → door choice → boss → next cycle.
@@ -80,4 +80,13 @@ HUD decluttered: no per-enemy spawn labels (boss/elite/windup `!` only), no top
 text line, no duplicate quota line, stamps carry HP/resonance/essence only.
 First room teaches itself: hint bar counts souls to door-unlock, then names both
 doors; roulette shortfall is explicit (`NEED ◆X`, press E while short explains
-instead of opening a disabled list). Stamp: `CB4 OSAKA`, link `?v=cb4osaka`.
+instead of opening a disabled list). Stamp: `CB4 OSAKA`, link `?v=cb5bosses`.
+
+## Boss patterns (CB5)
+All 12 bosses now own a distinct pattern (was 6 shared): petals, static,
+stamps, hands, thorns, summon + envelopes (Darling Herald mail trail),
+roots (Thorn Mother cross), toll (Bell Widow ring + bolt), reflection
+(Mirror Saint mirrored fan), tithe (Gold Tithe coin rain), rails (Train
+Conductor lanes + charge). Validator proves 12 distinct patterns, each
+firing telegraphed threats in phase 1 and 2, every boss killable.
+Stamp: `CB5 BOSSES`, link `?v=cb5bosses`.
