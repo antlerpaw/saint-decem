@@ -144,7 +144,20 @@ const AUGS=[
  {id:'magnet',name:'SAINT MAGNET',desc:'Essence flies from farther',apply:p=>p.magnet*=1.6},
  {id:'echo',name:'THORN ECHO',desc:'Every 5th kill: nova',apply:p=>p.thornEcho=true},
  {id:'step',name:'SAINT STEP',desc:'Weave cooldown -35%',apply:p=>p.dodgeCdMul*=.65},
- {id:'vein',name:'GOLD VEIN',desc:'+2 essence per kill',apply:p=>p.killEss=(p.killEss||0)+2}];
+ {id:'vein',name:'GOLD VEIN',desc:'+2 essence per kill',apply:p=>p.killEss=(p.killEss||0)+2},
+ /* These twelve have explicit three-stack limits. Each stack adds the listed effect. */
+ {id:'pulseblade',name:'PULSE BLADE',desc:'Pulse damages nearby enemies for 12 per stack. Max 3.',max:3,apply:p=>{}},
+ {id:'pulsewell',name:'PULSE WELL',desc:'Pulse heals 4 HP per stack. Max 3.',max:3,apply:p=>{}},
+ {id:'counterseal',name:'COUNTER SEAL',desc:'Perfect weave grants 6 guard per stack. Max 3.',max:3,apply:p=>{}},
+ {id:'counteredge',name:'COUNTER EDGE',desc:'Counter attacks deal 25% more per stack. Max 3.',max:3,apply:p=>{}},
+ {id:'heavybell',name:'HEAVY BELL',desc:'Heavy hits restore 3 guard per stack, once per swing. Max 3.',max:3,apply:p=>{}},
+ {id:'heavyink',name:'HEAVY INK',desc:'Heavy attacks deal 15% more per stack. Max 3.',max:3,apply:p=>{}},
+ {id:'lastlight',name:'LAST LIGHT',desc:'Below half HP, deal 12% more damage per stack. Max 3.',max:3,apply:p=>{}},
+ {id:'lastward',name:'LAST WARD',desc:'Below half HP, take 8% less damage per stack. Max 3.',max:3,apply:p=>{}},
+ {id:'chaincoin',name:'CHAIN COIN',desc:'Every third chained kill pays 3 essence per stack. Max 3.',max:3,apply:p=>{}},
+ {id:'chainprayer',name:'CHAIN PRAYER',desc:'Every third chained kill grants 5 resonance per stack. Max 3.',max:3,apply:p=>{}},
+ {id:'starclock',name:'STAR CLOCK',desc:'Shuriken cooldown is 10% shorter per stack. Max 3.',max:3,apply:p=>{}},
+ {id:'starblood',name:'STAR BLOOD',desc:'Shuriken deals 20% more damage per stack. Max 3.',max:3,apply:p=>{}}];
 const ENEMIES={
  husk:{name:'HUSK',hp:34,sp:74,dmg:10,r:20,h:74,col:'#3a352c',accent:'#ece3d0',ess:6,sym:'†',role:'chase'},
  runner:{name:'RUNNER',hp:24,sp:138,dmg:8,r:17,h:66,col:'#241a20',accent:'#a4135c',ess:7,sym:'»',role:'pincer'},
@@ -203,7 +216,13 @@ const CURSES=[{id:'thorn',name:'THORN CURSE',desc:'Enemies +12% speed'},
  {id:'glass',name:'GLASS CURSE',desc:'-15 max HP, +25% damage'},{id:'hunger',name:'HUNGER CURSE',desc:'Resonance decays faster'}];
 const SYNERGIES=[{id:'golden-vacuum',name:'GOLDEN VACUUM',need:['greed','magnet'],desc:'Orbs also feed resonance'},
  {id:'thorn-choir',name:'THORN CHOIR',need:['thorn','vamp'],desc:'Thorns heal on kill'},
- {id:'loud-glass',name:'LOUD GLASS',need:['res','crit'],desc:'Crits feed resonance'}];
+ {id:'loud-glass',name:'LOUD GLASS',need:['res','crit'],desc:'Crits feed resonance'},
+ {id:'pulse-communion',name:'PULSE COMMUNION',need:['pulseblade','pulsewell'],desc:'Pulse also grants 10 guard.'},
+ {id:'counter-oath',name:'COUNTER OATH',need:['counterseal','counteredge'],desc:'Perfect weave grants 8 ultimate.'},
+ {id:'iron-verse',name:'IRON VERSE',need:['heavybell','heavyink'],desc:'Heavy hits grant 5 resonance per swing.'},
+ {id:'red-vigil',name:'RED VIGIL',need:['lastlight','lastward'],desc:'Below half HP, pulse grants 10 ultimate.'},
+ {id:'golden-litany',name:'GOLDEN LITANY',need:['chaincoin','chainprayer'],desc:'Every third chained kill heals 3 HP.'},
+ {id:'rose-hour',name:'ROSE HOUR',need:['starclock','starblood'],desc:'Firing shuriken grants 2 resonance.'}];
 const META=[
  {id:'vessel',name:'PETAL VESSEL',cost:30,desc:'+20 starting max HP'},
  {id:'seed',name:'HALO SEED',cost:25,desc:'Start with 30 resonance'},
@@ -362,7 +381,8 @@ function damageEnemy(g,e,dmg,dir,opts){
  let dealt=dmg;
  if(e.shieldHp>0&&!opts.pierce){const absorbed=Math.min(e.shieldHp,dealt*.75);e.shieldHp-=absorbed;dealt-=absorbed;
   if(e.shieldHp<=0){e.stagger=Math.max(e.stagger,1.1);say(g,'SHIELD BROKEN',2);burst(g,e.x,e.y-50,'#b9bcc4',18,220)}}
- const crit=g.rng.next()<g.player.crit+(opts.crit||0);if(crit)dealt*=1.8;
+ const crit=g.rng.next()<g.player.crit+(opts.crit||0);if(crit){dealt*=1.8;
+  if(hasSynergy(g.player,'loud-glass'))g.player.res=clamp(g.player.res+3,0,100)}
  let da2=Math.atan2(g.player.y-e.y,g.player.x-e.x)-e.face;
  while(da2>Math.PI)da2-=Math.PI*2;while(da2<-Math.PI)da2+=Math.PI*2;
  if(Math.abs(da2)>2.2&&e.kind!=='boss'){dealt*=1.6;g.player.karma+=15;g.events.push('backstab')}
@@ -377,7 +397,12 @@ function damageEnemy(g,e,dmg,dir,opts){
 function killEnemy(g,e){
  e.hp=0;g.kills++;g.roomKills++;g.lastKillT=g.time;dropOrbs(g,e);g.events.push('kill');
  const pp0=g.player;pp0.chain++;pp0.chainT=2.6;if(g.roomKills===1)g.feel.firstKillT=g.feel.roomT;
- const pp=g.player;pp.karma+=e.kind==='boss'?500:e.elite?120:25;pp.saintXp+=e.kind==='boss'?60:8;
+ const pp=g.player;
+ if(pp.chain%3===0){
+  gainEssence(g,3*augCount(pp,'chaincoin'));
+  pp.res=clamp(pp.res+5*augCount(pp,'chainprayer'),0,100);
+  if(hasSynergy(pp,'golden-litany'))pp.hp=Math.min(pp.maxHp,pp.hp+3)}
+ pp.karma+=e.kind==='boss'?500:e.elite?120:25;pp.saintXp+=e.kind==='boss'?60:8;
  pp.mastery[pp.weapon]++;pp.tension=clamp(pp.tension+6,0,100);
  if(pp.killEss)gainEssence(g,pp.killEss);
  if(pp.karma>=500){pp.karma-=500;gainEssence(g,40);say(g,'KARMA PAID ◆40')}
@@ -385,11 +410,11 @@ function killEnemy(g,e){
   for(const o of g.enemies.slice())if(o!==e&&o.hp>0&&Math.hypot(o.x-e.x,o.y-e.y)<150)
    damageEnemy(g,o,24,Math.atan2(o.y-e.y,o.x-e.x),{kb:320,stagger:.5});
  while(pp.saintXp>=pp.saintLv*40){pp.saintXp-=pp.saintLv*40;pp.saintLv++;say(g,'SAINT LEVEL '+pp.saintLv,2);
-  if(pp.saintLv%2===0&&!g.menu)g.menu={kind:'aug',sel:0,choices:g.rng.shuffle(AUGS).slice(0,3)}}burst(g,e.x,e.y-e.h/2,e.accent,26,300);burst(g,e.x,e.y-e.h/2,'#ece3d0',10,180);
+  if(pp.saintLv%2===0&&!g.menu)g.menu={kind:'aug',sel:0,choices:augDraft(g,3)}}burst(g,e.x,e.y-e.h/2,e.accent,26,300);burst(g,e.x,e.y-e.h/2,'#ece3d0',10,180);
  g.hitstop=Math.max(g.hitstop,e.kind==='boss'?.30:e.elite?.11:.06);shakeImpulse(g,Math.atan2(e.y-g.player.y,e.x-g.player.x),e.kind==='boss'?15:e.elite?8:4.5);
  const p=g.player;p.res=clamp(p.res+9,0,100);p.resIdle=0;if(p.vamp)p.hp=Math.min(p.maxHp,p.hp+p.vamp);
  if(e.kind==='boss'){g.stats.bosses++;g.boss=null;g.ashes+=25;g.stamps[e.bossId]=e.name;say(g,'BOSS DOWN — CHOOSE',3);
-  g.menu={kind:'bossreward',sel:0,choices:g.rng.shuffle(AUGS).slice(0,3)}}
+  g.menu={kind:'bossreward',sel:0,choices:augDraft(g,3)}}
  checkClear(g)}
 function checkClear(g){
  if(g.cleared||g.enemies.some(e=>e.hp>0)||(g.queueKinds&&g.queueKinds.length))return;
@@ -397,11 +422,11 @@ function checkClear(g){
  if(g.roomType==='combat'||g.roomType==='elite'||g.roomType==='runner'){gainEssence(g,10+g.floor*2);
   g.player.res=clamp(g.player.res+10,0,100);say(g,'DOORS OPEN ◆'+(10+g.floor*2),3)}
  if(g.roomType==='relic'&&!g.menu)g.menu={kind:'relic',sel:0,choices:g.rng.shuffle(RELICS).slice(0,3)};
- else if(g.roomType==='elite'&&!g.menu)g.menu={kind:'aug',sel:0,choices:g.rng.shuffle(AUGS).slice(0,3)};
+ else if(g.roomType==='elite'&&!g.menu)g.menu={kind:'aug',sel:0,choices:augDraft(g,3)};
  else if(!g.menu)say(g,'CHOOSE A DOOR',2);
  /* floor upgrade: exactly once per floor, earned by clearing its last room */
  if(g.room>=g.roomsPerFloor-1&&g.floor<5&&!g.floorUpgraded){g.floorUpgraded=true;
-  if(!g.menu)g.menu={kind:'aug',sel:0,choices:g.rng.shuffle(AUGS).slice(0,3)}}
+  if(!g.menu)g.menu={kind:'aug',sel:0,choices:augDraft(g,3)}}
  updateRank(g)}
 function updateRank(g){const s=g.kills*10+g.stats.rooms*25+g.stats.bosses*200+g.stats.perfect*15-Math.floor(g.stats.damageTaken);
  g.rank=s>900?'S':s>600?'A':s>380?'B':s>200?'C':'D'}
@@ -409,9 +434,11 @@ function hurtPlayer(g,dmg,src){
  const p=g.player;if(p.ifr>0||p.dodgeT>0||g.dead)return false;
  if(p.guarding&&p.guard>0){p.guard=Math.max(0,p.guard-dmg*1.6);p.ifr=.3;g.events.push('guard');
   if(p.guard<=0){say(g,'GUARD BREAK',2);p.ifr=.1}return false}
+ if(p.hp<p.maxHp*.5)dmg*=1-.08*augCount(p,'lastward');
  p.hp-=dmg;p.ifr=.65;p.hurtT=.3;p.chain=0;g.stats.damageTaken+=dmg;shakeImpulse(g,src?Math.atan2(p.y-src.y,p.x-src.x):p.face,7);p.hurtDir=src?Math.atan2(src.y-p.y,src.x-p.x):p.face;g.events.push('hurt');
  p.res=Math.max(0,p.res-18);burst(g,p.x,p.y-40,'#ff2a3c',12,220);
- if(src&&p.thorns)damageEnemy(g,src,p.thorns,Math.atan2(src.y-p.y,src.x-p.x),{kb:220});
+ if(src&&src.hp>0&&p.thorns){damageEnemy(g,src,p.thorns,Math.atan2(src.y-p.y,src.x-p.x),{kb:220});
+  if(src.hp<=0&&hasSynergy(p,'thorn-choir'))p.hp=Math.min(p.maxHp,p.hp+4)}
  if(p.hp<=0&&p.fatalGuard){p.fatalGuard=false;p.hp=p.maxHp*.35;p.ifr=2;say(g,'VELVET KEY — REFUSED')}
  else if(p.hp<=0){p.hp=0;g.dead=true;g.mode='dead';g.ashes+=10+Math.floor(g.kills/5);say(g,'THE TAPE ENDS')}
  return true}
@@ -430,7 +457,10 @@ function doSlash(g,heavy,mode){
   if(nd>w.reach*.5&&nd<w.reach+150){const pull=clamp((nd-w.reach*.55)*3.2,120,430);
    p.vx+=Math.cos(p.face)*pull;p.vy+=Math.sin(p.face)*pull}}
  p.lastMove=MOVES[p.combo];p.route=['SKY','CROWN','BREAK','HALO','DECEM'][p.combo];
- const dmg=(heavy?w.dmg*1.9:mode==='LOW'?w.dmg*1.25:mode==='HIGH'?w.dmg*1.35:mode==='COUNTER'?w.dmg*2.2:finisher?w.dmg*1.65:w.dmg*(1+p.combo*.14))*p.dmgMul*(1+p.res/400)*(p.unleashT>0?1.35:1)*(1+p.tension/500);
+ const dmg=(heavy?w.dmg*1.9:mode==='LOW'?w.dmg*1.25:mode==='HIGH'?w.dmg*1.35:mode==='COUNTER'?w.dmg*2.2:finisher?w.dmg*1.65:w.dmg*(1+p.combo*.14))*p.dmgMul*(1+p.res/400)*(p.unleashT>0?1.35:1)*(1+p.tension/500)
+  *(heavy?1+.15*augCount(p,'heavyink'):1)
+  *(mode==='COUNTER'?1+.25*augCount(p,'counteredge'):1)
+  *(p.hp<p.maxHp*.5?1+.12*augCount(p,'lastlight'):1);
  let hit=0;
  for(const e of g.enemies.slice()){if(e.hp<=0)continue;
   const d=Math.hypot(e.x-p.x,e.y-p.y);if(d>w.reach+e.r)continue;
@@ -440,6 +470,8 @@ function doSlash(g,heavy,mode){
    else{damageEnemy(g,e,dmg,p.face,{kb:heavy?420:190,stagger:heavy||mode==='LOW'?.55:.18});
     if(mode==='HIGH'||p.air>10){e.vair=260;e.air=Math.max(e.air,30)} /* juggle launch */
     if(e.hp>0&&e.hp<e.maxHp*.18&&e.stagger>0)e.doomed=true}}}
+ if(hit&&heavy){p.guard=clamp(p.guard+3*augCount(p,'heavybell'),0,100);
+  if(hasSynergy(p,'iron-verse'))p.res=clamp(p.res+5,0,100)}
  if(hit){g.hitstop=Math.max(g.hitstop,heavy?.10:finisher?.085:.04+Math.min(hit,4)*.008);
   shakeImpulse(g,p.face,heavy?6:finisher?5.5:2+hit);
   p.res=clamp(p.res+hit*2.2,0,100);p.resIdle=0;p.tension=clamp(p.tension+hit*2,0,100);if(mode==='COUNTER')p.counterT=0;
@@ -466,10 +498,11 @@ function doSwap(g){const p=g.player;p.weapon=(p.weapon+1)%WEAPONS.length;say(g,W
   damageEnemy(g,e,18*p.dmgMul,Math.atan2(e.y-p.y,e.x-p.x),{kb:380,stagger:.5});
  burst(g,p.x,p.y-50,'#ece3d0',16,260)}
 function doLock(g){const p=g.player;p.lock=nearestEnemy(g,p.x,p.y,560);say(g,p.lock?'LOCK: '+p.lock.name:'NO LOCK')}
-function doStar(g){const p=g.player;if(p.starCd>0)return;p.starCd=.5;
+function doStar(g){const p=g.player;if(p.starCd>0)return;p.starCd=.5*(1-.1*augCount(p,'starclock'));
+ if(hasSynergy(p,'rose-hour'))p.res=clamp(p.res+2,0,100);
  for(let i=0;i<p.stars;i++){const t=nearestEnemy(g,p.x,p.y,520);
   const a=t?Math.atan2(t.y-p.y,t.x-p.x)+(i-(p.stars-1)/2)*.16:p.face;
-  g.projs.push({x:p.x,y:p.y-44,vx:Math.cos(a)*640,vy:Math.sin(a)*640,r:8,dmg:13*p.starMul*p.dmgMul,friendly:true,t:0,col:'#c9a227',sym:'✦'})}}
+  g.projs.push({x:p.x,y:p.y-44,vx:Math.cos(a)*640,vy:Math.sin(a)*640,r:8,dmg:13*p.starMul*p.dmgMul*(1+.2*augCount(p,'starblood')),friendly:true,t:0,col:'#c9a227',sym:'✦'})}}
 function doPower(g){const p=g.player;if(p.powerCd>0||p.ut<35)return;p.powerCd=1;p.ut-=35;
  const id=POWERS[p.power].id;say(g,POWERS[p.power].name);g.shake=Math.max(g.shake,8);
  if(id==='halo')for(const e of g.enemies.slice())if(Math.hypot(e.x-p.x,e.y-p.y)<175)
@@ -484,26 +517,44 @@ function doUT(g){const p=g.player;if(p.ut<100)return;p.ut=0;say(g,'ULTIMATE TECH
  g.hitstop=.22;g.shake=16;for(const e of g.enemies.slice())
   damageEnemy(g,e,95*p.dmgMul,Math.atan2(e.y-p.y,e.x-p.x),{kb:700,stagger:1.2,pierce:true});
  burst(g,p.x,p.y-60,'#ece3d0',60,460)}
+/* Run ownership stays on the player. Only discovery is persisted between runs.
+   Counts derive from that one list, so every reward source shares stacking rules. */
+function augCount(p,id){return p.augs.reduce((n,owned)=>n+(owned===id?1:0),0)}
+function hasSynergy(p,id){const s=SYNERGIES.find(x=>x.id===id);return !!s&&s.need.every(n=>augCount(p,n)>0)}
+function augAvailable(p,a){return !a.max||augCount(p,a.id)<a.max}
+function augPool(g){return AUGS.filter(a=>augAvailable(g.player,a))}
+function augDraft(g,n){return g.rng.shuffle(augPool(g)).slice(0,n)}
+function acquireAug(g,a){
+ const p=g.player;
+ if(!a||!augAvailable(p,a))return false;
+ a.apply(p);p.augs.push(a.id);
+ if(!g.augDiscovery)g.augDiscovery={};
+ g.augDiscovery[a.id]=true;
+ if(g.saveMeta)g.saveMeta();
+ return true}
+function augDescription(g,a){
+ const count=augCount(g.player,a.id),hint=synergyHint(g,a);
+ return a.desc+' · OWNED '+count+(a.max?'/'+a.max:'')+(hint?' · SYNERGY: '+hint:'')}
 function rouletteCostNow(g){return Math.round(g.rouletteCost*(g.player.rouletteDiscount||1)*(g.player.res>=70?.9:1))}
 function openRoulette(g){
  if(g.menu||g.mode!=='play')return false;
  const cost=rouletteCostNow(g);
  if(g.player.essence<cost){say(g,'ROULETTE ◆'+cost+' — NEED ◆'+(cost-g.player.essence)+' MORE',3);return false}
- g.roulette={sel:0,choices:g.rng.shuffle(AUGS).slice(0,4)};g.mode='roulette';return true}
+ g.roulette={sel:0,choices:augDraft(g,4)};g.mode='roulette';return true}
 function roulettePick(g,i){
  const p=g.player,cost=rouletteCostNow(g);if(!g.roulette||p.essence<cost)return false;
  const aug=g.roulette.choices[i];if(!aug)return false;
  p.essence-=cost;g.rouletteCost=Math.round(g.rouletteCost*1.65+18);
- aug.apply(p);p.augs.push(aug.id);say(g,aug.name);g.roulette=null;g.mode='play';return true}
+ acquireAug(g,aug);say(g,aug.name);g.roulette=null;g.mode='play';return true}
 function menuChoices(g){
  if(!g.menu)return[];
  const p=g.player;
  if(g.menu.kind==='relic')return g.menu.choices.map(a=>({label:a.name,desc:a.desc,fn:()=>{a.apply(p);p.relics.push(a.id);say(g,a.name)}}));
- if(g.menu.kind==='aug'||g.menu.kind==='bossreward')return [...g.menu.choices.map(a=>({label:a.name,desc:a.desc+(synergyHint(g,a)?' · SYNERGY: '+synergyHint(g,a):''),fn:()=>{a.apply(p);p.augs.push(a.id);if(g.menu.kind==='bossreward')p.hp=Math.min(p.maxHp,p.hp+p.maxHp*.35);say(g,a.name)}})),
+ if(g.menu.kind==='aug'||g.menu.kind==='bossreward')return [...g.menu.choices.map(a=>({label:a.name,desc:augDescription(g,a),fn:()=>{acquireAug(g,a);if(g.menu.kind==='bossreward')p.hp=Math.min(p.maxHp,p.hp+p.maxHp*.35);say(g,a.name)}})),
   {label:'SKIP — ◆18 + RESONANCE',desc:'Draft skip with teeth.',fn:()=>{gainEssence(g,18);p.res=clamp(p.res+12,0,100)}}];
  if(g.menu.kind==='shop')return[
   {label:'HEAL 50% — ◆60',desc:'Paper heart, fresh ink.',cost:60,fn:()=>p.hp=Math.min(p.maxHp,p.hp+p.maxHp*.5)},
-  {label:'RANDOM AUG — ◆90',desc:'The ledger decides.',cost:90,fn:()=>{const a=g.rng.pick(AUGS);a.apply(p);p.augs.push(a.id);say(g,a.name)}},
+  {label:'RANDOM AUG — ◆90',desc:'The ledger decides.',cost:90,fn:()=>{const a=g.rng.pick(augPool(g));if(a&&acquireAug(g,a))say(g,a.name)}},
   {label:'WEAPON SWAP — ◆40',desc:'Next weapon in the case.',cost:40,fn:()=>{p.weapon=(p.weapon+1)%3;say(g,WEAPONS[p.weapon].name)}},
   {label:'LEAVE',desc:'Doors are open.',fn:()=>{}}];
  if(g.menu.kind==='shrine'){const b=BLESSINGS[hashSeed(g.seed+g.room)%BLESSINGS.length],
@@ -647,6 +698,12 @@ function step(g,dt,input){
   p.res=clamp(p.res+22,0,100);p.ut=clamp(p.ut+10,0,100);
   for(const e of g.enemies)if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<235){e.stagger=Math.max(e.stagger,.7);
    e.vx+=(e.x-p.x)*1.4;e.vy+=(e.y-p.y)*1.4}
+  const blade=augCount(p,'pulseblade'),well=augCount(p,'pulsewell');
+  if(blade)for(const e of g.enemies.slice())if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<235)
+   damageEnemy(g,e,12*blade,Math.atan2(e.y-p.y,e.x-p.x),{kb:120});
+  p.hp=Math.min(p.maxHp,p.hp+4*well);
+  if(hasSynergy(p,'pulse-communion'))p.guard=clamp(p.guard+10,0,100);
+  if(hasSynergy(p,'red-vigil')&&p.hp<p.maxHp*.5)p.ut=clamp(p.ut+10,0,100);
   burst(g,p.x,p.y-50,'#c8102e',44,400);shakeImpulse(g,-Math.PI/2,5);g.events.push('pulse')}
  /* CB7 input buffer: presses during recovery are never eaten, dodge first */
  if(input.dodge)p.bufDodge=.18;if(input.slash)p.bufSlash=.18;if(input.heavy)p.bufHeavy=.18;
@@ -694,7 +751,8 @@ function step(g,dt,input){
  if(g.modifier.id==='halo')p.res=clamp(p.res+dt*2.5,0,100);
  /* perfect weave: dodging through a windup strike */
  if(p.dodgeT>0)for(const e of g.enemies)if(e.state==='wind'&&e.wind<.24&&Math.hypot(e.x-p.x,e.y-p.y)<155&&!e.weaved){
-  e.weaved=true;g.stats.perfect++;p.counterT=1.4;p.lock=e;g.slowT=.42;p.res=clamp(p.res+(p.mirrorEye?32:16),0,100);p.ut=clamp(p.ut+12,0,100);g.events.push('perfect');say(g,'PERFECT WEAVE — COUNTER',3)}
+  e.weaved=true;g.stats.perfect++;p.guard=clamp(p.guard+6*augCount(p,'counterseal'),0,100);
+  if(hasSynergy(p,'counter-oath'))p.ut=clamp(p.ut+8,0,100);p.counterT=1.4;p.lock=e;g.slowT=.42;p.res=clamp(p.res+(p.mirrorEye?32:16),0,100);p.ut=clamp(p.ut+12,0,100);g.events.push('perfect');say(g,'PERFECT WEAVE — COUNTER',3)}
  for(const e of g.enemies)if(e.state!=='wind')e.weaved=false;
  if(!g.attacker||g.attacker.hp<=0){const c=g.enemies.filter(e=>e.hp>0&&e.role!=='boss'&&e.role!=='shoot'&&e.role!=='buff');
   g.attacker=c.length?c[Math.floor(g.time*1.3)%c.length]:null}
@@ -724,7 +782,7 @@ function step(g,dt,input){
  for(const o of g.orbs){o.t+=dt;const d=Math.hypot(p.x-o.x,p.y-40-o.y);
   if(d<p.magnet||o.t>1.1){o.vx=lerp(o.vx,(p.x-o.x)*9,.22);o.vy=lerp(o.vy,(p.y-40-o.y)*9,.22)} /* essence always comes home */
   o.x+=o.vx*dt;o.y+=o.vy*dt;o.vy+=260*dt;
-  if(d<34){o.done=true;gainEssence(g,o.val);g.events.push('pickup');burst(g,p.x,p.y-46,'#c9a227',3,90)}}
+  if(d<34){o.done=true;gainEssence(g,o.val);if(hasSynergy(p,'golden-vacuum'))p.res=clamp(p.res+1,0,100);g.events.push('pickup');burst(g,p.x,p.y-46,'#c9a227',3,90)}}
  g.orbs=g.orbs.filter(o=>!o.done&&o.t<14);
  for(const pt of g.parts){pt.t+=dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.vy+=420*dt}
  g.parts=g.parts.filter(pt=>pt.t<pt.life);
@@ -1270,8 +1328,8 @@ function syncMenus(){
  if(!G)return;
  if(G.mode==='roulette'&&G.roulette&&!syncMenus.open){
   syncMenus.open='roulette';
-  redrawMenu=listMenu('ROULETTE','LIST · CLOSE FREE · COST ◆'+G.rouletteCost,
-   G.roulette.choices.map(a=>({label:a.name,desc:a.desc,disabled:G.player.essence<G.rouletteCost})),
+  redrawMenu=listMenu('ROULETTE','LIST · CLOSE FREE · COST ◆'+rouletteCostNow(G),
+   G.roulette.choices.map(a=>({label:a.name,desc:augDescription(G,a),disabled:G.player.essence<rouletteCostNow(G)})),
    i=>{if(roulettePick(G,i)){syncMenus.open=null;hideMenu();beep(660,.12,'triangle',.07)}} ,
    '<button class="btn" id="closeR">CLOSE — FREE<small>Keep your essence. Come back richer.</small></button>');
   $('closeR').onclick=()=>{G.roulette=null;G.mode='play';syncMenus.open=null;hideMenu()};return}
@@ -1297,7 +1355,7 @@ function syncHud(){
  $('essLbl').textContent='◆ '+p.essence;
  const rc=rouletteCostNow(G);
  $('rouLbl').textContent=p.essence>=rc?'E ROULETTE ◆'+rc+' ✓':'E ROULETTE ◆'+rc+' · NEED ◆'+(rc-p.essence);
- $('resLbl').textContent='RESONANCE '+Math.floor(p.res)+'% · UT '+Math.floor(p.ut)+'%';
+ $('resLbl').textContent='RESONANCE '+Math.floor(p.res)+'% · UT '+Math.floor(p.ut)+'% · AUG '+p.augs.length;
  $('utfill').style.width=p.ut+'%';
  $('comboLbl').textContent=p.chain>1?p.chain+' CHAIN':p.combo>0?MOVES[p.combo]:'';
  document.body.classList.toggle('lowhp',p.hp<p.maxHp*.3&&G.mode==='play');
@@ -1351,10 +1409,10 @@ function boot(){
   ('DECEM-'+new Date().toISOString().slice(0,10));
  G=createGame(seed);G.mode='title';
  try{const sv=JSON.parse(localStorage.getItem('decem-meta')||'{}');
-  G.ashes=sv.ashes||0;G.metaUp=sv.metaUp||{};G.stamps=sv.stamps||{};muted=!!sv.muted}catch(e){}
+  G.ashes=sv.ashes||0;G.metaUp=sv.metaUp||{};G.stamps=sv.stamps||{};G.augDiscovery=sv.augDiscovery&&typeof sv.augDiscovery==='object'?sv.augDiscovery:{};muted=!!sv.muted}catch(e){}
  addEventListener('pointerdown',unlockAudio,true);addEventListener('keydown',unlockAudio,true);
  const saveMeta=()=>{try{localStorage.setItem('decem-meta',JSON.stringify(
-  {ashes:G.ashes,metaUp:G.metaUp,stamps:G.stamps,muted}))}catch(e){}};
+  {ashes:G.ashes,metaUp:G.metaUp,stamps:G.stamps,augDiscovery:G.augDiscovery||{},muted}))}catch(e){}};
  G.saveMeta=saveMeta;setInterval(saveMeta,4000);
  startRoom(G,'combat');G.mode='title';
  $('metaLbl').textContent='ASHES '+G.ashes+' · STAMPS '+Object.keys(G.stamps).length+'/'+BOSSES.length+' · '+BUILD;
@@ -1373,11 +1431,23 @@ function boot(){
    {label:'ROULETTE',desc:'E or ROULETTE button. Numbered list, close free. Short on essence? HUD shows NEED ◆.'},
    {label:'ENDLESS',desc:'4 floors, boss floor, next cycle harder. Many bosses rotate.'},
    {label:'PAUSE / MUTE',desc:'ESC or P pauses · M mutes.'},{label:'BACK',desc:'Open the file.'}],i=>{if(i===6)hideMenu()})};
+ const showOwned=()=>{
+  const p=G.player,owned=AUGS.filter(a=>augCount(p,a.id));
+  showMenu('<h2>CASE HELD · CURRENT RUN · DISCOVERED '+Object.keys(G.augDiscovery||{}).filter(id=>AUGS.some(a=>a.id===id)).length+'/'+AUGS.length+'</h2><h1 style="font-size:32px">OWNED AUGS</h1><div class="rule"></div><div id="ownedList"></div><button class="btn" id="ownedBack">BACK TO PAUSE</button>');
+  const list=$('ownedList');
+  if(!owned.length)list.textContent='No augs owned yet.';
+  owned.forEach(a=>{const row=document.createElement('div');row.className='archiveRow';
+   const title=document.createElement('strong');title.textContent=a.name+' · '+augCount(p,a.id)+(a.max?'/'+a.max:'');
+   const detail=document.createElement('div');detail.textContent=a.desc;row.append(title,detail);list.appendChild(row)});
+  SYNERGIES.filter(s=>s.need.every(id=>augCount(p,id)>0)).forEach(s=>{const row=document.createElement('div');row.className='archiveRow';
+   const title=document.createElement('strong');title.textContent='SYNERGY · '+s.name;
+   const detail=document.createElement('div');detail.textContent=s.desc;row.append(title,detail);list.appendChild(row)});
+  $('ownedBack').onclick=()=>showPause()};
  const showPause=()=>{if(G.mode!=='play'&&G.mode!=='pause')return;G.mode='pause';
    listMenu('PAUSED','CASE HELD · ESC/P resume · M mute',[{label:'RESUME',desc:'Back to the tape.'},
-    {label:'RESTART RUN',desc:'Same seed, fresh saint.'},{label:'SOUND: '+(muted?'OFF':'ON'),desc:'Tap to turn sound '+(muted?'on':'off')+'. Stays paused.'}],
+    {label:'RESTART RUN',desc:'Same seed, fresh saint.'},{label:'OWNED AUGS',desc:'Stacks and active synergies.'},{label:'SOUND: '+(muted?'OFF':'ON'),desc:'Tap to turn sound '+(muted?'on':'off')+'. Stays paused.'}],
     i=>{if(i===0){hideMenu();G.mode='play'}else if(i===1){hideMenu();startRun(G)}
-     else{muted=!muted;if(G.saveMeta)G.saveMeta();showPause()}})};
+     else if(i===2)showOwned();else{muted=!muted;if(G.saveMeta)G.saveMeta();showPause()}})};
  $('pauseBtn').onclick=e=>{e.currentTarget.blur();if(G.mode==='pause'){hideMenu();G.mode='play'}else showPause()};
  addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;
   if(G.mode==='title'&&$('menuP').classList.contains('on')){if(k==='escape')hideMenu();return}
@@ -1508,5 +1578,5 @@ function debilHelpInit(){if(typeof document==='undefined')return;const el=docume
 debilHelpInit();
 if(typeof document!=='undefined')boot();
 if(typeof module!=='undefined')module.exports={createGame,startRun,startRoom,step,snapshot,spawnBoss,bossPattern,
- openRoulette,roulettePick,rouletteCostNow,tutorialHint,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,SHAPE_DIMS,roomDims,CAM,camFollow,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
+ openRoulette,roulettePick,rouletteCostNow,augCount,augAvailable,augPool,acquireAug,hasSynergy,tutorialHint,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,SHAPE_DIMS,roomDims,CAM,camFollow,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
 </script></body></html>
