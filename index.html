@@ -4,8 +4,10 @@
 <title>SAINT DECEM — Ten Seconds. Slash.</title>
 <meta name="description" content="SAINT DECEM. Official Antler & Paw Labs product. Endless portrait roguelike slasher. Four floors, a boss floor, repeat.">
 <meta name="theme-color" content="#0a0908">
-<meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="3D-PARITY-2026-12-30">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="build" content="3D-PARITY-2026-12-30-CB1">
 <style>
 :root{--ink:#0a0908;--bone:#ece3d0;--paper:#d8cbb0;--blood:#c8102e;--blood2:#ff2a3c;--gold:#c9a227;--sick:#9aa04a;--silver:#b9bcc4;--teal:#1f6f6b;--mag:#a4135c;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -15,7 +17,7 @@ html,body{margin:0;height:100%;background:#050404;overflow:hidden;font-family:Ge
 @media(min-aspect-ratio:3/4){#stage{border-left:6px solid #14100c;border-right:6px solid #14100c}}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .hud{position:absolute;left:calc(10px + var(--sal));right:calc(10px + var(--sar));top:calc(8px + var(--sat));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:5}
-.stamp{background:rgba(10,9,8,.72);border:1.5px solid var(--bone);outline:1px solid rgba(236,227,208,.35);outline-offset:2px;padding:5px 8px 4px;transform:rotate(-1.2deg);backdrop-filter:blur(2px)}
+.stamp{background:rgba(13,10,12,.82);box-shadow:6px 6px 0 rgba(193,18,31,.35);border:1.5px solid var(--bone);outline:1px solid rgba(236,227,208,.35);outline-offset:2px;padding:5px 8px 4px;transform:rotate(-1.2deg);backdrop-filter:blur(2px)}
 .stamp b{font-family:'Courier New',monospace;letter-spacing:.14em;font-size:11px}
 .stamp small{display:block;font-family:'Courier New',monospace;font-size:9px;letter-spacing:.18em;color:var(--paper);opacity:.85}
 #hpbar{width:118px;height:9px;border:1.5px solid var(--bone);margin-top:4px;background:#1a0d0d;position:relative}
@@ -31,13 +33,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #bossbar .nm{font-family:'Courier New',monospace;letter-spacing:.34em;font-size:11px;text-shadow:0 2px 0 #000}
 #bossbar .tr{height:8px;border:1.5px solid var(--bone);background:#160607;margin-top:3px}
 #bossfill{height:100%;background:linear-gradient(90deg,var(--blood),var(--blood2))}
-#caption{position:absolute;left:0;right:0;bottom:calc(178px + var(--sab));text-align:center;z-index:5;pointer-events:none;font-family:'Courier New',monospace;letter-spacing:.28em;font-size:12px;text-shadow:0 2px 0 #000,0 0 14px #000;opacity:0;transition:opacity .18s}
+#caption{position:absolute;left:0;right:0;bottom:calc(178px + var(--sab));text-align:center;z-index:5;pointer-events:none;font-family:Impact,'Arial Narrow',sans-serif;letter-spacing:.14em;font-size:26px;transform:rotate(-1deg);text-shadow:0 2px 0 #000,0 0 14px #000;opacity:0;transition:opacity .18s}
 .panel{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,4,4,.42)}
 .panel.on{display:flex}
 .card{width:min(92%,420px);max-height:88%;overflow:auto;background:linear-gradient(165deg,#e6dcc4,#cfc0a0 70%,#bfae8c);color:#171310;padding:22px 20px 18px;position:relative;transform:rotate(-.6deg);box-shadow:0 24px 60px rgba(0,0,0,.75),inset 0 0 60px rgba(90,60,20,.25);clip-path:polygon(1% 0,99% 1%,100% 98%,97% 100%,2% 99%,0 96%)}
 .card:before{content:"";position:absolute;top:-8px;left:50%;width:110px;height:24px;background:rgba(20,18,16,.82);transform:translateX(-50%) rotate(2deg)}
-.card h1{margin:8px 0 2px;font-size:44px;line-height:.92;letter-spacing:.02em;font-weight:900}
-.card h1 span{color:var(--blood)}
+.card h1{margin:8px 0 2px;font-family:Impact,'Arial Narrow',sans-serif;font-size:64px;line-height:.88;letter-spacing:.03em;font-weight:400;text-shadow:5px 5px 0 rgba(193,18,31,.28)}
+.card h1 span{color:#c1121f;font-size:76px;text-shadow:6px 6px 0 rgba(23,19,16,.18)}
 .card h2{margin:4px 0 10px;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.32em}
 .card p{font-size:14px;line-height:1.45;margin:8px 0}
 .rule{height:3px;background:#171310;margin:12px 0;position:relative}.rule:after{content:"✕";position:absolute;right:0;top:-10px;font-weight:900;color:var(--blood)}
@@ -46,6 +48,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .btn small{display:block;letter-spacing:.05em;font-weight:400;opacity:.85;margin-top:3px;font-size:11px}
 .btn:disabled{opacity:.42}
 .kbd{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.06em}
+.hook{font-family:Impact,'Arial Narrow',sans-serif;font-size:38px;line-height:.95;letter-spacing:.04em;margin:10px 0 4px}.hook span{color:#c1121f;font-size:52px;text-shadow:4px 4px 0 rgba(23,19,16,.2)}
 .bigstamp{position:absolute;right:14px;top:54px;border:3px solid var(--blood);color:var(--blood);padding:3px 8px;font-family:'Courier New',monospace;font-weight:900;letter-spacing:.2em;transform:rotate(9deg);opacity:.9}
 #touch{position:absolute;inset:auto 0 0 0;height:190px;z-index:6;pointer-events:none;display:none}
 body.touch #touch{display:block}
@@ -57,7 +60,7 @@ body.touch #touch{display:block}
 #tbSlash{right:0;bottom:34px;width:76px;height:76px;font-size:13px;background:rgba(120,8,28,.72)}
 #tbDodge{right:82px;bottom:0}#tbHeavy{right:76px;bottom:84px}#tbStar{right:0;bottom:118px;width:52px;height:52px}
 #pauseBtn{position:absolute;right:calc(10px + var(--sar));top:calc(74px + var(--sat));z-index:7;width:38px;height:38px;border:1.5px solid var(--bone);background:rgba(10,9,8,.7);color:var(--bone);font-weight:900;cursor:pointer}
-#buildStamp{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(4px + var(--sab));z-index:7;font-family:'Courier New',monospace;font-size:9px;letter-spacing:.22em;color:rgba(236,227,208,.75);text-shadow:0 1px 0 #000;pointer-events:none}
+#buildStamp{position:absolute;left:50%;transform:translateX(-50%) rotate(-1deg);bottom:calc(4px + var(--sab));z-index:7;font-family:'Courier New',monospace;font-weight:700;font-size:10px;letter-spacing:.18em;color:#ece3d0;background:rgba(193,18,31,.82);border:1.5px solid #ece3d0;padding:2px 7px;white-space:nowrap;text-shadow:0 1px 0 #000;pointer-events:none}
 #minimap{position:absolute;left:50%;transform:translateX(-50%);top:calc(70px + var(--sat));z-index:5;width:170px;height:26px;pointer-events:none;opacity:.92}
 #vignette{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(90% 75% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%);mix-blend-mode:multiply}
 #grain{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1.4px);background-size:5px 5px}
@@ -65,7 +68,7 @@ body.touch #touch{display:block}
 @media(prefers-reduced-motion:reduce){#grain{display:none}}
 </style></head><body>
 <div id="wrap"><div id="stage">
-<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY</div><canvas id="minimap" width="220" height="34"></canvas>
+<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB1</div><canvas id="minimap" width="220" height="34"></canvas>
 <div id="vignette"></div><div id="grain"></div>
 <div class="hud"><div class="stamp"><b id="floorLbl">FILE 001 · F1</b><small id="seedLbl">SEED —</small><div id="hpbar"><div id="hpfill"></div></div><div id="resbar"><div id="resfill"></div></div><small id="resLbl">RESONANCE — slash to feed it</small></div>
 <div id="clock"><i id="clockN">10</i></div>
@@ -77,7 +80,7 @@ body.touch #touch{display:block}
 </div></div>
 <div class="panel on" id="titleP"><div class="card"><div class="bigstamp">OFFICIAL</div>
 <h2>ANTLER &amp; PAW LABS · CASE FILE</h2><h1>SAINT<br><span>DECEM</span></h1>
-<p><b>TEN SECONDS. SLASH. WEAVE. SURVIVE THE CLOCK.</b><br>Four floors. A boss floor. Repeat until the tape runs out.</p><p class="kbd">WASD move · J slash · K weave · SPACE jump · E roulette</p><p class="kbd" id="metaLbl"></p>
+<p class="hook">TEN SECONDS.<br><span>SLASH.</span></p><p>Weave. Survive the clock. Four floors, a boss floor, repeat until the tape runs out. Case 10: a bone saint, a thorn clock, every door a confession.</p><p class="kbd">WASD move · J slash · K weave · SPACE jump · E roulette</p><p class="kbd" id="metaLbl"></p>
 <div class="rule"></div>
 <button class="btn" id="playBtn">▶ OPEN THE FILE<small>Endless roguelike · portrait · seed <span id="titleSeed"></span></small></button>
 <button class="btn" id="howBtn">HOW TO BLEED<small>Controls, doors, roulette, resonance</small></button>
@@ -88,6 +91,8 @@ body.touch #touch{display:block}
 </div></div>
 <script>
 'use strict';
+/* cache-bust: kill any stale service worker/cache from old builds (pedał stale-fallback fix) */
+try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{})}catch(e){}
 /* SAINT DECEM rebuild — clean architecture, no legacy debt.
    Sections: RNG/DATA · CORE SIM (pure, node-testable) · RENDER · INPUT · BOOT */
 /* ===== RNG + DATA ===== */
@@ -100,7 +105,7 @@ function makeRng(seed){let a=hashSeed(seed)||1;return{next(){a|=0;a=a+0x6D2B79F5
  shuffle(arr){const r=arr.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(this.next()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}}}
 const W=540,H=960,ARENA={x:46,y:150,w:448,h:610}; /* portrait play field, thumbs below */
 const WEAPONS=[
- {id:'katana',name:'KATANA',dmg:16,rate:.30,arc:2.15,reach:96,speed:1,desc:'Fast arcs. Weave cancels.'},
+ {id:'katana',name:'KATANA',dmg:16,rate:.24,arc:2.15,reach:96,speed:1,desc:'Fast arcs. Weave cancels.'},
  {id:'claws',name:'THORN CLAWS',dmg:11,rate:.20,arc:1.55,reach:78,speed:1.14,desc:'Shred. Essence on every third hit.'},
  {id:'staff',name:'HALO STAFF',dmg:23,rate:.46,arc:2.7,reach:112,speed:.92,desc:'Slow, huge, launches.'}];
 const POWERS=[
@@ -189,7 +194,7 @@ const META=[
  {id:'hands',name:'OLD HANDS',cost:40,desc:'+8% damage forever'},
  {id:'memory',name:'ASH MEMORY',cost:35,desc:'Start with ◆60 essence'}];
 const MOVES=['THORN JAB','HALO UPPERCUT','DECEM RUSH','PETAL BREAKER','CROWN KICK'];
-const BUILD='3D-PARITY-2026-12-30';
+const BUILD='3D-PARITY-2026-12-30-CB1';
 /* ===== CORE SIM ===== */
 function newPlayer(){return{x:W/2,y:640,vx:0,vy:0,r:19,face:-Math.PI/2,hp:120,maxHp:120,essence:0,
  weapon:0,power:0,dmgMul:1,speedMul:1,essMul:1,dodgeCdMul:1,resDecayMul:1,stars:1,starMul:1,utMul:1,
@@ -371,7 +376,7 @@ function doSlash(g,heavy,mode){
 function doDodge(g,dx,dy){
  const p=g.player;if(p.dodgeCd>0)return;
  const a=(dx||dy)?Math.atan2(dy,dx):p.face;
- p.dodgeT=.26;p.ifr=Math.max(p.ifr,.34);p.dodgeCd=.72*p.dodgeCdMul;p.face=a;
+ p.dodgeT=.26;p.ifr=Math.max(p.ifr,.34);p.dodgeCd=.62*p.dodgeCdMul;p.face=a;
  p.vx=Math.cos(a)*620;p.vy=Math.sin(a)*620;burst(g,p.x,p.y-10,'#ece3d0',8,140);g.events.push('dodge')}
 function doJump(g){const p=g.player;
  if(p.air<=0){p.vair=430;p.air=1;g.events.push('jump');
@@ -536,7 +541,7 @@ function step(g,dt,input){
   p[k]=Math.max(0,p[k]-dt);
  p.comboT-=dt;if(p.comboT<=0)p.combo=0;
  p.resIdle+=dt;if(p.resIdle>4)p.res=Math.max(0,p.res-dt*7*p.resDecayMul);
- const sp=252*p.speedMul*WEAPONS[p.weapon].speed*(p.dodgeT>0?.25:1);
+ const sp=272*p.speedMul*WEAPONS[p.weapon].speed*(p.dodgeT>0?.25:1);
  p.dodgeT=Math.max(0,p.dodgeT-dt);
  p.x+=(input.mx||0)*sp*dt+p.vx*dt;p.y+=(input.my||0)*sp*dt+p.vy*dt;
  p.vx*=.80;p.vy*=.80;
@@ -745,8 +750,8 @@ function matLook(e,c){let zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2];const zl=Math.h
  const yx=zy*xz,yy=zz*xx-zx*xz,yz=-zy*xx;
  return[xx,yx,zx,0,0,yy,zy,0,xz,yz,zz,0,-(xx*e[0]+xz*e[2]),-(yx*e[0]+yy*e[1]+yz*e[2]),-(zx*e[0]+zy*e[1]+zz*e[2]),1]}
 function viewProj(shakeX,shakeY){
- const cam=[shakeX,8.6+shakeY,8.4],tgt=[0,0,-0.55];
- return matMul(matPersp(1.08,540/960,.1,60),matLook(cam,tgt))}
+ const cam=[shakeX,10.4+shakeY,9.8],tgt=[0,0,-0.75]; /* old-archive feel: higher, farther, whole arena readable */
+ return matMul(matPersp(1.02,540/960,.1,60),matLook(cam,tgt))}
 function project3D(sx,sy,h){ /* sim -> screen px, pure/testable */
  const wx=(sx-270)/92,wz=(sy-455)/92,wy=(h||0)/92;
  const m=viewProj(0,0),v=[wx,wy,wz,1],o=[0,0,0,0];
@@ -953,7 +958,7 @@ function drawMinimap(g){
  c.fillStyle='#d8cbb0';c.font='700 8px Courier New';
  c.fillText('F'+g.floor+'→'+(g.floor===5?'BOSS':'F'+(g.floor+1))+' · '+g.shape+' · '+(g.cleared?'DOOR OPEN':'CLEAR ROOM'),110,29)}
 
-function render(g){if(!render3D(g)){render2D(g);drawMinimap(g)}}
+function render(g){if(gl&&render3D(g))return;if(glCv)glCv.style.display='none';render2D(g);drawMinimap(g)} /* 2D fallback hidden unless WebGL unavailable */
 /* ===== INPUT + BOOT ===== */
 const $=id=>typeof document!=='undefined'?document.getElementById(id):null;
 let G=null,keys={},touchVec={x:0,y:0},queued={},inputQueue=[],lastTs=0,menuSel=0,audio=null,muted=false;

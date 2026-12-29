@@ -4,7 +4,9 @@
 
 Official Antler & Paw Labs product. Endless portrait roguelike slasher, rebuilt from scratch 2026-12-30 — clean architecture, no legacy debt.
 
-Play: https://antlerpaw.github.io/saint-decem/
+Play (cache-busted, never grade stale fallback): https://antlerpaw.github.io/saint-decem/?v=cb2b49db
+
+Build stamp on title/HUD must read `3D · BUILD 2026-12-30 · PARITY · CB1`. If it does not, you are on a stale cache — hard-refresh / use the versioned link above.
 
 ## The loop
 Slash → essence → resonance → roulette augs → door choice → boss → next cycle.
@@ -48,3 +50,6 @@ stick, two-deep input queue (dodge priority), haptics, fuller gamepad, synth aud
 with kill chord/pulse, mute persisted.
 Superseded by Lena law (not regressions): PS1 pixelation, cash-out doors,
 roulette wheel, attack popups, archive duplicate-function debt.
+
+## Cache-bust + closer to old (CB1)
+No-store meta, service-worker/cache kill on boot, versioned play link, 2D fallback hidden unless WebGL unavailable, huge TEN SECONDS. SLASH. hook. Feel pulled back toward the archive: higher/farther camera, Impact title/caption, dark-glass HUD stamps, archive red, katana rate .24, faster move/weave. New law kept: 4 floors + boss, endless, no cash-out, list roulette, no attack popups.
