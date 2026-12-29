@@ -1080,6 +1080,9 @@ function render(g){if(gl&&render3D(g))return;if(glCv)glCv.style.display='none';r
 /* ===== INPUT + BOOT ===== */
 const $=id=>typeof document!=='undefined'?document.getElementById(id):null;
 let G=null,keys={},touchVec={x:0,y:0},queued={},inputQueue=[],lastTs=0,menuSel=0,audio=null,muted=false;
+function unlockAudio(){if(muted||typeof window==='undefined')return;
+ try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')audio.resume().catch(()=>{})}catch(e){}}
 function queueInput(k){inputQueue.push({k,t:performance.now()});if(inputQueue.length>2)inputQueue.shift()} /* two-deep, dodge priority in step */
 function beep(f,d,type,gain){if(muted||typeof window==='undefined')return;
  try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();
@@ -1166,6 +1169,8 @@ function boot(){
  G=createGame(seed);G.mode='title';
  try{const sv=JSON.parse(localStorage.getItem('decem-meta')||'{}');
   G.ashes=sv.ashes||0;G.metaUp=sv.metaUp||{};G.stamps=sv.stamps||{};muted=!!sv.muted}catch(e){}
+ addEventListener('pointerdown',unlockAudio,true);
+ addEventListener('keydown',unlockAudio,true);
  const saveMeta=()=>{try{localStorage.setItem('decem-meta',JSON.stringify(
   {ashes:G.ashes,metaUp:G.metaUp,stamps:G.stamps,muted}))}catch(e){}};
  G.saveMeta=saveMeta;setInterval(saveMeta,4000);
