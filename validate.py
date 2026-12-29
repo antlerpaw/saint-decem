@@ -32,7 +32,7 @@ for token in ["CB7 FEEL","shakeImpulse","caption priority","step-in magnetism","
               "perfect-weave slow-mo","DECEM FINISHER","halftone dither","dossier lighting",
               "silhouette per kind","blood scarf","weave ghosts","projectile trails","locked melee lane",
               "perfect-weave window","hurt direction","noiseHit","musicTick","metronome music",
-              "comboLbl","utbar","unlockAudio","stick magnitude","one voice at a time","resize stick reset","first-10: opening pack","waves overlap the tail","essence always comes home"]:
+              "comboLbl","utbar","unlockAudio","stick magnitude","one voice at a time","resize stick reset","resetGamepadButtons","first-10: opening pack","waves overlap the tail","essence always comes home"]:
     ck(f"cb7 token {token}", token in html)
 # CB6 pedał: title case-only SLASH WEAVE hook, no controls shopping list on title
 for token in ["SLASH. WEAVE.", "windCol", "#bfefff", "#ffd23d", "windup:reflection", "windup:rails", "lockX"]:
