@@ -1115,9 +1115,9 @@ function syncMenus(){
    i=>{if(menuPick(G,i)){syncMenus.open=null;hideMenu();beep(520,.1,'triangle',.06)}});return}
  if(!G.menu&&G.mode!=='roulette'&&syncMenus.open&&G.mode==='play'){syncMenus.open=null;hideMenu()}
  if(G.mode==='dead'&&syncMenus.open!=='dead'){syncMenus.open='dead';
-  const best=JSON.parse(localStorage.getItem('decem-best')||'{}');
+  let best={};try{best=JSON.parse(localStorage.getItem('decem-best')||'{}')||{}}catch(e){}
   const score=G.cycle*1000+G.floor*100+G.kills;
-  if(!best.score||score>best.score)localStorage.setItem('decem-best',JSON.stringify({score,cycle:G.cycle,kills:G.kills}));
+  if(!best.score||score>best.score)try{localStorage.setItem('decem-best',JSON.stringify({score,cycle:G.cycle,kills:G.kills}))}catch(e){}
   listMenu('THE TAPE ENDS','RANK '+G.rank+' · CYCLE '+G.cycle+' FLOOR '+G.floor,
    [{label:'REWIND — NEW RUN',desc:'Kills '+G.kills+' · bosses '+G.stats.bosses+' · essence '+G.runEss},
     {label:'TITLE',desc:'Back to the case file.'}],
@@ -1172,7 +1172,7 @@ function boot(){
  startRoom(G,'combat');G.mode='title';
  $('metaLbl').textContent='ASHES '+G.ashes+' · STAMPS '+Object.keys(G.stamps).length+'/'+BOSSES.length+' · '+BUILD;
  $('titleSeed').textContent=seed;
- const best=JSON.parse(localStorage.getItem('decem-best')||'null');
+ let best=null;try{best=JSON.parse(localStorage.getItem('decem-best')||'null')}catch(e){}
  $('bestLbl').textContent=best?('BEST: CYCLE '+best.cycle+' · KILLS '+best.kills+' · 3D BUILD '+BUILD):'SLASH · WEAVE';
  $('playBtn').onclick=e=>{e.currentTarget.blur();$('titleP').classList.remove('on');startRun(G);beep(196,.2,'triangle',.07)};
  $('metaBtn').onclick=()=>{listMenu('ASHES META SHOP','ASHES '+G.ashes,
