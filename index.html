@@ -1354,7 +1354,7 @@ function boot(){
   let dx=(e.clientX-cx)/(r.width/2),dy=(e.clientY-cy)/(r.height/2);
   const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}touchVec={x:dx,y:dy};
   nub.style.transform='translate(calc(-50% + '+(dx*34)+'px),calc(-50% + '+(dy*34)+'px))'};
- stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;stick.setPointerCapture(e.pointerId);setStick(e)});
+ stick.addEventListener('pointerdown',e=>{if(stickId!==null)return;stickId=e.pointerId;stick.setPointerCapture(e.pointerId);setStick(e)});
  $('stage').addEventListener('pointerdown',e=>{const r=$('stage').getBoundingClientRect();
   if(e.clientX-r.left<r.width*.45&&e.clientY-r.top>r.height*.55&&stickId===null){
    stick.style.left=(e.clientX-r.left-59)+'px';stick.style.bottom='auto';
@@ -1362,7 +1362,7 @@ function boot(){
  stick.addEventListener('pointermove',e=>{if(e.pointerId===stickId)setStick(e)});
  const endStick=e=>{if(e.pointerId===stickId){stickId=null;touchVec={x:0,y:0};
   nub.style.transform='translate(-50%,-50%)'}};
- stick.addEventListener('pointerup',endStick);stick.addEventListener('pointercancel',endStick);
+ stick.addEventListener('pointerup',endStick);stick.addEventListener('pointercancel',endStick);stick.addEventListener('lostpointercapture',endStick);
  const bind=(id,k)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();queueInput(k);buzz(12)})};
  bind('tbSlash','slash');bind('tbHeavy','heavy');bind('tbDodge','dodge');bind('tbStar','star');bind('tbJump','jump');bind('tbWep','swap');
  $('tbRou').addEventListener('pointerdown',e=>{e.preventDefault();e.currentTarget.blur();openRoulette(G);buzz(12)});
