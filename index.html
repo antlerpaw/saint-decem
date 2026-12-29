@@ -672,9 +672,12 @@ function step(g,dt,input){
  p.dodgeT=Math.max(0,p.dodgeT-dt);
  const acc=p.dodgeT>0?.35:.42; /* snappy accel, no ice, no teleport */
  p.moveX=lerp(p.moveX,input.mx||0,acc);p.moveY=lerp(p.moveY,input.my||0,acc);
- p.x+=p.moveX*sp*dt+p.vx*dt;p.y+=p.moveY*sp*dt+p.vy*dt;
+ const mag=clamp(Math.hypot(p.moveX,p.moveY),0,1),analog=.45+.55*mag; /* stick magnitude = saint speed */
+ p.x+=p.moveX*sp*analog*dt+p.vx*dt;p.y+=p.moveY*sp*analog*dt+p.vy*dt;
  p.vx*=.78;p.vy*=.78;p.walkT+=Math.hypot(p.moveX,p.moveY)*dt*9;
- if(input.mx||input.my)p.face=Math.atan2(input.my,input.mx);
+ if(input.mx||input.my){const want=Math.atan2(input.my,input.mx);
+  let fd=want-p.face;while(fd>Math.PI)fd-=Math.PI*2;while(fd<-Math.PI)fd+=Math.PI*2;
+  p.face+=clamp(fd,-.55,.55)} /* saint turns like a body, slash still soft-locks */
  clampArena(p);
  for(const o of g.obstacles){const d=Math.hypot(p.x-o.x,p.y-o.y);
   if(d<o.r+p.r&&d>0){p.x=o.x+(p.x-o.x)/d*(o.r+p.r);p.y=o.y+(p.y-o.y)/d*(o.r+p.r)}}
@@ -1243,7 +1246,7 @@ function syncHud(){
  $('comboLbl').textContent=p.chain>1?p.chain+' CHAIN':p.combo>0?MOVES[p.combo]:'';
  document.body.classList.toggle('lowhp',p.hp<p.maxHp*.3&&G.mode==='play');
  document.body.classList.toggle('clockwarn',G.clock<=3&&G.mode==='play');
- const hint=tutorialHint(G),hintEl=$('hint');hintEl.textContent=hint;hintEl.style.display=hint?'block':'none';
+ const hint=tutorialHint(G),hintEl=$('hint');hintEl.textContent=hint;hintEl.style.display=hint&&G.captionT<=0?'block':'none'; /* HUD dedupe: one voice at a time */
  $('clockN').textContent=Math.ceil(G.clock);
  $('clock').style.setProperty('--ma',((10-G.clock)/10*360)+'deg');
  $('clock').style.setProperty('--ha',(G.cycle*30+G.floor*36)+'deg');
@@ -1251,7 +1254,6 @@ function syncHud(){
  if(G.boss){$('bossbar').style.display='block';$('bossNm').textContent=G.boss.name+' — '+BOSSES[G.bossIdx].desc;
   $('bossfill').style.width=clamp(G.boss.hp/G.boss.maxHp*100,0,100)+'%'}
  else $('bossbar').style.display='none'}
-function resetGamepadButtons(){for(const k of ['slash','jump','heavy','dodge','power','swap','lock','taunt','star'])pollInput[k]=false}
 function pollInput(){
  let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+touchVec.x;
  let my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+touchVec.y;
@@ -1259,7 +1261,6 @@ function pollInput(){
  if(gp){mx+=Math.abs(gp.axes[0])>.18?gp.axes[0]:0;my+=Math.abs(gp.axes[1])>.18?gp.axes[1]:0;
   const btn=(i,k)=>{if(gp.buttons[i]&&gp.buttons[i].pressed&&!pollInput[k])queued[k]=true;pollInput[k]=gp.buttons[i]&&gp.buttons[i].pressed};
   btn(2,'slash');btn(0,'jump');btn(3,'heavy');btn(1,'dodge');btn(5,'power');btn(4,'swap');btn(6,'lock');btn(7,'taunt');btn(12,'star')}
- else resetGamepadButtons();
  const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}
  for(const q of inputQueue)if(performance.now()-q.t<240)queued[q.k]=true;inputQueue=[];
  const inp={mx,my,guard:!!keys.guard,...queued};queued={};return inp}
@@ -1341,7 +1342,6 @@ function boot(){
   if(k==='1')queued.weapon=0;if(k==='2')queued.weapon=1;if(k==='3')queued.weapon=2;
   if(k==='e')openRoulette(G);
   if(k==='enter'&&G.mode==='title')$('playBtn').click()});
- addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===0)resetGamepadButtons()});
  addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;
   if((e.key.toLowerCase()==='j')&&G.player.ut>=100)queued.ut=true}); /* hold slash release = UT */
  addEventListener('keydown',e=>{if(e.key.toLowerCase()==='g')keys.guard=true});
@@ -1355,6 +1355,10 @@ function boot(){
  /* touch */
  if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
  const stick=$('stick'),nub=$('nub');let stickId=null;
+ addEventListener('resize',()=>{ /* ec7fea85 resize stick reset, kept */
+  if(stickId!==null&&stick.hasPointerCapture(stickId))stick.releasePointerCapture(stickId);
+  stickId=null;touchVec={x:0,y:0};nub.style.transform='translate(-50%,-50%)';
+  stick.style.left='';stick.style.top='';stick.style.bottom=''});
  const setStick=e=>{const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   let dx=(e.clientX-cx)/(r.width/2),dy=(e.clientY-cy)/(r.height/2);
   const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}touchVec={x:dx,y:dy};
