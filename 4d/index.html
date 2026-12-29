@@ -435,13 +435,14 @@ function applyShrine(){const b=BLESSINGS[Math.floor(hash01(level,roomIdx,77)*BLE
  caption("SHRINE — "+b.name+" + "+(c?c.name:"NO CURSE LEFT"),"gold",2.4);cutin("BLESSING AND CURSE",b.name+" / "+(c?c.name:"CLEAN"));
  stamp("shrine","Shrine blessing and curse");if(c)stamp("curse-"+c.id,"Survived "+c.name);
  if(typeof store!=="undefined"&&store.meta)store.meta.curses=(store.meta.curses||0)+(c?1:0);sfx.stamp();return{b,c}}
+/* FLOORS FIX longer floors 10 rooms branch inserts extra room whole round much longer */
 function floorPlan(lv){const v=Math.floor(hash01(lv,0,555)*4);
- if(lv===2)return[["combat","runner","branch","combat","elite","boss"],["combat","branch","runner","combat","elite","boss"],["runner","combat","branch","elite","combat","boss"],["combat","runner","combat","branch","elite","boss"]][v];
- if(lv===4)return[["combat","branch","combat","elite","branch","boss"],["combat","combat","branch","elite","combat","boss"],["branch","combat","elite","combat","branch","boss"],["combat","elite","branch","combat","combat","boss"]][v];
- return[["combat","combat","branch","combat","elite","boss"],["combat","branch","combat","branch","elite","boss"],["combat","combat","branch","elite","combat","boss"],["branch","combat","combat","branch","elite","boss"]][v]}
+ if(lv===2)return[["combat","runner","branch","combat","elite","combat","runner","branch","elite","boss"],["combat","branch","runner","combat","elite","runner","combat","branch","elite","boss"],["runner","combat","branch","elite","combat","runner","branch","combat","elite","boss"],["combat","runner","combat","branch","elite","combat","runner","branch","elite","boss"]][v];
+ if(lv===4)return[["combat","branch","combat","elite","branch","combat","elite","combat","branch","boss"],["combat","combat","branch","elite","combat","branch","elite","combat","elite","boss"],["branch","combat","elite","combat","branch","combat","elite","combat","branch","boss"],["combat","elite","branch","combat","combat","elite","branch","combat","elite","boss"]][v];
+ return[["combat","combat","branch","combat","elite","combat","branch","combat","elite","boss"],["combat","branch","combat","branch","elite","combat","combat","branch","elite","boss"],["combat","combat","branch","elite","combat","branch","combat","combat","elite","boss"],["branch","combat","combat","branch","elite","combat","branch","combat","elite","boss"]][v]}
 function branchPair(){const opts=[{label:"LOOT",choice:"loot"},{label:"ELITE",choice:"elite"},{label:"SHRINE",choice:"shrine"},{label:"RELIC",choice:"relic"}];
  const a=Math.floor(hash01(level,roomIdx,branchCount*17+3)*4);let b=Math.floor(hash01(level,roomIdx,branchCount*17+41)*4);if(b===a)b=(a+1+Math.floor(hash01(level,roomIdx,9)*3))%4;
- return[Object.assign({x:-6},opts[a]),Object.assign({x:6},opts[b])]}
+ return[Object.assign({x:-7.5},opts[a]),Object.assign({x:7.5},opts[b])]}
 function metaInit(){if(typeof store==="undefined")return;store.ashes=store.ashes||0;store.meta=Object.assign({runs:0,deaths:0,cashes:0,relics:0,curses:0,synergies:0,dailyBest:{},seedBest:{}},store.meta||{})}
 
 /* ===== state ===== */
@@ -496,23 +497,24 @@ function drawMinimap(){const c=$("minimapCv");if(!c)return;const g=c.getContext(
  const o=$("objective");if(o)o.textContent=doorOpen?(roomType==="branch"?("CHOOSE: "+branchPair()[0].label+" ← · "+branchPair()[1].label+" →"):"DOOR OPEN — GO NORTH ↑"):
   roomType==="loot"?"TAKE THE GOLD CHEST":roomType==="shrine"?"TAKE BLESSING AND CURSE":roomType==="relic"?"TAKE THE RELIC":("CLEAR ROOM "+roomKills+"/"+roomQuota)}
 const ROOM_SHAPES=["RING","PILLARS","WALLGAP","FUNNEL","LANES","ALTAR"];
-function roomGeometry(){const L=LV();
+function roomGeometry(){const L=LV(); /* BIGGER LEVELS multi-room arenas 17-19u half-extents */
  const shapeIdx=(level===0&&roomIdx===0)?0:(level*2+roomIdx)%6;
  roomShape=roomType==="boss"?"CATHEDRAL":roomType==="elite"||roomType==="shrine"?"ALTAR":roomType==="branch"?"FUNNEL":roomType==="loot"||roomType==="relic"?"VAULT":roomType==="runner"?"CORRIDOR":ROOM_SHAPES[shapeIdx];
- if(roomType==="runner"){L.bx=7.5;L.bz=13.4;L.obstacles=[[-9,-6,2,6,2],[9,-6,2,6,2],[-9,4,2,6,2],[9,4,2,6,2]]}
- else if(roomType==="loot"||roomType==="shrine"||roomType==="relic"){L.bx=9;L.bz=9;L.obstacles=[[-5,-5,1.6,1.6,1.8],[5,-5,1.6,1.6,1.8],[-5,5,1.6,1.6,1.8],[5,5,1.6,1.6,1.8]]}
- else if(roomType==="boss"){L.bx=12;L.bz=13.4;L.obstacles=[[-7,-8,1.8,1.8,2.2],[7,-8,1.8,1.8,2.2],[-7,0,1.8,1.8,2.2],[7,0,1.8,1.8,2.2],[-4,-11,3,1.4,1.6],[4,-11,3,1.4,1.6]]}
- else if(roomShape==="RING"){L.bx=13;L.bz=11.5;L.obstacles=[[-9,-8,2.4,2.4,1.6],[9,-8,2.4,2.4,1.6],[-9,7,2.4,2.4,1.6],[9,7,2.4,2.4,1.6]]}
- else if(roomShape==="PILLARS"){L.bx=13;L.bz=12;L.obstacles=[[-7,-6,1.8,1.8,2.2],[7,-6,1.8,1.8,2.2],[-7,1,1.8,1.8,2.2],[7,1,1.8,1.8,2.2],[-3.5,-2.5,1.6,1.6,2],[3.5,5,1.6,1.6,2]]}
- else if(roomShape==="WALLGAP"){L.bx=12.5;L.bz=12.5;L.obstacles=[[-6.5,-6,11,1.2,2],[6.5,-1,11,1.2,2],[-6.5,4,11,1.2,2]]}
- else if(roomShape==="FUNNEL"){L.bx=12;L.bz=13;L.obstacles=[[-8,-8,7,1.4,2],[8,-8,7,1.4,2],[-9,-3,5,1.4,2],[9,-3,5,1.4,2],[-10,3,4,1.4,1.8],[10,3,4,1.4,1.8]]}
- else if(roomShape==="LANES"){L.bx=12.5;L.bz=13;L.obstacles=[[-5,-7,1.3,8,2],[5,-7,1.3,8,2],[-5,5,1.3,7,2],[5,5,1.3,7,2]]}
- else{L.bx=12;L.bz=12.5;L.obstacles=[[0,-3,3.4,3.4,2.1],[-7,-8,2,2,1.8],[7,-8,2,2,1.8],[-7,5,2,2,1.8],[7,5,2,2,1.8]]}
- L.gates=[[-L.bx+2,-L.bz+2],[L.bx-2,-L.bz+2],[-L.bx+2,0],[L.bx-2,0],[0,-L.bz+2]]}
+ if(roomType==="runner"){L.bx=10.5;L.bz=19;L.obstacles=[[-9,-6,2,6,2],[9,-6,2,6,2],[-9,4,2,6,2],[9,4,2,6,2]]}
+ else if(roomType==="loot"||roomType==="shrine"||roomType==="relic"){L.bx=12;L.bz=12;L.obstacles=[[-5,-5,1.6,1.6,1.8],[5,-5,1.6,1.6,1.8],[-5,5,1.6,1.6,1.8],[5,5,1.6,1.6,1.8]]}
+ else if(roomType==="boss"){L.bx=17;L.bz=19;L.obstacles=[[-7,-8,1.8,1.8,2.2],[7,-8,1.8,1.8,2.2],[-7,0,1.8,1.8,2.2],[7,0,1.8,1.8,2.2],[-4,-11,3,1.4,1.6],[4,-11,3,1.4,1.6]]}
+ else if(roomShape==="RING"){L.bx=18;L.bz=16.5;L.obstacles=[[-9,-8,2.4,2.4,1.6],[9,-8,2.4,2.4,1.6],[-9,7,2.4,2.4,1.6],[9,7,2.4,2.4,1.6]]}
+ else if(roomShape==="PILLARS"){L.bx=18;L.bz=17;L.obstacles=[[-7,-6,1.8,1.8,2.2],[7,-6,1.8,1.8,2.2],[-7,1,1.8,1.8,2.2],[7,1,1.8,1.8,2.2],[-3.5,-2.5,1.6,1.6,2],[3.5,5,1.6,1.6,2]]}
+ else if(roomShape==="WALLGAP"){L.bx=17.5;L.bz=17.5;L.obstacles=[[-6.5,-6,11,1.2,2],[6.5,-1,11,1.2,2],[-6.5,4,11,1.2,2]]}
+ else if(roomShape==="FUNNEL"){L.bx=17;L.bz=18.5;L.obstacles=[[-8,-8,7,1.4,2],[8,-8,7,1.4,2],[-9,-3,5,1.4,2],[9,-3,5,1.4,2],[-10,3,4,1.4,1.8],[10,3,4,1.4,1.8]]}
+ else if(roomShape==="LANES"){L.bx=17.5;L.bz=18.5;L.obstacles=[[-5,-7,1.3,8,2],[5,-7,1.3,8,2],[-5,5,1.3,7,2],[5,5,1.3,7,2]]}
+ else{L.bx=17;L.bz=17.5;L.obstacles=[[0,-3,3.4,3.4,2.1],[-7,-8,2,2,1.8],[7,-8,2,2,1.8],[-7,5,2,2,1.8],[7,5,2,2,1.8]]}
+ L.obstacles=L.obstacles.map(b=>[b[0]*1.38,b[1]*1.38,b[2]*1.25,b[3]*1.25,b[4]]); /* bigger levels obstacle spread */
+ L.gates=[[-L.bx+2.5,-L.bz+2.5],[L.bx-2.5,-L.bz+2.5],[-L.bx+2.5,0],[L.bx-2.5,0],[0,-L.bz+2.5],[-L.bx+2.5,L.bz-4],[L.bx-2.5,L.bz-4]]}
 function spawnKinds(){const pools=[["imp","imp","runner","imp","lancer","runner"],["imp","runner","shield","imp","sniper","runner","lancer"],["runner","lancer","imp","mirror","runner","shield"],["imp","sniper","mirror","lancer","bell","runner","shield"],["mirror","lancer","sniper","imp","bell","runner","shield"]];
  return pools[Math.min(4,level)]}
 function buildSpawnQueue(){spawnQueue=[];if(roomType==="loot"||roomType==="shrine"||roomType==="relic")return;
- if(level===0&&roomIdx===0){spawnQueue=["imp","imp","imp","runner","imp","lancer"];roomQuota=6;return}
+ if(level===0&&roomIdx===0){spawnQueue=["imp","imp","imp","runner","imp","lancer","imp","runner","shield","imp"];roomQuota=10;return}
  if(roomType==="runner"){for(let k=0;k<roomQuota;k++)spawnQueue.push(k%3===2?"lancer":"runner");return}
  const pool=spawnKinds(),off=Math.floor(hash01(level,roomIdx,1234)*pool.length);
  for(let k=0;k<roomQuota;k++)spawnQueue.push(pool[(off+k)%pool.length])}
@@ -531,7 +533,11 @@ function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.a
  for(const o of orbs){o.x=P.x+rand(-2.5,2.5);o.z=P.z+rand(-3,1);o.t=Math.min(o.t,.25)} /* essence carry vacuum continues */
  flowT=Math.max(flowT,.9);burst(P.x,1.4,P.z,"#d4a017",22,6,.6,.15)
  roomMod=typeof CORE!=="undefined"?CORE.room_modifier(seed,level,roomIdx):0;
- roomQuota=CORE.room_quota({combat:0,branch:1,loot:2,elite:3,boss:4,runner:5}[roomType],level,roomIdx);if(roomType==="elite")roomQuota=7+level;if(roomType==="boss")roomQuota=4;buildSpawnQueue();
+ roomQuota=CORE.room_quota({combat:0,branch:1,loot:2,elite:3,boss:4,runner:5,shrine:2,relic:2}[roomType],level,roomIdx);
+ if(roomType==="combat")roomQuota=11+level*3+roomIdx+levelLoop*4; /* longer rooms bigger quotas, no grind */
+ if(roomType==="branch")roomQuota=9+level*2+roomIdx;
+ if(roomType==="runner")roomQuota=15+level*2+levelLoop*3;
+ if(roomType==="elite")roomQuota=13+level*3+levelLoop*4;if(roomType==="boss")roomQuota=6;buildSpawnQueue();
  if(roomMod)caption("ROOM MODIFIER — "+ROOM_MODS[roomMod],"gold",1.8);
  $("caseName").textContent="FLOOR "+(level+1)+"/5 · "+L.name+" · ROOM "+(roomIdx+1)+"/"+floorRooms.length+" "+ROOM_LABEL[roomType]+" · "+roomShape;
  typeCase(L.sub+" · "+(roomType==="loot"?"LOOT: GOLD = SCORE+COMBO+HALO+PETAL":roomType==="boss"?"BOSS: FILE IT, DOOR OPENS":"CLEAR ROOM → DOOR OPENS NORTH"));
@@ -539,15 +545,16 @@ function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.a
   caption(roomType==="loot"?"LOOT ROOM — TAKE CHEST, THEN NORTH":roomType==="shrine"?"SHRINE — BLESSING AND CURSE AT CENTER":roomType==="relic"?"RELIC VAULT — TAKE IT, THEN NORTH":roomType==="branch"?"BRANCH HALL — CLEAR, THEN CHOOSE YOUR POISON":"CLEAR THE ROOM — DOOR OPENS NORTH","gold",1.8);sfx.door()}
  if(roomType==="loot"||roomType==="shrine"||roomType==="relic"){for(let k=0;k<16;k++)spawnOrb(rand(-1.5,1.5),rand(-2.5,-.5),2);
   floater(0,3,-1.5,roomType==="shrine"?"SHRINE":roomType==="relic"?"RELIC":"GOLD CHEST","#d4a017")}
- else if(roomType==="boss"){const b=spawnEnemy(level===4?"boss":"brute");b.x=0;b.z=-8;b.elite=true;b.floorBoss=level<4;
+ else if(roomType==="boss"){const b=spawnEnemy(level===4?"boss":"brute");b.x=0;b.z=-11;b.elite=true;b.floorBoss=level<4;
   if(level===4){b.hp=b.maxHp=TUNE.heraldHP+Math.min(30,soulEssence)+levelLoop*15;slowmo=Math.max(slowmo,.8)}
   else{b.hp=b.maxHp=18+level*6;caption("FLOOR BOSS — BREAK IT, VACUUM THE FOUNTAIN","red",1.6)}
   choreoSpawn("shield",1).x=-4;choreoSpawn("sniper",2).x=4;choreoSpawn("runner",3)}
- else if(roomType==="elite"){const b=spawnEnemy(level>=3?"bell":"brute");b.x=0;b.z=-7;b.elite=true;b.hp=b.maxHp=(level>=3?16:13)+level*4;
+ else if(roomType==="elite"){const b=spawnEnemy(level>=3?"bell":"brute");b.x=0;b.z=-10;b.elite=true;b.hp=b.maxHp=(level>=3?16:13)+level*4;
   caption("ELITE — ESCORT FIRST OR BURST THE BIG ONE","red",1.6);
   choreoSpawn("shield",1).x=-3.5;choreoSpawn("sniper",2).x=3.5;choreoSpawn("runner",3)}
- else{const n=level===0&&roomIdx===0?3:Math.min(6,roomQuota);
+ else{const n=level===0&&roomIdx===0?3:Math.min(7,roomQuota);
   for(let k=0;k<n&&spawnQueue.length;k++)choreoSpawn(spawnQueue.shift(),k)} // spawn in view arc instant action
+ spawnQueue=spawnQueue.slice(0,Math.max(0,roomQuota-roomSpawned)); /* FLOORS FIX queue never overruns quota */
  drawMinimap();updateHUD()}
 function checkRoomClear(){if(doorOpen||mode!=="play")return;
  const alive=enemies.filter(e=>!e.dead&&!(e.ally>0)).length;
@@ -556,14 +563,15 @@ function checkRoomClear(){if(doorOpen||mode!=="play")return;
    else{roulette=clamp(roulette+35,0,100);if(P.hp<P.maxHp)P.hp++;
    caption("LOOT TAKEN — +HALO +PETAL · DOOR OPEN NORTH","gold",1.8);sfx.stamp()}
    for(let k=0;k<12;k++)spawnOrb(P.x,P.z,2);for(let k=0;k<8;k++)spawnOrb((k%3-1)*.9,P.z-2-k*1.15,1);flowT=Math.max(flowT,1.2);drawMinimap()}return}
- if(alive===0&&roomQuota>0&&(roomType==="boss"?bossDown:roomSpawned>=roomQuota)){doorOpen=true;bankedScore=score;roomsCleared++;if(firstRoomClearT<0)firstRoomClearT=runT;
+ /* FLOORS FIX clear failsafe boss down opens door adds optional queue exhausted never softlocks */
+ if(roomQuota>0&&((roomType==="boss"&&bossDown)||(alive===0&&(roomSpawned>=roomQuota||roomKills>=roomQuota||spawnQueue.length===0)))){doorOpen=true;bankedScore=score;roomsCleared++;if(firstRoomClearT<0)firstRoomClearT=runT;
   addScore(CORE.clear_bonus(level,roomIdx,roomDamage?0:1),P.x,P.z,"ROOM CLEAR");stamp("room"+level+"-"+roomIdx,"Room clear floor "+(level+1));
   caption(roomType==="branch"?("ROOM CLEAR — CHOOSE: "+branchPair()[0].label+" ← · "+branchPair()[1].label+" →"):"ROOM CLEAR — DOOR OPEN, GO NORTH ↑","gold",2.2);
   cutin("ROOM CLEAR","DOOR OPEN — NORTH");sfx.door();sfx.stamp();
   for(let k=0;k<10;k++)spawnOrb((k%3-1)*.9,P.z-2-k*1.15,1); /* door dopamine essence trail north */
   if(combo>0)comboT=Math.max(comboT,3);flowT=Math.max(flowT,1.2);drawMinimap()}}
 function checkDoors(){if(!doorOpen)return;const L=LV();
- for(const d of roomDoors())if(P.z<-L.bz+1.5&&Math.abs(P.x-d.x)<2){
+ for(const d of roomDoors())if(P.z<-L.bz+2.4&&Math.abs(P.x-d.x)<2.7){ /* FLOORS FIX wider door trigger */
   flowChain++;const fb=100+combo*10+flowChain*25;addScore(fb,P.x,P.z,"FLOW x"+flowChain); /* door dopamine flow bonus */
   roulette=clamp(roulette+8,0,100);if(combo>0)comboT=Math.max(comboT,3);
   burst(P.x,1.8,P.z,"#d4a017",36,8,.8,.17);sfx.perfect();floater(P.x,3.6,P.z,"FLOW x"+flowChain+" — CHAIN CARRIED","#ffdf3d");
@@ -745,7 +753,15 @@ function damageEnemy(e,dmg,launcher,crit){if(e.dead)return;
   sfx.guard();if(e.blockHits>=CORE.guard_break_hits(die)){e.blockT=0;e.blockHits=0;e.state="recover";e.stateT=1.1;
    floater(e.x,3,e.z,"GUARD BREAK","#d4a017");announce("HALO COMBO");sfx.noiseBurst(.25,.14,900)}
   else return}
- const wasAir=e.air;e.hp-=dmg;e.flash=.12;e.vx+=Math.cos(P.aim)*7;e.vz+=Math.sin(P.aim)*7;
+ const wasAir=e.air;e.hp-=dmg;e.flash=.16;
+ const knock=(lastMove?lastMove.knock:7)*(lastCounter?1.7:1)*(e.brute||e.boss?.35:1);
+ e.vx+=Math.cos(P.aim)*knock;e.vz+=Math.sin(P.aim)*knock; /* enemy reactions knockback by move */
+ e.poise=(e.poise||0)+(lastMove?lastMove.poise:1)*(lastCounter?2:1);
+ const poiseNeed=e.boss?14:e.brute||e.bell?8:e.shield?5:3;
+ if(e.hp>0&&e.poise>=poiseNeed){e.poise=0;e.staggerT=e.boss?.35:.65;e.state="recover";e.stateT=e.staggerT;
+  floater(e.x,3.1,e.z,"STAGGERED","#ffdf3d");burst(e.x,2,e.z,"#ffdf3d",18,6,.5,.16);sfx.noiseBurst(.2,.12,900)}
+ else if(e.hp>0&&!e.brute&&!e.boss&&e.state==="windup"&&(lastCounter||(lastMove&&lastMove.poise>=3))){
+  e.state="recover";e.stateT=.45;floater(e.x,2.9,e.z,"INTERRUPTED","#ffdf3d")} /* counter interrupts telegraph */
  if(wasAir&&e.hp>0){e.airHits=(e.airHits||0)+1;e.vy=Math.max(e.vy,6.5);e.y=Math.max(e.y,.6);
   const jb=CORE.juggle_bonus(e.airHits);addScore(jb,e.x,e.z,"JUGGLE x"+e.airHits);sfx.juggle(e.airHits)}
  if(launcher){e.vy=9;e.air=true;floater(e.x,2.6,e.z,"LAUNCHED","#d4a017")}
@@ -805,7 +821,8 @@ function hurtPlayer(src){if(P.invuln>0||mode!=="play")return;
 /* ===== rooms & enemies ===== */
 function spawnEnemy(kind){const g=LV().gates[Math.floor(Math.random()*LV().gates.length)];
  const base={x:clamp(g[0]+rand(-1,1),-13,13),z:clamp(g[1]+rand(-1,1),-13,13),y:0,vy:0,vx:0,vz:0,
-  face:0,state:"chase",stateT:0,flash:0,dead:false,ally:0,air:false,walk:rand(0,9),kind};
+  face:0,state:"chase",stateT:0,flash:0,dead:false,ally:0,air:false,walk:rand(0,9),kind,
+  flank:(Math.random()<.5?-1:1)*rand(.55,1.15),slot:rand(0,TAU),poise:0,staggerT:0,retreatT:0,strafeDir:Math.random()<.5?-1:1}; /* smarter enemies flank slot poise stagger */
  if(kind==="brute")Object.assign(base,{hp:7+room*.7,maxHp:7+room*.7,speed:2.5,r:1.05,brute:true,dmg:1});
  else if(kind==="runner")Object.assign(base,{hp:1.6,maxHp:1.6,speed:6.4,r:.55,runner:true});
  else if(kind==="shield")Object.assign(base,{hp:4,maxHp:4,speed:3.4,r:.7,shield:true});
@@ -822,7 +839,7 @@ function spawnEnemy(kind){const g=LV().gates[Math.floor(Math.random()*LV().gates
   base.x=clamp(P.x+Math.cos(a)*9.5,-LV().bx+1.5,LV().bx-1.5);
   base.z=clamp(P.z+Math.sin(a)*9.5,-LV().bz+1.5,LV().bz-1.5)}
  base.speed*=1+(die-1)*.09+room*.012;if(runT<30)base.speed*=.72;enemies.push(base);roomSpawned++;return base}
-function startRoom(){timer=300;level=0;levelPulse=0;levelKills=0;levelLoop=0;pulseT=0;pulseCount=0;runT=0;cashGate=null;augDraftOpen=false;endless=false;chapter="decem";breatheT=0;bankedScore=0;soulEssence=0;gates=[];gateT=0;ghostGap=TUNE.ghostStartGap;runnerSpeed=TUNE.runnerBaseSpeed;speedBoost=0;mutation=0;enemies=[];shots=[];spawnT=0;roomDamage=false;
+function startRoom(){timer=1200; /* whole round much longer 20 minutes then endless */level=0;levelPulse=0;levelKills=0;levelLoop=0;pulseT=0;pulseCount=0;runT=0;cashGate=null;augDraftOpen=false;endless=false;chapter="decem";breatheT=0;bankedScore=0;soulEssence=0;gates=[];gateT=0;ghostGap=TUNE.ghostStartGap;runnerSpeed=TUNE.runnerBaseSpeed;speedBoost=0;mutation=0;enemies=[];shots=[];spawnT=0;roomDamage=false;
  perfectDodges=0;P.x=0;P.z=5;P.vx=P.vz=0;
  mode="play";$("hud").style.display="block";$("touch").className="on";
  $("titleScr").classList.add("hidden");$("draftScr").classList.add("hidden");
@@ -920,8 +937,8 @@ function update(dt){elapsed+=dt;
  for(const f of floaters){f.t+=dt;f.y+=dt*1.4}floaters=floaters.filter(f=>f.t<.9);
  if(mode!=="play")return;
  timer-=dt;runT+=dt;pulseT+=dt;
- if(timer<=0&&!endless){endless=true;timer=9999;cutin("300 SURVIVED — ENDLESS","CASH GATE OR DIE SAINT");
-  if(!cashGate)cashGate={x:0,z:11.5};announce("ZERO MANNERS")}
+ if(timer<=0&&!endless){endless=true;timer=9999;cutin("1200 SURVIVED — ENDLESS","CASH GATE OR DIE SAINT");
+  if(!cashGate)cashGate={x:-LV().bx+3.5,z:LV().bz-3.5};announce("ZERO MANNERS")}
  if(runT<12){const stages=[[0.2,"FIRST 10S — SLASH THE ARC, VACUUM GOLD"],[3.5,"GOLD = SCORE + COMBO + HALO · 12 = PETAL"],[6.5,"GOLD WINDOW — WEAVE, THEN COUNTER"],[9,"PULSE IN 1 — SOMETHING BIG HAPPENS"]];
   while(teachStage<stages.length&&runT>=stages[teachStage][0]){caption(stages[teachStage][1],"gold",1.6);teachStage++}}
  if(pulseT>=9&&!pulseWarned){pulseWarned=true;announce("PULSE IN 1");tone(58,.2,"sine",.15,42)}
@@ -935,8 +952,8 @@ function update(dt){elapsed+=dt;
   runnerSpeed=TUNE.runnerBaseSpeed+Math.min(4,pulseCount*.15)+speedBoost;
   const ghostSpeed=runnerSpeed+.4+(ghostGap>18?1.2:ghostGap<6?-.3:0); // rubber-band
   ghostGap+=(runnerSpeed-ghostSpeed)*dt;
-  if(ghostGap<=0){ghostGap=TUNE.ghostStartGap;caption("DARLING CAUGHT YOU — CHAPTER ENDS","red",1.6);
-   announce("DARLING IS CLOSE");hurtPlayer({x:P.x,z:P.z+3});switchChapter()}
+  if(ghostGap<=0){ghostGap=TUNE.ghostStartGap;caption("DARLING CAUGHT YOU — RUN, SAINT","red",1.6);
+   announce("DARLING IS CLOSE");hurtPlayer({x:P.x,z:P.z+3})} /* FLOORS FIX ghost never skips floor */
   else if(ghostGap<6&&Math.random()<dt*.5)announce("DARLING IS CLOSE");
   if(gateT<=0){gateT=3.6;gates.push({z:-15,gap:rand(-6,6),passed:false})}
   for(const gt of gates){gt.z+=dt*(7.5+die*1.1);
@@ -948,7 +965,7 @@ function update(dt){elapsed+=dt;
  if(cashGate&&Math.hypot(P.x-cashGate.x,P.z-cashGate.z)<1.7){cashGate=null;endRun(true);return}
  // spawn pacing: teach -> pressure -> climax, nothing after 8.5s elapsed
  spawnT-=dt;const el=pulseT;
- const cap=runT<30?6:Math.min(13,8+die+Math.min(4,pulseCount>>1)); // teach clearable, density capped
+ const cap=runT<30?7:Math.min(16,10+die+Math.min(4,pulseCount>>1)); // bigger levels density capped
  const alive=enemies.filter(e=>!e.dead).length;
  if(breatheT>0)breatheT-=dt;
  if(spawnT<=0&&alive<cap&&breatheT<=0&&!doorOpen&&roomSpawned<roomQuota&&roomType!=="loot"&&roomType!=="boss"){spawnT=alive<=2?.12:runT<10?.55:runT<30?.8:clamp(.72-die*.04-pulseCount*.015,.34,.72);
@@ -963,7 +980,7 @@ function update(dt){elapsed+=dt;
  if(P.guarding)P.guardMeter=clamp(P.guardMeter-9*dt,0,100);
  else P.guardMeter=clamp(P.guardMeter+22*dt,0,100);
  if(P.y>0||P.vy>0){P.y+=P.vy*dt;P.vy-=26*dt;if(P.y<0){P.y=0;P.vy=0}}
- if(lockTarget&&(lockTarget.dead||!enemies.includes(lockTarget)||dist2(P.x,P.z,lockTarget.x,lockTarget.z)>144)){lockTarget=null;const n=enemies.filter(e=>!e.dead&&!e.ally).sort((a,b)=>dist2(P.x,P.z,a.x,a.z)-dist2(P.x,P.z,b.x,b.z))[0];if(n&&dist2(P.x,P.z,n.x,n.z)<81)lockTarget=n} // break 12u, retarget
+ if(lockTarget&&(lockTarget.dead||!enemies.includes(lockTarget)||dist2(P.x,P.z,lockTarget.x,lockTarget.z)>324)){lockTarget=null;const n=enemies.filter(e=>!e.dead&&!e.ally).sort((a,b)=>dist2(P.x,P.z,a.x,a.z)-dist2(P.x,P.z,b.x,b.z))[0];if(n&&dist2(P.x,P.z,n.x,n.z)<144)lockTarget=n} // break 12u, retarget
  if(P.charging)P.charge+=dt;
  if(flowT>0)flowT-=dt;
  if(comboT>0&&!doorOpen&&!augDraftOpen){comboT-=dt;if(comboT<=0){combo=0;flowChain=0}} /* combo preserved door walk draft */
@@ -984,7 +1001,7 @@ function update(dt){elapsed+=dt;
  P.vz=lerp(P.vz,mz*spd,clamp(accel*dt,0,1));
  if((doorOpen||flowT>0)&&Math.hypot(P.vx,P.vz)>7&&Math.random()<dt*22)parts.push({x:P.x,y:.7,z:P.z,vx:rand(-1,1),vy:rand(.5,2),vz:rand(-1,1),t:0,life:.4,color:"#d4a017",size:.15,rot:rand(0,3)}); /* gold flow trail */
  P.x=clamp(P.x+P.vx*dt,-LV().bx,LV().bx);P.z=clamp(P.z+P.vz*dt,-LV().bz,LV().bz);collide(P,.55);
- if(chapter==="darling"){P.z=clamp(P.z,0,11);scrollZ+=dt*(9+die)}
+ if(chapter==="darling"){P.z=doorOpen?clamp(P.z,-LV().bz,LV().bz-2):clamp(P.z,-2,LV().bz-3);scrollZ+=dt*(9+die)} /* FLOORS FIX runner north door reachable */
  P.walk+=Math.hypot(P.vx,P.vz)*dt*1.6;
  // TURN: lock-on > gamepad RS > mouse (from saint screen pos) > move dir > nearest (touch)
  aimMode="move";
@@ -1002,7 +1019,7 @@ function update(dt){elapsed+=dt;
  {const turn=12.566*dt,d=angDiff(P.aim,P.face); // 720 deg/s rotation, visible and snappy
   P.face+=clamp(d,-turn,turn)}
  // enemies
- let telegraphs=0;
+ let telegraphs=enemies.filter(e=>!e.dead&&e.state==="windup"&&!(e.ally>0)).length; /* attack coordination telegraph budget real */
  for(const e of enemies)if(!e.dead&&e.state==="windup"&&e.stateT<P.perfectWin&&Math.hypot(e.x-P.x,e.z-P.z)<3.6&&captionT<=0)caption("DODGE NOW! — GOLD WINDOW","gold",.5);
  for(const e of enemies){if(e.dead)continue;e.flash-=dt;e.walk+=dt*7;
   if(e.ally>0)e.ally-=dt;
@@ -1034,29 +1051,49 @@ function update(dt){elapsed+=dt;
    if(e.prayT>0){e.prayT-=dt;e.state="recover";e.stateT=.2;
     if(e.prayT<=0&&e.hp>0){e.hp=Math.min(e.maxHp,e.maxHp*.25);
      caption("PRAYER COMPLETE — HERALD HEALS","red",1.4)}}
-   if(bossT>TUNE.bossWindowSeconds){e.dead=true;bossT=0;
+   if(bossT>TUNE.bossWindowSeconds){e.dead=true;bossDown=true;bossT=0; /* FLOORS FIX herald escape opens door */
     caption("THE HERALD KEEPS THE REST","red",1.8);cutin("HERALD ESCAPES","NO SEAL. RUN CONTINUES.")}}
-  if(e.sniper&&!(e.ally>0)){e.shootT-=dt;
-   if(d<7){e.x-=dx/d*e.speed*dt;e.z-=dz/d*e.speed*dt}
+  if(e.sniper&&!(e.ally>0)){e.shootT-=dt; /* sniper role range band strafe lead shots */
+   const want=e.bell?10.5:9.5,radial=d<want-1.5?-1:d>want+1.5?1:0;
+   e.x+=(dx/d*radial-Math.sin(e.face)*e.strafeDir*.55)*e.speed*dt;
+   e.z+=(dz/d*radial+Math.cos(e.face)*e.strafeDir*.55)*e.speed*dt;
+   if(Math.random()<dt*.25)e.strafeDir*=-1;
    if(e.shootT<=0){e.shootT=rand(1.6,2.4)/ (1+(die-1)*.12);
-    shots.push({x:e.x,z:e.z,vx:dx/d*13,vz:dz/d*13,t:0,dmg:1,friendly:false});
+    const lead=clamp(d/13,0,.8)*.75,lx=tx+P.vx*lead-e.x,lz=tz+P.vz*lead-e.z,ld=Math.hypot(lx,lz)||1;
+    shots.push({x:e.x,z:e.z,vx:lx/ld*13,vz:lz/ld*13,t:0,dmg:1,friendly:false});
     noise(.08,.04,2000)}
    continue}
   if(e.stream&&chapter==="darling"){e.z+=dt*(7.5+die*1.1);e.x+=clamp(P.x-e.x,-1,1)*dt*1.4;
    if(e.z>12.5){e.dead=true;if(Math.abs(e.x-P.x)<1.3)hurtPlayer(e);
     else{floater(e.x,2.4,e.z,"GHOST PASSED","#f2ead9");
     if(Math.abs(e.x-P.x)<2.2){addScore(25,e.x,e.z,"NEAR MISS");speedBoost=Math.min(4,speedBoost+.4)}}}}
-  if(e.state==="chase"){
-   const orbit=(e.runner?Math.sin(elapsed*3+e.walk)*.7:0)+(die>=3?Math.sin(e.walk*1.7)*.55:0); // surround weave at DIE>=3
-   e.x+=(dx/d*e.speed-Math.sin(e.face)*orbit*e.speed*.5)*dt;
-   e.z+=(dz/d*e.speed+Math.cos(e.face)*orbit*e.speed*.5)*dt;
-   if(die>=3&&!e.ally&&Math.random()<dt*.35&&d<4.5)e.blockT=.7; // enemy guard personality
+  if(e.staggerT>0){e.staggerT-=dt;e.state="recover";e.stateT=Math.max(e.stateT,.12)} /* enemy reactions stagger */
+  else if(e.state==="chase"){ /* smarter enemies flank feint retreat roles separation */
+   if(e.retreatT>0)e.retreatT-=dt;
+   const lowHp=e.hp<e.maxHp*.3&&!e.brute&&!e.boss&&!(e.ally>0);
+   if(lowHp&&e.retreatT<=0&&Math.random()<dt*.8){e.retreatT=rand(1.2,2);floater(e.x,2.6,e.z,"RETREAT","#cfd8ff")}
+   let gx=tx,gz=tz;
+   if(e.shield&&!(e.ally>0)){let ally=null,bd=1e9;for(const o of enemies)if(o!==e&&!o.dead&&(o.sniper||o.brute)&&!(o.ally>0)){const dd=dist2(e.x,e.z,o.x,o.z);if(dd<bd){bd=dd;ally=o}}
+    if(ally){gx=(ally.x+tx)/2;gz=(ally.z+tz)/2}} /* shield role bodyguard sniper brute */
+   else if(!(e.ally>0)&&d>3.2){const baseA=Math.atan2(e.z-tz,e.x-tx),wantA=baseA+e.flank*(d>7?.45:1);
+    gx=tx+Math.cos(wantA)*3.4;gz=tz+Math.sin(wantA)*3.4} /* flank slot around saint */
+   if(e.mirror&&!(e.ally>0)){gx=tx-Math.cos(P.aim)*3.2-Math.sin(P.aim)*e.strafeDir*2.6;gz=tz-Math.sin(P.aim)*3.2+Math.cos(P.aim)*e.strafeDir*2.6} /* mirror hunts your back */
+   let mx2=gx-e.x,mz2=gz-e.z;const md=Math.hypot(mx2,mz2)||1;mx2/=md;mz2/=md;
+   if(e.retreatT>0){mx2=-dx/d;mz2=-dz/d}
+   for(const o of enemies)if(o!==e&&!o.dead){const sx=e.x-o.x,sz=e.z-o.z,sd=Math.hypot(sx,sz);
+    if(sd>0&&sd<1.7){mx2+=sx/sd*(1.7-sd)*1.4;mz2+=sz/sd*(1.7-sd)*1.4}} /* separation no stacking */
+   const orbit=(e.runner?Math.sin(elapsed*3+e.walk)*.7:0)+(die>=3?Math.sin(e.walk*1.7)*.55:0);
+   const ml2=Math.hypot(mx2,mz2)||1;
+   e.x+=(mx2/ml2*e.speed-Math.sin(e.face)*orbit*e.speed*.35)*dt;
+   e.z+=(mz2/ml2*e.speed+Math.cos(e.face)*orbit*e.speed*.35)*dt;
+   if(die>=3&&!e.ally&&Math.random()<dt*.35&&d<4.5)e.blockT=.7;
    if(e.blockT>0)e.blockT-=dt;
-   if(d<e.r+1.15&&telegraphs<3){e.state="windup";e.feint=die>=4&&Math.random()<.3;
-    e.stateT=runT<30?.55:Math.max(.30,.36-(die-1)*.015); // fair telegraph floor 300ms
+   if(e.retreatT<=0&&d<e.r+1.25&&telegraphs<3){e.state="windup";
+    e.feint=(die>=4&&Math.random()<.3)||((e.runner||e.lancer||e.mirror)&&Math.random()<.38); /* feint roles */
+    e.stateT=runT<30?.55:Math.max(.30,.36-(die-1)*.015);
     telegraphs++}}
   else if(e.state==="windup"){e.stateT-=dt;
-   if(e.feint&&e.stateT<.14){e.feint=false;e.state="chase";e.x+=Math.sin(e.face)*2.2;e.z-=Math.cos(e.face)*2.2;
+   if(e.feint&&e.stateT<.14){e.feint=false;e.state="chase";e.vx+=Math.sin(e.face)*e.strafeDir*13;e.vz-=Math.cos(e.face)*e.strafeDir*13;e.flank*=-1; /* feint sidestep flank swap */
     floater(e.x,2.6,e.z,"FEINT","#ff3345")} 
    if(e.stateT<=0){e.state="lunge";e.stateT=.22;
     e.vx=dx/d*(e.brute?11:15);e.vz=dz/d*(e.brute?11:15)}}
@@ -1277,12 +1314,12 @@ function render(t){
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
  else{ctx2.globalAlpha=.88;ctx2.fillStyle=slowmo>0?"#1a1208":"#141016";
   ctx2.fillRect(0,0,cv2.width,cv2.height);ctx2.globalAlpha=1}
- const tx=mode==="title"?0:P.x*.66+Math.cos(P.aim)*.7,tz=mode==="title"?0:P.z*.66-1.4+Math.sin(P.aim)*.7; // CAMERA FAR smoothing target, camera lookahead .8u
+ const tx=mode==="title"?0:P.x*.8+Math.cos(P.aim)*.8,tz=mode==="title"?0:P.z*.8-1.4+Math.sin(P.aim)*.8; /* bigger levels camera follow */ // CAMERA FAR smoothing target, camera lookahead .8u
  const damp=1-Math.exp(-5.5*Math.max(frameDt,.001));camTX=lerp(camTX,tx,damp);camTZ=lerp(camTZ,tz,damp);
  const orbit=mode==="title"?Math.sin(t*.16)*7:0;
  shake=Math.min(shake,.2)*Math.exp(-7*Math.max(frameDt,.001)); // capped smooth shake, dt decay
  const sx=Math.sin(t*61)*shake*.5,sy=Math.cos(t*53)*shake*.3;
- camPos=[camTX+orbit+sx,(mode==="title"?13.5:11.5)+sy,camTZ+(mode==="title"?13.5:11.2)];const tx2=camTX,tz2=camTZ; // CAMERA FAR higher farther y11.5 z11.2 was y9 z8.4
+ camPos=[camTX+orbit+sx,(mode==="title"?13.5:12.6)+sy,camTZ+(mode==="title"?13.5:12.3)];const tx2=camTX,tz2=camTZ; // CAMERA FAR higher farther y11.5 z11.2 was y9 z8.4
  VP=mul(persp(1.08,cv.width/cv.height,.1,160),look(camPos,[tx2,1.0,tz2-1.2])); // CAMERA FAR fov 62deg was 58
  drawArena(t);
  for(const e of enemies)drawEnemy(e,t);
@@ -1399,12 +1436,14 @@ let lastCutin=-9;function cutin(main,sub){if(elapsed-lastCutin<4&&!/LEVEL|ROULET
 function announce(txt){const a=$("announcer");a.textContent=txt;a.className="on";announcerT=1.15}
 
 /* custom combo moves (God Hand edit-your-chain) */
+/* COMBAT MAX moveset lunge knock poise finisher air slash counter dash lock step */
 const MOVES=[
- {id:0,name:"THORN JAB",short:"JAB",cd:.17,arc:1.7,range:3.2,launch:false,sweep:false},
- {id:1,name:"HALO UPPERCUT",short:"UPPER",cd:.22,arc:1.5,range:3.1,launch:true,sweep:false},
- {id:2,name:"DECEM RUSH",short:"RUSH",cd:.19,arc:2.0,range:3.9,launch:false,sweep:false},
- {id:3,name:"PETAL BREAKER",short:"BREAK",cd:.26,arc:2.6,range:3.3,launch:false,sweep:true},
- {id:4,name:"CROWN KICK",short:"CROWN",cd:.31,arc:2.2,range:3.6,launch:true,sweep:false}];
+ {id:0,name:"THORN JAB",short:"JAB",cd:.16,arc:1.8,range:3.4,launch:false,sweep:false,lunge:4.2,knock:5,poise:1},
+ {id:1,name:"HALO UPPERCUT",short:"UPPER",cd:.21,arc:1.6,range:3.3,launch:true,sweep:false,lunge:3.4,knock:6,poise:2},
+ {id:2,name:"DECEM RUSH",short:"RUSH",cd:.18,arc:2.1,range:4.3,launch:false,sweep:false,lunge:7.5,knock:7,poise:1},
+ {id:3,name:"PETAL BREAKER",short:"BREAK",cd:.25,arc:2.8,range:3.7,launch:false,sweep:true,lunge:3,knock:10,poise:3},
+ {id:4,name:"CROWN KICK",short:"CROWN",cd:.3,arc:2.4,range:4.0,launch:true,sweep:false,lunge:5.5,knock:12,poise:3}];
+let lastMove=MOVES[0],lastCounter=false;
 function renderComboEdit(){const box=$("comboEdit");if(!box)return;
  box.innerHTML="<div style='letter-spacing:.25em;font-size:11px;color:#d4a017'>CUSTOM COMBO — HAND REMEMBERS · keys 4–7 / click slot to cycle unlocked moves</div>";
  const row=document.createElement("div");row.className="slots";
@@ -1423,8 +1462,8 @@ if(_fourth)_fourth.apply=()=>{P.chainMax=4;if(customCombo.length<4)customCombo.p
  if(!unlockedMoves.includes(4))unlockedMoves.push(4)};
 
 /* lock-on */
-function cycleLock(){let alive=enemies.filter(e=>!e.dead&&!(e.ally>0)&&dist2(P.x,P.z,e.x,e.z)<81&&
-   Math.abs(angDiff(Math.atan2(e.z-P.z,e.x-P.x),P.aim))<1.05) // 9u / 60deg cone
+function cycleLock(){let alive=enemies.filter(e=>!e.dead&&!(e.ally>0)&&dist2(P.x,P.z,e.x,e.z)<196&&
+   Math.abs(angDiff(Math.atan2(e.z-P.z,e.x-P.x),P.aim))<1.25) // lock 14u cone bigger levels
   .sort((a,b)=>dist2(P.x,P.z,a.x,a.z)-dist2(P.x,P.z,b.x,b.z));
  if(!alive.length)alive=enemies.filter(e=>!e.dead&&!(e.ally>0)).sort((a,b)=>dist2(P.x,P.z,a.x,a.z)-dist2(P.x,P.z,b.x,b.z));
  if(!alive.length){lockTarget=null;caption("NO LOCK — ROOM EMPTY","red",.6);return}
@@ -1439,19 +1478,26 @@ function rank(){return score>=20000?"SS — TENTH MIRACLE":score>=10000?"S — S
 /* slash: custom combo move, counter, juggle slam, hitstop tiers */
 function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  P.chain=(P.chainT>0)?(P.chain%customCombo.length)+1:1;P.chainT=.95; /* chain window forgiving dopamine */
- P.vx+=Math.cos(P.aim)*3.2;P.vz+=Math.sin(P.aim)*3.2; /* slash lunge hit feel */
- const move=MOVES[customCombo[P.chain-1]];
- P.slashCd=move.cd*(P.slashRate||1);P.slashAnim=.22;
+ P.vx+=Math.cos(P.aim)*2;P.vz+=Math.sin(P.aim)*2; /* slash lunge hit feel, move lunge after aim */
+ const move=MOVES[customCombo[P.chain-1]];lastMove=move;
+ const finisher=P.chain===customCombo.length,airSlash=P.y>.25;
+ P.slashCd=move.cd*(P.slashRate||1)*(airSlash?.8:1);P.slashAnim=.22;
  if(lockTarget&&!lockTarget.dead)P.aim=Math.atan2(lockTarget.z-P.z,lockTarget.x-P.x);
  else{let ba=null,bd=1e9;for(const e of enemies){if(e.dead||e.ally>0)continue;
    const d=Math.hypot(e.x-P.x,e.z-P.z),a=Math.atan2(e.z-P.z,e.x-P.x);
    if(d<P.range+2.2&&Math.abs(angDiff(a,P.aim))<.52&&d<bd){bd=d;ba=a}} // autoaim 30deg cone
   if(ba!==null)P.aim=ba}
  P.face=P.aim; // slash snaps facing, katana shows direction
- const counter=counterT>0,crit=slowmo>0||counter;
+ const counter=counterT>0,crit=slowmo>0||counter;lastCounter=counter;
+ /* lock step gap closer counter dash */
+ if(lockTarget&&!lockTarget.dead){const ld=Math.hypot(lockTarget.x-P.x,lockTarget.z-P.z);
+  if(counter&&ld>2.2&&ld<9){P.vx=Math.cos(P.aim)*30;P.vz=Math.sin(P.aim)*30;floater(P.x,3.2,P.z,"COUNTER DASH","#ffdf3d")}
+  else if(ld>P.range+1&&ld<8){P.vx+=Math.cos(P.aim)*move.lunge*1.5;P.vz+=Math.sin(P.aim)*move.lunge*1.5}}
+ else{P.vx+=Math.cos(P.aim)*move.lunge;P.vz+=Math.sin(P.aim)*move.lunge}
+ if(finisher)floater(P.x,3.4,P.z,move.name+" FINISHER","#ffdf3d");
  if(counter){counterT=0;caption("COUNTER — HAND REMEMBERS","gold",1);announce("SHOWING OFF");
   document.body.classList.remove("tear") /* no screen tear in normal play */;setTimeout(()=>document.body.classList.remove("tear"),110)}
- const dmg=CORE.damage_calc(Math.round(P.dmg*10),move.id,crit?1:0,counter?1:0,die)/10;
+ const dmg=CORE.damage_calc(Math.round(P.dmg*10),move.id,crit?1:0,counter?1:0,die)/10*(finisher?1.35:1)*(airSlash?1.15:1);
  sfx.slash(combo);let hit=0,slammed=0;
  for(const e of[...enemies]){if(e.dead||e.ally>0)continue;
   const d=Math.hypot(e.x-P.x,e.z-P.z),a=Math.atan2(e.z-P.z,e.x-P.x);
@@ -1477,9 +1523,10 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
 
 /* directional weave: duck / sidestep / backflip by input vs aim */
 function dodge(){if(P.dodgeCd>0)return;
- let perfect=false;
+ let perfect=false,perfectSrc=null;
  for(const e of enemies)if(!e.dead&&e.state==="windup"&&e.stateT<P.perfectWin+.12&&
-   Math.hypot(e.x-P.x,e.z-P.z)<3.6)perfect=true;
+   Math.hypot(e.x-P.x,e.z-P.z)<3.8){perfect=true;perfectSrc=e}
+ for(const s of shots)if(!s.friendly&&Math.hypot(s.x-P.x,s.z-P.z)<1.7)perfect=true; /* weave counter shots too */
  const mv=padMove||{x:0,z:0};
  let mx=(keys.KeyD?1:0)-(keys.KeyA?1:0)+mv.x+touchMove.x;
  let mz=(keys.KeyS?1:0)-(keys.KeyW?1:0)+mv.z+touchMove.z;
@@ -1494,7 +1541,8 @@ function dodge(){if(P.dodgeCd>0)return;
  P.vx=Math.cos(a)*speed;P.vz=Math.sin(a)*speed;
  burst(P.x,.8,P.z,kind==="duck"?"#d4a017":"#f2ead9",14,3.4,.4,.13);
  noise(.12,.05,900);floater(P.x,3.1,P.z,kind.toUpperCase(),"#f2ead9");
- if(perfect){slowmo=P.slowDur;counterT=1.25;perfectDodges++;totalPerfect++;
+ if(perfect){slowmo=P.slowDur;counterT=1.7;perfectDodges++;totalPerfect++;
+  if(perfectSrc&&!perfectSrc.dead)lockTarget=perfectSrc; /* weave counter auto lock attacker */
   roulette=clamp(roulette+15+(P.mirrorEye?10:0),0,100);if(P.hackOnPerfect)hackNearest(); // perfect weave +15 halo
   caption("PRAYED IN TIME — COUNTER OPEN","gold",1.15);announce("ZERO MANNERS");
   cutin("PRAYED IN TIME","HAND REMEMBERS");
@@ -1563,26 +1611,26 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
  if(levelPulse>=6){levelPulse=0;caption("PULSE — "+(doorOpen?"DOOR OPEN NORTH":"CLEAR ROOM "+roomKills+"/"+roomQuota),"gold",1.4)}
  const kind=CORE.pulse_kind(pulseCount,seed);
  if(kind===1){cutin("PULSE — WAVE SURGE","TEN SECONDS VIOLENCE");announce("CROWD SCARED");
-  const n=doorOpen||roomType==="loot"||roomQuota-roomKills<=3?0:Math.min(4,2+level); /* pulse no quota extend near clear */
+  const n=doorOpen||["loot","shrine","relic","runner","boss"].includes(roomType)||roomQuota-roomKills<=3?0:Math.min(4,2+level); /* pulse no quota extend near clear */
   roomQuota+=n;for(let i=0;i<n;i++)spawnEnemy(["imp","runner","lancer","shield","mirror","sniper","bell"][ (pulseCount+i+level)%7 ])}
  else if(kind===2){cutin("PULSE — ESSENCE SURGE","VACUUM GOLD: SCORE + COMBO + HALO + PETAL");
   for(let i=0;i<18;i++){const a=i/18*TAU;spawnOrb(Math.cos(a)*7,Math.sin(a)*7,2)}
   caption("ESSENCE SURGE — RUN THE GOLD RING","gold",1.6)}
- else if(kind===3){cutin("PULSE — AUGMENT DROP","BULLET-TIME DRAFT 1-3");openAugDraft()}
+ else if(kind===3){if(augDraftOpen||pendingFloor!==null){for(let i=0;i<14;i++)spawnOrb(P.x+rand(-6,6),P.z+rand(-6,6),2);caption("PULSE — ESSENCE INSTEAD, DRAFT ALREADY OPEN","gold",1.4)} /* FLOORS FIX pulse never overwrites floor draft */
+  else{cutin("PULSE — AUGMENT DROP","BULLET-TIME DRAFT 1-3");openAugDraft()}}
  else if(kind===4){mutation++;roulette=clamp(roulette+35,0,100);
   cutin("PULSE — ARENA MUTATION","SIGNAL LOST. SAINT FOUND.");
   caption("HALO CHARGED +35% · ARENA MUTATED x"+mutation,"gold",1.5);
   burst(0,3,0,"#c1121f",80,12,1,.2);drawCollage(mutation*7+pulseCount)}
  else{cutin("PULSE — ELITE","THE HAND REMEMBERS");announce("HALO COMBO");
-  if(!doorOpen&&roomType!=="loot"&&roomType!=="boss"){roomQuota+=1;
+  if(!doorOpen&&!["loot","shrine","relic","runner","boss"].includes(roomType)){roomQuota+=1;
    const b=spawnEnemy("brute");b.elite=true;b.hp=b.maxHp=14+pulseCount*2;
    caption("ELITE BRUTE — VACUUM THE FOUNTAIN","red",1.6)}
   else caption("ELITE PULSE — HALO CHARGED","gold",1.2),roulette=clamp(roulette+20,0,100)}
  if(pulseCount%3===0){breatheT=5;bankedScore=score;
-  caption("BREATHE — SCORE BANKED "+bankedScore+" · AT-RISK "+(score-bankedScore),"gold",1.8);
-  if(!cashGate)cashGate={x:0,z:11.5}}
- if(pulseCount===12&&!cashGate){cashGate={x:0,z:11.5};
-  caption("CASH-OUT GATE OPEN — SOUTH · 2 MINUTES","gold",1.8)}
+  caption("BREATHE — SCORE BANKED "+bankedScore+" · AT-RISK "+(score-bankedScore),"gold",1.8)} /* FLOORS FIX no cash gate at spawn */
+ if(pulseCount===30&&!cashGate){cashGate={x:-LV().bx+3.5,z:LV().bz-3.5};
+  caption("CASH-OUT GATE OPEN — SOUTH-WEST CORNER · 5 MINUTES IN","gold",1.8)}
  if(pulseCount===2&&!unlockedMoves.includes(2))unlockedMoves.push(2);
  if(pulseCount===3&&!unlockedMoves.includes(4))unlockedMoves.push(4);
  updateHUD()}
@@ -1593,7 +1641,7 @@ function pickAugChoices(){const avail=AUGS.filter(a=>(P.augs[a.id]||0)<(AUG_MAX[
   if(!pool.length)pool=avail;
   const pick=pool[Math.floor(hash01(roomsCleared,slot,runKills*13+seed%997)*pool.length)];out.push(pick);avail.splice(avail.indexOf(pick),1)}
  return out}
-function openAugDraft(){draftChoices=pickAugChoices();augDraftOpen=true;augDraftT=3;
+function openAugDraft(){draftChoices=pickAugChoices();if(!draftChoices.length){caption("ALL UPGRADES MAXED — NEXT FLOOR","gold",1.4);afterAugDraft();return} /* FLOORS FIX no empty draft softlock */ augDraftOpen=true;augDraftT=pendingFloor!==null?7:3;
  const el=$("augDraft");
  el.innerHTML="<h2>CHOOSE 1 UPGRADE — KEEP MOVING</h2>"+
   draftChoices.map((a,i)=>"<div><b>"+(i+1)+"</b> "+a.name+" ["+a.rare+((P.augs[a.id]||0)?" OWNED x"+P.augs[a.id]:"")+synergyHint(a)+"] — "+a.desc+"</div>").join("");
@@ -1675,6 +1723,6 @@ function frame(now){requestAnimationFrame(frame);
  const steps=dt>1/55?2:1;for(let s=0;s<steps;s++)update(dt/steps); // fixed-ish substeps
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  syncFloaters()}
-window.__SAINT={startRun,endRun,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,doorOpen,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo})};
+window.__SAINT={startRun,endRun,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo})};
 requestAnimationFrame(frame);
 </script></body></html>

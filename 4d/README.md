@@ -123,3 +123,12 @@ Lena verdict: Godot port is not the same game; WebGL + Rust/WASM is flagship.
 ## Roguelike max slice
 
 Seed runs (daily seed Europe/Warsaw, random seed, `?seed=` custom, same-seed retry), seeded floor plans and branch door pairs (loot/elite/shrine/relic), 8 relics, shrine blessing+curse pairs, 8 aug synergies with draft hints, meta stamps + ashes (death/cash loop, starting halo bonus), daily/seed bests in archive. Gameplay first, graphics unchanged.
+
+
+## Floors fix + combat max (2026-12-29)
+
+- Floors: 10 rooms/floor (+branch inserts), runner north door reachable, ghost never skips floor, Herald escape opens door, pulse never overwrites floor draft, empty-draft and queue-exhausted failsafes, wider door trigger, cash gate moved to south-west corner at 5 min.
+- Bigger levels: rooms 17-19u half-extents, obstacle spread, camera follow .8.
+- Longer round: 1200s timer then endless, quotas 9-28/room, elite 13+.
+- Smarter enemies: flank slots, separation, shield bodyguard, mirror back-hunt, sniper range-band/strafe/lead shots, runner/lancer/mirror feints, low-HP retreat, real telegraph budget.
+- Combat max: moveset lunge/knock/poise per move, finisher +35%, air slash, lock-step gap closer, counter dash, weave perfect vs shots + auto-lock attacker, poise stagger, counter interrupts telegraphs.
