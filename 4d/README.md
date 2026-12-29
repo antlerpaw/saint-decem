@@ -67,3 +67,9 @@ runner=soul, boss=memory (fed by soul essence). Chapters cycle Tape /
 Halftone / Collage / Harsh Noise / Darling. Jitter on enemies/environment,
 never player/HUD; enemies animate 12fps, player smooth; PS1 240p/480p
 toggle. Runner thorn gates with perfect-gate bonus, cloud corridor.
+
+Boss/runner slice integrated: pulse announced at T-1s, Herald 3 phases
+(dash/slam duel, thorn nova + acolyte summon + mercy heal, noise phase +
+final prayer channel, 60s escape window, HERALD FILED seal), darling ghost
+rubber-band gap (violence = speed: kills/gates/near-misses boost speed and
+gap), essence racing lines, tuning constants in TUNE.

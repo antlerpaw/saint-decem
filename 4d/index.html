@@ -310,7 +310,9 @@ let captionT=0,roomDamage=false,perfectDodges=0,totalPerfect=0,hackCd=0,tauntCd=
 let draftChoices=[],doorMode=false,elapsed=0,lastInput="keyboard";
 let lockTarget=null,counterT=0,wheelOpen=false,announcerT=0,cutinT=0,seed=2077;
 let pulseT=0,pulseCount=0,runT=0,doorGates=[],cashGate=null,augDraftOpen=false,augDraftT=0,endless=false,
-chapter="decem",breatheT=0,bankedScore=0,scrollZ=0,soulEssence=0,gates=[],gateT=0;mutation=0,gateLabelT=0;
+chapter="decem",breatheT=0,bankedScore=0,scrollZ=0,soulEssence=0,gates=[],gateT=0,
+ghostGap=12,runnerSpeed=9,speedBoost=0,pulseWarned=false,bossT=0;
+const TUNE={pulseSeconds:10,runChapterSeconds:60,bossWindowSeconds:60,heraldHP:60,ghostStartGap:12,runnerBaseSpeed:9,telegraphBudget:3,perfectWindow:.15};mutation=0,gateLabelT=0;
 let customCombo=[0,1,0],unlockedMoves=[0,1,3]; // move ids, see MOVES v4
 let store={best:0,bestRoom:0,stamps:{}};
 try{store=Object.assign(store,JSON.parse(localStorage.getItem("saint-decem-3d")||"{}"))}catch(e){}
@@ -505,6 +507,8 @@ function damageEnemy(e,dmg,launcher,crit){if(e.dead)return;
  floater(e.x,2.3,e.z,crit?"CRIT "+Math.round(dmg*10):""+Math.round(dmg*10),crit?"#d4a017":"#f2ead9");
  if(e.hp<=0)killEnemy(e);else sfx.slash(combo)}
 function killEnemy(e){e.dead=true;kills++;runKills++;gainCombo(1);soulEssence++;
+ if(chapter==="darling"){speedBoost=Math.min(4,speedBoost+.5);ghostGap=Math.min(20,ghostGap+.8)}
+ if(e.boss){score+=3000*die;stamp("herald","HERALD FILED");cutin("HERALD FILED","SEAL ON CASE FILE");slowmo=Math.max(slowmo,1);for(let i=0;i<20;i++)spawnOrb(e.x,e.z,2)}
  roulette=clamp(roulette+(e.boss?45:e.brute?12:6)*P.rouletteRate,0,100);
  addScore(e.boss?1500:e.brute?300:e.sniper?200:100,e.x,e.z,e.boss?"HERALD DOWN":"");
  sfx.kill(combo);sfx.noiseBurst(e.brute?.4:.16,e.brute?.18:.08,e.brute?600:1600);shake=Math.max(shake,e.brute?.3:.12);hitstop=Math.max(hitstop,CORE.hitstop_ms(e.brute?65:30,1)/1000);
@@ -549,7 +553,7 @@ function spawnEnemy(kind){const a=rand(0,TAU),r=rand(11,13.5);
  else if(kind==="boss")Object.assign(base,{hp:34+room*3,maxHp:34+room*3,speed:3.1,r:1.5,boss:true,brute:true});
  else Object.assign(base,{hp:1.4,maxHp:1.4,speed:4.1,r:.6});
  base.speed*=1+(die-1)*.09+room*.012;enemies.push(base);return base}
-function startRoom(){timer=180;pulseT=0;pulseCount=0;runT=0;doorGates=[];cashGate=null;augDraftOpen=false;endless=false;chapter="decem";breatheT=0;bankedScore=0;soulEssence=0;gates=[];gateT=0;mutation=0;drawCollage(0);enemies=[];shots=[];turrets=[];spawnT=0;roomDamage=false;
+function startRoom(){timer=180;pulseT=0;pulseCount=0;runT=0;doorGates=[];cashGate=null;augDraftOpen=false;endless=false;chapter="decem";breatheT=0;bankedScore=0;soulEssence=0;gates=[];gateT=0;ghostGap=TUNE.ghostStartGap;runnerSpeed=TUNE.runnerBaseSpeed;speedBoost=0;mutation=0;drawCollage(0);enemies=[];shots=[];turrets=[];spawnT=0;roomDamage=false;
  perfectDodges=0;P.x=0;P.z=5;P.vx=P.vz=0;P.heat=0;P.overheated=false;P.reloading=0;
  mode="play";$("hud").style.display="block";$("touch").className="on";
  $("titleScr").classList.add("hidden");$("draftScr").classList.add("hidden");
@@ -648,18 +652,26 @@ function update(dt){elapsed+=dt;
  timer-=dt;runT+=dt;pulseT+=dt;
  if(timer<=0&&!endless){endless=true;timer=9999;cutin("180 SURVIVED — ENDLESS","CASH GATE OR DIE SAINT");
   if(!cashGate)cashGate={x:0,z:11.5};announce("ZERO MANNERS")}
- if(pulseT>=10){pulseT-=10;pulseEvent()}
+ if(pulseT>=9&&!pulseWarned){pulseWarned=true;announce("PULSE IN 1");tone(58,.2,"sine",.15,42)}
+ if(pulseT>=TUNE.pulseSeconds){pulseT-=TUNE.pulseSeconds;pulseWarned=false;pulseEvent()}
  if(augDraftOpen){augDraftT-=dt;if(augDraftT<=0)closeAugDraft()}
  gateLabelT-=dt;if(gateLabelT<=0){gateLabelT=.9;
   for(const g of doorGates)floater(g.x,3.4,g.z,g.id.toUpperCase(),"#ffdf3d");
   if(cashGate)floater(cashGate.x,3.4,cashGate.z,"CASH OUT","#d4a017")}
  for(const g of[...doorGates])if(Math.hypot(P.x-g.x,P.z-g.z)<1.7)enterDoor(g);
  if(chapter==="darling"){gateT-=dt;
+  speedBoost=Math.max(0,speedBoost-dt*.5);
+  runnerSpeed=TUNE.runnerBaseSpeed+Math.min(4,pulseCount*.15)+speedBoost;
+  const ghostSpeed=runnerSpeed+.4+(ghostGap>18?1.2:ghostGap<6?-.3:0); // rubber-band
+  ghostGap+=(runnerSpeed-ghostSpeed)*dt;
+  if(ghostGap<=0){ghostGap=TUNE.ghostStartGap;caption("DARLING CAUGHT YOU — CHAPTER ENDS","red",1.6);
+   announce("DARLING IS CLOSE");hurtPlayer({x:P.x,z:P.z+3});switchChapter()}
+  else if(ghostGap<6&&Math.random()<dt*.5)announce("DARLING IS CLOSE");
   if(gateT<=0){gateT=3.6;gates.push({z:-15,gap:rand(-6,6),passed:false})}
   for(const gt of gates){gt.z+=dt*(7.5+die*1.1);
    if(!gt.passed&&gt.z>=P.z){gt.passed=true;
     if(Math.abs(P.x-gt.gap)<1.5){addScore(200,P.x,P.z,"PERFECT GATE");gainCombo(3);
-     caption("PERFECT GATE — DIE PRETTY","gold",1);sfx.perfect()}
+     caption("PERFECT GATE — DIE PRETTY","gold",1);sfx.perfect();speedBoost=Math.min(4,speedBoost+1);ghostGap=Math.min(20,ghostGap+1.5)}
     else if(P.invuln<=0){hurtPlayer({x:gt.gap,z:P.z+2});caption("THORN GATE — DARLING BLEEDS","red",1)}}}
   gates=gates.filter(gt=>gt.z<14)}
  if(cashGate&&Math.hypot(P.x-cashGate.x,P.z-cashGate.z)<1.7){cashGate=null;endRun(true);return}
@@ -729,6 +741,25 @@ function update(dt){elapsed+=dt;
   e.face=Math.atan2(dz,dx);
   e.x+=e.vx*dt;e.z+=e.vz*dt;e.vx*=Math.pow(.001,dt);e.vz*=Math.pow(.001,dt);
   e.x=clamp(e.x,-13.6,13.6);e.z=clamp(e.z,-13.6,13.6);
+  if(e.boss&&!(e.ally>0)){bossT+=dt;
+   const frac=e.hp/e.maxHp,phase=frac>.66?1:frac>.33?2:3;
+   if(phase!==(e.phase||1)){e.phase=phase;mutation++;drawCollage(pulseCount*3+phase);
+    cutin(phase===2?"SIGNAL LOST, SAINT FOUND":"TAPE 10: NOISE CONFESSION",
+     phase===2?"HERALD PHASE 2":"HERALD PHASE 3 — FINISH THE PRAYER");
+    if(phase===2){if(P.hp<=1&&P.hp<P.maxHp)P.hp++; // mercy heal once
+     for(let i=0;i<2;i++){const a=spawnEnemy("shield");a.x=e.x+rand(-4,4);a.z=e.z+rand(-3,3)}}
+    if(phase===3)roulette=clamp(roulette+30,0,100)}
+   e.speed=(phase===3?4.8:4.2);
+   e.novaT=(e.novaT||3)-dt;
+   if(phase>=2&&e.novaT<=0){e.novaT=4.5;caption("THORN NOVA — CUT THE PRAYER","red",.9);
+    for(let i=0;i<12;i++){const a=i/12*TAU;
+     shots.push({x:e.x,z:e.z,vx:Math.cos(a)*9,vz:Math.sin(a)*9,t:0,dmg:1,friendly:false})}}
+   if(frac<=.15&&!e.prayed){e.prayed=true;e.prayT=2;caption("FINAL PRAYER — BURST NOW","gold",1.6)}
+   if(e.prayT>0){e.prayT-=dt;e.state="recover";e.stateT=.2;
+    if(e.prayT<=0&&e.hp>0){e.hp=Math.min(e.maxHp,e.maxHp*.25);
+     caption("PRAYER COMPLETE — HERALD HEALS","red",1.4)}}
+   if(bossT>TUNE.bossWindowSeconds){e.dead=true;bossT=0;
+    caption("THE HERALD KEEPS THE REST","red",1.8);cutin("HERALD ESCAPES","NO SEAL. RUN CONTINUES.")}}
   if(e.sniper&&!(e.ally>0)){e.shootT-=dt;
    if(d<7){e.x-=dx/d*e.speed*dt;e.z-=dz/d*e.speed*dt}
    if(e.shootT<=0){e.shootT=rand(1.6,2.4)/ (1+(die-1)*.12);
@@ -737,7 +768,8 @@ function update(dt){elapsed+=dt;
    continue}
   if(e.stream&&chapter==="darling"){e.z+=dt*(7.5+die*1.1);e.x+=clamp(P.x-e.x,-1,1)*dt*1.4;
    if(e.z>12.5){e.dead=true;if(Math.abs(e.x-P.x)<1.3)hurtPlayer(e);
-    else floater(e.x,2.4,e.z,"GHOST PASSED","#f2ead9")}}
+    else{floater(e.x,2.4,e.z,"GHOST PASSED","#f2ead9");
+    if(Math.abs(e.x-P.x)<2.2){addScore(25,e.x,e.z,"NEAR MISS");speedBoost=Math.min(4,speedBoost+.4)}}}}
   if(e.state==="chase"){
    const orbit=(e.runner?Math.sin(elapsed*3+e.walk)*.7:0)+(die>=3?Math.sin(e.walk*1.7)*.55:0); // surround weave at DIE>=3
    e.x+=(dx/d*e.speed-Math.sin(e.face)*orbit*e.speed*.5)*dt;
@@ -791,7 +823,7 @@ function updateHUD(){$("timerNum").textContent=(10-pulseT).toFixed(1);
  $("scoreLine").textContent="SCORE "+score+" · ESSENCE "+essence+" · KILLS "+runKills;
  $("moves").textContent="COMBO "+customCombo.map(id=>MOVES[id].short).join(" > ")+
   " · GUARD "+Math.round(P.guardMeter)+"%"+(counterT>0?" · COUNTER!":"");
- $("lockLab").textContent=lockTarget?"◎ LOCKED — "+lockTarget.kind.toUpperCase():"";
+ $("lockLab").textContent=lockTarget?"◎ LOCKED — "+lockTarget.kind.toUpperCase():chapter==="darling"?"DARLING GAP "+ghostGap.toFixed(1)+"m · SPEED "+runnerSpeed.toFixed(1):"";
  document.querySelector("#rouletteBar i").style.width=roulette+"%";
  document.querySelector("#heatBar i").style.width=P.heat+"%";
  const rz=$("reloadZone");
@@ -935,6 +967,9 @@ function render(t){
   box(gt.gap,3.5,gt.z,3.2,.4,.4,0,GOLD)}
  if(cashGate){box(cashGate.x-1.1,2.2,cashGate.z,.35,4.4,.35,0,GOLD);
   box(cashGate.x+1.1,2.2,cashGate.z,.35,4.4,.35,0,GOLD);box(cashGate.x,4.5,cashGate.z,2.6,.45,.4,0,GOLD)}
+ if(chapter==="darling"){const gz=P.z+Math.min(14,ghostGap),gs=clamp(1.6-ghostGap*.05,.7,1.5);
+  box(P.x,1.5*gs,gz,.9*gs,2.4*gs,.18,0,BONE);box(P.x,3*gs,gz,.6*gs,.6*gs,.18,0,BONE);
+  box(P.x,2.5*gs,gz-.1,1.3*gs,.35*gs,.2,0,BLOOD)} // darling ghost silhouette, timer made visible
  // aim reticle
  if(mode==="play"){const ax=P.x+Math.cos(P.aim)*4.4,az=P.z+Math.sin(P.aim)*4.4;
   for(let i=0;i<4;i++){const a=i/4*TAU+t*3;
@@ -1152,6 +1187,7 @@ function typeCase(note){const el=$("caseNote");let i=0;el.textContent="";
 function pulseEvent(){pulseCount++;room=pulseCount+1;
  tone(58,.22,"sine",.16,42);setTimeout(()=>tone(52,.26,"sine",.14,38),180); // pulse heartbeat
  announce("PULSE "+pulseCount);
+ if(chapter==="darling"){const lx=rand(-6,6);for(let i=0;i<5;i++)spawnOrb(lx,-8-i*2,1)} // essence racing line
  if(pulseCount===1)caption("ONBOARDING — SLASH, WEAVE BACK, GUARD [G]","gold",2);
  if(pulseCount===2)caption("ONBOARDING — WALK THROUGH A DOOR","gold",2);
  if(pulseCount===3)caption("ONBOARDING — DRAFT 1-3, KEEP MOVING","gold",2);
@@ -1243,7 +1279,7 @@ function switchChapter(){enemies=enemies.filter(e=>e.ally>0);doorGates=[];
   for(let i=0;i<5;i++){const e=spawnEnemy("imp");e.x=rand(-8,8);e.z=-6-i*3;e.stream=true}}
  else{chapter="decem";P.x=0;P.z=5;
   cutin("SAINT DECEM","ARENA = BODY · BOSS = MEMORY");
-  slowmo=Math.max(slowmo,1.4);const b=spawnEnemy("boss");b.hp=b.maxHp=30+pulseCount*3+Math.min(30,soulEssence); // boss=memory, fed by soul essence
+  slowmo=Math.max(slowmo,1.4);bossT=0;const b=spawnEnemy("boss");b.hp=b.maxHp=TUNE.heraldHP+Math.min(30,soulEssence); // boss=memory, fed by soul essence
   doorGates=[{x:-9,z:-9,id:"combat"},{x:0,z:-11,id:"hack"},{x:9,z:-9,id:"ghost"}];
   typeCase("Ten seconds, my love. Make it ugly. Arena feeds the memory.")}
  drawCollage(pulseCount);sfx.door();sfx.noiseBurst(.4,.15,600)}
