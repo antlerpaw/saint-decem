@@ -12,7 +12,7 @@ for token in ["TEN SECONDS. SLASH.", "ANTLER &amp; PAW", "ROULETTE", "CLOSE — 
               "ROSE EXECUTIONER", "MORROW SAINT", "DARLING HERALD", "THORN MOTHER",
               "BELL WIDOW", "MIRROR SAINT", "TRAIN CONDUCTOR", "viewport-fit=cover", "safe-area-inset",
               "getContext('webgl'", "matPersp", "figure3D", "saint3D", "render3D", "project3D",
-              "3D-PARITY-2026-12-30-CB5-BOSSES","SHAPE_DIMS","roomDims","MORE SOULS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
+              "3D-PARITY-2026-12-30-CB6","SHAPE_DIMS","roomDims","MORE SOULS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
               "SWAP STRIKE", "OBLITERATION", "ASHES META SHOP", "CASE ARCHIVE", "RUNNER",
               "GOLD RUSH", "minimap", "navigator.vibrate", "PERFECT WEAVE — COUNTER","envelopes","roots","toll","reflection","tithe","rails"]:
     ck(f"token {token}", token in html)
@@ -21,11 +21,16 @@ ck("no attack popup system", "floater" not in html.lower() or "floaters:[]" in h
 ck("no purple neon gradient", "#7c3aed" not in html and "purple" not in html.lower())
 for bad in ["K heavy", "SPACE weave", "Heavy: K", "Weave: Space", "Ultimate: R"]:
     ck(f"no control contradiction {bad}", bad not in html)
-for token in ["J slash · H heavy · K weave · SPACE jump", "tbRou", "ROULETTE ◆", "NEED ◆",
+for token in ["J slash · H heavy · K weave through red !", "tbRou", "ROULETTE ◆", "NEED ◆",
               "FIRST FILE", "DOORS OPEN", "GHOST BEHIND YOU", "SOUND: ", "ESC/P resume",
               "no per-enemy spawn labels", "tutorialHint", "rouletteCostNow"]:
     ck(f"cb4 token {token}", token in html)
 ck("single script", html.count("<script>") == 1)
+# CB6 pedał: title case-only SLASH WEAVE hook, no controls shopping list on title
+for token in ["SLASH. WEAVE.", "windCol", "#bfefff", "#ffd23d", "windup:reflection", "windup:rails", "lockX"]:
+    ck(f"cb6 token {token}", token in html)
+for bad in ["WASD move", "Touch: stick", "E roulette · L star", "MORE VERBS"]:
+    ck(f"cb6 no shopping list {bad}", bad not in html)
 # no duplicate function definitions (legacy debt)
 fns = re.findall(r"function\s+([A-Za-z_$][\w$]*)\s*\(", html)
 dupes = sorted({f for f in fns if fns.count(f) > 1})
@@ -163,6 +168,15 @@ console.log('BIGLEVELS',JSON.stringify({maxW:Math.max(...dims.map(d=>d.w)),maxH:
  g.player.essence=999;assert('roulette opens when rich',D.openRoulette(g)===true);
  g.mode='play';g.roulette=null;D.startRoom(g,'runner');assert('ghost hint',D.tutorialHint(g).includes('GHOST'));
  assert('snapshot hint+ghost',typeof D.snapshot(g).hint==='string'&&D.snapshot(g).ghostGap>0)}
+// CB6 cwel: reflection/rails windup locks target, emits sound event, visible colors
+{for(const pat of ['reflection','rails']){const g=D.createGame('CB6'+pat);D.startRun(g);
+  g.floor=5;D.startRoom(g,'boss');const idx=D.BOSSES.findIndex(b=>b.pattern===pat);
+  const b=D.spawnBoss(g,idx);g.player.hp=1e9;b.cool=0;b.stagger=0;g.events.length=0;
+  for(let i=0;i<90&&b.state!=='wind';i++){b.cool=0;b.stagger=0;D.step(g,1/30,{})} assert('windup event '+pat,g.events.includes('windup:'+pat));
+  assert('windup lock '+pat,b.lockX!==undefined&&b.state==='wind');
+  g.projs=[];g.zones=[];D.bossPattern(g,b);
+  if(pat==='reflection')assert('reflection visible color',g.projs.some(pr=>pr.col==='#bfefff')&&g.projs.every(pr=>pr.col!=='#171310'));
+  else assert('rails gold zones',g.zones.length>=7&&g.zones.every(z=>z.col==='#ffd23d'))}}
 console.log(JSON.stringify({rooms,bossFights,cycles,fails}));
 process.exit(fails?1:0);
 """

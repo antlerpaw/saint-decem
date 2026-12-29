@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="build" content="3D-PARITY-2026-12-30-CB5-BOSSES">
+<meta name="build" content="3D-PARITY-2026-12-30-CB6">
 <style>
 :root{--ink:#0a0908;--bone:#ece3d0;--paper:#d8cbb0;--blood:#c8102e;--blood2:#ff2a3c;--gold:#c9a227;--sick:#9aa04a;--silver:#b9bcc4;--teal:#1f6f6b;--mag:#a4135c;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -69,7 +69,7 @@ body.touch #touch{display:block}
 @media(prefers-reduced-motion:reduce){#grain{display:none}}
 </style></head><body>
 <div id="wrap"><div id="stage">
-<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB5 BOSSES</div><canvas id="minimap" width="220" height="34"></canvas>
+<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB6</div><canvas id="minimap" width="220" height="34"></canvas>
 <div id="vignette"></div><div id="grain"></div>
 <div class="hud"><div class="stamp"><b id="floorLbl">FILE 001 · F1</b><small id="seedLbl">SEED —</small><div id="hpbar"><div id="hpfill"></div></div><div id="resbar"><div id="resfill"></div></div><small id="resLbl">RESONANCE — slash to feed it</small></div>
 <div id="clock"><i id="clockN">10</i></div>
@@ -81,10 +81,10 @@ body.touch #touch{display:block}
 </div></div>
 <div class="panel on" id="titleP"><div class="card"><div class="bigstamp">OFFICIAL</div>
 <h2>ANTLER &amp; PAW LABS · CASE FILE</h2><h1>SAINT<br><span>DECEM</span></h1>
-<p class="hook">TEN SECONDS.<br><span>SLASH.</span></p><p>Weave. Survive the clock. Four floors, a boss floor, repeat until the tape runs out. Case 10: a bone saint, a thorn clock, every door a confession.</p><p class="kbd">WASD move · J slash · H heavy · K weave · SPACE jump</p><p class="kbd">E roulette · L star · Q power · R swap · ESC pause · M mute</p><p class="kbd">Touch: stick + SLASH / WEAVE / HEAVY / JUMP / ROULETTE</p><p class="kbd" id="metaLbl"></p>
+<p class="hook">TEN SECONDS.<br><span>SLASH. WEAVE.</span></p><p>Survive the clock. Four floors, a boss floor, repeat until the tape runs out. Case 10: a bone saint, a thorn clock, every door a confession.</p><p class="kbd" id="metaLbl"></p>
 <div class="rule"></div>
 <button class="btn" id="playBtn">▶ OPEN THE FILE<small>Endless roguelike · portrait · seed <span id="titleSeed"></span></small></button>
-<button class="btn" id="howBtn">HOW TO BLEED<small>Controls, doors, roulette, resonance</small></button>
+<button class="btn" id="howBtn">HOW TO BLEED<small>Inside the case file</small></button>
 <button class="btn" id="metaBtn">ASHES META SHOP<small>Permanent upgrades between runs</small></button>
 <button class="btn" id="archBtn">CASE ARCHIVE<small>Stamps, bests, boss roster</small></button>
 <p class="kbd" id="bestLbl"></p></div></div>
@@ -160,7 +160,7 @@ const BOSSES=[
  {id:'herald',name:'DARLING HERALD',hp:640,col:'#241a08',accent:'#d4a017',sym:'✉',pattern:'envelopes',adds:'shield',desc:'File the herald.'},
  {id:'thornmother',name:'THORN MOTHER',hp:720,col:'#20060c',accent:'#ff2233',sym:'♣',pattern:'roots',adds:'husk',desc:'Cut the roots.'},
  {id:'bellwidow',name:'BELL WIDOW',hp:560,col:'#14161f',accent:'#cfd8ff',sym:'♩',pattern:'toll',adds:'sniper',desc:'Silence the bell.'},
- {id:'mirror',name:'MIRROR SAINT',hp:540,col:'#ece3d0',accent:'#171310',sym:'◇',pattern:'reflection',adds:'mirror',desc:'Break your face.'},
+ {id:'mirror',name:'MIRROR SAINT',hp:540,col:'#ece3d0',accent:'#bfefff',sym:'◇',pattern:'reflection',adds:'mirror',desc:'Break your face.'},
  {id:'tithe',name:'GOLD TITHE',hp:650,col:'#241c08',accent:'#ffdf3d',sym:'◆',pattern:'tithe',adds:'runner',desc:'Refuse the tax.'},
  {id:'conductor',name:'TRAIN CONDUCTOR',hp:600,col:'#1c1208',accent:'#ff7a1a',sym:'═',pattern:'rails',adds:'lancer',desc:'Miss the train.'}];
 const NODE={
@@ -204,7 +204,7 @@ const META=[
  {id:'hands',name:'OLD HANDS',cost:40,desc:'+8% damage forever'},
  {id:'memory',name:'ASH MEMORY',cost:35,desc:'Start with ◆60 essence'}];
 const MOVES=['THORN JAB','HALO UPPERCUT','DECEM RUSH','PETAL BREAKER','CROWN KICK'];
-const BUILD='3D-PARITY-2026-12-30-CB5-BOSSES';
+const BUILD='3D-PARITY-2026-12-30-CB6';
 /* ===== CORE SIM ===== */
 function newPlayer(){return{x:W/2,y:640,vx:0,vy:0,r:19,face:-Math.PI/2,hp:120,maxHp:120,essence:0,
  weapon:0,power:0,dmgMul:1,speedMul:1,essMul:1,dodgeCdMul:1,resDecayMul:1,stars:1,starMul:1,utMul:1,
@@ -221,6 +221,7 @@ function createGame(seed){
 function scale(g){return{hp:1+(g.cycle-1)*.55+(g.floor-1)*.14,dmg:1+(g.cycle-1)*.30+(g.floor-1)*.07,
  ess:1+(g.cycle-1)*.30+(g.floor-1)*.08}}
 function say(g,t){g.caption=t;g.captionT=2.2;g.events.push(t)}
+function windCol(e){return e.pattern==='reflection'?'#bfefff':e.pattern==='rails'?'#ffd23d':'#ff2a3c'} /* cwel: reflection/rails windup color */
 function roomTypeChoices(g){
  if(g.floor===5)return['boss','boss'];
  if(g.room>=g.roomsPerFloor-1)return['combat','elite'];
@@ -539,21 +540,23 @@ function bossPattern(g,e){
  else if(e.pattern==='toll'){const n=ph===2?16:12,off=g.time%6.283;
   for(let i=0;i<n;i++)shoot(off+i/n*6.283,185,e.dmg*.7,'#cfd8ff','♩');
   shoot(Math.atan2(p.y-e.y,p.x-e.x),360,e.dmg,'#ece3d0','●')}
- else if(e.pattern==='reflection'){const base=Math.atan2(p.y-e.y,p.x-e.x);
+ else if(e.pattern==='reflection'){const tx=e.lockX!==undefined?e.lockX:p.x,ty=e.lockY!==undefined?e.lockY:p.y;
+  const base=Math.atan2(ty-e.y,tx-e.x);
   for(let i=-2;i<=2;i++)shoot(base+i*.16,285,e.dmg*.75,'#ece3d0','◇');
-  const mx=clamp(2*p.x-e.x,ARENA.x+40,ARENA.x+ARENA.w-40),my=clamp(2*p.y-e.y,ARENA.y+50,ARENA.y+ARENA.h-40);
-  const mb=Math.atan2(p.y-my,p.x-mx);
+  const mx=clamp(2*tx-e.x,ARENA.x+40,ARENA.x+ARENA.w-40),my=clamp(2*ty-e.y,ARENA.y+50,ARENA.y+ARENA.h-40);
+  const mb=Math.atan2(ty-my,tx-mx);
   for(let i=-(ph);i<=ph;i++)g.projs.push({x:mx,y:my-60,vx:Math.cos(mb+i*.2)*260,vy:Math.sin(mb+i*.2)*260,
-   r:9,dmg:e.dmg*.75,friendly:false,t:0,col:'#171310',sym:'◇',src:e});
-  burst(g,mx,my-60,'#ece3d0',10,160)}
+   r:9,dmg:e.dmg*.75,friendly:false,t:0,col:'#bfefff',sym:'◇',src:e});
+  burst(g,mx,my-60,'#bfefff',14,180)}
  else if(e.pattern==='tithe'){for(let i=0;i<6+ph*3;i++)
    g.zones.push({x:clamp(p.x+g.rng.range(-190,190),ARENA.x+40,ARENA.x+ARENA.w-40),
     y:clamp(p.y+g.rng.range(-150,150),ARENA.y+50,ARENA.y+ARENA.h-40),r:46,t:-.75,life:.5,col:'#ffdf3d',dmg:e.dmg*.9,src:e});
   for(let i=-1;i<=1;i++)shoot(Math.atan2(p.y-e.y,p.x-e.x)+i*.3,240,e.dmg*.7,'#ffdf3d','◆')}
- else if(e.pattern==='rails'){const dir=p.x>=e.x?1:-1;
-  for(const lane of [p.y,p.y+(ph===2?150:-150)])for(let i=0;i<7;i++)
+ else if(e.pattern==='rails'){const tx=e.lockX!==undefined?e.lockX:p.x,ty=e.lockY!==undefined?e.lockY:p.y;
+  const dir=tx>=e.x?1:-1;
+  for(const lane of [ty,ty+(ph===2?150:-150)])for(let i=0;i<7;i++)
    g.zones.push({x:ARENA.x+60+i*(ARENA.w-120)/6,y:clamp(lane,ARENA.y+56,ARENA.y+ARENA.h-46),
-    r:48,t:-.65,life:.5,col:'#ff7a1a',dmg:e.dmg,src:e,square:true});
+    r:48,t:-.65,life:.5,col:'#ffd23d',dmg:e.dmg,src:e,square:true});
   e.vx=dir*520;e.vy=0}
  else if(e.pattern==='summon'){const kinds=['husk','runner','dog'];
   for(let i=0;i<2+ph;i++)if(g.enemies.filter(x=>x.hp>0).length<7)
@@ -583,7 +586,7 @@ function stepEnemy(g,e,dt){
   if(e.cool<=0&&d<range&&(isAttacker||e.role==='boss')){
    if(!g.attacker&&e.role!=='boss')g.attacker=e;
    e.state='wind';e.wind=e.role==='boss'?.62:e.role==='slam'?.7:.46;
-   if(e.role==='boss')e.patternT=e.wind}
+   if(e.role==='boss'){e.patternT=e.wind;e.lockX=p.x;e.lockY=p.y;g.events.push('windup:'+e.pattern)}}
  }
  e.x+=(mx+e.vx)*dt;e.y+=(my+e.vy)*dt;e.vx*=.82;e.vy*=.82;clampArena(e);
  if(g.attacker===e&&e.state==='recover')g.attacker=null}
@@ -809,9 +812,9 @@ function render2D(g){
   c.fillRect(-4,-4,8,8);c.restore()}
  const drawables=[];
  for(const e of g.enemies)if(e.hp>0)drawables.push({y:e.y,f:()=>{
-  if(e.state==='wind'){c.strokeStyle='#ff2a3c';c.lineWidth=3;c.globalAlpha=.65+.35*Math.sin(t*24);
+  if(e.state==='wind'){c.strokeStyle=windCol(e);c.lineWidth=3;c.globalAlpha=.65+.35*Math.sin(t*24);
    c.beginPath();c.arc(e.x,e.y-e.h*.55,e.r+16,0,7);c.stroke();c.globalAlpha=1;
-   c.fillStyle='#ff2a3c';c.font='900 22px Courier New';c.textAlign='center';c.fillText('!',e.x,e.y-e.h-26)}
+   c.fillStyle=windCol(e);c.font='900 22px Courier New';c.textAlign='center';c.fillText('!',e.x,e.y-e.h-26)}
   drawFigure(c,e.x,e.y,e.h,e.col,e.accent,e.sym,e.face,e.flash,e.seed,e.kind==='boss');
   if(e.shieldHp>0){c.strokeStyle='rgba(185,188,196,.85)';c.lineWidth=3;
    c.beginPath();c.arc(e.x,e.y-e.h*.5,e.r+13,-1.2,1.2);c.stroke()}
@@ -1005,7 +1008,7 @@ function render3D(g){
  /* enemies + saint, painter order irrelevant with depth test */
  const sorted=g.enemies.filter(e=>e.hp>0).slice().sort((a,b)=>a.y-b.y);
  for(const e of sorted){
-  if(e.state==='wind'){const[x,z]=W3(e.x,e.y);geo.ring(x,.06,z,(e.r+18)/92,.05,'#ff2a3c',0,0)}
+  if(e.state==='wind'){const[x,z]=W3(e.x,e.y);geo.ring(x,.06,z,(e.r+18)/92,.05,windCol(e),0,0)}
   if(g.player.lock===e){const[x,z]=W3(e.x,e.y);geo.ring(x,.08,z,(e.r+26)/92,.045,'#c9a227',0,t*2)}
   figure3D(geo,e.x,e.y,e.h,e.col,e.accent,e.face,e.flash,e.seed,e.kind==='boss',e.air);
   if(e.shieldHp>0){const[x,z]=W3(e.x,e.y);
@@ -1036,7 +1039,17 @@ function renderOverlay(g){
   d.open?'#ece3d0':'#b9bcc4',15);
  for(const e of g.enemies){if(e.hp<=0)continue;
   if(e.kind==='boss'||e.elite)label(e.x,e.y,e.h*1.28,e.sym,e.accent,e.kind==='boss'?30:19); /* no per-enemy spawn labels */
-  if(e.state==='wind')label(e.x,e.y,e.h*1.62,'!','#ff2a3c',36); /* cwel/Osaka telegraph first */
+  if(e.state==='wind'){label(e.x,e.y,e.h*1.62,'!',windCol(e),36); /* cwel: pattern-color telegraph */
+   if(e.kind==='boss'&&e.lockX!==undefined&&(e.pattern==='rails'||e.pattern==='reflection')){
+    c.strokeStyle=windCol(e);c.lineWidth=3;c.globalAlpha=.55+.4*Math.sin(t*20);
+    if(e.pattern==='rails'){const ph=e.hp<e.maxHp*.5?2:1;
+     for(const lane of[e.lockY,e.lockY+(ph===2?150:-150)]){const a=project3D(ARENA.x+30,lane,6),b=project3D(ARENA.x+ARENA.w-30,lane,6);
+      if(a&&b){c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}}}
+    else{const mx=clamp(2*e.lockX-e.x,ARENA.x+40,ARENA.x+ARENA.w-40),my=clamp(2*e.lockY-e.y,ARENA.y+50,ARENA.y+ARENA.h-40);
+     const a=project3D(e.x,e.y,90),b=project3D(mx,my,90);
+     if(a&&b){c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}
+     label(mx,my,120,'◇','#bfefff',34)}
+    c.globalAlpha=1}}
   if(e.doomed)label(e.x,e.y,e.h*1.5,'✕','#ff2a3c',24);
   if(e.elite||e.kind==='boss'){const pr=project3D(e.x,e.y,-8);if(pr){
    c.fillStyle='#0a0908';c.fillRect(pr.x-34,pr.y,68,6);
@@ -1143,7 +1156,9 @@ function frame(ts){
  if(G.mode==='play'&&!G.menu){const before=G.events.length;step(G,dt,pollInput());
   for(const ev of G.events.slice(before)){if(ev==='slash'){beep(880,.05,'sawtooth',.025);buzz(8)}
    if(ev==='heavy')beep(220,.1,'sawtooth',.05);if(ev==='pulse'){beep(110,.25,'triangle',.08);chord(220);buzz(35)} if(ev==='guard')beep(320,.07,'square',.04); if(ev==='jump')beep(520,.08,'sine',.03);
-   if(ev==='dodge')beep(440,.06,'sine',.03)}G.events.length=0}
+   if(ev==='dodge')beep(440,.06,'sine',.03);
+   if(ev==='windup:reflection'){beep(1320,.18,'sine',.06);setTimeout(()=>beep(990,.16,'sine',.05),90)} /* glass chime */
+   if(ev==='windup:rails'){beep(196,.24,'square',.06);setTimeout(()=>beep(147,.2,'square',.05),110);buzz(24)}}G.events.length=0} /* train horn */
  render(G);syncHud();syncMenus()}
 function boot(){
  const seed=new URLSearchParams(location.search).get('seed')||
@@ -1158,7 +1173,7 @@ function boot(){
  $('metaLbl').textContent='ASHES '+G.ashes+' · STAMPS '+Object.keys(G.stamps).length+'/'+BOSSES.length+' · '+BUILD;
  $('titleSeed').textContent=seed;
  const best=JSON.parse(localStorage.getItem('decem-best')||'null');
- $('bestLbl').textContent=best?('BEST: CYCLE '+best.cycle+' · KILLS '+best.kills+' · 3D BUILD '+BUILD):'J slash · H heavy · K weave · SPACE jump · E roulette · ESC pause';
+ $('bestLbl').textContent=best?('BEST: CYCLE '+best.cycle+' · KILLS '+best.kills+' · 3D BUILD '+BUILD):'SLASH · WEAVE';
  $('playBtn').onclick=e=>{e.currentTarget.blur();$('titleP').classList.remove('on');startRun(G);beep(196,.2,'triangle',.07)};
  $('metaBtn').onclick=()=>{listMenu('ASHES META SHOP','ASHES '+G.ashes,
   META.map(m=>({label:m.name+' — '+m.cost+' ASHES'+(G.metaUp[m.id]?' ✓':''),desc:m.desc,disabled:!!G.metaUp[m.id]||G.ashes<m.cost})),
@@ -1173,7 +1188,7 @@ function boot(){
    {label:'DOORS',desc:'Doors are in the side walls from entry, locked until clear. Left/right = risk/reward. No cash-out.'},
    {label:'ROULETTE',desc:'E or ROULETTE button. Numbered list, close free. Short on essence? HUD shows NEED ◆.'},
    {label:'ENDLESS',desc:'4 floors, boss floor, next cycle harder. Many bosses rotate.'},
-   {label:'MORE VERBS',desc:'L star · Q power · R swap · G guard · Tab lock · T taunt · 1/2/3 weapon · mouse aim/click slash · right-click weave.'},{label:'PAUSE / MUTE',desc:'ESC or P pauses · M mutes · pause button top-right. Same on title, play and menus.'},{label:'BACK',desc:'Open the file.'}],i=>{if(i===7)hideMenu()})};
+   {label:'PAUSE / MUTE',desc:'ESC or P pauses · M mutes.'},{label:'BACK',desc:'Open the file.'}],i=>{if(i===6)hideMenu()})};
  const showPause=()=>{if(G.mode!=='play'&&G.mode!=='pause')return;G.mode='pause';
    listMenu('PAUSED','CASE HELD · ESC/P resume · M mute',[{label:'RESUME',desc:'Back to the tape.'},
     {label:'RESTART RUN',desc:'Same seed, fresh saint.'},{label:'SOUND: '+(muted?'OFF':'ON'),desc:'Tap to turn sound '+(muted?'on':'off')+'. Stays paused.'}],
