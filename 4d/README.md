@@ -100,3 +100,20 @@ Epic element numbers: see saint-decem-swarm/element-epic.md (accel/stop, chain 6
 - One view: 3D world is the only gameplay view; 2D is clean HUD/menu/dossier only. Collage backdrop, stickers, grain, scanlines, halftone and screen tear/chromatic are off during combat. Readability first.
 - Jump fix: camera exponential smoothing, frame dt clamp 33ms with substeps, PS1 vertex jitter only on enemies (never player/world/HUD/camera), capped smooth shake with dt decay, gentle hitstop, render on game time.
 - One loop kept: SLASH -> GOLD ESSENCE -> HALO -> AUGMENT -> HERALD.
+
+## Tomorrow-new evolution (2026-12-29, WebGL flagship)
+Lena verdict: Godot port is not the same game; WebGL + Rust/WASM is flagship.
+- Rust core x22 exports (1490 B wasm embedded): room_quota, enemy_hp_x10,
+  score_value, essence_halo_x10, pulse_kind, boss_phase, spawn_cap,
+  loot_orbs, clear_bonus, combo_decay_ms, aug_rarity_roll, room_modifier
+  added; JS fallback mirrors every export; HUD shows CORE: RUST/WASM x22.
+- Room modifiers (Rust-rolled): GOLD RUSH double essence orbs, THORN STORM
+  faster imps, QUIET TAPE slower/richer, HALO RAIN halo drips in. Shown in
+  caption + HUD essence line.
+- New enemies: LANCER (orange, fast), MIRROR (pale shield-runner, CLANG front),
+  BELL (gold brute-sniper). Distinct silhouettes/colors, Rust HP/score/loot.
+- New augs (15 total): PETAL MAGNET, THORN ECHO (every 5th kill nova),
+  SAINT STEP (weave cd -35%), GOLD VEIN (+2 orbs/kill).
+- Audio: kill chord every 10 chain. Combo decay window grows with chain (Rust).
+- One view, one loop kept. Validator 130/130, DOM sim PASS (start, new kinds,
+  kill, branch room modifier, pulse, render).
