@@ -4,9 +4,9 @@
 
 Official Antler & Paw Labs product. Endless portrait roguelike slasher, rebuilt from scratch 2026-12-30 — clean architecture, no legacy debt.
 
-Play (cache-busted, never grade stale fallback): https://antlerpaw.github.io/saint-decem/?v=cb3biglevels
+Play (cache-busted, never grade stale fallback): https://antlerpaw.github.io/saint-decem/?v=cb4osaka
 
-Build stamp on title/HUD must read `3D · BUILD 2026-12-30 · PARITY · CB3 BIG LEVELS`. If it does not, you are on a stale cache — hard-refresh / use the versioned link above.
+Build stamp on title/HUD must read `3D · BUILD 2026-12-30 · PARITY · CB4 OSAKA`. If it does not, you are on a stale cache — hard-refresh / use the versioned link above.
 
 ## The loop
 Slash → essence → resonance → roulette augs → door choice → boss → next cycle.
@@ -22,8 +22,9 @@ Four floors, a boss floor, repeat forever with scaling. Every 10 seconds the DEC
 
 ## Controls
 - Move: WASD / arrows / virtual stick / gamepad
-- Slash: J / tap · Heavy: K · Weave: Space · Star: L · Power: Q · Ultimate: R
-- Roulette: E (1–4 pick, Esc close free) · Weapons: 1/2/3 · Pause: button
+- Slash: J / click · Heavy: H · Weave: K / right-click · Jump: Space · Star: L · Power: Q · Swap: R · Guard: G · Lock: Tab · Taunt: T
+- Roulette: E or touch ROULETTE (1–4 pick, Esc close free; HUD shows NEED ◆ when short) · Weapons: 1/2/3 · Pause: Esc/P/button · Mute: M
+- Touch: stick + SLASH / WEAVE / HEAVY / JUMP / STAR / WEP / ROULETTE — labels match keyboard truth
 
 ## Art
 Silver Case dossier prayer meets PS1 blood-red halftone: black tape, bone, blood, sick gold; torn paper, thorn clock, film bars, typewriter stamps. Bone saint brightest. All code-authored, no AI graphics.
@@ -67,4 +68,16 @@ follow-camera with the saint kept big and the floor extending past the screen
 edges, offscreen door arrows, souls quota on HUD/minimap, stuck-last-enemy
 failsafe ("LAST ONES COME TO YOU"). New law kept: 4 floors + boss, endless,
 no cash-out, list roulette, resonance/pulse, pack hunt, no attack popups.
-Stamp: `3D · BUILD 2026-12-30 · PARITY · CB3 BIG LEVELS`.
+Stamp: `3D · BUILD 2026-12-30 · PARITY · CB4 OSAKA`.
+
+## Osaka CB4 (control truth + declutter)
+Osaka CB3 rows fixed: HOW/title/README/touch now say one truth (J slash, H heavy,
+K weave, Space jump — was K heavy / Space weave in HOW). Touch cluster rebuilt
+inside the stage with a ROULETTE button; focused buttons blur so Space stays jump.
+Pause is Esc/P/button, mute is M, pause menu shows SOUND state and stays paused
+on toggle. Runner ghost is visible (label + hint), not a hidden timer.
+HUD decluttered: no per-enemy spawn labels (boss/elite/windup `!` only), no top
+text line, no duplicate quota line, stamps carry HP/resonance/essence only.
+First room teaches itself: hint bar counts souls to door-unlock, then names both
+doors; roulette shortfall is explicit (`NEED ◆X`, press E while short explains
+instead of opening a disabled list). Stamp: `CB4 OSAKA`, link `?v=cb4osaka`.

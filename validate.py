@@ -12,13 +12,19 @@ for token in ["TEN SECONDS. SLASH.", "ANTLER &amp; PAW", "ROULETTE", "CLOSE — 
               "ROSE EXECUTIONER", "MORROW SAINT", "DARLING HERALD", "THORN MOTHER",
               "BELL WIDOW", "MIRROR SAINT", "TRAIN CONDUCTOR", "viewport-fit=cover", "safe-area-inset",
               "getContext('webgl'", "matPersp", "figure3D", "saint3D", "render3D", "project3D",
-              "3D-PARITY-2026-12-30-CB3-BIG-LEVELS","SHAPE_DIMS","roomDims","REINFORCEMENTS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
+              "3D-PARITY-2026-12-30-CB4-OSAKA","SHAPE_DIMS","roomDims","MORE SOULS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
               "SWAP STRIKE", "OBLITERATION", "ASHES META SHOP", "CASE ARCHIVE", "RUNNER",
               "GOLD RUSH", "minimap", "navigator.vibrate", "PERFECT WEAVE — COUNTER"]:
     ck(f"token {token}", token in html)
 ck("no cash-out doors", "cash" not in html.lower().replace("no cash-out", ""))
 ck("no attack popup system", "floater" not in html.lower() or "floaters:[]" in html)
 ck("no purple neon gradient", "#7c3aed" not in html and "purple" not in html.lower())
+for bad in ["K heavy", "SPACE weave", "Heavy: K", "Weave: Space", "Ultimate: R"]:
+    ck(f"no control contradiction {bad}", bad not in html)
+for token in ["J slash · H heavy · K weave · SPACE jump", "tbRou", "ROULETTE ◆", "NEED ◆",
+              "FIRST FILE", "DOORS OPEN", "GHOST BEHIND YOU", "SOUND: ", "ESC/P resume",
+              "no per-enemy spawn labels", "tutorialHint", "rouletteCostNow"]:
+    ck(f"cb4 token {token}", token in html)
 ck("single script", html.count("<script>") == 1)
 # no duplicate function definitions (legacy debt)
 fns = re.findall(r"function\s+([A-Za-z_$][\w$]*)\s*\(", html)
@@ -141,6 +147,16 @@ for(let s=0;s<40;s++){const g=D.createGame('SIM-'+s);D.startRun(g);
  D.CAM.x=270;D.CAM.y=455;
  console.log('BIGLEVELS',JSON.stringify({maxW:Math.max(...dims.map(d=>d.w)),maxH:Math.max(...dims.map(d=>d.h)),
   avgArea:Math.round(dims.reduce((a,d)=>a+d.w*d.h,0)/dims.length),cb2:448*610,quota:g.quota,arena:[D.ARENA.w,D.ARENA.h]}))}
+// CB4 Osaka: roulette shortfall, first-room tutorial, ghost hint
+{const g=D.createGame('CB4');D.startRun(g);
+ assert('first hint doors locked',D.tutorialHint(g).includes('FIRST FILE'));
+ assert('roulette shortfall blocked',g.player.essence<D.rouletteCostNow(g)&&D.openRoulette(g)===false&&g.mode==='play');
+ assert('shortfall caption need',g.caption.includes('NEED'));
+ g.cleared=true;g.doors.forEach(d=>d.open=true);
+ assert('first hint doors open',D.tutorialHint(g).includes('DOORS OPEN'));
+ g.player.essence=999;assert('roulette opens when rich',D.openRoulette(g)===true);
+ g.mode='play';g.roulette=null;D.startRoom(g,'runner');assert('ghost hint',D.tutorialHint(g).includes('GHOST'));
+ assert('snapshot hint+ghost',typeof D.snapshot(g).hint==='string'&&D.snapshot(g).ghostGap>0)}
 console.log(JSON.stringify({rooms,bossFights,cycles,fails}));
 process.exit(fails?1:0);
 """
