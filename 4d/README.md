@@ -82,3 +82,12 @@ essence feeds the Herald. COMBAT/HACK/GHOST doors, gun-blade heat/reload,
 taunt and essence-ultimate were removed; HACK (LOCK BELIEVES YOU) and
 GHOST (SYNAPTIC GHOST) survive only as rare augments with one clear job.
 Pulse kinds: wave surge, essence surge, aug draft, arena mutation, Herald.
+
+## Chapter levels (5 maps)
+1 Tape Arena Ring (corner reels, cardinal gates) -> 2 Halftone Pillars
+(8 pillar obstacles, dot floor) -> 3 Collage Corridor runner (soul,
+perfect gates) -> 4 Harsh Noise Maze (static walls, ambush mouths) ->
+5 Darling Herald Cathedral (nave pillars, altar, rose window, Herald).
+Each map: own layout/obstacle collision, spawn gates, palette, props,
+level card + objective quota; clear quota by pulse 6 (overtime until
+clear) to advance, Herald kill files cathedral and loops harder.
