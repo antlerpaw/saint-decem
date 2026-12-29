@@ -222,3 +222,7 @@ HUD/menus are icons + numbers first (hand-authored SVG sprite embedded in `index
 ## Shielded enemies
 
 Shield/mirror carry integrity pips (3/2): frontal light hits clang and crack 1 pip, heavy/low/high/crit chip 2 (crit also deals partial damage), shield facing turns at limited rate so flanking and backstabs (x1.6) work, perfect weave exposes them, and breaking the shield staggers + pays karma/essence before a faster enraged phase. Pips regen after 6s untouched, so keep pressure. Shield bash is a long-telegraph knockback lunge.
+
+## Door placement
+
+Doors never clip walls/voids: placement scans for a slot whose corridor rectangle is clear of obstacles and inside the side walls, branch doors stay strictly left/right, the north-wall gap is flush with corridor walls, and the exit trigger only fires inside the gap.
