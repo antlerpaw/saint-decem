@@ -252,3 +252,20 @@ Portrait is one-screen: no title scroll, no silhouette/iconrow overlap, compact 
 - Essence/texts: nearby essence orbs merge into fewer bigger gold orbs with a bone core, captions/floaters are deduped and capped, HUD essence icons are spaced on one row.
 
 - Seed progression: immutable run seed, named deterministic streams (map/branch/relic/shrine/aug/spawn), floor seed evolves by floor+loop, route glyphs on title, same seed = same route/drafts/spawns.
+
+## Every room completable (2026-12-29)
+Exhaustive clearability sim over the real game script: every combat
+footprint (19 shapes incl. CIRCLE/TRIANGLE) x 5 floors x 7 room slots,
+every special type (branch/loot/elite/boss/runner/shrine/relic) x floors
+x slots x seeds, natural seeded rooms, loop-2 quotas, and full sequential
+floor walks with branch choices and floor drafts. BFS reachability from
+player spawn (player radius vs obstacles/voids) to every door trigger,
+loot/shrine center, runner exit, and every initial + queued enemy spawn
+(slash range); quota accounting; clear -> door opens -> transition for
+every door. Result: 1,495 rooms, 1,646 doors, 25,277 enemy spawns,
+443 walk rooms, 0 failures. Fixes from the sweep: boss/elite escort
+snipers no longer spawn inside cathedral pillars (all escort/phase-add/
+boss placements go through safePoint), safePoint has a guaranteed grid
+fallback, player spawn is safe-pointed, and a stuck last-enemy failsafe
+relocates far remaining enemies to the saint after 12s without a kill
+(queue empty) so no room can softlock on an unreachable enemy.
