@@ -12,14 +12,17 @@ for t in ["THORN JAB","HALO UPPERCUT","DECEM RUSH","PETAL BREAKER","CROWN KICK",
           "CUSTOM COMBO","LOCKED","GUARD BREAK","COUNTER OPEN","backflip","sidestep","duck",
           "FEINT","PETAL BOMB","SAINT ROULETTE","SIGNAL LOST. SAINT FOUND",
           "TAPE10 NOISE CONFESSION","HAND REMEMBERS","ZERO MANNERS","SHOWING OFF",
-          "HALO COMBO","CROWD SCARED","COMBAT","HACK","GHOST","Kick door. Pray later.",
-          "Lock believes you.","Nobody saw saint.","DOOR CLOSED. MIRACLE LOGGED.",
-          "MACHINE KEPT CHANGE","PULSE","WAVE SURGE","CHOOSE A DOOR","BULLET-TIME DRAFT","ARENA MUTATION","BOSS PHASE","CASH-OUT GATE","180","DIE AGAIN DARLING","DARLING AGAIN","BREATHE","BANKED","426","pixelated","PS1 jitter","collage","fxoff","DARLING AGAIN","KISS TIMER","DIE PRETTY","PERFECT GATE","SOUL ESSENCE","HARSH NOISE","480p","12fps","never player","HERALD FILED","THORN NOVA","FINAL PRAYER","DARLING IS CLOSE","NEAR MISS","rubber-band","TUNE","CASE ARCHIVE","outline beacon","TEACHING TAPE","KeyZ","KeyC","BANKED+AT-RISK","halftone","scan","cutin","announcer","noiseBurst"]:
+          "HALO COMBO","CROWD SCARED","LOCK BELIEVES YOU","SYNAPTIC GHOST","ONE LOOP","ESSENCE SURGE","SLASH → GOLD ESSENCE → HALO → AUGMENT → HERALD","CASE CLOSED. MIRACLE LOGGED.",
+          "MACHINE KEPT CHANGE","PULSE","WAVE SURGE","VACUUM GOLD","BULLET-TIME DRAFT","ARENA MUTATION","PULSE — ELITE","CASH-OUT GATE","300","DIE AGAIN DARLING","COLLAGE CORRIDOR","BREATHE","BANKED","426","pixelated","PS1 jitter","collage","fxoff","COLLAGE CORRIDOR","PERFECT GATES FEED HALO","CATHEDRAL FILED","PERFECT GATE","SOUL ESSENCE","HARSH NOISE","480p","12fps","never player","HERALD FILED","THORN NOVA","FINAL PRAYER","DARLING IS CLOSE","NEAR MISS","rubber-band","TUNE","CASE ARCHIVE","outline beacon","TEACHING TAPE","KeyZ","KeyC","BANKED+AT-RISK","halftone","scan","cutin","announcer","noiseBurst","peak silhouette","gold telegraph ring","readable under pressure","camera lookahead","live rank","scarf lag","NEED ","ESSENCE x3","DODGE NOW","OPEN THE CASE","TAPE ARENA RING","MINIMAP","ROOM CLEAR","DOOR OPEN","LOOT ROOM","ELITE ROOM","BOSS ROOM","BRANCH HALL","RUNNER CORRIDOR","camera smoothing","frame dt clamp","no screen tear","ONE VIEW","readability first","vertex jitter ONLY enemies","FLOOR CLEAR","VISIBILITY FIX","camera closer","low props","objective marker","spawn in view","bright silhouettes","TOMORROW-NEW","GOLD RUSH","THORN STORM","HALO RAIN","PETAL MAGNET","THORN ECHO","SAINT STEP","GOLD VEIN","room_modifier","enemy_hp_x10","core x22","STAMP FILED — THANK YOU","CHOOSE 1 UPGRADE","EVIDENCE LOCKER","RANKS D 0","stamp never silent","ERYKSIU INTEGRATION"]:
     chk("token "+t, t in html)
 chk("english only no polish diacritics", not re.search(r"[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]", html))
 chk("10 augs", html.count('rare:"') >= 10)
 chk("rust source", (root/"rust/src/lib.rs").exists())
 chk("paw mirror", (root/"paw/core-check.paw").exists())
+# comment-swallow lint: no code after // in draw paths (Lena invisible-models bug)
+bad_lines=[ln for ln in html.splitlines() if "//" in ln and re.search(r"//[^\n]*\b(const|let|var|function|return\s+\w+\()\b",ln) and "http" not in ln and "one view" not in ln]
+# allow explanatory comments mentioning words only if no = or ( after keyword pattern above is strict enough; report
+chk("comment-swallow lint "+str(bad_lines[:2]), len(bad_lines)==0)
 # JS syntax via node
 m = re.search(r"<script>([\s\S]*)</script>", html)
 r = subprocess.run(["node","-e","new Function(require('fs').readFileSync(0,'utf8'))"],
@@ -27,7 +30,7 @@ r = subprocess.run(["node","-e","new Function(require('fs').readFileSync(0,'utf8
 chk("node js syntax", r.returncode == 0)
 # wasm exports + values vs fallback expectations
 wasm = root/"rust/target/wasm32-unknown-unknown/release/saint_decem_core.wasm"
-chk("wasm built", wasm.exists() and wasm.stat().st_size < 4096)
+chk("wasm built", wasm.exists() and wasm.stat().st_size < 8192)
 node_test = """
 const fs=require('fs');const b=fs.readFileSync(process.argv[1]);
 WebAssembly.instantiate(b,{}).then(r=>{const e=r.instance.exports;
@@ -38,6 +41,10 @@ WebAssembly.instantiate(b,{}).then(r=>{const e=r.instance.exports;
  if(e.die_next(3,1,0,0)!==4)process.exit(3);
  if(e.essence_value(2,15,1)!==6)process.exit(4);
  if(e.hitstop_ms(65,1)!==155)process.exit(5);
+ if(e.room_quota(0,1,2)!==10||e.enemy_hp_x10(6,2,3)!==32||e.score_value(8,3)!==360)process.exit(6);
+ if(e.essence_halo_x10(2,10)!==48||e.boss_phase(50)!==2||e.spawn_cap(5,4)!==12)process.exit(7);
+ if(e.loot_orbs(5)!==32||e.clear_bonus(2,3,1)!==625||e.combo_decay_ms(50)!==3500)process.exit(8);
+ if(typeof e.pulse_kind!=='function'||typeof e.room_modifier!=='function'||typeof e.aug_rarity_roll!=='function')process.exit(9);
  console.log('wasm exports OK')}).catch(e=>{console.error(e);process.exit(9)})"""
 r = subprocess.run(["node","-e",node_test,str(wasm)], capture_output=True, text=True)
 chk("wasm instantiate+values "+r.stdout.strip(), r.returncode == 0)
@@ -54,3 +61,8 @@ fails=[n for n,ok in checks if not ok]
 for n,ok in checks: print(("PASS " if ok else "FAIL ")+n)
 print(f"{len(checks)-len(fails)}/{len(checks)} PASS")
 sys.exit(1 if fails else 0)
+
+# cohesive loop: doors and redundant verbs must stay cut
+for bad in ["CHOOSE A DOOR","DOORS IN ARENA","enterDoor","doorGates","approach=","GUN-BLADE HEAT","ULTIMATE NEEDS","queue(\"hack\")","queue(\"shoot\")","queue(\"taunt\")"]:
+    print(("PASS cut "+bad) if bad not in html else ("FAIL cut "+bad))
+    if bad in html: sys.exit(1)

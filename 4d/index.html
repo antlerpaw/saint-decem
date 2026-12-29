@@ -169,6 +169,9 @@ body.tear #gl,body.chroma #gl{transform:none!important;filter:none!important}
 #minimap canvas{display:block;margin:0 auto}
 #objective{font-size:11px;letter-spacing:.08em;margin-top:4px;color:#d4a017;font-weight:700}
 @media(max-width:700px){#minimap{top:110px;right:10px;width:104px}}
+#stampToast{position:fixed;left:50%;top:18%;transform:translate(-50%,-50%) rotate(-8deg) scale(1.4);z-index:40;pointer-events:none;opacity:0;color:#d4a017;border:4px solid #d4a017;padding:10px 18px;font-weight:900;letter-spacing:.12em;background:rgba(13,10,12,.88);transition:opacity .18s,transform .18s;text-align:center}
+#stampToast.on{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}
+@media(prefers-reduced-motion:reduce){#stampToast{transition:none;transform:translate(-50%,-50%) rotate(-8deg)}}
 </style></head><body>
 <canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
@@ -179,6 +182,7 @@ body.tear #gl,body.chroma #gl{transform:none!important;filter:none!important}
 <div class="sticker r" style="right:2%;top:58%">PRAY FASTER</div>
 <div id="cutin">SAINT DECEM<small>TEN SECONDS VIOLENCE</small></div>
 <div id="announcer"></div>
+<div id="stampToast" role="status"></div> <!-- ERYKSIU INTEGRATION stamp never silent -->
 <div id="augDraft" class="panel"></div>
 <div id="wheel" class="panel"><h2>SAINT ROULETTE</h2><div><b>1</b> ROSE STORM [100] — clear the room<br><b>2</b> TIME STOPS PRAYING [70] — freeze<br><b>3</b> ESSENCE RAIN [50] — essence x3 for 10s<br><b>4</b> PETAL BOMB [60] — AoE + heal 1 petal</div><div style="text-align:center;opacity:.8">Q again = let the halo decide</div></div>
 
@@ -212,6 +216,7 @@ body.tear #gl,body.chroma #gl{transform:none!important;filter:none!important}
   <div class="iconbox"><svg viewBox="0 0 32 32"><path d="M5 27L24 8M20 4l8 8M7 21l4 4"/></svg><span><b>LMB</b> SLASH</span></div>
   <div class="iconbox"><svg viewBox="0 0 32 32"><path d="M4 22c7-12 17-12 24 0M24 22l-6-1 3-5"/></svg><span><b>RMB</b> WEAVE</span></div>
  </div>
+ <p class="sub">RANKS D 0 · C 1800 · B 4000 · A 7000 · S 12000 · SS 20000</p>
  <p class="sub" style="letter-spacing:.22em">SLASH → GOLD ESSENCE → HALO → AUGMENT → HERALD</p>
  <div class="row"><button id="muteBtn" style="background:#f2ead9;color:#0d0a0c">SOUND: ON</button><button class="ghost" id="fxBtn">NOISE FX: ON</button><button class="ghost" id="psBtn">PS1: 240p</button><button class="ghost" id="archiveBtn">ARCHIVE</button></div>
  <div class="sub hidden" id="archiveBox" style="margin-top:10px;line-height:1.8"></div>
@@ -221,7 +226,7 @@ body.tear #gl,body.chroma #gl{transform:none!important;filter:none!important}
 <div class="screen hidden" id="draftScr"><div class="card panel">
  <div class="bigstamp" id="draftStamp">CLOSED</div>
  <div class="kicker" id="draftKick">CONTRACT CLOSED</div>
- <h1 style="font-size:clamp(36px,7vw,64px)" id="draftTitle">CHOOSE AUGMENT</h1>
+ <h1 style="font-size:clamp(36px,7vw,64px)" id="draftTitle">CHOOSE 1 UPGRADE</h1>
  <p class="sub" id="draftSub"></p>
  <div class="choices" id="choices"></div>
  <div class="comboEdit" id="comboEdit"></div>
@@ -487,7 +492,7 @@ function advanceLevel(){const cleared=LV().name;bankedScore=score;breatheT=3;
  addScore(500+level*250,P.x,P.z,"FLOOR CLEAR");stamp("level"+(level+1),"Cleared "+cleared);
  if(level===4){levelLoop++;die=CORE.die_next(die,1,0,0);caption("CATHEDRAL FILED — LOOP "+(levelLoop+1)+", DIE RISES","gold",2)}
  pendingFloor=level+1;doorOpen=false;enemies=enemies.filter(e=>e.ally>0);
- caption("FLOOR CLEAR — CHOOSE AUGMENT, NEXT FLOOR","gold",2);openAugDraft()} // level complete -> aug -> next floor
+ caption("FLOOR CLEAR — CHOOSE 1 UPGRADE, NEXT FLOOR","gold",2);openAugDraft()} // level complete -> aug -> next floor
 function afterAugDraft(){if(pendingFloor!==null){const n=pendingFloor;pendingFloor=null;setLevel(n,true)}}
 let customCombo=[0,1,0],unlockedMoves=[0,1,3]; // move ids, see MOVES v4
 let store={best:0,bestRoom:0,stamps:{}};
@@ -501,8 +506,9 @@ function newPlayer(){return{x:0,z:4,y:0,vy:0,face:-Math.PI/2,aim:-Math.PI/2,hp:5
  vx:0,vz:0,walk:0,tauntAnim:0,augs:{},guardMeter:100,guardBroken:0,weaveKind:"",y:0,vy:0,guarding:false}}
 P=newPlayer();
 function caption(txt,cls,hold){const c=$("caption");c.textContent=txt;c.className=cls||"";captionT=hold||1.1}
-function stamp(id,label){if(!store.stamps[id]){store.stamps[id]=label;save();
- caption("STAMP EARNED — "+label,"gold",1.6);sfx.stamp()}}
+let stampToastT=0;function stamp(id,label){if(!store.stamps[id]){store.stamps[id]=label;save();
+ const t=$("stampToast");t.innerHTML="STAMP FILED — THANK YOU<br>"+label;t.className="on";stampToastT=2.2;
+ caption("STAMP FILED — THANK YOU · "+label,"gold",2.2);sfx.stamp();showBest()}} // stamp never silent
 function burst(x,y,z,color,n,spd,life,size){for(let i=0;i<n;i++){const a=rand(0,TAU),s=rand(.3,1)*(spd||5);
  parts.push({x,y,z,vx:Math.cos(a)*s,vy:rand(1,5),vz:Math.sin(a)*s,t:0,life:rand(.4,1)*(life||.7),
  color,size:(size||.16)*rand(.6,1.5),rot:rand(0,TAU)})}
@@ -745,14 +751,14 @@ function roomCleared(){mode="draft";
  if(room>=3&&!unlockedMoves.includes(4))unlockedMoves.push(4);
  sfx.stamp();
  $("draftStamp").textContent="CLOSED";$("draftKick").textContent="CONTRACT CLOSED · CASE "+room;
- $("draftTitle").textContent="CHOOSE AUGMENT";
+ $("draftTitle").textContent="CHOOSE 1 UPGRADE";
  $("draftSub").textContent="Reward +"+reward+" · Essence "+essence+" feeds score/combo/halo/petal · DIE "+die+" "+DIE_NAMES[die]+". Pick one: it changes a verb, stacks this run.";
  const pool=[...AUGS].sort(()=>Math.random()-.5);draftChoices=pool.slice(0,3);padSel=0;
  renderChoices();renderComboEdit();$("draftScr").classList.remove("hidden");$("touch").className=""}
 function renderChoices(){const box=$("choices");box.innerHTML="";
  draftChoices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";
   {const owned=P.augs[c.id]||0;
-   b.innerHTML='<div class="key">AUGMENT '+(i+1)+' · KEY '+(i+1)+(owned?" · OWNED x"+owned:"")+
+   b.innerHTML='<div class="key">UPGRADE '+(i+1)+' · KEY '+(i+1)+(owned?" · OWNED x"+owned:"")+
    '</div><h3>'+c.name+'</h3><div class="rare">'+c.rare+'</div><p>'+c.desc+"</p>"}
   b.onclick=()=>pickChoice(i);box.appendChild(b)});highlightChoices()}
 function highlightChoices(){[...$("choices").children].forEach((el,i)=>{
@@ -760,7 +766,7 @@ function highlightChoices(){[...$("choices").children].forEach((el,i)=>{
 function pickChoice(i){if(mode!=="draft")return;audio();
  const aug=draftChoices[i];if(!aug)return;
  P.augs[aug.id]=(P.augs[aug.id]||0)+1;aug.apply();sfx.hack();
- caption("AUGMENT INSTALLED — "+aug.name,"gold",1.1);
+ caption("UPGRADE INSTALLED — "+aug.name,"gold",1.1);
  $("draftScr").classList.add("hidden");$("touch").className="on";mode="play";updateHUD()}
 function cashOut(){if(mode==="play"||mode==="draft")endRun(true)}
 function rank(){return score>=20000?"SS — TENTH MIRACLE":score>=12000?"S — SAINT DECEM":
@@ -793,6 +799,7 @@ function pauseGame(on){if(on&&mode==="play"){mode="pause";$("pauseScr").classLis
 /* ===== update ===== */
 function update(dt){elapsed+=dt;
  if(captionT>0){captionT-=dt;if(captionT<=0)$("caption").textContent=""}
+ if(stampToastT>0){stampToastT-=dt;if(stampToastT<=0)$("stampToast").className=""}
  // particles/orbs/floaters always animate (title backdrop alive)
  for(const p of parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vy-=9*dt;p.rot+=dt*6;
   if(p.y<.08){p.y=.08;p.vy*=-.35}}
@@ -1464,13 +1471,13 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
 function openAugDraft(){const pool=[...AUGS].sort(()=>Math.random()-.5);
  draftChoices=pool.slice(0,3);augDraftOpen=true;augDraftT=3;
  const el=$("augDraft");
- el.innerHTML="<h2>CHOOSE AUGMENT — KEEP MOVING</h2>"+
+ el.innerHTML="<h2>CHOOSE 1 UPGRADE — KEEP MOVING</h2>"+
   draftChoices.map((a,i)=>"<div><b>"+(i+1)+"</b> "+a.name+" — "+a.desc+"</div>").join("");
  el.className="panel on";sfx.hack()}
 function closeAugDraft(){augDraftOpen=false;$("augDraft").className="panel"}
 function pickAugDraft(i){if(!augDraftOpen)return;const aug=draftChoices[i];if(!aug)return;
  P.augs[aug.id]=(P.augs[aug.id]||0)+1;aug.apply();closeAugDraft();
- caption("AUGMENT INSTALLED — "+aug.name,"gold",1.2);announce("SHOWING OFF");sfx.hack();afterAugDraft();
+ caption("UPGRADE INSTALLED — "+aug.name,"gold",1.2);announce("SHOWING OFF");sfx.hack();afterAugDraft();
  burst(P.x,2,P.z,"#d4a017",36,7,.8,.16)}
 
 
@@ -1518,7 +1525,7 @@ $("quitBtn").onclick=()=>{pauseGame(false);cashOut()};
 $("cashBtn").onclick=()=>cashOut();
 $("muteBtn").textContent="SOUND: "+(muted?"OFF":"ON");$("muteBtn").onclick=e=>{muted=!muted;try{localStorage.setItem("saint-decem-muted",muted?"1":"0")}catch(x){}e.target.textContent="SOUND: "+(muted?"OFF":"ON")};
 $("archiveBtn").onclick=()=>{const b=$("archiveBox");b.classList.toggle("hidden");
- b.innerHTML="BEST "+store.best+" · BEST CASE "+store.bestRoom+"<br>STAMPS: "+(Object.values(store.stamps).join(" · ")||"none yet — close a case, darling")};
+ b.innerHTML="BEST "+store.best+" · BEST CASE "+store.bestRoom+"<br>EVIDENCE LOCKER — STAMPS FILED:<br>"+(Object.values(store.stamps).map(s=>"✓ "+s).join("<br>")||"none yet — close a case, darling")};
 $("psBtn").onclick=e=>{ps480=!ps480;resize();e.target.textContent="PS1: "+(ps480?"480p":"240p")};
 $("fxBtn").onclick=e=>{document.body.classList.toggle("fxoff");e.target.textContent="NOISE FX: "+(document.body.classList.contains("fxoff")?"OFF":"ON")};
 function showBest(){$("bestLine").textContent=store.best?
