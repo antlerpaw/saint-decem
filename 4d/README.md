@@ -162,3 +162,21 @@ squads (sniper/bell back corners, shield front, mirror behind, runner/lancer
 flanks, leap onto platforms). Quotas and rewards trimmed so upgrades are
 not flooded. Combat feel: 150ms buffer, hit-confirm cancel, whiff recovery,
 hitstop tiers, hitstun/wall-splat enemy reactions, weapon-switch keeps chain.
+
+## Various level shapes and sizes (2026-12-29)
+Rooms are no longer near-identical 21-23u squares. 17 combat footprints
+(RING, PILLARS, WALLGAP, LANES, CROSS, COURTYARD, DIAMOND, OCTAGON,
+L-SHAPE, T-SHAPE, DONUT, BRIDGE, CANYON, SPIRAL, BOWTIE, KEYHOLE,
+ZIGZAG) plus branch FUNNEL, elite ALTAR, loot VAULT, runner CORRIDOR and
+boss CATHEDRAL, each in several sizes: half-extents range 10-29u wide and
+15-30u deep, wide halls, tall shafts, compact intense rooms and huge epic
+districts. Cut corners and notches are real void masses with collision, so
+plus/L/T/diamond/keyhole rooms play as their silhouette, not as a square
+with props. A seeded shape deck per floor avoids repeats and alternates
+size class and aspect (wide/tall/square) for pacing variety; minimap nodes
+are drawn at each room's real footprint proportions. Platforms, hazards,
+props, secrets, spawn gates and enemy placement are footprint-safe
+(never inside a void), and quota, initial wave, alive cap and refill rate
+scale with playable area: compact rooms refill faster with fewer alive,
+huge rooms breathe with bigger waves. HUD labels shape + size + pace
+(S INTENSE / M FLOW / L SWEEP / XL EPIC).
