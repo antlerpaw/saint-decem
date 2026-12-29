@@ -73,7 +73,7 @@ body.touch #touch{display:block}
 #grain{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1.4px);background-size:5px 5px}
 @media(max-height:700px){.card h1{font-size:34px}#caption{bottom:calc(150px + var(--sab))}#touch{height:160px}#stick{width:100px;height:100px}}
 @media(prefers-reduced-motion:reduce){#grain{display:none}}
-#debilToast{position:absolute;left:50%;bottom:calc(18px + var(--sab));transform:translateX(-50%);z-index:40;background:rgba(10,9,8,.92);border:1.5px solid var(--bone);color:var(--bone);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;padding:6px 10px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#debilFps{position:absolute;right:calc(10px + var(--sar));bottom:calc(10px + var(--sab));z-index:40;background:rgba(10,9,8,.85);border:1px solid var(--gold);color:var(--gold);font-family:'Courier New',monospace;font-size:11px;padding:4px 7px;display:none;pointer-events:none}body.debilContrast canvas{filter:contrast(1.35) saturate(1.25) brightness(1.08)}body.debilCalm *,body.debilCalm *::before,body.debilCalm *::after{animation-duration:.001s!important;transition-duration:.001s!important}</style></head><body>
+#debilToast{position:absolute;left:50%;bottom:calc(18px + var(--sab));transform:translateX(-50%);z-index:40;background:rgba(10,9,8,.92);border:1.5px solid var(--bone);color:var(--bone);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;padding:6px 10px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#debilFps{position:absolute;right:calc(10px + var(--sar));bottom:calc(10px + var(--sab));z-index:40;background:rgba(10,9,8,.85);border:1px solid var(--gold);color:var(--gold);font-family:'Courier New',monospace;font-size:11px;padding:4px 7px;display:none;pointer-events:none}body.debilContrast canvas{filter:contrast(1.35) saturate(1.25) brightness(1.08)}body.debilCalm *,body.debilCalm *::before,body.debilCalm *::after{animation-duration:.001s!important;transition-duration:.001s!important}#debilClock{position:absolute;left:50%;top:calc(8px + var(--sat));transform:translateX(-50%);z-index:6;background:rgba(10,9,8,.78);border:1px solid rgba(236,227,208,.5);color:var(--paper);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;padding:3px 8px;pointer-events:none}</style></head><body>
 <div id="wrap"><div id="stage">
 <canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB7 FEEL</div><canvas id="minimap" width="220" height="34"></canvas>
 <div id="vignette"></div><div id="grain"></div>
@@ -1469,6 +1469,14 @@ function debilCalmInit(){if(typeof document==='undefined')return;
   const on=!document.body.classList.contains('debilCalm');apply(on);
   debilToast('REDUCED MOTION '+(on?'ON':'OFF')+' · F6')}})}
 debilCalmInit();
+function debilClockInit(){if(typeof document==='undefined')return;const el=document.createElement('div');
+ el.id='debilClock';document.getElementById('stage').appendChild(el);
+ setInterval(()=>{if(!G){el.textContent='';return}const t=Math.max(0,G.time||0);
+  const mm=String(Math.floor(t/60)).padStart(2,'0'),ss=String(Math.floor(t%60)).padStart(2,'0');
+  const pace=t>5?(G.kills/(t/60)).toFixed(1):'0.0';
+  el.textContent=mm+':'+ss+' · '+G.kills+' KILLS · '+pace+'/MIN';
+  el.style.display=(G.mode==='play'||G.mode==='pause')?'block':'none'},250)}
+debilClockInit();
 if(typeof document!=='undefined')boot();
 if(typeof module!=='undefined')module.exports={createGame,startRun,startRoom,step,snapshot,spawnBoss,bossPattern,
  openRoulette,roulettePick,rouletteCostNow,tutorialHint,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,SHAPE_DIMS,roomDims,CAM,camFollow,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
