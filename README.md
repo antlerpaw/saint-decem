@@ -28,3 +28,23 @@ Silver Case dossier prayer meets PS1 blood-red halftone: black tape, bone, blood
 
 ## Proof
 `python3 validate.py` — design-law checks, no duplicate functions, JS syntax, and a deterministic Node sim: 600 rooms, 120 boss fights, endless cycle transitions, economy coherence, 0 failures.
+
+## 3D parity rebuild (2026-12-30)
+Lena caught it: the clean rebuild had lost 3D. Fixed — custom WebGL perspective
+arena (zero libraries), 3D saint/enemy/boss models with halos/thorns, side-wall
+doors in 3D, district floor/walls, rose window, obstacles/platforms/hazards/props,
+occluder shrink so the saint is never hidden. 2D canvas is overlay only
+(symbols, telegraphs, minimap); 2D fallback only if WebGL is unavailable.
+Visible build stamp `3D-PARITY-2026-12-30` on title/HUD — never grade stale cache.
+
+Parity restored vs archive `archive-pre-rebuild-2026-12-30`: jump/wall-run/air-dash,
+guard+break, lock-on, taunt/tension/unleash, swap strike, low/high/heavy, hold-UT,
+obliteration, juggle, counter window, combo routes; 10 enemy kinds (lancer, bell),
+flank/feint/retreat/backstab, shield pips; 12 bosses with adds/phase 2;
+20 room shapes, 5 districts, modifiers, runner corridor, relic node, secret alcove;
+saint XP/levels, weapon mastery, karma economy, relics/blessings/curses/synergies,
+ashes meta shop + case archive stamps; minimap route strip; mouse aim, floating
+stick, two-deep input queue (dodge priority), haptics, fuller gamepad, synth audio
+with kill chord/pulse, mute persisted.
+Superseded by Lena law (not regressions): PS1 pixelation, cash-out doors,
+roulette wheel, attack popups, archive duplicate-function debt.

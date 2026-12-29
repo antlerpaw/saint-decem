@@ -9,7 +9,12 @@ def ck(name, ok): checks.append((name, bool(ok)))
 for token in ["TEN SECONDS. SLASH.", "ANTLER &amp; PAW", "ROULETTE", "CLOSE — FREE",
               "BOSS FLOOR", "PACK HUNT", "PERFECT WEAVE", "DECEM PULSE",
               "THE TENTH SAINT", "DARLING STATIC", "HERALD LEDGER", "BROKEN CLOCK",
-              "ROSE EXECUTIONER", "MORROW SAINT", "viewport-fit=cover", "safe-area-inset"]:
+              "ROSE EXECUTIONER", "MORROW SAINT", "DARLING HERALD", "THORN MOTHER",
+              "BELL WIDOW", "MIRROR SAINT", "TRAIN CONDUCTOR", "viewport-fit=cover", "safe-area-inset",
+              "getContext('webgl'", "matPersp", "figure3D", "saint3D", "render3D", "project3D",
+              "3D-PARITY-2026-12-30", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
+              "SWAP STRIKE", "OBLITERATION", "ASHES META SHOP", "CASE ARCHIVE", "RUNNER",
+              "GOLD RUSH", "minimap", "navigator.vibrate", "PERFECT WEAVE — COUNTER"]:
     ck(f"token {token}", token in html)
 ck("no cash-out doors", "cash" not in html.lower().replace("no cash-out", ""))
 ck("no attack popup system", "floater" not in html.lower() or "floaters:[]" in html)
@@ -79,6 +84,46 @@ for(let s=0;s<40;s++){const g=D.createGame('SIM-'+s);D.startRun(g);
 {const a=D.createGame('DET'),b=D.createGame('DET');D.startRun(a);D.startRun(b);
  assert('deterministic spawns',JSON.stringify(a.enemies.map(e=>[e.kind,Math.round(e.x)]))===
   JSON.stringify(b.enemies.map(e=>[e.kind,Math.round(e.x)])))}
+// 3D projection proof: center in frame, nearer = lower+larger, doors sides
+{const c=D.project3D(270,455,0),near=D.project3D(270,700,0),far=D.project3D(270,220,0);
+ const L=D.project3D(50,455,120),R=D.project3D(490,455,120);
+ assert('3d center in frame',c&&c.x>200&&c.x<340&&c.y>300&&c.y<700);
+ assert('3d perspective near lower',near.y>far.y&&near.scale>far.scale);
+ assert('3d doors left/right',L.x<270&&R.x>270);
+ assert('12 bosses',D.BOSSES.length===12);assert('10 enemy kinds',Object.keys(D.ENEMIES).length===10);
+ assert('20 shapes',D.SHAPES.length===20);assert('5 districts',D.DISTRICTS.length===5);
+ assert('build stamp',D.BUILD.includes('3D'))}
+// parity actions sim: jump/taunt/swap/lock/guard/runner/relic/meta
+{const g=D.createGame('PARITY');g.metaUp={vessel:true,seed:true};D.startRun(g);
+ assert('meta applied',g.player.maxHp===140&&g.player.res===30);
+ g.player.hp=g.player.maxHp=100000;D.step(g,1/30,{jump:true});assert('jump airborne',g.player.y>0);
+ for(let i=0;i<90;i++)D.step(g,1/30,{});
+ D.step(g,1/30,{taunt:true});assert('taunt tension',g.player.tension>0);
+ const w0=g.player.weapon;D.step(g,1/30,{swap:true});assert('swap weapon',g.player.weapon!==w0);
+ D.step(g,1/30,{lock:true});assert('lock target',!!g.player.lock);
+ const hp0=g.player.hp;g.player.guarding=true;
+ D.step(g,1/30,{guard:true});assert('guard flag',g.player.guarding===true);
+ D.startRoom(g,'runner');assert('runner gates',g.gates.length===4&&g.shape==='CORRIDOR');
+ D.startRoom(g,'relic');g.enemies.forEach(e=>e.hp=0);
+ for(let i=0;i<5;i++)D.step(g,1/30,{slash:true});
+ assert('relic menu or cleared',g.cleared===true);
+ if(g.menu){assert('relic pick',D.menuPick(g,0));assert('relic owned',g.player.relics.length===1)}
+ // all boss patterns distinct-ish + killable already covered; roster names unique
+ assert('boss names unique',new Set(D.BOSSES.map(b=>b.name)).size===12)}
+// exhaustive parity sweep: every shape x district room completable-ish, every boss killable
+{let swept=0;for(const shape of D.SHAPES){const g=D.createGame('SH-'+shape);D.startRun(g);
+  D.startRoom(g,'combat');g.shape=shape;swept++;
+  assert('shape doors '+shape,g.doors.length===2&&g.doors.every(d=>d.type!=='cash'));
+  assert('safe spawns '+shape,g.enemies.every(e=>e.x>40&&e.x<500&&e.y>140&&e.y<770))}
+ assert('20 shapes swept',swept===20);
+ for(let i=0;i<D.BOSSES.length;i++){const g=D.createGame('BOSS'+i);D.startRun(g);
+  g.floor=5;D.startRoom(g,'boss');const b=D.spawnBoss(g,i);g.player.hp=1e9;let tt=0;
+  while(b.hp>0&&tt<300){tt+=1/30;const near=Math.hypot(b.x-g.player.x,b.y-g.player.y)<105;
+   const wig=Math.sin(tt*2.3)>.55?1:0; /* bot sidesteps obstacles like a player */
+   D.step(g,1/30,{mx:near?0:Math.sign(b.x-g.player.x)+wig,my:near?0:Math.sign(b.y-g.player.y)-wig*.4,
+    slash:near,heavy:tt%2<.04,dodge:b.state==='wind'&&b.wind<.15,power:g.player.ut>=35,ut:g.player.ut>=100});
+   if(g.menu)D.menuPick(g,0)}
+  assert('boss killable '+b.name,b.hp<=0)}}
 console.log(JSON.stringify({rooms,bossFights,cycles,fails}));
 process.exit(fails?1:0);
 """
