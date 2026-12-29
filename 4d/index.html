@@ -366,20 +366,20 @@ const CASES=["The clock apologised. Nobody accepted.","Witnesses heard a drum. T
 "The city applauds. The city is lying.","Tape missing. Saint present.","Contract expired. Saint did not.",
 "Petals were found in the teeth of the door.","The tenth second is missing from every recording."];
 const AUGS=[
- {id:"halo",name:"WASD HALO",rare:"COMMON",desc:"+12% move speed. The saint strafes like scripture.",apply:()=>P.speed*=1.12},
- {id:"mouse",name:"MOUSE SAINT",rare:"COMMON",desc:"+18% slash arc and range. Aim is a form of prayer.",apply:()=>{P.arc*=1.18;P.range*=1.15}},
- {id:"over",name:"OVERCLOCK",rare:"RARE",desc:"+25% slash damage, combo decays slower.",apply:()=>{P.dmg*=1.25;P.decay+=.8}},
- {id:"ghost",name:"SYNAPTIC GHOST",rare:"RARE",desc:"GHOST: perfect-weave window +60ms, slow-mo longer, counter hits harder.",apply:()=>{P.perfectWin+=.06;P.slowDur+=.35}},
- {id:"buffer",name:"BUFFER ROULETTE",rare:"RARE",desc:"Halo Roulette fills 40% faster from essence and perfect weaves.",apply:()=>P.rouletteRate*=1.4},
- {id:"firm",name:"FIRMWARE ALCHEMY",rare:"COMMON",desc:"Essence worth +50%: faster score, combo, halo and petal heal.",apply:()=>{P.essenceMul*=1.5}},
- {id:"hotkey",name:"HOTKEY",rare:"COMMON",desc:"Slash chain 15% faster. Same verbs, hotter hands.",apply:()=>{P.slashRate*=.85}},
- {id:"velvet",name:"VELVET PLATING",rare:"EPIC",desc:"+1 petal of health now, survive one fatal hit per run.",apply:()=>{P.maxHp+=1;P.hp=Math.min(P.maxHp,P.hp+1);P.fatalGuard=true}},
+ {id:"halo",name:"WASD HALO",rare:"COMMON",desc:"+10% move speed, capped. The saint strafes like scripture.",apply:()=>P.speed=Math.min(13.5,P.speed*1.10)},
+ {id:"mouse",name:"MOUSE SAINT",rare:"COMMON",desc:"+18% slash arc and range. Aim is a form of prayer.",apply:()=>{P.arc=Math.min(2.9,P.arc*1.15);P.range=Math.min(4.6,P.range*1.12)}},
+ {id:"over",name:"OVERCLOCK",rare:"RARE",desc:"+20% slash damage, capped, combo decays slower.",apply:()=>{P.dmg=Math.min(2.2,P.dmg*1.20);P.decay=Math.min(4,P.decay+.6)}},
+ {id:"ghost",name:"SYNAPTIC GHOST",rare:"RARE",desc:"GHOST: perfect-weave window +60ms, slow-mo longer, counter hits harder.",apply:()=>{P.perfectWin=Math.min(.27,P.perfectWin+.05);P.slowDur=Math.min(1.6,P.slowDur+.3)}},
+ {id:"buffer",name:"BUFFER ROULETTE",rare:"RARE",desc:"Halo Roulette fills 30% faster, capped from essence and perfect weaves.",apply:()=>P.rouletteRate=Math.min(2,P.rouletteRate*1.3)},
+ {id:"firm",name:"FIRMWARE ALCHEMY",rare:"COMMON",desc:"Essence worth +35%, capped: faster score, combo, halo and petal heal.",apply:()=>{P.essenceMul=Math.min(2.2,P.essenceMul*1.35)}},
+ {id:"hotkey",name:"HOTKEY",rare:"COMMON",desc:"Slash chain 15% faster. Same verbs, hotter hands.",apply:()=>{P.slashRate=Math.max(.62,P.slashRate*.88)}},
+ {id:"velvet",name:"VELVET PLATING",rare:"EPIC",desc:"+1 petal of health now, survive one fatal hit per run.",apply:()=>{P.maxHp=Math.min(8,P.maxHp+1);P.hp=Math.min(P.maxHp,P.hp+1);P.fatalGuard=true}},
  {id:"blood",name:"BLOODCLOCK",rare:"EPIC",desc:"Every 8 kills adds +0.4s to the contract. Greed, timed.",apply:()=>P.bloodclock=true},
  {id:"lock",name:"LOCK BELIEVES YOU",rare:"RARE",desc:"HACK: perfect weave turns nearest imp ally for 6s. It kills, you vacuum.",apply:()=>P.hackOnPerfect=true},
- {id:"magnet",name:"PETAL MAGNET",rare:"COMMON",desc:"Essence vacuum radius +70%. Gold finds the saint.",apply:()=>P.magnet=(P.magnet||4.5)*1.7},
+ {id:"magnet",name:"PETAL MAGNET",rare:"COMMON",desc:"Essence vacuum radius +45%, capped. Gold finds the saint.",apply:()=>P.magnet=Math.min(10,(P.magnet||6)*1.45)},
  {id:"echo",name:"THORN ECHO",rare:"RARE",desc:"Every 5th kill echoes a thorn nova. Dopamine, scheduled.",apply:()=>P.thornEcho=true},
- {id:"step",name:"SAINT STEP",rare:"COMMON",desc:"Weave cooldown -35%, dash recharges on perfect weave.",apply:()=>P.stepCd=.65},
- {id:"vein",name:"GOLD VEIN",rare:"EPIC",desc:"Kills drop +2 essence orbs. The fountain learns greed.",apply:()=>P.goldVein=(P.goldVein||0)+2},
+ {id:"step",name:"SAINT STEP",rare:"COMMON",desc:"Weave cooldown -22% per stack, capped, dash recharges on perfect weave.",apply:()=>P.stepCd=Math.max(.5,(P.stepCd||1)*.78)},
+ {id:"vein",name:"GOLD VEIN",rare:"EPIC",desc:"Kills drop +2 essence orbs. The fountain learns greed.",apply:()=>P.goldVein=Math.min(4,(P.goldVein||0)+2)},
  {id:"combo",name:"FOURTH COMMANDMENT",rare:"EPIC",desc:"Unlock 4th combo hit: launcher. Enemies leave the ground. So does mercy.",apply:()=>P.chainMax=4}];
 /* ONE LOOP: slash -> essence vacuum -> perfect weave counter -> halo spend -> aug draft -> runner soul -> Herald. No doors. */
 const TAUNTS=["Final prayer wasted.","Nine seconds. Saint bored.","Again. Louder.","Is that all the city sent?"];
@@ -390,7 +390,7 @@ let P,enemies=[],orbs=[],parts=[],shots=[],floaters=[];
 let room=1,timer=10,score=0,essence=0,combo=0,comboT=0,maxCombo=0,kills=0,runKills=0;
 let die=1,roulette=0,spawnT=0,shake=0,hitstop=0,slowmo=0,timeScale=1;
 let captionT=0,roomDamage=false,perfectDodges=0,totalPerfect=0;
-let firstKillT=-1,rouletteCount=0; // IDEAL PLAN metrics first-kill perfect roulette
+let firstKillT=-1,rouletteCount=0,roomsCleared=0,damageTaken=0,eliteKills=0,teachStage=0,firstRoomClearT=-1; // IDEAL PLAN metrics first-kill perfect roulette
 let draftChoices=[],elapsed=0,lastInput="keyboard";
 let essenceCollected=0,essenceSinceHeal=0,essenceSeen=false,mouseMovedAt=-9,aimMode="move";
 let lockTarget=null,counterT=0,wheelOpen=false,announcerT=0,cutinT=0,seed=2077;
@@ -417,9 +417,9 @@ const LEVELS=[
   gates:[[-10,-10],[10,-10],[-10,8],[10,8]]}];
 let level=0,levelPulse=0,levelKills=0,levelLoop=0;
 /* WHOLE ROGUELIKE LEVELS: floor -> rooms/corridors/doors -> branch loot|elite -> elite -> boss -> aug -> next floor */
-let roomMod=0,flowT=0,flowChain=0; /* FLOW INTEGRATION seamless levels dopamine preserved */const ROOM_MODS=["","GOLD RUSH — DOUBLE ESSENCE","THORN STORM — FASTER IMPS","QUIET TAPE — SLOWER, RICHER","HALO RAIN — HALO DRIPS IN"];
+let roomMod=0,flowT=0,flowChain=0; /* GAMEPLAY LEVEL PERFECT room geometry variety spawn choreography enemy pacing reinforcement elite enrage boss adds aug balance caps first10s metrics */ /* FLOW INTEGRATION seamless levels dopamine preserved */const ROOM_MODS=["","GOLD RUSH — DOUBLE ESSENCE","THORN STORM — FASTER IMPS","QUIET TAPE — SLOWER, RICHER","HALO RAIN — HALO DRIPS IN"];
 let floorRooms=["combat","combat","branch","combat","elite","boss"],roomIdx=0,roomType="combat",
-roomQuota=6,roomSpawned=0,roomKills=0,doorOpen=false,lootTaken=false,pendingFloor=null,visitedRooms=new Set([0]);
+roomQuota=6,roomSpawned=0,roomKills=0,doorOpen=false,lootTaken=false,pendingFloor=null,visitedRooms=new Set([0]),spawnQueue=[],roomShape="RING",bossDown=false;
 const ROOM_LABEL={combat:"COMBAT ROOM",branch:"BRANCH HALL",loot:"LOOT ROOM",elite:"ELITE ROOM",boss:"BOSS ROOM",runner:"RUNNER CORRIDOR"};
 function roomDoors(){if(!doorOpen)return[];
  if(roomType==="branch")return[{x:-6,label:"LOOT",choice:"loot"},{x:6,label:"ELITE",choice:"elite"}];
@@ -435,37 +435,59 @@ function drawMinimap(){const c=$("minimapCv");if(!c)return;const g=c.getContext(
   g.fillText({combat:"C",branch:"?",loot:"L",elite:"E",boss:"B",runner:"R"}[floorRooms[i]]||"C",x,y+3)}
  const o=$("objective");if(o)o.textContent=doorOpen?(roomType==="branch"?"CHOOSE: LOOT ← · ELITE →":"DOOR OPEN — GO NORTH ↑"):
   roomType==="loot"?"TAKE THE GOLD CHEST":("CLEAR ROOM "+roomKills+"/"+roomQuota)}
-function roomGeometry(){const L=LV(),seedN=level*10+roomIdx;
- if(roomType==="runner"){L.bx=7.5;L.bz=13.4;L.obstacles=[[-9,-6,2,6,5],[9,-6,2,6,5],[-9,4,2,6,5],[9,4,2,6,5]]}
- else if(roomType==="loot"){L.bx=9;L.bz=9;L.obstacles=[[-5,-5,1.6,1.6,3],[5,-5,1.6,1.6,3],[-5,5,1.6,1.6,3],[5,5,1.6,1.6,3]]}
- else if(roomType==="boss"){L.bx=12;L.bz=13.4;L.obstacles=[[-7,-8,1.8,1.8,8],[7,-8,1.8,1.8,8],[-7,0,1.8,1.8,8],[7,0,1.8,1.8,8],[0,-11,6,1.6,2.2]]}
- else if(seedN%3===0){L.bx=13;L.bz=11;L.obstacles=[[-7,-4,1.8,1.8,6],[0,-4,1.8,1.8,7],[7,-4,1.8,1.8,6],[-7,4,1.8,1.8,6],[7,4,1.8,1.8,6]]} // pillar room
- else if(seedN%3===1){L.bx=12;L.bz=12;L.obstacles=[[-5,-6,9,1.2,3.2],[6,-1,1.2,9,3.2],[-6,4,1.2,8,3.2],[4,7,10,1.2,3.2]]} // wall/gap room
- else{L.bx=11;L.bz=13;L.obstacles=[[-6,-8,3,2,2.2],[6,-8,3,2,2.2],[0,-2,2.4,2.4,4.5],[-6,5,3,2,2.2],[6,5,3,2,2.2]]} // crate/cross room
+const ROOM_SHAPES=["RING","PILLARS","WALLGAP","FUNNEL","LANES","ALTAR"];
+function roomGeometry(){const L=LV();
+ const shapeIdx=(level===0&&roomIdx===0)?0:(level*2+roomIdx)%6;
+ roomShape=roomType==="boss"?"CATHEDRAL":roomType==="elite"?"ALTAR":roomType==="branch"?"FUNNEL":roomType==="loot"?"VAULT":roomType==="runner"?"CORRIDOR":ROOM_SHAPES[shapeIdx];
+ if(roomType==="runner"){L.bx=7.5;L.bz=13.4;L.obstacles=[[-9,-6,2,6,2],[9,-6,2,6,2],[-9,4,2,6,2],[9,4,2,6,2]]}
+ else if(roomType==="loot"){L.bx=9;L.bz=9;L.obstacles=[[-5,-5,1.6,1.6,1.8],[5,-5,1.6,1.6,1.8],[-5,5,1.6,1.6,1.8],[5,5,1.6,1.6,1.8]]}
+ else if(roomType==="boss"){L.bx=12;L.bz=13.4;L.obstacles=[[-7,-8,1.8,1.8,2.2],[7,-8,1.8,1.8,2.2],[-7,0,1.8,1.8,2.2],[7,0,1.8,1.8,2.2],[-4,-11,3,1.4,1.6],[4,-11,3,1.4,1.6]]}
+ else if(roomShape==="RING"){L.bx=13;L.bz=11.5;L.obstacles=[[-9,-8,2.4,2.4,1.6],[9,-8,2.4,2.4,1.6],[-9,7,2.4,2.4,1.6],[9,7,2.4,2.4,1.6]]}
+ else if(roomShape==="PILLARS"){L.bx=13;L.bz=12;L.obstacles=[[-7,-6,1.8,1.8,2.2],[7,-6,1.8,1.8,2.2],[-7,1,1.8,1.8,2.2],[7,1,1.8,1.8,2.2],[-3.5,-2.5,1.6,1.6,2],[3.5,5,1.6,1.6,2]]}
+ else if(roomShape==="WALLGAP"){L.bx=12.5;L.bz=12.5;L.obstacles=[[-6.5,-6,11,1.2,2],[6.5,-1,11,1.2,2],[-6.5,4,11,1.2,2]]}
+ else if(roomShape==="FUNNEL"){L.bx=12;L.bz=13;L.obstacles=[[-8,-8,7,1.4,2],[8,-8,7,1.4,2],[-9,-3,5,1.4,2],[9,-3,5,1.4,2],[-10,3,4,1.4,1.8],[10,3,4,1.4,1.8]]}
+ else if(roomShape==="LANES"){L.bx=12.5;L.bz=13;L.obstacles=[[-5,-7,1.3,8,2],[5,-7,1.3,8,2],[-5,5,1.3,7,2],[5,5,1.3,7,2]]}
+ else{L.bx=12;L.bz=12.5;L.obstacles=[[0,-3,3.4,3.4,2.1],[-7,-8,2,2,1.8],[7,-8,2,2,1.8],[-7,5,2,2,1.8],[7,5,2,2,1.8]]}
  L.gates=[[-L.bx+2,-L.bz+2],[L.bx-2,-L.bz+2],[-L.bx+2,0],[L.bx-2,0],[0,-L.bz+2]]}
+function spawnKinds(){const pools=[["imp","imp","runner","imp","lancer","runner"],["imp","runner","shield","imp","sniper","runner","lancer"],["runner","lancer","imp","mirror","runner","shield"],["imp","sniper","mirror","lancer","bell","runner","shield"],["mirror","lancer","sniper","imp","bell","runner","shield"]];
+ return pools[Math.min(4,level)]}
+function buildSpawnQueue(){spawnQueue=[];if(roomType==="loot")return;
+ if(level===0&&roomIdx===0){spawnQueue=["imp","imp","imp","runner","imp","lancer"];roomQuota=6;return}
+ if(roomType==="runner"){for(let k=0;k<roomQuota;k++)spawnQueue.push(k%3===2?"lancer":"runner");return}
+ const pool=spawnKinds(),off=(level*3+roomIdx*2)%pool.length;
+ for(let k=0;k<roomQuota;k++)spawnQueue.push(pool[(off+k)%pool.length])}
+function choreoSpawn(kind,idx){const e=spawnEnemy(kind),L=LV(),pat=(roomIdx+level)%4;
+ if(level===0&&roomIdx===0&&idx<3){e.x=(idx-1)*2.7;e.z=P.z-4.6;e.hp=e.maxHp=1}
+ else if(pat===0){e.x=clamp((idx%6-2.5)*2.7,-L.bx+2,L.bx-2);e.z=P.z-6-(idx%2)*1.7}
+ else if(pat===1){e.x=(idx%2?-1:1)*(L.bx-2.2);e.z=clamp(P.z-3-(idx%3)*2.4,-L.bz+2,L.bz-2)}
+ else if(pat===2){e.x=clamp(((idx*37)%9-4)*1.9,-L.bx+2,L.bx-2);e.z=-L.bz+2.6+(idx%3)}
+ else{const a=-Math.PI/2+(idx%5-2)*.55;e.x=clamp(P.x+Math.cos(a)*8.5,-L.bx+1.6,L.bx-1.6);e.z=clamp(P.z+Math.sin(a)*8.5,-L.bz+1.6,L.bz-1.6)}
+ e.x=clamp(e.x,-L.bx+1.4,L.bx-1.4);e.z=clamp(e.z,-L.bz+1.4,L.bz-1.4);return e}
 function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.add(i);
- roomKills=0;roomSpawned=0;doorOpen=false;lootTaken=false;enemies=enemies.filter(e=>e.ally>0);shots=[];gates=[];
+ roomKills=0;roomSpawned=0;doorOpen=false;lootTaken=false;bossDown=false;roomDamage=false;enemies=enemies.filter(e=>e.ally>0);shots=[];gates=[];
  chapter=roomType==="runner"?"darling":"decem";roomGeometry();const L=LV();
  P.x=clamp(P.x*.35,-3,3);P.z=L.bz-2.6;P.vx*=.4;P.vz=Math.min(P.vz,-8);P.face=P.aim=-Math.PI/2; /* seamless transition momentum carry camera glide no snap */
  if(combo>0)comboT=Math.max(comboT,2.6); /* combo carry across rooms */
  for(const o of orbs){o.x=P.x+rand(-2.5,2.5);o.z=P.z+rand(-3,1);o.t=Math.min(o.t,.25)} /* essence carry vacuum continues */
  flowT=Math.max(flowT,.9);burst(P.x,1.4,P.z,"#d4a017",22,6,.6,.15)
  roomMod=typeof CORE!=="undefined"?CORE.room_modifier(seed,level,roomIdx):0;
- roomQuota=CORE.room_quota({combat:0,branch:1,loot:2,elite:3,boss:4,runner:5}[roomType],level,roomIdx);
+ roomQuota=CORE.room_quota({combat:0,branch:1,loot:2,elite:3,boss:4,runner:5}[roomType],level,roomIdx);if(roomType==="elite")roomQuota=7+level;if(roomType==="boss")roomQuota=4;buildSpawnQueue();
  if(roomMod)caption("ROOM MODIFIER — "+ROOM_MODS[roomMod],"gold",1.8);
- $("caseName").textContent="FLOOR "+(level+1)+"/5 · "+L.name+" · ROOM "+(roomIdx+1)+"/"+floorRooms.length+" "+ROOM_LABEL[roomType];
+ $("caseName").textContent="FLOOR "+(level+1)+"/5 · "+L.name+" · ROOM "+(roomIdx+1)+"/"+floorRooms.length+" "+ROOM_LABEL[roomType]+" · "+roomShape;
  typeCase(L.sub+" · "+(roomType==="loot"?"LOOT: GOLD = SCORE+COMBO+HALO+PETAL":roomType==="boss"?"BOSS: FILE IT, DOOR OPENS":"CLEAR ROOM → DOOR OPENS NORTH"));
  if(announceIt!==false){if(roomType==="elite"||roomType==="boss")cutin("ROOM "+(roomIdx+1)+" — "+ROOM_LABEL[roomType],"FLOOR "+(level+1)+" · "+L.name); /* no cutin flow kill normal rooms */
   caption(roomType==="loot"?"LOOT ROOM — TAKE CHEST, THEN NORTH":roomType==="branch"?"BRANCH HALL — CLEAR, THEN CHOOSE LOOT OR ELITE":"CLEAR THE ROOM — DOOR OPENS NORTH","gold",1.8);sfx.door()}
  if(roomType==="loot"){for(let k=0;k<16;k++)spawnOrb(rand(-1.5,1.5),rand(-2.5,-.5),2);
   floater(0,3,-1.5,"GOLD CHEST","#d4a017")}
- else if(roomType==="boss"){const b=spawnEnemy(level===4?"boss":"brute");b.x=0;b.z=-8;
+ else if(roomType==="boss"){const b=spawnEnemy(level===4?"boss":"brute");b.x=0;b.z=-8;b.elite=true;b.floorBoss=level<4;
   if(level===4){b.hp=b.maxHp=TUNE.heraldHP+Math.min(30,soulEssence)+levelLoop*15;slowmo=Math.max(slowmo,.8)}
-  else{b.hp=b.maxHp=16+level*5+pulseCount;caption("FLOOR BOSS — VACUUM THE FOUNTAIN","red",1.6)}
-  for(let k=0;k<3;k++)spawnEnemy(k%2?"runner":"imp");roomQuota+=3}
- else if(roomType==="elite"){const b=spawnEnemy("brute");b.x=0;b.z=-7;b.hp=b.maxHp=12+level*4;
-  for(let k=0;k<3;k++)spawnEnemy(k%2?"shield":"runner")}
- else{const n=Math.min(6,roomQuota);for(let k=0;k<n;k++){const e=spawnEnemy(roomType==="runner"&&k%2?"runner":k===5?"lancer":"imp");e.x=(k-(n-1)/2)*2.6;e.z=P.z-5.5-(k%2)*1.8}} // spawn in view arc instant action
+  else{b.hp=b.maxHp=18+level*6;caption("FLOOR BOSS — BREAK IT, VACUUM THE FOUNTAIN","red",1.6)}
+  choreoSpawn("shield",1).x=-4;choreoSpawn("sniper",2).x=4;choreoSpawn("runner",3)}
+ else if(roomType==="elite"){const b=spawnEnemy(level>=3?"bell":"brute");b.x=0;b.z=-7;b.elite=true;b.hp=b.maxHp=(level>=3?16:13)+level*4;
+  caption("ELITE — ESCORT FIRST OR BURST THE BIG ONE","red",1.6);
+  choreoSpawn("shield",1).x=-3.5;choreoSpawn("sniper",2).x=3.5;choreoSpawn("runner",3)}
+ else{const n=level===0&&roomIdx===0?3:Math.min(6,roomQuota);
+  for(let k=0;k<n&&spawnQueue.length;k++)choreoSpawn(spawnQueue.shift(),k)} // spawn in view arc instant action
  drawMinimap();updateHUD()}
 function checkRoomClear(){if(doorOpen||mode!=="play")return;
  const alive=enemies.filter(e=>!e.dead&&!(e.ally>0)).length;
@@ -473,7 +495,7 @@ function checkRoomClear(){if(doorOpen||mode!=="play")return;
    roulette=clamp(roulette+35,0,100);if(P.hp<P.maxHp)P.hp++;
    caption("LOOT TAKEN — +HALO +PETAL · DOOR OPEN NORTH","gold",1.8);sfx.stamp();
    for(let k=0;k<12;k++)spawnOrb(P.x,P.z,2);for(let k=0;k<8;k++)spawnOrb((k%3-1)*.9,P.z-2-k*1.15,1);flowT=Math.max(flowT,1.2);drawMinimap()}return}
- if(roomSpawned>=roomQuota&&alive===0&&roomQuota>0){doorOpen=true;bankedScore=score;
+ if(alive===0&&roomQuota>0&&(roomType==="boss"?bossDown:roomSpawned>=roomQuota)){doorOpen=true;bankedScore=score;roomsCleared++;if(firstRoomClearT<0)firstRoomClearT=runT;
   addScore(CORE.clear_bonus(level,roomIdx,roomDamage?0:1),P.x,P.z,"ROOM CLEAR");stamp("room"+level+"-"+roomIdx,"Room clear floor "+(level+1));
   caption(roomType==="branch"?"ROOM CLEAR — CHOOSE DOOR: LOOT ← WEST · ELITE → EAST":"ROOM CLEAR — DOOR OPEN, GO NORTH ↑","gold",2.2);
   cutin("ROOM CLEAR","DOOR OPEN — NORTH");sfx.door();sfx.stamp();
@@ -668,8 +690,12 @@ function damageEnemy(e,dmg,launcher,crit){if(e.dead)return;
  if(launcher){e.vy=9;e.air=true;floater(e.x,2.6,e.z,"LAUNCHED","#d4a017")}
  burst(e.x,1.2,e.z,crit?"#d4a017":"#c1121f",crit?22:13,5,.6,.16);
  floater(e.x,2.3,e.z,crit?"CRIT "+Math.round(dmg*10):""+Math.round(dmg*10),crit?"#d4a017":"#f2ead9");
- if(e.hp<=0)killEnemy(e);else sfx.slash(combo)}
-function killEnemy(e){e.dead=true;if(firstKillT<0){firstKillT=runT;caption("FIRST KILL "+runT.toFixed(1)+"s — IDEAL PLAN","gold",1)}kills++;runKills++;levelKills++;roomKills++;gainCombo(1);soulEssence++;
+ if(e.elite&&e.hp>0&&!e.enraged&&e.hp<e.maxHp*.4){e.enraged=true;e.speed*=1.35;
+   caption(e.boss?"HERALD ENRAGED — FINISH THE PRAYER":"ELITE ENRAGED — BURST IT","red",1.3);announce("CROWD SCARED")}
+  if(e.floorBoss&&e.hp>0&&!e.summoned&&e.hp<e.maxHp*.5){e.summoned=true;roomQuota+=2;
+   choreoSpawn("lancer",4);choreoSpawn("runner",5);caption("FLOOR BOSS CALLS THE ESCORT","red",1.2)}
+  if(e.hp<=0)killEnemy(e);else sfx.slash(combo)}
+function killEnemy(e){e.dead=true;if(e.elite)eliteKills++;if(roomType==="boss"&&(e.boss||e.floorBoss))bossDown=true;if(firstKillT<0){firstKillT=runT;caption("FIRST KILL "+runT.toFixed(1)+"s — IDEAL PLAN","gold",1)}kills++;runKills++;levelKills++;roomKills++;gainCombo(1);soulEssence++;
  if(chapter==="darling"){speedBoost=Math.min(4,speedBoost+.5);ghostGap=Math.min(20,ghostGap+.8)}
  if(e.boss){score+=3000*die;stamp("herald","HERALD FILED");cutin("HERALD FILED","SEAL ON CASE FILE");slowmo=Math.max(slowmo,1);for(let i=0;i<20;i++)spawnOrb(e.x,e.z,2)}
  roulette=clamp(roulette+(e.boss?45:e.brute?12:6)*P.rouletteRate,0,100);
@@ -707,7 +733,7 @@ function hurtPlayer(src){if(P.invuln>0||mode!=="play")return;
  if(P.guardBroken>0)P.invuln=0;
  if(P.hp<=1&&P.fatalGuard){P.fatalGuard=false;P.hp=1;P.invuln=1.6;
   caption("VELVET PLATING — FATALITY REFUSED","gold",1.3);sfx.perfect();return}
- P.hp--;roomDamage=true;P.invuln=.9;combo=0;comboT=0;shake=.55;hitstop=.06;sfx.hurt();
+ P.hp--;damageTaken++;roomDamage=true;P.invuln=.9;combo=0;comboT=0;shake=.55;hitstop=.06;sfx.hurt();
  caption("THE SAINT BLEEDS","red",.9);burst(P.x,1.4,P.z,"#c1121f",30,6,.8,.18);
  die=CORE.die_next(die,0,1,0);
  if(navigator.vibrate)navigator.vibrate(60);
@@ -745,7 +771,7 @@ function startRoom(){timer=300;level=0;levelPulse=0;levelKills=0;levelLoop=0;pul
  setLevel(0,true);updateHUD()}
 let lastStartAt=-1000;function startRun(){const now=performance.now();if(now-lastStartAt<600)return;lastStartAt=now;
  try{audio()}catch(e){} if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();P=newPlayer();room=1;score=0;essence=0;combo=0;maxCombo=0;
- kills=0;runKills=0;die=1;roulette=35;flowChain=0;flowT=0;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;firstKillT=-1;rouletteCount=0;
+ kills=0;runKills=0;die=1;roulette=35;flowChain=0;flowT=0;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;firstKillT=-1;rouletteCount=0;roomsCleared=0;damageTaken=0;eliteKills=0;teachStage=0;firstRoomClearT=-1;
  orbs=[];parts=[];floaters=[];lockTarget=null;counterT=0;wheelOpen=false;customCombo=[0,1,0];unlockedMoves=[0,1,3];startRoom();
  caption("SLASH → GOLD ESSENCE → HALO → AUGMENT","gold",2)}
 function roomCleared(){mode="draft";
@@ -761,7 +787,7 @@ function roomCleared(){mode="draft";
  $("draftStamp").textContent="CLOSED";$("draftKick").textContent="CONTRACT CLOSED · CASE "+room;
  $("draftTitle").textContent="CHOOSE 1 UPGRADE";
  $("draftSub").textContent="Reward +"+reward+" · Essence "+essence+" feeds score/combo/halo/petal · DIE "+die+" "+DIE_NAMES[die]+". Pick one: it changes a verb, stacks this run.";
- const pool=[...AUGS].sort(()=>Math.random()-.5);draftChoices=pool.slice(0,3);padSel=0;
+ draftChoices=pickAugChoices();padSel=0;
  renderChoices();renderComboEdit();$("draftScr").classList.remove("hidden");$("touch").className=""}
 function renderChoices(){const box=$("choices");box.innerHTML="";
  draftChoices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";
@@ -799,7 +825,7 @@ function endRun(cashed){mode="end";hitstop=Math.max(hitstop,cashed?.15:.55);shak
   "<div>PULSES <b>"+pulseCount+"</b></div><div>LEVEL DIE <b>"+die+" "+DIE_NAMES[die]+"</b></div>"+
   "<div>CHAPTER <b>"+(chapter==="darling"?"SOUL":"BODY")+"</b></div><div>COMBO <b>"+customCombo.map(id=>MOVES[id].short).join(" > ")+"</b></div>"+
   "<div>SOUL ESSENCE <b>"+soulEssence+"</b></div><div>ARCHIVE <b>"+(Object.values(store.stamps).join(" · ")||"no stamps yet")+"</b></div>"+
-  "<div>IDEAL PLAN METRICS <b>FIRST KILL "+(firstKillT<0?"—":firstKillT.toFixed(1)+"s")+" · PERFECT "+totalPerfect+" · ROULETTE "+rouletteCount+"</b></div>"+
+  "<div>IDEAL PLAN METRICS <b>FIRST KILL "+(firstKillT<0?"—":firstKillT.toFixed(1)+"s")+" · FIRST ROOM "+(firstRoomClearT<0?"—":firstRoomClearT.toFixed(1)+"s")+" · ROOMS "+roomsCleared+" · ELITES "+eliteKills+" · DAMAGE "+damageTaken+" · PERFECT "+totalPerfect+" · ROULETTE "+rouletteCount+"</b>"+
   "<div>CORE <b>"+coreName+"</b></div><div>RETRY <b>AGAIN. LOUDER. — same arena, instant</b></div>";
  $("endScr").classList.remove("hidden");sfx.stamp()}
 function pauseGame(on){if(on&&mode==="play"){mode="pause";$("pauseScr").classList.remove("hidden")}
@@ -818,6 +844,8 @@ function update(dt){elapsed+=dt;
  timer-=dt;runT+=dt;pulseT+=dt;
  if(timer<=0&&!endless){endless=true;timer=9999;cutin("300 SURVIVED — ENDLESS","CASH GATE OR DIE SAINT");
   if(!cashGate)cashGate={x:0,z:11.5};announce("ZERO MANNERS")}
+ if(runT<12){const stages=[[0.2,"FIRST 10S — SLASH THE ARC, VACUUM GOLD"],[3.5,"GOLD = SCORE + COMBO + HALO · 12 = PETAL"],[6.5,"GOLD WINDOW — WEAVE, THEN COUNTER"],[9,"PULSE IN 1 — SOMETHING BIG HAPPENS"]];
+  while(teachStage<stages.length&&runT>=stages[teachStage][0]){caption(stages[teachStage][1],"gold",1.6);teachStage++}}
  if(pulseT>=9&&!pulseWarned){pulseWarned=true;announce("PULSE IN 1");tone(58,.2,"sine",.15,42)}
  if(pulseT>=TUNE.pulseSeconds){pulseT-=TUNE.pulseSeconds;pulseWarned=false;pulseEvent()}
  if(essenceRainT>0)essenceRainT-=dt;
@@ -845,12 +873,10 @@ function update(dt){elapsed+=dt;
  const cap=runT<30?6:Math.min(13,8+die+Math.min(4,pulseCount>>1)); // teach clearable, density capped
  const alive=enemies.filter(e=>!e.dead).length;
  if(breatheT>0)breatheT-=dt;
- if(spawnT<=0&&alive<cap&&breatheT<=0&&!doorOpen&&roomSpawned<roomQuota&&roomType!=="loot"){spawnT=alive<=2?.12:runT<30?.95:clamp(.78-room*.04-die*.05-pulseCount*.02,.34,.78); /* enemy pacing reinforcement no empty room */
-  const roll=Math.random();
-  if(chapter==="darling"){const e=spawnEnemy(roll<.25?"runner":"imp");
+ if(spawnT<=0&&alive<cap&&breatheT<=0&&!doorOpen&&roomSpawned<roomQuota&&roomType!=="loot"&&roomType!=="boss"){spawnT=alive<=2?.12:runT<10?.55:runT<30?.8:clamp(.72-die*.04-pulseCount*.015,.34,.72);
+  if(chapter==="darling"&&roomType!=="runner"){const e=spawnEnemy(Math.random()<.25?"runner":"imp");
    e.x=rand(-8,8);e.z=-14;e.stream=true}
-  else spawnEnemy(runT>45&&el>7&&roll<.22?"brute":roll<.15&&pulseCount>2?"shield":roll<.28&&pulseCount>1?"sniper":
-   roll<.55?"runner":"imp")}
+  else choreoSpawn(spawnQueue.length?spawnQueue.shift():"imp",roomSpawned)}
  // timers
  P.slashCd-=dt;P.chainT-=dt;if(P.chainT<=0)P.chain=0;
  P.slashAnim-=dt;P.dodgeT-=dt;P.dodgeCd-=dt;P.dashCd-=dt;P.invuln-=dt;P.tauntAnim-=dt;
@@ -920,7 +946,7 @@ function update(dt){elapsed+=dt;
      phase===2?"HERALD PHASE 2":"HERALD PHASE 3 — FINISH THE PRAYER");
     if(phase===2){if(P.hp<=1&&P.hp<P.maxHp)P.hp++; // mercy heal once
      for(let i=0;i<2;i++){const a=spawnEnemy("shield");a.x=e.x+rand(-4,4);a.z=e.z+rand(-3,3)}}
-    if(phase===3)roulette=clamp(roulette+30,0,100)}
+    if(phase===3){roulette=clamp(roulette+30,0,100);choreoSpawn("lancer",6);choreoSpawn("lancer",7);caption("HERALD PHASE 3 — LANCERS JOIN THE PRAYER","red",1.4)}}
    e.speed=(phase===3?4.8:4.2);
    e.novaT=(e.novaT||3)-dt;
    if(phase>=2&&e.novaT<=0){e.novaT=4.5;caption("THORN NOVA — CUT THE PRAYER","red",.9);
@@ -1471,7 +1497,7 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
   burst(0,3,0,"#c1121f",80,12,1,.2);drawCollage(mutation*7+pulseCount)}
  else{cutin("PULSE — ELITE","THE HAND REMEMBERS");announce("HALO COMBO");
   if(!doorOpen&&roomType!=="loot"&&roomType!=="boss"){roomQuota+=1;
-   const b=spawnEnemy("brute");b.hp=b.maxHp=14+pulseCount*2;
+   const b=spawnEnemy("brute");b.elite=true;b.hp=b.maxHp=14+pulseCount*2;
    caption("ELITE BRUTE — VACUUM THE FOUNTAIN","red",1.6)}
   else caption("ELITE PULSE — HALO CHARGED","gold",1.2),roulette=clamp(roulette+20,0,100)}
  if(pulseCount%3===0){breatheT=5;bankedScore=score;
@@ -1482,11 +1508,17 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
  if(pulseCount===2&&!unlockedMoves.includes(2))unlockedMoves.push(2);
  if(pulseCount===3&&!unlockedMoves.includes(4))unlockedMoves.push(4);
  updateHUD()}
-function openAugDraft(){const pool=[...AUGS].sort(()=>Math.random()-.5);
- draftChoices=pool.slice(0,3);augDraftOpen=true;augDraftT=3;
+const AUG_MAX={halo:3,mouse:3,over:3,ghost:2,buffer:3,firm:3,hotkey:3,velvet:3,blood:1,lock:1,magnet:2,echo:1,step:2,vein:2,combo:1};
+function pickAugChoices(){const avail=AUGS.filter(a=>(P.augs[a.id]||0)<(AUG_MAX[a.id]||3)),out=[];
+ for(let slot=0;slot<3&&avail.length;slot++){const want=CORE.aug_rarity_roll(seed+runKills*17+roomsCleared*131+slot*977+Math.floor(runT));
+  let pool=avail.filter(a=>["COMMON","RARE","EPIC"].indexOf(a.rare)===want);
+  if(!pool.length)pool=avail;
+  const pick=pool[Math.floor(Math.random()*pool.length)];out.push(pick);avail.splice(avail.indexOf(pick),1)}
+ return out}
+function openAugDraft(){draftChoices=pickAugChoices();augDraftOpen=true;augDraftT=3;
  const el=$("augDraft");
  el.innerHTML="<h2>CHOOSE 1 UPGRADE — KEEP MOVING</h2>"+
-  draftChoices.map((a,i)=>"<div><b>"+(i+1)+"</b> "+a.name+" — "+a.desc+"</div>").join("");
+  draftChoices.map((a,i)=>"<div><b>"+(i+1)+"</b> "+a.name+" ["+a.rare+((P.augs[a.id]||0)?" OWNED x"+P.augs[a.id]:"")+"] — "+a.desc+"</div>").join("");
  el.className="panel on";sfx.hack()}
 function closeAugDraft(){augDraftOpen=false;$("augDraft").className="panel"}
 function pickAugDraft(i){if(!augDraftOpen)return;const aug=draftChoices[i];if(!aug)return;
