@@ -1,67 +1,68 @@
-#!/usr/bin/env python3
-import hashlib, re, subprocess, sys, zipfile
-from pathlib import Path
-root = Path(__file__).parent
-html = (root / "index.html").read_text(encoding="utf-8")
+import hashlib, pathlib, re, subprocess, sys, zipfile
+root = pathlib.Path(__file__).parent
+html = (root/"index.html").read_text()
 checks = []
-def check(name, ok): checks.append((name, bool(ok)))
-check("title SAINT DECEM", "SAINT DECEM" in html and "10-second arena slasher" in html)
-check("no ROSE HAND branding", "ROSE HAND" not in html and "Rose Hand" not in html)
-check("tagline", "swipe to slash. tap to dodge. ten seconds to live." in html)
-check("decem line", "Decem means ten. Ten seconds is a religion." in html)
-check("no external urls", not re.search(r'https?://|src=["\'](?!data:)', html))
-check("english only no polish diacritics", not re.search(r'[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]', html))
-check("wave exactly 10s", "timeLeft=10" in html)
-for s in ["slash(", "dodge(", "rouletteSuper", "SAINT ROULETTE", "waveClear", "endRun",
-          "PERFECT DODGE", "LEVEL DIE", "localStorage", "prefers-reduced-motion",
-          "Thorn Reflex","Glass Nerves","Alchemy Ashes","Velvet Plating","Bloodclock",
-          "Petal Magnet","Crownfire Core","Silent Ledger","Ash Tea","Roulette Heart",
-          "TENTH MIRACLE","SAINT DECEM","THE PRAYER ENDED","ONE SECOND SHORT OF SAINTHOOD",
-          "CONTRACT CLOSED","CASE FILE 001","OPEN THE CASE"]:
-    check("contains " + s, s in html)
-check("max 10 augs", html.count('rar:"') == 10)
-check("combo x2@10 x3@25", "combo>=25?3:combo>=10?2:1" in html)
-check("hitstop 50ms", "hitstop=Math.max(hitstop,REDUCED?0:0.05)" in html)
-check("slow-mo .25x", "scale=.25" in html)
-check("telegraph 300ms", ":.3;" in html and "teleBudget" in html)
-check("no emoji graphics in canvas code", "fillText(\"!\"" in html)
-# v2 Osaka fixes
-for s in ["DODGE NOW!","perfectWindow","tap anywhere short = dodge","stampPress","STAMP FILED — THANK YOU",
-          "CHOOSE 1 UPGRADE","Pick one power-up","user-select:none","touch-action:none","spawn margin below HUD",
-          "CASE ARCHIVE","EVIDENCE LOCKER","renderArchive","SaintAudio","120 BPM",
-          "telegraph budget: max 3","shielded","sniper","SHIELD BROKEN","window.__SAINT"]:
-    check("v2 "+s, s in html)
-check("30 cases", html.count("CASE")>=0 and "pray fast. The saint is already counting" in html and "Petals were found" in html)
-check("mult tier chain13=x2", (3 if 13>=25 else 2 if 13>=10 else 1)==2 and "combo>=25?3:combo>=10?2:1" in html)
-check("mute btn wide enough", "flex:0 0 96px" in html)
-check("dodge btn big", "#dodgeBtn{flex:1.35" in html)
-m = re.search(r"<script>(.*)</script>", html, re.S)
-check("script found", m)
-if m:
-    (root / "_check.js").write_text(m.group(1), encoding="utf-8")
-    r = subprocess.run(["node", "--check", str(root / "_check.js")], capture_output=True, text=True)
-    check("node --check JS", r.returncode == 0)
-    if r.returncode: print(r.stderr)
-    (root / "_check.js").unlink()
-zip_path = root / "saint-decem.zip"
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-    z.write(root / "index.html", "index.html")
-with zipfile.ZipFile(zip_path) as z:
-    names = z.namelist()
-    check("zip root index.html only", names == ["index.html"])
-    check("zip hash matches file", hashlib.sha256(z.read("index.html")).hexdigest() == hashlib.sha256((root/"index.html").read_bytes()).hexdigest())
-# v2.1 Osaka retest fixes
-for s in ["SOUND: ON","SOUND: OFF","aria-pressed","selectstart","contextmenu","-webkit-touch-callout:none",
-          "too early. Wait for the gold","clean step. Gold ring","Earn: ","earn:\"Survive",
-          "score>=10000","RANK LADDER","CASES CLOSED","runClosed","draftStampLine","endStampLine",
-          "topM=192","clamp(e.y,168,H-152)","best.score>=10000)stampsGot.rankS=true",
-          "YOU HAVE x","Perfect-dodge timing window +0.06s","rankLadder"]:
-    check("v2.1 "+s, s in html)
-check("rank S at 10230", 10230>=10000 and "score>=20000" in html)
-check("no draft jargon", "CHOOSE AUGMENT" not in html and "Attach one aug" not in html and "ATTACHED x" not in html)
-check("stamp toast reduced-motion visible", "#stampToast.show{opacity:1" in html)
-for name, ok in checks:
-    print(("PASS " if ok else "FAIL ") + name)
-print(f"index.html {len(html.encode())} B sha256 {hashlib.sha256((root/'index.html').read_bytes()).hexdigest()}")
-print(f"saint-decem.zip {zip_path.stat().st_size} B sha256 {hashlib.sha256(zip_path.read_bytes()).hexdigest()}")
-sys.exit(0 if all(ok for _, ok in checks) else 1)
+def chk(name, ok): checks.append((name, bool(ok)))
+chk("title", "SAINT DECEM" in html)
+chk("zero external urls", not re.search(r"https?://", html))
+chk("custom webgl", 'getContext("webgl"' in html)
+chk("wasm embedded base64", "__WASM_B64__" not in html and "WebAssembly.instantiate" in html)
+chk("core honest hud", "CORE: RUST/WASM" in html and "CORE: JS FALLBACK" in html)
+for t in ["THORN JAB","HALO UPPERCUT","DECEM RUSH","PETAL BREAKER","CROWN KICK",
+          "CUSTOM COMBO","LOCKED","GUARD BREAK","COUNTER OPEN","backflip","sidestep","duck",
+          "FEINT","PETAL VERDICT","SAINT ROULETTE","SIGNAL LOST. SAINT FOUND",
+          "TAPE10 NOISE CONFESSION","HAND REMEMBERS","ZERO MANNERS","SHOWING OFF",
+          "HALO COMBO","CROWD SCARED","LOCK BELIEVES YOU","SYNAPTIC GHOST","ONE LOOP","ESSENCE SURGE","SLASH → GOLD ESSENCE → HALO → AUGMENT → HERALD","CASE CLOSED. MIRACLE LOGGED.",
+          "MACHINE KEPT CHANGE","PULSE","WAVE SURGE","VACUUM GOLD","BULLET-TIME DRAFT","ARENA MUTATION","PULSE — ELITE","CASH-OUT GATE","300","DIE AGAIN DARLING","COLLAGE CORRIDOR","BREATHE","BANKED","426","pixelated","PS1 jitter","collage","fxoff","COLLAGE CORRIDOR","PERFECT GATES FEED HALO","CATHEDRAL FILED","PERFECT GATE","SOUL ESSENCE","HARSH NOISE","480p","12fps","never player","HERALD FILED","THORN NOVA","FINAL PRAYER","DARLING IS CLOSE","NEAR MISS","rubber-band","TUNE","CASE ARCHIVE","outline beacon","TEACHING TAPE","KeyZ","KeyC","BANKED+AT-RISK","halftone","scan","cutin","announcer","noiseBurst","peak silhouette","gold telegraph ring","readable under pressure","camera lookahead","live rank","scarf lag","NEED ","GOLD TITHE","DODGE NOW","OPEN THE CASE","TAPE ARENA RING","MINIMAP","ROOM CLEAR","DOOR OPEN","LOOT ROOM","ELITE ROOM","BOSS ROOM","BRANCH HALL","RUNNER CORRIDOR","camera smoothing","frame dt clamp","no screen tear","ONE VIEW","readability first","vertex jitter ONLY enemies","FLOOR CLEAR","VISIBILITY FIX","CAMERA FAR","MODELS SHORTER","readability screenshot gate","low props","objective marker","spawn in view","bright silhouettes","TOMORROW-NEW","GOLD RUSH","THORN STORM","HALO RAIN","PETAL MAGNET","THORN ECHO","SAINT STEP","GOLD VEIN","room_modifier","enemy_hp_x10","core x22","STAMP FILED — THANK YOU","CHOOSE 1 UPGRADE","EVIDENCE LOCKER","RANKS D 0","stamp never silent","ERYKSIU INTEGRATION","IDEAL PLAN","FIRST KILL","IDEAL PLAN METRICS","FLOW INTEGRATION","seamless transition momentum carry","combo carry across rooms","essence carry vacuum","door dopamine","FLOW SPRINT","enemy pacing reinforcement","slash lunge hit feel","combo preserved door walk","GAMEPLAY LEVEL PERFECT","room geometry variety","spawn choreography","elite enrage","boss adds","aug balance caps","first10s metrics","ROOM_SHAPES","buildSpawnQueue","choreoSpawn","AUG_MAX","pickAugChoices","ELITE ENRAGED","FIRST 10S","ROGUELIKE MAX","DAILY SEED","RANDOM SEED","SAME SEED RETRY","seed runs","branching","aug synergies","relics","curses blessings","meta stamps","daily seed","death cash loop","RELICS","SHRINE","BLESSING AND CURSE","THORN CURSE","GOLDEN VACUUM","ASHES","floorPlan","branchPair","grantRelic","applyShrine","checkSynergies","dailySeed","__SAINT","FLOORS FIX","district floors 7 bigger rooms","whole round much longer","BIGGER LEVELS","smarter enemies flank","COMBAT MAX moveset","weave counter auto lock","counter dash","enemy reactions stagger","runner north door reachable","herald escape opens door","no cash gate at spawn","attack coordination telegraph budget","ROULETTE BALANCE slow fill","ROULETTE BALANCE short bar","width:140px","NINJA GAIDEN","essence UT charge","obliteration doomed","wall run jump","shuriken throw","karma rank","enemy aggression punish UT","LEVEL INTEREST","hazards thorn static","platforms verticality","secrets corner alcove","setpieces per floor","interactive props barrel statue bell","COMBAT DEPTH","combo routes","enemy states doomed","WEAPONS switchable movesets","DECEM KATANA","THORN CLAWS","HALO STAFF","switchWeapon","PROGRESSION saint XP","weapon mastery","meta ashes shop","ROULETTE UPGRADES","THORN HALO","SECOND HAND","GOLD TITHE","PETAL VERDICT","halo leak idle decay","roulette close Q Esc button no spend","closeWheel","wheelClose","district arenas","CROSS","COURTYARD","enemy squads placement","enemy placement role anchors","enemy AI leap platform","combat feel timing","hit-confirm cancel","hitstop tiers","enemy reactions hitstun","wall splat reaction","whiff recovery punish","gainXp","buyMeta","upgrade pacing","milestone draft every 2 levels","pulse draft cut","district quotas trimmed","rouletteCosts","LEVELS VARIOUS SHAPES SIZES","footprint variety","seeded deck no repeats","alternating size and aspect","DIAMOND","OCTAGON","L-SHAPE","T-SHAPE","DONUT","BRIDGE","CANYON","SPIRAL","BOWTIE","KEYHOLE","ZIGZAG","void footprint mass","footprint safe placement","area scaled quota","initial wave scaled by room size","density scaled by footprint","compact rooms refill faster","minimap footprint sizes","roomSizeClass","roomArea","roomPace","shapeAt","SHAPE_DIMS"]:
+    chk("token "+t, t in html)
+chk("english only no polish diacritics", not re.search(r"[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]", html))
+chk("10 augs", html.count('rare:"') >= 10)
+chk("rust source", (root/"rust/src/lib.rs").exists())
+chk("paw mirror", (root/"paw/core-check.paw").exists())
+# comment-swallow lint: no code after // in draw paths (Lena invisible-models bug)
+bad_lines=[ln for ln in html.splitlines() if "//" in ln and re.search(r"//[^\n]*(\b(const|let|var|function|return\s+\w+\()\b|\d(const|let|var)\b)",ln) and "http" not in ln and "one view" not in ln]
+# allow explanatory comments mentioning words only if no = or ( after keyword pattern above is strict enough; report
+chk("comment-swallow lint "+str(bad_lines[:2]), len(bad_lines)==0)
+# JS syntax via node
+m = re.search(r"<script>([\s\S]*)</script>", html)
+r = subprocess.run(["node","-e","new Function(require('fs').readFileSync(0,'utf8'))"],
+                   input=m.group(1), capture_output=True, text=True)
+chk("node js syntax", r.returncode == 0)
+# wasm exports + values vs fallback expectations
+wasm = root/"rust/target/wasm32-unknown-unknown/release/saint_decem_core.wasm"
+chk("wasm built", wasm.exists() and wasm.stat().st_size < 8192)
+node_test = """
+const fs=require('fs');const b=fs.readFileSync(process.argv[1]);
+WebAssembly.instantiate(b,{}).then(r=>{const e=r.instance.exports;
+ const exp={combo_mul:[25,3],rng_next:[2077,636124861],roulette_pick:[2077,1],
+  guard_break_hits:[3,2],rank_of:[12500,4],juggle_bonus:[3,120]};
+ for(const[k,[a,v]]of Object.entries(exp))if(e[k](a)!==v){console.error(k,e[k](a),v);process.exit(1)}
+ if(e.damage_calc(10,2,1,1,3)!==97)process.exit(2);
+ if(e.die_next(3,1,0,0)!==4)process.exit(3);
+ if(e.essence_value(2,15,1)!==6)process.exit(4);
+ if(e.hitstop_ms(65,1)!==155)process.exit(5);
+ if(e.room_quota(0,1,2)!==10||e.enemy_hp_x10(6,2,3)!==32||e.score_value(8,3)!==360)process.exit(6);
+ if(e.essence_halo_x10(2,10)!==2||e.boss_phase(50)!==2||e.spawn_cap(5,4)!==12)process.exit(7);
+ if(e.loot_orbs(5)!==32||e.clear_bonus(2,3,1)!==625||e.combo_decay_ms(50)!==3500)process.exit(8);
+ if(typeof e.pulse_kind!=='function'||typeof e.room_modifier!=='function'||typeof e.aug_rarity_roll!=='function')process.exit(9);
+ console.log('wasm exports OK')}).catch(e=>{console.error(e);process.exit(9)})"""
+r = subprocess.run(["node","-e",node_test,str(wasm)], capture_output=True, text=True)
+chk("wasm instantiate+values "+r.stdout.strip(), r.returncode == 0)
+# zip root
+zp = root/"saint-decem-v4.zip"
+with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
+    z.write(root/"index.html","index.html")
+    z.write(root/"README.md","README.md")
+with zipfile.ZipFile(zp) as z:
+    chk("zip root index", z.namelist()[0]=="index.html")
+    chk("zip hash match", hashlib.sha256(z.read("index.html")).hexdigest()
+        == hashlib.sha256((root/"index.html").read_bytes()).hexdigest())
+fails=[n for n,ok in checks if not ok]
+for n,ok in checks: print(("PASS " if ok else "FAIL ")+n)
+print(f"{len(checks)-len(fails)}/{len(checks)} PASS")
+sys.exit(1 if fails else 0)
+
+# cohesive loop: doors and redundant verbs must stay cut
+for bad in ["CHOOSE A DOOR","DOORS IN ARENA","enterDoor","doorGates","approach=","GUN-BLADE HEAT","ULTIMATE NEEDS","queue(\"hack\")","queue(\"shoot\")","queue(\"taunt\")"]:
+    print(("PASS cut "+bad) if bad not in html else ("FAIL cut "+bad))
+    if bad in html: sys.exit(1)

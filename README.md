@@ -1,31 +1,191 @@
-# SAINT DECEM — 10-second arena slasher
+# SAINT DECEM × DIE AGAIN DARLING v4 — 10-Second Arena Slasher
 
-Decem means ten. Ten seconds is a religion.
-Swipe to slash. Tap to dodge. Ten seconds to live.
+Ten seconds. One saint. No mercy. SIGNAL LOST. SAINT FOUND.
 
-Slapjam #4 (theme: 10 Seconds). Portrait mobile browser, single `index.html`, English only, hand-drawn canvas/SVG, zero AI graphics, original everything.
+One continuous 180-second contract: something big happens every ten seconds (PULSE). Lock on, weave with direction,
+guard, counter, launch and juggle thorn imps, edit your own combo between
+cases. PULSE every 10.0s: wave surge / doors appear in the arena (walk
+through COMBAT, HACK or GHOST, no menu stop) / augment draft in 3s
+bullet-time (keys 1-3 while moving) / arena mutation + halo charge / boss
+phase. Cash-out gates appear periodically; survive 180s or die for rank.
 
-## How to play
-- **Swipe / drag** — slash through thorn imps in the swipe direction. Chain kills: x2 at 10 chain, x3 at 25.
-- **Tap anywhere / big DODGE button / Space** — dodge. Tap at the last instant (red telegraph) for PERFECT DODGE slow-mo and gold crit slashes.
-- Kills burst into essence orbs that vacuum to you.
-- **SAINT ROULETTE** (R) — when full: Rose Storm, Time Stop, or Essence Rain. Always good.
-- Every case lasts exactly **10.0 seconds**. Survive it, then choose **1 of 3 upgrades** (10 total, they stack) or cash out: CLOSE THE CASE.
-- **LEVEL DIE** rises when you clear clean, drops when you are hit. Endless escalation: play 10 seconds or chase SS Tenth Miracle for hours.
-- Ranks D Dust, C Thorn, B Petal, A Halo, S Saint Decem, SS Tenth Miracle. Stamps and best persist in localStorage.
-- Desktop: drag to slash, arrows/WASD slash, Space dodge, R roulette, 1-3 pick upgrade. Mute button in HUD. Reduced-motion respected.
+Inspiration only (original code, art, names and audio; no copied assets):
+God Hand-style lock-on / directional weave / guard-break / counter / juggle /
+custom combo / roulette wheel / taunt-vs-DIE risk; Ninja Gaiden essence and
+Ultimate Technique; Synthetik heat + active reload roguelike drafting; Deus Ex
+approach doors and augmentations; Silver Case dossier / surveillance-tape
+presentation; harsh-noise collage cut-ins and announcer.
 
-## Proof
-Run `python3 validate.py` — checks branding, mechanics strings, JS syntax, zip root/hash. Zip: `saint-decem.zip` (index.html at root).
-Unverified: real-phone portrait playtest, sound on device, 60fps on device.
+## Controls
+- WASD/arrows move, mouse aim. Gamepad: LS move, RS aim.
+- LMB / J / RT slash (hold = Ultimate Technique). Custom combo chain.
+- RMB / Shift / K / LT weave: direction matters — forward/none duck,
+  sideways sidestep, back backflip. Perfect weave opens COUNTER window.
+  Dodge cancels slash recovery.
+- Tab / LB lock-on (press again to cycle). G / D-pad up guard (meter breaks).
+- Space / A dash. F / RB gun-blade, R / B active reload in the gold zone.
+- Q / Y Saint Roulette wheel: time slows, pick 1-4 (Rose Storm, Time Stops
+  Praying, Essence Rain, Petal Bomb), Q again lets the halo decide.
+- E / X hack. T / stick-click taunt: roulette faster, LEVEL DIE may rise.
+- Augment draft is bullet-time 1-3 while moving; combo slots editable on the
+  draft screen (keys 4-7 / click, moves unlock by pulse). Esc/Start pause, Back cash out.
+- Touch fallback: virtual stick + buttons, auto-aim.
 
-## v2 (Osaka playtest fixes)
-Unmistakable dodge (tap anywhere short, big DODGE button flashes gold "DODGE NOW!" in the perfect window, gold ring on the saint), stamp press animation with name held, "CHOOSE AUGMENT — CONTINUE" draft label, no text selection / touch scrolling, enemies spawn below the HUD, SOUND label unclipped, CASE ARCHIVE evidence locker (stamps + cases closed), chain multiplier tier shown with next tier. Swarm slices: SaintAudio slash pitch ladder (+1 semitone/combo) and 120 BPM 10s loop with master compressor, telegraph budget max 3, shielded acolytes + censer snipers with slashable shots, 30 case-file one-liners.
+Moves: Thorn Jab, Halo Uppercut (launcher), Decem Rush, Petal Breaker
+(sweep; slams airborne enemies), Crown Kick. Airborne enemies can be juggled
+for bonus score. Enemies at higher DIE surround, feint, block (guard-break
+them) and attack faster.
 
-## v2.1 (Osaka retest fixes)
-Stamp earn is never silent: press toast (visible even with reduced motion) + name + "STAMP FILED — THANK YOU" caption, plus a stamp line on the draft/end panels and earn instructions in the archive. Rank thresholds are plain score (S at 10,000, SS at 20,000, ladder on title) and older saves backfill stamps/archive from best score, so a 10,230 run files Rank S. Text selection/callout/context menu blocked. Enemies spawn and stay clear of HUD/caption/buttons. Archive rows show how to earn each stamp; stats separate cases closed (this run / all runs) from highest case reached. Non-perfect dodge gives caption feedback (too early vs clean step). Draft copy is plain ("CHOOSE 1 UPGRADE", exact upgrade effects). Sound button reads SOUND: ON/OFF with aria-pressed. Title fills 390x844 (rank ladder, stamps/best above buttons, small-height shrink).
+## Rust/WASM core + PawLang mirror
+`rust/src/lib.rs` — pure integer core logic (combo multiplier, damage, DIE
+transitions, roulette RNG pick, essence, guard-break, juggle bonus, rank,
+hitstop tiers), compiled `wasm32-unknown-unknown` (689 B), embedded base64 in
+`index.html`, instantiated at load. HUD honestly shows `CORE: RUST/WASM` or
+`CORE: JS FALLBACK`; the JS fallback mirrors every export identically.
+`paw/core-check.paw` mirrors `rng_next` + `combo_mul` in PawLang (source
+mirror; pawc compile unverified in the build VM — not on PATH there).
 
-## itch.io copy
-**SAINT DECEM — a 10-second arena slasher.** Decem means ten. Ten seconds is a religion.
-Swipe to slash thorn imps. Tap at the last instant to dodge into slow-mo. Kills burst into essence that vacuums to you; chain them for x2/x3, fill the Saint Roulette, and survive the case — every case is exactly ten seconds. Then choose 1 of 3 upgrades, cash out, or open the next case and bleed on schedule. Endless escalation, ranks D to SS Tenth Miracle, case-file dossier between waves. Portrait, one thumb, ten seconds or an hour. Pray fast.
-Tags: action, arena, slasher, roguelite, portrait, mobile, score-attack, 10-seconds, visual-kei, roses.
+Single-file `index.html`, custom WebGL, zero libraries/CDN/external assets,
+works offline in the zip. Hand-authored code geometry, zero AI graphics,
+original synth audio (harsh-noise bursts included, kept under hit feedback).
+
+Antler & Paw Labs. Hand remembers. Pray faster.
+
+## PS1 mixed media + duo chapters
+426x240 framebuffer nearest-upscaled (pixelated), vertex snapping/jitter,
+wobbly polygons, dithering + limited palette in shader, fog wall, chunky
+low-poly. Procedural collage backdrop (dossier/halftone/tape/stamps,
+hand-drawn saint sprite strokes), FMV cut-ins, grain/scanlines with NOISE FX
+toggle + reduced-motion respect. Every 60s the chapter switches: SAINT
+DECEM arena (God Hand combat, boss on return) <-> DIE AGAIN DARLING
+ghost corridor runner (lanes, stream ghosts). Essence/combo/DIE/augs/case
+file shared. Breathe every 3 pulses: 5s, score banked, cash gate, death
+loses only half the at-risk score. Perfect weave x3 restores a petal.
+
+Bridge: Decem dies every ten seconds, Darling ghost collects. Arena=body,
+runner=soul, boss=memory (fed by soul essence). Chapters cycle Tape /
+Halftone / Collage / Harsh Noise / Darling. Jitter on enemies/environment,
+never player/HUD; enemies animate 12fps, player smooth; PS1 240p/480p
+toggle. Runner thorn gates with perfect-gate bonus, cloud corridor.
+
+Boss/runner slice integrated: pulse announced at T-1s, Herald 3 phases
+(dash/slam duel, thorn nova + acolyte summon + mercy heal, noise phase +
+final prayer channel, 60s escape window, HERALD FILED seal), darling ghost
+rubber-band gap (violence = speed: kills/gates/near-misses boost speed and
+gap), essence racing lines, tuning constants in TUNE.
+
+## One loop (doors cut)
+Slash kills -> gold essence vacuum (score + combo time + halo charge +
+petal heal every 12) -> perfect weave opens counter -> Q spends halo
+roulette -> bullet-time aug draft changes a verb -> Darling runner soul
+essence feeds the Herald. COMBAT/HACK/GHOST doors, gun-blade heat/reload,
+taunt and essence-ultimate were removed; HACK (LOCK BELIEVES YOU) and
+GHOST (SYNAPTIC GHOST) survive only as rare augments with one clear job.
+Pulse kinds: wave surge, essence surge, aug draft, arena mutation, Herald.
+
+## Chapter levels (5 maps)
+1 Tape Arena Ring (corner reels, cardinal gates) -> 2 Halftone Pillars
+(8 pillar obstacles, dot floor) -> 3 Collage Corridor runner (soul,
+perfect gates) -> 4 Harsh Noise Maze (static walls, ambush mouths) ->
+5 Darling Herald Cathedral (nave pillars, altar, rose window, Herald).
+Each map: own layout/obstacle collision, spawn gates, palette, props,
+level card + objective quota; clear quota by pulse 6 (overtime until
+clear) to advance, Herald kill files cathedral and loops harder.
+
+Epic element numbers: see saint-decem-swarm/element-epic.md (accel/stop, chain 600ms, weave 250/350ms, lock 9u/60deg break 12u, roulette costs 100/70/50/60, essence vacuum 4.5u/14u/s overflow +250, draft 0.2x skip +30, live rank S=10000, cut-in throttle 4s, mute persisted).
+
+## Whole roguelike levels + one view (2026-12-29)
+- 5 floors (Tape/Halftone/Collage/Noise/Darling), each a multi-room level: combat rooms, branch hall (choose LOOT west or ELITE east door), combat, elite room, boss room. Collage floor has a 3D runner corridor room, same camera.
+- Room clear -> north door opens (gold) -> walk through corridor -> next room. Locked doors show red bars. Minimap + objective top-right. Floor clear -> aug draft -> next floor, different theme/layout/geometry per room (pillar, wall/gap, crate/cross, corridor, cathedral).
+- One view: 3D world is the only gameplay view; 2D is clean HUD/menu/dossier only. Collage backdrop, stickers, grain, scanlines, halftone and screen tear/chromatic are off during combat. Readability first.
+- Camera/models (Lena: too close / too tall): camera y11.5 z11.2 FOV 62deg (was y9 z8.4 58deg), looser follow 0.66, saint scale 1.32 with 0.9 Y-squash (was 1.6), enemies 1.42x (was 1.78x). Sim projection gate: saint 22.4% / imp 21.8% of frame height.
+- Jump fix: camera exponential smoothing, frame dt clamp 33ms with substeps, PS1 vertex jitter only on enemies (never player/world/HUD/camera), capped smooth shake with dt decay, gentle hitstop, render on game time.
+- One loop kept: SLASH -> GOLD ESSENCE -> HALO -> AUGMENT -> HERALD.
+
+## Tomorrow-new evolution (2026-12-29, WebGL flagship)
+Lena verdict: Godot port is not the same game; WebGL + Rust/WASM is flagship.
+- Rust core x22 exports (1490 B wasm embedded): room_quota, enemy_hp_x10,
+  score_value, essence_halo_x10, pulse_kind, boss_phase, spawn_cap,
+  loot_orbs, clear_bonus, combo_decay_ms, aug_rarity_roll, room_modifier
+  added; JS fallback mirrors every export; HUD shows CORE: RUST/WASM x22.
+- Room modifiers (Rust-rolled): GOLD RUSH double essence orbs, THORN STORM
+  faster imps, QUIET TAPE slower/richer, HALO RAIN halo drips in. Shown in
+  caption + HUD essence line.
+- New enemies: LANCER (orange, fast), MIRROR (pale shield-runner, CLANG front),
+  BELL (gold brute-sniper). Distinct silhouettes/colors, Rust HP/score/loot.
+- New augs (15 total): PETAL MAGNET, THORN ECHO (every 5th kill nova),
+  SAINT STEP (weave cd -35%), GOLD VEIN (+2 orbs/kill).
+- Audio: kill chord every 10 chain. Combo decay window grows with chain (Rust).
+- One view, one loop kept. Validator 130/130, DOM sim PASS (start, new kinds,
+  kill, branch room modifier, pulse, render).
+
+
+## Roguelike max slice
+
+Seed runs (daily seed Europe/Warsaw, random seed, `?seed=` custom, same-seed retry), seeded floor plans and branch door pairs (loot/elite/shrine/relic), 8 relics, shrine blessing+curse pairs, 8 aug synergies with draft hints, meta stamps + ashes (death/cash loop, starting halo bonus), daily/seed bests in archive. Gameplay first, graphics unchanged.
+
+
+## Floors fix + combat max (2026-12-29)
+
+- Floors: 10 rooms/floor (+branch inserts), runner north door reachable, ghost never skips floor, Herald escape opens door, pulse never overwrites floor draft, empty-draft and queue-exhausted failsafes, wider door trigger, cash gate moved to south-west corner at 5 min.
+- Bigger levels: rooms 17-19u half-extents, obstacle spread, camera follow .8.
+- Longer round: 1200s timer then endless, quotas 9-28/room, elite 13+.
+- Smarter enemies: flank slots, separation, shield bodyguard, mirror back-hunt, sniper range-band/strafe/lead shots, runner/lancer/mirror feints, low-HP retreat, real telegraph budget.
+- Combat max: moveset lunge/knock/poise per move, finisher +35%, air slash, lock-step gap closer, counter dash, weave perfect vs shots + auto-lock attacker, poise stagger, counter interrupts telegraphs.
+
+## Roulette balance + Ninja Gaiden + level interest
+- Halo fills slower (essence 0.6/orb, kill +2, perfect +8, start 15); bar is 140px.
+- Hold slash: essence absorbs into UT, release for Ultimate Technique. Doomed (low HP staggered/air) enemies: slash = Obliteration.
+- F shuriken (homing, cancels recovery), Space jump / wall-run near walls / air dash. Karma + karma rank in HUD.
+- Rooms: platforms/high ground, thorn/static hazards, explosive barrels, essence statues, stun bells, secret alcoves, floor setpieces.
+- Combo routes (SKY/CROWN/BREAK/HALO), cancels, juggle, guard break, counter, enemy states incl. DOOMED; enemies punish UT charging.
+
+- Weapons: R / RB / touch WEAPON cycles DECEM KATANA, THORN CLAWS (fast), HALO STAFF (wide launcher), each with own 5-move moveset.
+
+## Progression + roulette rethink (2026-12-29)
+Halo is earned by skill, not vacuum: essence drip is tiny (Rust
+`essence_halo_x10` factor 6 -> 1), kill +0.5, perfect weave +6 is the main
+source, idle halo leaks when combo drops, start halo 0, 10s cooldown after
+spending. Powers no longer clear rooms or print essence: 1 THORN HALO [70]
+orbiting thorns, 2 SECOND HAND [55] 1.3s borrowed time, 3 GOLD TITHE [35]
+essence +50% with halo gain halved, 4 PETAL VERDICT [65] launch blast and
+heal only after 3 marked kills. Q / Esc / CLOSE button closes the wheel
+with no spend. Roulette upgrade augments unlock by Saint level
+(THORN HALO+, SECOND HAND+, GOLD TITHE+, PETAL VERDICT+, HALO DEBT,
+SAINT PATIENCE) with tradeoffs.
+Progression: Saint XP/levels (draft only on even milestone levels and floor
+clear; pulse draft cut), weapon mastery ranks per weapon, permanent Ashes
+meta shop on the title screen (petal vessel, halo seed, ash memory, old
+hands). Floors are 7 bigger district rooms (21-24u half-extents, CROSS and
+COURTYARD shapes, 4 platforms, 3 hazards, 6 props) with role-anchored enemy
+squads (sniper/bell back corners, shield front, mirror behind, runner/lancer
+flanks, leap onto platforms). Quotas and rewards trimmed so upgrades are
+not flooded. Combat feel: 150ms buffer, hit-confirm cancel, whiff recovery,
+hitstop tiers, hitstun/wall-splat enemy reactions, weapon-switch keeps chain.
+
+## Various level shapes and sizes (2026-12-29)
+Rooms are no longer near-identical 21-23u squares. 17 combat footprints
+(RING, PILLARS, WALLGAP, LANES, CROSS, COURTYARD, DIAMOND, OCTAGON,
+L-SHAPE, T-SHAPE, DONUT, BRIDGE, CANYON, SPIRAL, BOWTIE, KEYHOLE,
+ZIGZAG) plus branch FUNNEL, elite ALTAR, loot VAULT, runner CORRIDOR and
+boss CATHEDRAL, each in several sizes: half-extents range 10-29u wide and
+15-30u deep, wide halls, tall shafts, compact intense rooms and huge epic
+districts. Cut corners and notches are real void masses with collision, so
+plus/L/T/diamond/keyhole rooms play as their silhouette, not as a square
+with props. A seeded shape deck per floor avoids repeats and alternates
+size class and aspect (wide/tall/square) for pacing variety; minimap nodes
+are drawn at each room's real footprint proportions. Platforms, hazards,
+props, secrets, spawn gates and enemy placement are footprint-safe
+(never inside a void), and quota, initial wave, alive cap and refill rate
+scale with playable area: compact rooms refill faster with fewer alive,
+huge rooms breathe with bigger waves. HUD labels shape + size + pace
+(S INTENSE / M FLOW / L SWEEP / XL EPIC).
+
+## Root is the game (2026-12-29)
+SAINT DECEM lives at the site root: https://eryksiu.github.io/saint-decem/
+The old subpages are removed. `/4d/`, `/3d/` and `/godot/` are tiny
+redirects to the root so old links keep working. The previous layout
+(mobile root, 3D, 4D and Godot builds) is preserved in git history under
+the tag `archive-pre-root-2026-12-29` (commit c6071235). Source layout:
+`index.html` game, `rust/` WASM core, `paw/` PawLang mirror,
+`validate.py` gate, `saint-decem.zip` offline build.
