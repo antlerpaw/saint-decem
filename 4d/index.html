@@ -163,7 +163,9 @@ body.menu #grain,body.menu #scan{display:none}
   <div><b>180s continuous</b> · PULSE every 10s · doors/cash gates in arena, no menu stops</div><div>Perfect weave = <b>COUNTER</b> window. Launcher = juggle. Slam them down.</div>
  </div>
  <div class="row"><button id="startBtn">OPEN THE CASE — 10 SECONDS</button>
- <button class="ghost" id="muteBtn">SOUND: ON</button><button class="ghost" id="fxBtn">NOISE FX: ON</button><button class="ghost" id="psBtn">PS1: 240p</button><span class="sub" id="bestLine"></span></div>
+ <button id="muteBtn" style="background:#f2ead9;color:#0d0a0c">SOUND: ON</button><button class="ghost" id="fxBtn">NOISE FX: ON</button><button class="ghost" id="psBtn">PS1: 240p</button><span class="sub" id="bestLine"></span></div>
+ <div class="row"><button class="ghost" id="archiveBtn">CASE ARCHIVE</button></div>
+ <div class="sub hidden" id="archiveBox" style="margin-top:10px;line-height:1.8"></div>
  <p class="sub" id="padLine" style="margin-top:10px">Keyboard + mouse ready. Press any gamepad button to connect a controller.</p>
 </div></div>
 
@@ -330,7 +332,7 @@ function stamp(id,label){if(!store.stamps[id]){store.stamps[id]=label;save();
 function burst(x,y,z,color,n,spd,life,size){for(let i=0;i<n;i++){const a=rand(0,TAU),s=rand(.3,1)*(spd||5);
  parts.push({x,y,z,vx:Math.cos(a)*s,vy:rand(1,5),vz:Math.sin(a)*s,t:0,life:rand(.4,1)*(life||.7),
  color,size:(size||.16)*rand(.6,1.5),rot:rand(0,TAU)})}
- if(parts.length>700)parts.splice(0,parts.length-700)}
+ if(parts.length>260)parts.splice(0,parts.length-260)} // readability cap, player never lost
 function floater(x,y,z,txt,color){floaters.push({x,y,z,txt,color:color||"#f2ead9",t:0})}
 
 /* ===== input: keyboard / mouse / gamepad / touch ===== */
@@ -346,6 +348,8 @@ addEventListener("keydown",e=>{if(e.repeat)return;keys[e.code]=true;pressed[e.co
   if(e.code==="KeyL")queue("roulette"); if(e.code==="KeyF")queue("shoot");
   if(e.code==="KeyR")queue("reload"); if(e.code==="KeyE")queue("hack");
   if(e.code==="KeyT")queue("taunt"); if(e.code==="Space")queue("dash");
+  if(e.code==="KeyZ")queue("slash"); if(e.code==="KeyX")queue("hack");
+  if(e.code==="KeyC")toggleWheel();
  }else if(mode==="pause"&&(e.code==="Escape"||e.code==="Enter"))pauseGame(false);
  else if((mode==="draft"||mode==="door")&&["Digit1","Digit2","Digit3"].includes(e.code))
   pickChoice(+e.code.slice(-1)-1);
@@ -407,7 +411,7 @@ document.querySelectorAll(".tbtn").forEach(b=>b.addEventListener("pointerdown",e
 function updatePrompt(){const p=$("prompt");if(!p)return;
  p.textContent=lastInput==="gamepad"
   ?"LS move · RT slash · LT weave · LB lock · D-pad↑ guard · Y roulette wheel"
-  :"WASD move · LMB slash · RMB weave · Tab lock · G guard · Q roulette wheel"}
+  :"WASD move · LMB/Z slash · RMB weave · Tab lock · G guard · Q/C wheel · R reload"}
 
 /* ===== combat ===== */
 function comboMul(){return combo>=50?4:combo>=25?3:combo>=10?2:1}
@@ -464,7 +468,7 @@ function shoot(){if(P.overheated||P.reloading>0)return;
   dmg:(P.reloadBonus>0?2.2:1.1)*P.dmg,friendly:true});
  if(P.heat>=100){P.heat=100;P.overheated=true;caption("OVERHEATED — RELOAD [R]","red",1)}}
 function reload(){if(P.reloading>0){finishReload();return} // second press = active reload timing
- if(P.heat<8&&!P.overheated){caption("GUN-BLADE ALREADY PRAYED","",.7);return}
+ // R always cycles the gun-blade: no dead prompt, gold zone still pays
  P.reloading=.85;P.reloadPos=0;noise(.1,.05,700)}
 function finishReload(){const z0=.62-P.reloadZone/2,z1=.62+P.reloadZone/2;
  if(P.reloadPos>=z0&&P.reloadPos<=z1){P.reloadBonus=6;caption("PERFECT RELOAD — DAMAGE UP","gold",1);
@@ -525,6 +529,7 @@ function killEnemy(e){e.dead=true;kills++;runKills++;gainCombo(1);soulEssence++;
 function spawnOrb(x,z,val){orbs.push({x:x+rand(-.6,.6),y:rand(.6,1.6),z:z+rand(-.6,.6),
  vx:rand(-3,3),vz:rand(-3,3),val,t:0})}
 function hurtPlayer(src){if(P.invuln>0||mode!=="play")return;
+ if(runT<12){P.invuln=.8;caption("TEACHING TAPE — NO DAMAGE YET, WEAVE!","gold",.9);return} // first-hit protection
  if(P.guarding&&P.guardBroken<=0&&src&&src.x!==undefined){
   const a=Math.atan2(src.z-P.z,src.x-P.x);
   if(Math.abs(angDiff(a,P.face))<1.35){P.guardMeter-=34;sfx.guard();shake=Math.max(shake,.18);
@@ -552,7 +557,7 @@ function spawnEnemy(kind){const a=rand(0,TAU),r=rand(11,13.5);
  else if(kind==="sniper")Object.assign(base,{hp:2,maxHp:2,speed:2.8,r:.6,sniper:true,shootT:rand(1,2)});
  else if(kind==="boss")Object.assign(base,{hp:34+room*3,maxHp:34+room*3,speed:3.1,r:1.5,boss:true,brute:true});
  else Object.assign(base,{hp:1.4,maxHp:1.4,speed:4.1,r:.6});
- base.speed*=1+(die-1)*.09+room*.012;enemies.push(base);return base}
+ base.speed*=1+(die-1)*.09+room*.012;if(runT<30)base.speed*=.72;enemies.push(base);return base}
 function startRoom(){timer=180;pulseT=0;pulseCount=0;runT=0;doorGates=[];cashGate=null;augDraftOpen=false;endless=false;chapter="decem";breatheT=0;bankedScore=0;soulEssence=0;gates=[];gateT=0;ghostGap=TUNE.ghostStartGap;runnerSpeed=TUNE.runnerBaseSpeed;speedBoost=0;mutation=0;drawCollage(0);enemies=[];shots=[];turrets=[];spawnT=0;roomDamage=false;
  perfectDodges=0;P.x=0;P.z=5;P.vx=P.vz=0;P.heat=0;P.overheated=false;P.reloading=0;
  mode="play";$("hud").style.display="block";$("touch").className="on";
@@ -628,7 +633,7 @@ function endRun(cashed){mode="end";hitstop=Math.max(hitstop,cashed?.15:.55);shak
  $("endSub").textContent=cashed?"The saint leaves before the city learns his name.":
   "THE PRAYER ENDED. The tape keeps rolling without him.";
  $("endStats").innerHTML=
-  "<div>RANK <b>"+rank()+"</b></div><div>SCORE <b>"+score+"</b> (best "+store.best+")</div>"+
+  "<div>RANK <b>"+rank()+"</b></div><div>SCORE BANKED+AT-RISK <b>"+score+"</b> (best "+store.best+")</div>"+
   "<div>CASES <b>"+room+"</b></div><div>KILLS <b>"+runKills+"</b></div>"+
   "<div>MAX COMBO <b>"+maxCombo+"</b></div><div>PERFECT DODGES <b>"+totalPerfect+"</b></div>"+
   "<div>ESSENCE <b>"+essence+"</b></div><div>STAMPS <b>"+Object.keys(store.stamps).length+"</b></div>"+
@@ -677,10 +682,10 @@ function update(dt){elapsed+=dt;
  if(cashGate&&Math.hypot(P.x-cashGate.x,P.z-cashGate.z)<1.7){cashGate=null;endRun(true);return}
  // spawn pacing: teach -> pressure -> climax, nothing after 8.5s elapsed
  spawnT-=dt;const el=pulseT;
- const cap=(runT<30?5:(approach==="ghost"?4:approach==="combat"?9:7)+die+Math.min(6,pulseCount>>1));
+ const cap=(runT<30?4:(approach==="ghost"?4:approach==="combat"?9:7)+die+Math.min(6,pulseCount>>1));
  const alive=enemies.filter(e=>!e.dead).length;
  if(breatheT>0)breatheT-=dt;
- if(spawnT<=0&&alive<cap&&breatheT<=0){spawnT=clamp(1.15-room*.06-die*.07-pulseCount*.03,.3,1.15);
+ if(spawnT<=0&&alive<cap&&breatheT<=0){spawnT=runT<30?1.5:clamp(1.15-room*.06-die*.07-pulseCount*.03,.3,1.15);
   const roll=Math.random();
   if(chapter==="darling"){const e=spawnEnemy(roll<.25?"runner":"imp");
    e.x=rand(-8,8);e.z=-14;e.stream=true}
@@ -777,7 +782,8 @@ function update(dt){elapsed+=dt;
    if(die>=3&&!e.ally&&Math.random()<dt*.35&&d<4.5)e.blockT=.7; // enemy guard personality
    if(e.blockT>0)e.blockT-=dt;
    if(d<e.r+1.15&&telegraphs<3){e.state="windup";e.feint=die>=4&&Math.random()<.3;
-    e.stateT=Math.max(.26,.30-(die-1)*.01);telegraphs++}}
+    e.stateT=runT<30?.48:Math.max(.26,.30-(die-1)*.01); // teach telegraph, then 300ms
+    telegraphs++}}
   else if(e.state==="windup"){e.stateT-=dt;
    if(e.feint&&e.stateT<.14){e.feint=false;e.state="chase";e.x+=Math.sin(e.face)*2.2;e.z-=Math.cos(e.face)*2.2;
     floater(e.x,2.6,e.z,"FEINT","#ff3345")} 
@@ -867,7 +873,9 @@ function drawArena(t){
 function drawSaint(t){const bob=Math.abs(Math.sin(P.walk))*.14+(P.y||0),
  inv=P.invuln>0&&Math.floor(t*18)%2===0,body=inv?GOLD:chapter==="darling"?"#cfd8ff":BONE;
  blob(P.x,P.z,.75);
- for(let i=0;i<8;i++){const a=i/8*TAU+t*4;box(P.x+Math.cos(a)*1.05,.22,P.z+Math.sin(a)*1.05,.4,.14,.4,-a,GOLD)} // brightest on screen
+ for(let i=0;i<8;i++){const a=i/8*TAU+t*4;box(P.x+Math.cos(a)*1.05,.22,P.z+Math.sin(a)*1.05,.4,.14,.4,-a,GOLD)}
+ box(P.x,4.6+bob,P.z,.16,2.6,.16,0,GOLD);box(P.x,6+bob,P.z,.55,.55,.55,t*3,BONE); // outline beacon
+ box(P.x,1.55+bob,P.z,1.25,1.5,.18,-P.face,"#ffffff") // white outline plate behind torso
  const lean=clamp(Math.hypot(P.vx,P.vz)/26,0,.5);
  // legs
  box(P.x-Math.sin(P.face)*.24,.5+bob,P.z+Math.cos(P.face)*.24,.34,1,.34,-P.face,INK,Math.sin(P.walk)*.7);
@@ -1151,7 +1159,7 @@ function toggleWheel(){if(mode!=="play")return;
  wheelOpen=true;$("wheel").className="panel on";sfx.roulette();
  document.body.classList.add("tear");setTimeout(()=>document.body.classList.remove("tear"),160)}
 function pickRoulette(i){if(!wheelOpen)return;wheelOpen=false;$("wheel").className="panel";
- roulette=0;seed=CORE.rng_next(seed+room*131+kills);shake=.5;hitstop=Math.max(hitstop,.09);
+ roulette=0;updateHUD();seed=CORE.rng_next(seed+room*131+kills);shake=.5;hitstop=Math.max(hitstop,.09);
  sfx.roulette();sfx.noiseBurst(.45,.15,650);
  document.body.classList.add("tear");setTimeout(()=>document.body.classList.remove("tear"),200);
  if(i===0){cutin("ROSE STORM","TEN SECONDS VIOLENCE");
@@ -1188,7 +1196,7 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
  tone(58,.22,"sine",.16,42);setTimeout(()=>tone(52,.26,"sine",.14,38),180); // pulse heartbeat
  announce("PULSE "+pulseCount);
  if(chapter==="darling"){const lx=rand(-6,6);for(let i=0;i<5;i++)spawnOrb(lx,-8-i*2,1)} // essence racing line
- if(pulseCount===1)caption("ONBOARDING — SLASH, WEAVE BACK, GUARD [G]","gold",2);
+ if(pulseCount===1)caption("TEACH: KILL IMPS LMB/Z · WEAVE RMB · GUARD G · NO DAMAGE TIL 0:12","gold",2.4);
  if(pulseCount===2)caption("ONBOARDING — WALK THROUGH A DOOR","gold",2);
  if(pulseCount===3)caption("ONBOARDING — DRAFT 1-3, KEEP MOVING","gold",2);
  seed=CORE.rng_next(seed+pulseCount*977);
@@ -1292,6 +1300,8 @@ $("resumeBtn").onclick=()=>pauseGame(false);
 $("quitBtn").onclick=()=>{pauseGame(false);cashOut()};
 $("cashBtn").onclick=()=>cashOut();
 $("muteBtn").onclick=e=>{muted=!muted;e.target.textContent="SOUND: "+(muted?"OFF":"ON")};
+$("archiveBtn").onclick=()=>{const b=$("archiveBox");b.classList.toggle("hidden");
+ b.innerHTML="BEST "+store.best+" · BEST CASE "+store.bestRoom+"<br>STAMPS: "+(Object.values(store.stamps).join(" · ")||"none yet — close a case, darling")};
 $("psBtn").onclick=e=>{ps480=!ps480;resize();e.target.textContent="PS1: "+(ps480?"480p":"240p")};
 $("fxBtn").onclick=e=>{document.body.classList.toggle("fxoff");e.target.textContent="NOISE FX: "+(document.body.classList.contains("fxoff")?"OFF":"ON")};
 function showBest(){$("bestLine").textContent=store.best?
