@@ -91,3 +91,5 @@ perfect gates) -> 4 Harsh Noise Maze (static walls, ambush mouths) ->
 Each map: own layout/obstacle collision, spawn gates, palette, props,
 level card + objective quota; clear quota by pulse 6 (overtime until
 clear) to advance, Herald kill files cathedral and loops harder.
+
+Epic element numbers: see saint-decem-swarm/element-epic.md (accel/stop, chain 600ms, weave 250/350ms, lock 9u/60deg break 12u, roulette costs 100/70/50/60, essence vacuum 4.5u/14u/s overflow +250, draft 0.2x skip +30, live rank S=10000, cut-in throttle 4s, mute persisted).
