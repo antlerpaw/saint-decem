@@ -29,7 +29,11 @@ presentation; harsh-noise collage cut-ins and announcer.
   4 Petal Verdict. Q again, Esc or CLOSE walks away with no spend.
 - Augment draft is bullet-time 1-3 while moving; combo slots editable on
   the draft screen. Esc/Start pause. Touch: stick + SLASH (hold = UT),
-  WEAVE, HALO, WEAPON, JUMP, STAR, auto-aim.
+  WEAVE, HALO, WEAPON, JUMP, STAR, auto-aim. Portrait-first mobile:
+  safe-area/dvh layout, big SLASH + WEAVE thumb zones, tap-to-pick
+  roulette and augment draft, pause button, aspect-matched PS1
+  framebuffer, wider portrait camera/FOV, adaptive quality scaling
+  (framebuffer + particle cap) and throttled HUD/minimap for perf.
 
 Moves: Thorn Jab, Halo Uppercut (launcher), Decem Rush, Petal Breaker
 (sweep; slams airborne enemies), Crown Kick. Airborne enemies can be juggled

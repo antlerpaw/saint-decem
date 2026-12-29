@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d0a0c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>SAINT DECEM — 10-Second Arena Slasher</title>
 <meta name="description" content="SAINT DECEM: slash, vacuum gold essence, weave perfect, spend the halo, draft augments, feed the Herald. Ten seconds is a religion.">
 <style>
@@ -106,7 +107,7 @@ border:2px solid #f2ead9;color:#f2ead9;box-shadow:4px 4px 0 #c1121f}
 .sticker{position:fixed;z-index:5;pointer-events:none;font-family:Impact,sans-serif;letter-spacing:.08em;
 background:#f2ead9;color:#0d0a0c;padding:3px 10px;transform:rotate(-6deg);font-size:14px;opacity:.88}
 .sticker.r{background:#c1121f;color:#f2ead9;transform:rotate(5deg)}
-#augDraft{position:fixed;left:50%;bottom:9%;transform:translateX(-50%) rotate(-1deg);z-index:15;display:none;padding:12px 18px;pointer-events:none;text-align:center}#augDraft.on{display:block}#augDraft h2{font-family:Impact,sans-serif;font-weight:400;color:#d4a017;letter-spacing:.08em;font-size:26px}#augDraft div{font-size:13px;line-height:1.8;letter-spacing:.1em}#augDraft b{color:#ffdf3d}
+#augDraft{pointer-events:auto;position:fixed;left:50%;bottom:9%;transform:translateX(-50%) rotate(-1deg);z-index:15;display:none;padding:12px 18px;pointer-events:none;text-align:center}#augDraft.on{display:block}#augDraft h2{font-family:Impact,sans-serif;font-weight:400;color:#d4a017;letter-spacing:.08em;font-size:26px}#augDraft div{font-size:13px;line-height:1.8;letter-spacing:.1em}#augDraft b{color:#ffdf3d}
 .card{clip-path:polygon(0 1.5%,3% 0,97% .8%,100% 4%,99.4% 96%,96% 100%,2% 99.2%,0 95%)}
 .card::before{content:"";position:absolute;top:-12px;left:42%;width:130px;height:26px;background:rgba(242,234,217,.55);transform:rotate(-3deg);z-index:2;pointer-events:none}
 #startBtn{font-size:clamp(20px,3.4vw,28px);padding:20px 34px;min-height:72px;flex:1 1 320px;touch-action:manipulation;animation:startPulse 1s infinite alternate}
@@ -172,6 +173,71 @@ body.tear #gl,body.chroma #gl{transform:none!important;filter:none!important}
 #stampToast{position:fixed;left:50%;top:18%;transform:translate(-50%,-50%) rotate(-8deg) scale(1.4);z-index:40;pointer-events:none;opacity:0;color:#d4a017;border:4px solid #d4a017;padding:10px 18px;font-weight:900;letter-spacing:.12em;background:rgba(13,10,12,.88);transition:opacity .18s,transform .18s;text-align:center}
 #stampToast.on{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}
 @media(prefers-reduced-motion:reduce){#stampToast{transition:none;transform:translate(-50%,-50%) rotate(-8deg)}}
+
+/* MOBILE PORTRAIT touch UI camera perf safe-area dvh thumb zones */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+html,body{height:100dvh;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#gl,#gl2d{height:100dvh}
+.tbtn{touch-action:none}.tbtn:active,.tbtn.held{transform:scale(.92);filter:brightness(1.7)}
+#stick{touch-action:none;background:rgba(13,10,12,.30)}
+#nub{transform:translate(-50%,-50%)}
+.wheelPick,.augPick{display:block;width:100%;min-height:52px;margin:8px 0;padding:10px 12px;text-align:left;font-size:14px;letter-spacing:.06em;touch-action:manipulation}
+.wheelPick:disabled{opacity:.42}
+.augPick{background:rgba(242,234,217,.07)}
+#pauseTouch{position:fixed;top:calc(var(--sat) + 184px);right:calc(var(--sar) + 8px);z-index:16;width:48px;height:48px;border-radius:50%;padding:0;font-size:15px;display:none;background:rgba(13,10,12,.72)}
+@media(pointer:coarse){#touch.on #pauseTouch{display:block}button{min-height:44px}}
+@media(orientation:portrait) and (max-width:700px){
+ .frame{display:none}
+ #casebar{top:calc(var(--sat) + 6px);left:calc(var(--sal) + 6px);max-width:34vw;padding:5px 7px;font-size:9px;letter-spacing:.08em}
+ #caseNote{display:none}#casebar .stamp{margin-left:3px;padding:0 3px}
+ #timer{top:calc(var(--sat) + 2px);padding:1px 10px 3px}#timerNum{font-size:40px}#timerLab{font-size:8px;letter-spacing:.24em}
+ #minimap{top:calc(var(--sat) + 66px);right:calc(var(--sar) + 6px);width:82px;padding:5px 6px}
+ #minimapCv{width:68px;height:44px}#objective{font-size:8.5px;line-height:1.35}
+ #die{top:calc(var(--sat) + 66px);left:calc(var(--sal) + 6px);bottom:auto;max-width:42vw;padding:6px 8px;font-size:10px;line-height:1.5}
+ #die b{font-size:16px}
+ #left{top:calc(var(--sat) + 176px);left:calc(var(--sal) + 6px);right:auto;bottom:auto;min-width:0;width:158px;max-width:44vw;padding:7px 9px;font-size:10.5px;line-height:1.5}
+ #hp{font-size:16px}#essenceLine{font-size:11px}#moves,#coreLine{display:none}
+ #rouletteBar{width:112px;height:12px}
+ #combo{right:calc(var(--sar) + 8px);top:29%;padding:3px 9px}#comboNum{font-size:40px}#comboLab{font-size:9px;letter-spacing:.16em}
+ #caption{bottom:36%;font-size:15px;padding:5px 10px;max-width:94vw}
+ #announcer{top:19%;right:4%;font-size:21px;max-width:62vw}
+ #cutin{top:13%;font-size:25px;padding:5px 34px 5px 14px;max-width:104vw}
+ #stampToast{top:24%;font-size:13px;max-width:88vw}
+ #touch{padding:0 calc(var(--sar) + 10px) calc(var(--sab) + 12px) calc(var(--sal) + 10px);align-items:flex-end}
+ #stick{width:128px;height:128px;flex:0 0 auto}
+ #nub{width:54px;height:54px;left:50%;top:50%}
+ .tgroup{grid-template-columns:56px 56px 86px;grid-template-rows:56px 56px 62px;gap:8px;
+  grid-template-areas:"weapon jump slash" "star halo slash" ". weave weave"}
+ .tbtn{width:auto;height:auto;min-width:56px;min-height:56px;font-size:10px;letter-spacing:.04em;border-width:2px;box-shadow:3px 3px 0 #000}
+ .tbtn[data-t="slash"]{grid-area:slash;font-size:16px;background:rgba(193,18,31,.78)}
+ .tbtn[data-t="dodge"]{grid-area:weave;font-size:14px;border-radius:999px;background:rgba(212,160,23,.62);color:#0d0a0c}
+ .tbtn[data-t="roulette"]{grid-area:halo}.tbtn[data-t="weapon"]{grid-area:weapon}
+ .tbtn[data-t="jump"]{grid-area:jump}.tbtn[data-t="shuriken"]{grid-area:star}
+ #wheel{width:calc(100vw - 20px);max-height:82dvh;overflow:auto;padding:14px 14px calc(var(--sab) + 14px);transform:translate(-50%,-50%)}
+ #wheel h2{font-size:31px}#wheel div{font-size:13px;line-height:1.45;text-align:left}
+ #wheelClose{width:100%;min-height:52px}
+ #augDraft{bottom:auto;top:calc(var(--sat) + 118px);width:calc(100vw - 20px);max-height:58dvh;overflow:auto;padding:10px 12px}
+ #augDraft h2{font-size:21px}#augDraft div{font-size:12px;line-height:1.45}
+ .screen{padding:calc(var(--sat) + 10px) calc(var(--sar) + 12px) calc(var(--sab) + 12px) calc(var(--sal) + 12px)}
+ .card{max-height:100%;overflow:auto;padding:18px 16px;-webkit-overflow-scrolling:touch}
+ #titleScr{padding:calc(var(--sat) + 14px) 16px calc(var(--sab) + 14px);align-items:flex-start;overflow:auto}
+ #titleScr .card{max-height:none;overflow:visible}
+ #titleScr h1 .saint{font-size:52px}#titleScr h1 .decem{font-size:82px}
+ #titleScr .tag{font-size:14px;letter-spacing:.2em}.bigstamp{font-size:19px;top:10px;right:8px}
+ .silhouette{width:62vw;right:-30vw;top:16vh;opacity:.34;padding:8px}
+ .iconrow{gap:7px;margin:14px 0 4px}.iconbox{padding:7px 8px;font-size:10px}.iconbox svg{width:22px;height:22px}
+ #startBtn{flex:1 1 100%;min-height:68px;font-size:22px;padding:16px 12px}
+ .row{gap:9px}.row button{flex:1 1 42%;min-height:50px;padding:11px 9px;font-size:13px}
+ #metaShop button{min-height:44px;font-size:11px}
+ .choices{gap:9px}.choice{padding:12px}.choice h3{font-size:23px}
+ .controls{grid-template-columns:1fr;font-size:12px}
+}
+@media(orientation:landscape) and (pointer:coarse) and (max-height:500px){
+ #touch{padding:0 calc(var(--sar) + 12px) calc(var(--sab) + 8px) calc(var(--sal) + 12px)}
+ #left{bottom:8px;min-width:190px;font-size:11px}#die{display:none}
+ #timerNum{font-size:38px}#combo{top:15%}#comboNum{font-size:42px}
+ #minimap{top:52px;width:96px}#caption{bottom:26%}
+}
 </style></head><body>
 <canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
@@ -200,7 +266,7 @@ body.tear #gl,body.chroma #gl{transform:none!important;filter:none!important}
  <div id="prompt" class="panel">WASD · LMB HOLD=UT · RMB weave · F shuriken · R weapon · Space jump/wall · Q halo</div>
 </div>
 
-<div id="touch"><div id="stick"><div id="nub"></div></div>
+<div id="touch"><button id="pauseTouch" aria-label="Pause">II</button><div id="stick"><div id="nub"></div></div>
 <div class="tgroup"><button class="tbtn" data-t="slash">SLASH</button><button class="tbtn" data-t="dodge">WEAVE</button>
 <button class="tbtn" data-t="roulette">HALO</button><button class="tbtn" data-t="weapon">WEAPON</button><button class="tbtn" data-t="jump">JUMP</button><button class="tbtn" data-t="shuriken">STAR</button></div></div>
 
@@ -264,10 +330,15 @@ function showRenderErr(msg){shaderLog=msg;console.error("RENDER FALLBACK",msg);
  d.textContent="2D FALLBACK ACTIVE (WebGL shader failed) — game still playable. Log: "+msg+" ";
  const b=document.createElement("button");b.textContent="DISMISS";b.onclick=()=>d.remove();d.appendChild(b);
  document.body.appendChild(d);cv.style.display="none";cv2.style.display="block"}
-let ps480=false;
-function resize(){const w=ps480?852:426,h=w*240/426;cv.width=w;cv.height=h;cv2.width=w;cv2.height=h;
- if(gl)gl.viewport(0,0,w,h)} // PS1 framebuffer, nearest upscale
-addEventListener("resize",resize);
+let ps480=false,qualityScale=1,viewAspect=16/9,portraitMix=0; /* MOBILE PORTRAIT adaptive quality framebuffer aspect, 426x240 landscape base */
+function resize(){const vw=Math.max(280,innerWidth),vh=Math.max(280,innerHeight);viewAspect=vw/vh;
+ portraitMix=clamp((1.05-viewAspect)/.55,0,1);document.body.classList.toggle("portrait",viewAspect<1);
+ const shortSide=(ps480?400:235)*qualityScale;let w,h;
+ if(viewAspect>=1){h=Math.round(shortSide);w=Math.round(clamp(h*viewAspect,320,ps480?980:640))}
+ else{w=Math.round(shortSide);h=Math.round(clamp(w/viewAspect,320,ps480?980:640))}
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;cv2.width=w;cv2.height=h;if(gl)gl.viewport(0,0,w,h)}}
+addEventListener("resize",resize);addEventListener("orientationchange",()=>setTimeout(resize,60));
+if(window.visualViewport)visualViewport.addEventListener("resize",resize);
 const VS=["attribute vec3 p;","attribute vec3 c;","uniform mat4 m;","varying vec3 v;",
 "void main(){","v=c;","gl_Position=m*vec4(p,1.0);","}"].join("\n");
 const FS=["precision mediump float;","varying vec3 v;","uniform vec3 tint;","uniform float fog;",
@@ -316,19 +387,20 @@ function model(x,y,z,sx,sy,sz,ry,rx,rz){const cy=Math.cos(ry||0),sy2=Math.sin(ry
  sx2*sz2+cx*sy2*cz,-sx2*cz+cx*sy2*sz2,cx*cy,0,0,0,0,1];
  const S=[sx,0,0,0,0,sy,0,0,0,0,sz,0,x,y,z,1];return mul(S,R)}
 let VP=I4(),camPos=[0,18,17],camTX=0,camTZ=0,frameDt=1/60; // camera smoothing state
-const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+const hexCache=new Map();const hex=h=>{let v=hexCache.get(h);if(!v){v=[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];hexCache.set(h,v)}return v}; /* MOBILE PERF color cache no parse per box */
 function proj2(x,y,z){const m=VP,v=[x,y,z,1],o=[0,0,0,0];
  for(let r=0;r<4;r++)o[r]=m[r]*v[0]+m[4+r]*v[1]+m[8+r]*v[2]+m[12+r]*v[3];
  if(o[3]<=0.1)return null;return[(o[0]/o[3]*.5+.5)*cv2.width,(-o[1]/o[3]*.5+.5)*cv2.height,cv2.height/o[3]]}
 function draw(m,x,y,z,sx,sy,sz,ry,color,rx,rz){
+ if(Math.abs(x-camPos[0])>62||z-camPos[2]>26||camPos[2]-z>78)return; /* MOBILE PERF distance cull */
  if(window.__ms){const a=window.__ms;x=a[0]+(x-a[0])*a[2];z=a[1]+(z-a[1])*a[2];y*=a[2]*.9;sx*=a[2];sy*=a[2]*.9;sz*=a[2]} // CAMERA FAR MODELS SHORTER saint squash Y
  if(!glOK){const q=proj2(x,y,z);if(!q)return;
   const w=clamp(Math.max(sx,sz)*q[2]*.9,2,cv2.width*1.2),h=clamp(sy*q[2]*.9,2,cv2.height*1.2);
   ctx2.globalAlpha=.96;ctx2.fillStyle=color;ctx2.fillRect(q[0]-w/2,q[1]-h/2,w,h);
   ctx2.globalAlpha=.35;ctx2.fillStyle="#000";ctx2.fillRect(q[0]-w/2,q[1]+h/4,w,h/4);ctx2.globalAlpha=1;return}
  if(window.__jitter)ry=(ry||0)+Math.sin(elapsed*7+x*3.1+z*2.3)*.006; // PS1 jitter: vertex jitter ONLY enemies, never player/HUD/world/camera
- gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aC);
- gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(aC,3,gl.FLOAT,false,24,12);
+ if(draw._buf!==m.buf){draw._buf=m.buf;gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aC);
+ gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(aC,3,gl.FLOAT,false,24,12)} /* MOBILE PERF bind once per mesh */
  gl.uniformMatrix4fv(uM,false,mul(VP,model(x,y,z,sx,sy,sz,ry,rx,rz)));
  const c=hex(color),d=Math.hypot(x-camPos[0],z-camPos[2]);
  gl.uniform3f(uT,c[0],c[1],c[2]);gl.uniform1f(uF,clamp((d-17)/34,0,.68));
@@ -736,7 +808,7 @@ let stampToastT=0;function stamp(id,label){if(!store.stamps[id]){store.stamps[id
 function burst(x,y,z,color,n,spd,life,size){for(let i=0;i<n;i++){const a=rand(0,TAU),s=rand(.3,1)*(spd||5);
  parts.push({x,y,z,vx:Math.cos(a)*s,vy:rand(1,5),vz:Math.sin(a)*s,t:0,life:rand(.4,1)*(life||.7),
  color,size:(size||.16)*rand(.6,1.5),rot:rand(0,TAU)})}
- if(parts.length>260)parts.splice(0,parts.length-260)} // readability cap, player never lost
+ const partCap=Math.round(260*qualityScale);if(parts.length>partCap)parts.splice(0,parts.length-partCap)} // readability cap, player never lost
 function floater(x,y,z,txt,color){floaters.push({x,y,z,txt,color:color||"#f2ead9",t:0})}
 
 /* ===== input: keyboard / mouse / gamepad / touch ===== */
@@ -796,23 +868,38 @@ function pollPad(dt){const g=pad();if(!g)return null;
  if(mode==="draft"){
   if(b(14))padSel=(padSel+2)%3; if(b(15))padSel=(padSel+1)%3; highlightChoices()}
  updatePrompt();return mv}
-/* touch fallback */
+/* touch fallback MOBILE PORTRAIT floating thumb stick deadzone multitouch */
 let touchMove={x:0,z:0};
 const stick=$("stick"),nub=$("nub");
 if(stick){let sid=null;
- stick.addEventListener("pointerdown",e=>{sid=e.pointerId;stick.setPointerCapture(sid)});
- stick.addEventListener("pointermove",e=>{if(e.pointerId!==sid)return;const r=stick.getBoundingClientRect();
-  let dx=(e.clientX-r.left-55)/44,dz=(e.clientY-r.top-55)/44;const l=Math.hypot(dx,dz);
-  if(l>1){dx/=l;dz/=l}touchMove={x:dx,z:dz};nub.style.left=(31+dx*30)+"px";nub.style.top=(31+dz*30)+"px"});
- const end=e=>{if(e.pointerId===sid){sid=null;touchMove={x:0,z:0};nub.style.left="31px";nub.style.top="31px"}};
- stick.addEventListener("pointerup",end);stick.addEventListener("pointercancel",end)}
-document.querySelectorAll(".tbtn").forEach(b=>{b.addEventListener("pointerdown",e=>{
- e.preventDefault();audio();queue(b.dataset.t);
- if(b.dataset.t==="slash"&&mode==="play"){P.charging=true;P.charge=0;utAbsorbed=0}}); /* touch hold UT */
- b.addEventListener("pointerup",()=>{if(b.dataset.t==="slash")releaseUT()});
- b.addEventListener("pointercancel",()=>{if(b.dataset.t==="slash")releaseUT()})});
+ const setNub=(dx,dz)=>{nub.style.left=(50+dx*31)+"%";nub.style.top=(50+dz*31)+"%"};
+ stick.addEventListener("pointerdown",e=>{e.preventDefault();audio();lastInput="touch";sid=e.pointerId;
+  try{stick.setPointerCapture(sid)}catch(x){}const r=stick.getBoundingClientRect();
+  let dx=(e.clientX-r.left-r.width/2)/(r.width*.38),dz=(e.clientY-r.top-r.height/2)/(r.height*.38);
+  const l=Math.hypot(dx,dz);if(l>1){dx/=l;dz/=l}if(l<.12){dx=0;dz=0}touchMove={x:dx,z:dz};setNub(dx,dz)});
+ stick.addEventListener("pointermove",e=>{if(e.pointerId!==sid)return;e.preventDefault();lastInput="touch";
+  const r=stick.getBoundingClientRect();
+  let dx=(e.clientX-r.left-r.width/2)/(r.width*.38),dz=(e.clientY-r.top-r.height/2)/(r.height*.38);
+  const l=Math.hypot(dx,dz);if(l>1){dx/=l;dz/=l}if(l<.12){dx=0;dz=0}touchMove={x:dx,z:dz};setNub(dx,dz)});
+ const end=e=>{if(e.pointerId===sid){sid=null;touchMove={x:0,z:0};setNub(0,0)}};
+ stick.addEventListener("pointerup",end);stick.addEventListener("pointercancel",end);
+ stick.addEventListener("contextmenu",e=>e.preventDefault())}
+document.querySelectorAll(".tbtn").forEach(b=>{let bid=null;
+ b.addEventListener("pointerdown",e=>{e.preventDefault();audio();lastInput="touch";bid=e.pointerId;
+  try{b.setPointerCapture(bid)}catch(x){}b.classList.add("held");
+  if(b.dataset.t==="pause"){if(mode==="play")pauseGame(true);return}
+  queue(b.dataset.t);
+  if(b.dataset.t==="slash"&&mode==="play"){P.charging=true;P.charge=0;utAbsorbed=0}}); /* touch hold UT */
+ const done=e=>{if(bid!==null&&e.pointerId!==bid)return;bid=null;b.classList.remove("held");
+  if(b.dataset.t==="slash")releaseUT()};
+ b.addEventListener("pointerup",done);b.addEventListener("pointercancel",done);
+ b.addEventListener("contextmenu",e=>e.preventDefault())});
+const pauseTouch=$("pauseTouch");if(pauseTouch)pauseTouch.addEventListener("pointerdown",e=>{
+ e.preventDefault();e.stopPropagation();audio();lastInput="touch";if(mode==="play")pauseGame(true)});
+addEventListener("gesturestart",e=>e.preventDefault());
 function updatePrompt(){const p=$("prompt");if(!p)return;
- p.textContent=lastInput==="gamepad"
+ p.textContent=lastInput==="touch"?"STICK move · hold SLASH = UT · WEAVE perfect · HALO spend"
+  :lastInput==="gamepad"
   ?"LS move · RT slash hold UT · LT weave · A jump/wall · D-right shuriken · Y halo"
   :"WASD · LMB HOLD=UT · RMB weave · F shuriken · R weapon · Space jump/wall · Q halo"}
 
@@ -1284,7 +1371,9 @@ function update(dt){elapsed+=dt;
   gainKarma(100,"SETPIECE")} /* setpieces */
  checkRoomClear();checkDoors();updateHUD()}
 let padMove=null;
-function updateHUD(){$("prompt").style.opacity=runT>25?.35:1;$("timerNum").textContent=(10-pulseT).toFixed(1);
+let hudT=0;const rouletteFill=document.querySelector("#rouletteBar i");
+function updateHUD(force){const nowMs=performance.now();if(!force&&nowMs-hudT<90)return;hudT=nowMs; /* MOBILE PERF hud 11hz minimap throttle */
+ $("prompt").style.opacity=runT>25?.35:1;$("timerNum").textContent=(10-pulseT).toFixed(1);
  $("timerNum").className=(10-pulseT)<2?"low":"";
  $("comboNum").textContent=combo>=3?combo:"";
  $("comboLab").textContent=combo>=3?("CHAIN x"+comboMul()+(combo>=25?" CROWNFIRE":"")+" · "+comboT.toFixed(1)+"s"):"";
@@ -1294,7 +1383,7 @@ function updateHUD(){$("prompt").style.opacity=runT>25?.35:1;$("timerNum").textC
   $("moves").textContent=WEAPONS[curWeapon].name+" MASTERY "+masteryRank(curWeapon)+" ("+weaponMastery[curWeapon]+") [R] · "+customCombo.map(id=>weaponMoves()[id].short).join(" > ")+
   " · GUARD "+Math.round(P.guardMeter)+"%"+(counterT>0?" · COUNTER!":"");
  $("lockLab").textContent=lockTarget?"◎ LOCKED — "+lockTarget.kind.toUpperCase()+" · "+(lockTarget.doomed?"DOOMED":lockTarget.state.toUpperCase()):chapter==="darling"?"DARLING GAP "+ghostGap.toFixed(1)+"m · SPEED "+runnerSpeed.toFixed(1):"";
- document.querySelector("#rouletteBar i").style.width=roulette+"%";
+ if(rouletteFill)rouletteFill.style.width=roulette+"%";
  $("die").innerHTML="LEVEL DIE <b>"+die+" "+DIE_NAMES[die]+"</b><br>FLOOR "+(level+1)+"/5 "+LV().name+"<br>ROOM "+(roomIdx+1)+"/"+floorRooms.length+" "+ROOM_LABEL[roomType]+"<br>OBJECTIVE "+(doorOpen?"DOOR OPEN ↑ NORTH":roomType==="loot"?"TAKE CHEST":Math.min(roomKills,roomQuota)+"/"+roomQuota+" KILLS")+" · PULSE "+(10-pulseT).toFixed(0)+"s<br>HALO "+Math.floor(roulette)+"%"+(rouletteCd>0?" · CD "+rouletteCd.toFixed(0)+"s":roulette>=rouletteCosts()[2]?" — Q SPEND":" · NEXT "+rouletteCosts()[2]);drawMinimap()}
 
 /* ===== render ===== */
@@ -1481,13 +1570,15 @@ function render(t){
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
  else{ctx2.globalAlpha=.88;ctx2.fillStyle=slowmo>0?"#1a1208":"#141016";
   ctx2.fillRect(0,0,cv2.width,cv2.height);ctx2.globalAlpha=1}
- const tx=mode==="title"?0:P.x*.8+Math.cos(P.aim)*.8,tz=mode==="title"?0:P.z*.8-1.4+Math.sin(P.aim)*.8; /* bigger levels camera follow */ // CAMERA FAR smoothing target, camera lookahead .8u
+ const pm=portraitMix; /* MOBILE PORTRAIT camera pull back wider fov saint above thumbs, camera lookahead kept */
+ const tx=mode==="title"?0:P.x*(.8-pm*.18)+Math.cos(P.aim)*.8,tz=mode==="title"?0:P.z*(.8-pm*.18)-1.4-pm*2.6+Math.sin(P.aim)*.8;
  const damp=1-Math.exp(-5.5*Math.max(frameDt,.001));camTX=lerp(camTX,tx,damp);camTZ=lerp(camTZ,tz,damp);
  const orbit=mode==="title"?Math.sin(t*.16)*7:0;
  shake=Math.min(shake,.2)*Math.exp(-7*Math.max(frameDt,.001)); // capped smooth shake, dt decay
  const sx=Math.sin(t*61)*shake*.5,sy=Math.cos(t*53)*shake*.3;
- camPos=[camTX+orbit+sx,(mode==="title"?13.5:12.6)+sy,camTZ+(mode==="title"?13.5:12.3)];const tx2=camTX,tz2=camTZ; // CAMERA FAR higher farther y11.5 z11.2 was y9 z8.4
- VP=mul(persp(1.08,cv.width/cv.height,.1,160),look(camPos,[tx2,1.0,tz2-1.2])); // CAMERA FAR fov 62deg was 58
+ camPos=[camTX+orbit+sx,(mode==="title"?13.5:12.6+pm*6.5)+sy,camTZ+(mode==="title"?13.5:12.3+pm*6.2)];const tx2=camTX,tz2=camTZ;
+ const asp=cv.width/cv.height,hfov=1.62+pm*.22,fovY=clamp(2*Math.atan(Math.tan(hfov/2)/asp),1.08,1.92);
+ VP=mul(persp(fovY,asp,.1,180),look(camPos,[tx2,1.0,tz2-1.2-pm*1.8])); /* MOBILE PORTRAIT horizontal fov preserved */
  drawArena(t);
  for(const e of enemies)drawEnemy(e,t);
  if(mode!=="title")drawSaint(t);
@@ -1749,11 +1840,14 @@ function dodge(){if(P.dodgeCd>0)return;
 
 /* roulette wheel UI rethink: weaker skill powers, cooldown, close free */
 function renderWheel(){const c=rouletteCosts(),el=$("wheelBody");if(!el)return;
- el.innerHTML="<b>1</b> THORN HALO ["+c[0]+"] — orbiting thorns "+(6+(P.thornLv||0)*2)+"s, no room clear<br>"+
- "<b>2</b> SECOND HAND ["+c[1]+"] — borrowed time "+(1.3+(P.secondLv||0)*.5).toFixed(1)+"s + counter<br>"+
- "<b>3</b> GOLD TITHE ["+c[2]+"] — essence +"+Math.round(50+(P.titheLv||0)*25)+"% for 10s, halo taxed half<br>"+
- "<b>4</b> PETAL VERDICT ["+c[3]+"] — launch blast; earn petal with "+(P.verdictLv>0?2:3)+" marked kills<br>"+
- "<span style='opacity:.8'>Halo "+Math.floor(roulette)+" · leaks when combo drops · perfect weave pays most</span>"}
+ const rows=[["THORN HALO","orbiting thorns "+(6+(P.thornLv||0)*2)+"s, stay close"],
+ ["SECOND HAND","borrowed time "+(1.3+(P.secondLv||0)*.5).toFixed(1)+"s + counter"],
+ ["GOLD TITHE","essence +"+Math.round(50+(P.titheLv||0)*25)+"% 10s, halo taxed half"],
+ ["PETAL VERDICT","launch blast, earn petal with "+(P.verdictLv>0?2:3)+" marked kills"]];
+ el.innerHTML=rows.map((r,i)=>"<button class='wheelPick' data-wheel='"+i+"'"+(roulette<c[i]?" disabled":"")+"><b>"+(i+1)+"</b> "+r[0]+" ["+c[i]+"] — "+r[1]+"</button>").join("")+
+ "<span style='opacity:.8'>Halo "+Math.floor(roulette)+" · leaks when combo drops · perfect weave pays most · tap CLOSE to walk away</span>";
+ el.querySelectorAll("[data-wheel]").forEach(b=>b.addEventListener("pointerdown",e=>{
+  e.preventDefault();e.stopPropagation();lastInput="touch";pickRoulette(+b.dataset.wheel)}))} /* MOBILE PORTRAIT roulette tap picks */
 function closeWheel(){if(!wheelOpen)return;wheelOpen=false;$("wheel").className="panel";
  caption("ROULETTE CLOSED — NO SPEND","gold",.8)} /* roulette close Q Esc button no spend refund none */
 function toggleWheel(){if(mode!=="play")return;
@@ -1849,7 +1943,9 @@ function pickAugChoices(){const avail=AUGS.filter(a=>(P.augs[a.id]||0)<(AUG_MAX[
 function openAugDraft(){ /* BULLET-TIME DRAFT floor and milestone only */draftChoices=pickAugChoices();if(!draftChoices.length){caption("ALL UPGRADES MAXED — NEXT FLOOR","gold",1.4);afterAugDraft();return} /* FLOORS FIX no empty draft softlock */ augDraftOpen=true;augDraftT=pendingFloor!==null?7:3;
  const el=$("augDraft");
  el.innerHTML="<h2>CHOOSE 1 UPGRADE — KEEP MOVING</h2>"+
-  draftChoices.map((a,i)=>"<div><b>"+(i+1)+"</b> "+a.name+" ["+a.rare+((P.augs[a.id]||0)?" OWNED x"+P.augs[a.id]:"")+synergyHint(a)+"] — "+a.desc+"</div>").join("");
+  draftChoices.map((a,i)=>"<button class='augPick' data-aug='"+i+"'><b>"+(i+1)+"</b> "+a.name+" ["+a.rare+((P.augs[a.id]||0)?" OWNED x"+P.augs[a.id]:"")+synergyHint(a)+"] — "+a.desc+"</button>").join("");
+ el.querySelectorAll("[data-aug]").forEach(b=>b.addEventListener("pointerdown",e=>{
+  e.preventDefault();e.stopPropagation();lastInput="touch";pickAugDraft(+b.dataset.aug)})); /* MOBILE PORTRAIT draft tap picks */
  el.className="panel on";sfx.hack()}
 function closeAugDraft(){augDraftOpen=false;$("augDraft").className="panel"}
 function pickAugDraft(i){if(!augDraftOpen)return;const aug=draftChoices[i];if(!aug)return;
@@ -1893,10 +1989,14 @@ function switchChapter(){advanceLevel()}
 $("startBtn").onclick=e=>{e.stopPropagation();startRun()};
 $("titleScr").addEventListener("pointerdown",e=>{if(mode!=="title")return;
  const b=e.target.closest?e.target.closest("button"):null;
- if(b&&b.id!=="startBtn")return;startRun()});
+ if(b&&b.id!=="startBtn")return;
+ if(e.pointerType==="touch"&&(!b||b.id!=="startBtn"))return; /* MOBILE PORTRAIT title scroll no accidental start */
+ startRun()});
 $("endScr").addEventListener("pointerdown",e=>{if(mode!=="end")return;
  const b=e.target.closest?e.target.closest("button"):null;
- if(b&&b.id!=="againBtn")return;startRun()});
+ if(b&&b.id!=="againBtn")return;
+ if(e.pointerType==="touch"&&(!b||b.id!=="againBtn"))return;
+ startRun()});
 try{$("startBtn").focus()}catch(e){}
 $("againBtn").onclick=()=>startRun();
 $("sameSeedBtn").onclick=()=>startRun(runSeed);
@@ -1915,10 +2015,15 @@ $("fxBtn").onclick=e=>{document.body.classList.toggle("fxoff");e.target.textCont
 function showBest(){$("bestLine").textContent=store.best?
  "BEST "+store.best+" · CASE "+store.bestRoom+" · STAMPS "+Object.keys(store.stamps).length+" · ASHES "+(store.ashes||0)+" · META "+Object.values(store.metaUp||{}).join("/"):""}
 showBest();renderMetaShop();const wc=$("wheelClose");if(wc)wc.onclick=e=>{e.stopPropagation();closeWheel()};updatePrompt();
-let last=performance.now();
+let last=performance.now(),frameEma=16,qualityT=0;
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&mode==="play"&&!wheelOpen)pauseGame(true)}); /* MOBILE PORTRAIT background auto pause */
 function frame(now){requestAnimationFrame(frame);
  document.body.classList.toggle("menu",mode!=="play");
  let rawDt=(now-last)/1000;last=now;
+ if(rawDt>0&&rawDt<.25){frameEma=frameEma*.94+rawDt*1000*.06;qualityT+=rawDt;
+  if(qualityT>2.5){qualityT=0;
+   if(frameEma>21&&qualityScale>.6){qualityScale=Math.max(.6,qualityScale-.15);resize()}
+   else if(frameEma<12.5&&qualityScale<1){qualityScale=Math.min(1,qualityScale+.1);resize()}}} /* MOBILE PERF adaptive quality */
  let dt=clamp(rawDt,0,1/30);frameDt=dt; // frame dt clamp 33ms: no jump after hitch
  padMove=pollPad(dt);
  if(hitstop>0){hitstop=Math.min(hitstop,.09)-dt;dt*=.16} // hitstop freeze tiers combat feel
@@ -1931,6 +2036,6 @@ function frame(now){requestAnimationFrame(frame);
  const steps=dt>1/55?2:1;for(let s=0;s<steps;s++)update(dt/steps); // fixed-ish substeps
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  syncFloaters()}
-window.__SAINT={startRun,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y})};
+window.__SAINT={startRun,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove}})};
 requestAnimationFrame(frame);
 </script></body></html>
