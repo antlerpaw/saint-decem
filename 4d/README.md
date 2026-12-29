@@ -57,7 +57,7 @@ wobbly polygons, dithering + limited palette in shader, fog wall, chunky
 low-poly. Procedural collage backdrop (dossier/halftone/tape/stamps,
 hand-drawn saint sprite strokes), FMV cut-ins, grain/scanlines with NOISE FX
 toggle + reduced-motion respect. Every 60s the chapter switches: SAINT
-DECEM arena (God Hand combat, boss + doors on return) <-> DIE AGAIN DARLING
+DECEM arena (God Hand combat, boss on return) <-> DIE AGAIN DARLING
 ghost corridor runner (lanes, stream ghosts). Essence/combo/DIE/augs/case
 file shared. Breathe every 3 pulses: 5s, score banked, cash gate, death
 loses only half the at-risk score. Perfect weave x3 restores a petal.
@@ -73,3 +73,12 @@ Boss/runner slice integrated: pulse announced at T-1s, Herald 3 phases
 final prayer channel, 60s escape window, HERALD FILED seal), darling ghost
 rubber-band gap (violence = speed: kills/gates/near-misses boost speed and
 gap), essence racing lines, tuning constants in TUNE.
+
+## One loop (doors cut)
+Slash kills -> gold essence vacuum (score + combo time + halo charge +
+petal heal every 12) -> perfect weave opens counter -> Q spends halo
+roulette -> bullet-time aug draft changes a verb -> Darling runner soul
+essence feeds the Herald. COMBAT/HACK/GHOST doors, gun-blade heat/reload,
+taunt and essence-ultimate were removed; HACK (LOCK BELIEVES YOU) and
+GHOST (SYNAPTIC GHOST) survive only as rare augments with one clear job.
+Pulse kinds: wave surge, essence surge, aug draft, arena mutation, Herald.

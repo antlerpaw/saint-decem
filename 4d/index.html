@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>SAINT DECEM — 10-Second Arena Slasher</title>
-<meta name="description" content="SAINT DECEM v4 is a 10-second 3D arena slasher. Lock on, weave, juggle, taunt and pray fast. Ten seconds is a religion. SIGNAL LOST. SAINT FOUND.">
+<meta name="description" content="SAINT DECEM: slash, vacuum gold essence, weave perfect, spend the halo, draft augments, feed the Herald. Ten seconds is a religion.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#0d0a0c;color:#f2ead9;
@@ -30,8 +30,7 @@ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;user-select:non
 #left{position:absolute;left:22px;bottom:22px;padding:10px 14px;font-size:13px;line-height:1.65;min-width:230px}
 .bar{height:9px;background:#2a2026;border:1px solid rgba(242,234,217,.4);margin:3px 0 7px;position:relative}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:#c1121f;display:block}
-#rouletteBar i{background:#d4a017}#heatBar i{background:#ff7a1a}
-#reloadZone{position:absolute;top:0;bottom:0;background:rgba(212,160,23,.85)}
+#rouletteBar i{background:#d4a017}
 #caption{position:absolute;left:50%;bottom:11%;transform:translateX(-50%) rotate(-1deg);font-size:clamp(17px,3vw,30px);
 letter-spacing:.14em;text-align:center;text-shadow:3px 3px 0 #000;white-space:nowrap}
 #caption.gold{color:#d4a017}#caption.red{color:#ff3345}
@@ -168,8 +167,7 @@ body.menu #grain,body.menu #scan{display:none}
  <div id="combo"><div id="comboNum"></div><div id="comboLab"></div></div>
  <div id="left" class="panel">
   <div id="hp"></div><div id="scoreLine"></div><div id="essenceLine" style="color:#d4a017"></div>
-  <div>SAINT ROULETTE [Q]</div><div class="bar" id="rouletteBar"><i style="width:0%"></i></div>
-  <div>GUN-BLADE HEAT [F] · RELOAD [R]</div><div class="bar" id="heatBar"><i style="width:0%"></i><span id="reloadZone" class="hidden"></span></div>
+  <div>HALO ROULETTE [Q] — SPEND AT 100%</div><div class="bar" id="rouletteBar"><i style="width:0%"></i></div>
   <div id="moves" style="opacity:.85"></div><div id="lockLab"></div><div id="coreLine">CORE: LOADING…</div>
  </div>
  <div id="die" class="panel"></div>
@@ -179,12 +177,12 @@ body.menu #grain,body.menu #scan{display:none}
 
 <div id="touch"><div id="stick"><div id="nub"></div></div>
 <div class="tgroup"><button class="tbtn" data-t="slash">SLASH</button><button class="tbtn" data-t="dodge">WEAVE</button>
-<button class="tbtn" data-t="roulette">HALO</button><button class="tbtn" data-t="hack">HACK</button></div></div>
+<button class="tbtn" data-t="roulette">HALO</button></div></div>
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
  <div class="bigstamp">OPEN</div>
- <div class="kicker">CASE FILE 001 · SIGNAL LOST. SAINT FOUND.</div>
+ <div class="kicker">CASE FILE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div>
  <div class="row"><button id="startBtn">▶ START THE CASE</button><span class="sub" id="bestLine"></span></div>
@@ -193,7 +191,7 @@ body.menu #grain,body.menu #scan{display:none}
   <div class="iconbox"><svg viewBox="0 0 32 32"><path d="M5 27L24 8M20 4l8 8M7 21l4 4"/></svg><span><b>LMB</b> SLASH</span></div>
   <div class="iconbox"><svg viewBox="0 0 32 32"><path d="M4 22c7-12 17-12 24 0M24 22l-6-1 3-5"/></svg><span><b>RMB</b> WEAVE</span></div>
  </div>
- <p class="sub" style="letter-spacing:.22em">WASD MOVE · TAB LOCK · Q HALO · GOLD ESSENCE = SCORE + COMBO + ROULETTE + PETAL</p>
+ <p class="sub" style="letter-spacing:.22em">SLASH → GOLD ESSENCE → HALO → AUGMENT → HERALD</p>
  <div class="row"><button id="muteBtn" style="background:#f2ead9;color:#0d0a0c">SOUND: ON</button><button class="ghost" id="fxBtn">NOISE FX: ON</button><button class="ghost" id="psBtn">PS1: 240p</button><button class="ghost" id="archiveBtn">ARCHIVE</button></div>
  <div class="sub hidden" id="archiveBox" style="margin-top:10px;line-height:1.8"></div>
  <p class="sub" id="padLine" style="display:none"></p>
@@ -219,8 +217,7 @@ body.menu #grain,body.menu #scan{display:none}
 
 <div class="screen hidden" id="pauseScr"><div class="card panel">
  <div class="kicker">TAPE PAUSED</div><h1 style="font-size:56px">HOLD YOUR BREATH</h1>
- <p class="sub">WASD move · LMB slash (hold = Ultimate) · RMB weave · Space dash · F shoot · R reload in the gold zone ·
- Q roulette wheel · E hack · T taunt (faster roulette, higher DIE) · Tab lock-on · G guard · weave direction matters: duck, sidestep, backflip. Perfect weave opens COUNTER.</p>
+ <p class="sub">SLASH kills · GOLD essence = score + combo time + halo + petal heal · perfect WEAVE opens COUNTER · Q spends halo · augments change your verbs.</p>
  <div class="row"><button id="resumeBtn">RESUME</button><button class="ghost" id="quitBtn">CLOSE CASE</button></div>
 </div></div>
 <script>
@@ -346,29 +343,27 @@ const AUGS=[
  {id:"halo",name:"WASD HALO",rare:"COMMON",desc:"+12% move speed. The saint strafes like scripture.",apply:()=>P.speed*=1.12},
  {id:"mouse",name:"MOUSE SAINT",rare:"COMMON",desc:"+18% slash arc and range. Aim is a form of prayer.",apply:()=>{P.arc*=1.18;P.range*=1.15}},
  {id:"over",name:"OVERCLOCK",rare:"RARE",desc:"+25% slash damage, combo decays slower.",apply:()=>{P.dmg*=1.25;P.decay+=.8}},
- {id:"ghost",name:"SYNAPTIC GHOST",rare:"RARE",desc:"Perfect-dodge window +60ms. Slow-mo lasts longer.",apply:()=>{P.perfectWin+=.06;P.slowDur+=.35}},
- {id:"buffer",name:"BUFFER ROULETTE",rare:"RARE",desc:"Saint Roulette fills 40% faster. Taunts pay double.",apply:()=>P.rouletteRate*=1.4},
- {id:"firm",name:"FIRMWARE ALCHEMY",rare:"COMMON",desc:"Essence worth +50%. Hack cooldown halved.",apply:()=>{P.essenceMul*=1.5;P.hackCdMax*=.5}},
- {id:"hotkey",name:"HOTKEY",rare:"COMMON",desc:"Gun-blade heat -35%, perfect reload zone wider.",apply:()=>{P.heatRate*=.65;P.reloadZone+=.07}},
+ {id:"ghost",name:"SYNAPTIC GHOST",rare:"RARE",desc:"GHOST: perfect-weave window +60ms, slow-mo longer, counter hits harder.",apply:()=>{P.perfectWin+=.06;P.slowDur+=.35}},
+ {id:"buffer",name:"BUFFER ROULETTE",rare:"RARE",desc:"Halo Roulette fills 40% faster from essence and perfect weaves.",apply:()=>P.rouletteRate*=1.4},
+ {id:"firm",name:"FIRMWARE ALCHEMY",rare:"COMMON",desc:"Essence worth +50%: faster score, combo, halo and petal heal.",apply:()=>{P.essenceMul*=1.5}},
+ {id:"hotkey",name:"HOTKEY",rare:"COMMON",desc:"Slash chain 15% faster. Same verbs, hotter hands.",apply:()=>{P.slashRate*=.85}},
  {id:"velvet",name:"VELVET PLATING",rare:"EPIC",desc:"+1 petal of health now, survive one fatal hit per run.",apply:()=>{P.maxHp+=1;P.hp=Math.min(P.maxHp,P.hp+1);P.fatalGuard=true}},
  {id:"blood",name:"BLOODCLOCK",rare:"EPIC",desc:"Every 8 kills adds +0.4s to the contract. Greed, timed.",apply:()=>P.bloodclock=true},
+ {id:"lock",name:"LOCK BELIEVES YOU",rare:"RARE",desc:"HACK: perfect weave turns nearest imp ally for 6s. It kills, you vacuum.",apply:()=>P.hackOnPerfect=true},
  {id:"combo",name:"FOURTH COMMANDMENT",rare:"EPIC",desc:"Unlock 4th combo hit: launcher. Enemies leave the ground. So does mercy.",apply:()=>P.chainMax=4}];
-const DOORS=[
- {id:"combat",name:"COMBAT",line:"Kick door. Pray later.",desc:"More imps, more essence, DIE rises faster. The honest door."},
- {id:"hack",name:"HACK",line:"Lock believes you.",desc:"Turrets wake on your side. Enemies are softer, hack recharges instantly."},
- {id:"ghost",name:"GHOST",line:"Nobody saw saint.",desc:"Fewer enemies, double essence. Clear untouched for GHOST bonus."}];
+/* ONE LOOP: slash -> essence vacuum -> perfect weave counter -> halo spend -> aug draft -> runner soul -> Herald. No doors. */
 const TAUNTS=["Final prayer wasted.","Nine seconds. Saint bored.","Again. Louder.","Is that all the city sent?"];
 const DIE_NAMES=["","DUST","THORN","PETAL","HALO","DECEM"];
 /* ===== state ===== */
-let mode="title"; // title play draft door end pause
-let P,enemies=[],orbs=[],parts=[],shots=[],turrets=[],floaters=[];
+let mode="title"; // title play draft end pause
+let P,enemies=[],orbs=[],parts=[],shots=[],floaters=[];
 let room=1,timer=10,score=0,essence=0,combo=0,comboT=0,maxCombo=0,kills=0,runKills=0;
-let die=1,roulette=0,approach="combat",spawnT=0,shake=0,hitstop=0,slowmo=0,timeScale=1;
-let captionT=0,roomDamage=false,perfectDodges=0,totalPerfect=0,hackCd=0,tauntCd=0;
-let draftChoices=[],doorMode=false,elapsed=0,lastInput="keyboard";
+let die=1,roulette=0,spawnT=0,shake=0,hitstop=0,slowmo=0,timeScale=1;
+let captionT=0,roomDamage=false,perfectDodges=0,totalPerfect=0;
+let draftChoices=[],elapsed=0,lastInput="keyboard";
 let essenceCollected=0,essenceSinceHeal=0,essenceSeen=false,mouseMovedAt=-9,aimMode="move";
 let lockTarget=null,counterT=0,wheelOpen=false,announcerT=0,cutinT=0,seed=2077;
-let pulseT=0,pulseCount=0,runT=0,doorGates=[],cashGate=null,augDraftOpen=false,augDraftT=0,endless=false,
+let pulseT=0,pulseCount=0,runT=0,cashGate=null,augDraftOpen=false,augDraftT=0,endless=false,
 chapter="decem",breatheT=0,bankedScore=0,scrollZ=0,soulEssence=0,gates=[],gateT=0,
 ghostGap=12,runnerSpeed=9,speedBoost=0,pulseWarned=false,bossT=0;
 const TUNE={pulseSeconds:10,runChapterSeconds:60,bossWindowSeconds:60,heraldHP:60,ghostStartGap:12,runnerBaseSpeed:9,telegraphBudget:3,perfectWindow:.15};let mutation=0,gateLabelT=0;
@@ -378,9 +373,9 @@ try{store=Object.assign(store,JSON.parse(localStorage.getItem("saint-decem-3d")|
 function save(){try{localStorage.setItem("saint-decem-3d",JSON.stringify(store))}catch(e){}}
 function newPlayer(){return{x:0,z:4,y:0,vy:0,face:-Math.PI/2,aim:-Math.PI/2,hp:5,maxHp:5,speed:9.5,
  dmg:1,arc:1.9,range:3.4,decay:2,perfectWin:.15,slowDur:.8,rouletteRate:1,essenceMul:1,
- hackCdMax:6,heatRate:1,reloadZone:.14,chainMax:3,chain:0,chainT:0,slashCd:0,slashAnim:0,
+ slashRate:1,hackOnPerfect:false,chainMax:3,chain:0,chainT:0,slashCd:0,slashAnim:0,
  charge:0,charging:false,dodgeT:0,dodgeCd:0,dashCd:0,invuln:0,heat:0,overheated:false,
- reloading:0,reloadPos:0,reloadBonus:0,fatalGuard:false,bloodclock:false,bloodCount:0,
+ fatalGuard:false,bloodclock:false,bloodCount:0,
  vx:0,vz:0,walk:0,tauntAnim:0,augs:{},guardMeter:100,guardBroken:0,weaveKind:"",y:0,vy:0,guarding:false}}
 P=newPlayer();
 function caption(txt,cls,hold){const c=$("caption");c.textContent=txt;c.className=cls||"";captionT=hold||1.1}
@@ -402,13 +397,11 @@ addEventListener("keydown",e=>{if(e.repeat)return;keys[e.code]=true;pressed[e.co
  else if(mode==="play"){
   if(e.code==="Escape")pauseGame(true);
   if(e.code==="KeyJ")queue("slash"); if(e.code==="KeyK"||e.code==="ShiftLeft"||e.code==="ShiftRight")queue("dodge");
-  if(e.code==="KeyL")queue("roulette"); if(e.code==="KeyF")queue("shoot");
-  if(e.code==="KeyR")queue("reload"); if(e.code==="KeyE")queue("hack");
-  if(e.code==="KeyT")queue("taunt"); if(e.code==="Space")queue("dash");
-  if(e.code==="KeyZ")queue("slash"); if(e.code==="KeyX")queue("hack");
+  if(e.code==="KeyL")queue("roulette"); if(e.code==="Space")queue("dash");
+  if(e.code==="KeyZ")queue("slash"); if(e.code==="KeyX")queue("dodge");
   if(e.code==="KeyC")toggleWheel();
  }else if(mode==="pause"&&(e.code==="Escape"||e.code==="Enter"))pauseGame(false);
- else if((mode==="draft"||mode==="door")&&["Digit1","Digit2","Digit3"].includes(e.code))
+ else if((mode==="draft")&&["Digit1","Digit2","Digit3"].includes(e.code))
   pickChoice(+e.code.slice(-1)-1);
  else if(mode==="end"&&(e.code==="Enter"||e.code==="NumpadEnter"||e.code==="Space"||e.code==="KeyR")){e.preventDefault();startRun()} // retry <300ms, same place
  updatePrompt()});
@@ -419,7 +412,7 @@ cv.addEventListener("mousedown",e=>{audio();lastInput="keyboard";
  if(e.button===0){mouse.down=true;P.charging=true;P.charge=0;queue("slash")}
  if(e.button===2){mouse.rdown=true;queue("dodge")}});
 addEventListener("mouseup",e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouseMovedAt=elapsed;if(e.button===0){mouse.down=false;
- if(mode==="play"&&P.charging&&P.charge>.38)ultimate();P.charging=false;P.charge=0}
+ P.charging=false;P.charge=0}
  if(e.button===2)mouse.rdown=false});
 cv.addEventListener("contextmenu",e=>e.preventDefault());
 /* gamepad */
@@ -434,23 +427,21 @@ function pollPad(dt){const g=pad();if(!g)return null;
  const mv={x:dz(g.axes[0]||0),z:dz(g.axes[1]||0),ax:dz(g.axes[2]||0),az:dz(g.axes[3]||0)};
  if(mv.x||mv.z||mv.ax||mv.az)lastInput="gamepad";
  const b=i=>padPressed(g,i);
- // RT7 slash (hold charge), LT6/RB5 dodge... RB shoot per prompt: LT dodge, RB shoot
+ // RT slash, LT weave, Y halo, LB lock: four verbs only
  if(b(7)){lastInput="gamepad";if(mode==="play"){P.charging=true;P.charge=0;queue("slash")}}
- if(g.buttons[7]&&!g.buttons[7].pressed&&P.charging){if(mode==="play"&&P.charge>.38)ultimate();P.charging=false;P.charge=0}
+ if(g.buttons[7]&&!g.buttons[7].pressed&&P.charging){P.charging=false;P.charge=0}
  if(b(6))queue("dodge");                  // LT weave
- if(b(0)){if(mode==="play")queue("dash");else if(mode==="draft"||mode==="door")pickChoice(padSel);
+ if(b(0)){if(mode==="play")queue("dash");else if(mode==="draft")pickChoice(padSel);
   else if(mode==="title"||mode==="end")startRun()}
  if(b(3))toggleWheel();                   // Y roulette wheel
  if(b(4))cycleLock();                     // LB lock-on
  padGuard=!!(g.buttons[12]&&g.buttons[12].pressed); // D-pad up guard hold
  if(wheelOpen){if(b(12))pickRoulette(0);if(b(13))pickRoulette(2);if(b(14))pickRoulette(3);if(b(15))pickRoulette(1)}
- if(b(2))queue("hack");                   // X
- if(b(1))queue("reload");                 // B
- if(b(5))queue("shoot");                  // RB
- if(b(10)||b(11))queue("taunt");          // stick click
+ if(b(2))queue("slash");                  // X slash
+ if(b(1)||b(5))queue("dodge");            // B/RB weave
  if(b(9)){if(mode==="play")pauseGame(true);else if(mode==="pause")pauseGame(false)} // Start
  if(b(8)&&mode==="play")cashOut();        // Back
- if(mode==="draft"||mode==="door"){
+ if(mode==="draft"){
   if(b(14))padSel=(padSel+2)%3; if(b(15))padSel=(padSel+1)%3; highlightChoices()}
  updatePrompt();return mv}
 /* touch fallback */
@@ -496,13 +487,6 @@ function slash(){if(P.slashCd>0)return;
  if(hit){hitstop=Math.max(hitstop,.05);shake=Math.max(shake,.14);
   if(navigator.vibrate)navigator.vibrate(12)}
  else if(P.chain===3)caption("LAUNCHER","gold",.6)}
-function ultimate(){const cost=Math.min(essence,30);
- if(essence<10){caption("ULTIMATE NEEDS 10 ESSENCE","red",.9);return}
- essence-=cost;P.slashAnim=.4;hitstop=.09;shake=.5;sfx.roulette();
- burst(P.x,1.4,P.z,"#c1121f",70,9,.9,.2);burst(P.x,1.4,P.z,"#d4a017",40,7,.8,.16);
- caption("ULTIMATE TECHNIQUE","gold",1.2);
- for(const e of[...enemies]){const d=Math.hypot(e.x-P.x,e.z-P.z);
-  if(d<7.5)damageEnemy(e,4+P.dmg*2,true,false)}}
 function dodge(){if(P.dodgeCd>0)return;
  // perfect if an enemy telegraph is about to land
  let perfect=false;
@@ -519,31 +503,13 @@ function dodge(){if(P.dodgeCd>0)return;
 function dash(){if(P.dashCd>0)return;P.dashCd=.8;P.invuln=Math.max(P.invuln,.22);
  const a=(P.vx||P.vz)?Math.atan2(P.vz,P.vx):P.aim;P.vx=Math.cos(a)*30;P.vz=Math.sin(a)*30;
  burst(P.x,.6,P.z,"#c1121f",16,4,.45,.14);noise(.14,.06,1200)}
-function shoot(){if(P.overheated||P.reloading>0)return;
- P.heat+=24*P.heatRate;sfx.shot();shake=Math.max(shake,.05);
- shots.push({x:P.x,z:P.z,vx:Math.cos(P.aim)*34,vz:Math.sin(P.aim)*34,t:0,
-  dmg:(P.reloadBonus>0?2.2:1.1)*P.dmg,friendly:true});
- if(P.heat>=100){P.heat=100;P.overheated=true;caption("OVERHEATED — RELOAD [R]","red",1)}}
-function reload(){if(P.reloading>0){finishReload();return} // second press = active reload timing
- // R always cycles the gun-blade: no dead prompt, gold zone still pays
- P.reloading=.85;P.reloadPos=0;noise(.1,.05,700)}
-function finishReload(){const z0=.62-P.reloadZone/2,z1=.62+P.reloadZone/2;
- if(P.reloadPos>=z0&&P.reloadPos<=z1){P.reloadBonus=6;caption("PERFECT RELOAD — DAMAGE UP","gold",1);
-  sfx.reloadOk();addScore(80,P.x,P.z)}
- else{P.reloadBonus=0;caption("RELOADED","",.6)}
- P.heat=0;P.overheated=false;P.reloading=0}
-function hack(){if(hackCd>0){caption("HACK RECHARGING","red",.6);return}
+function hackNearest(){
  let best=null,bd=1e9;
  for(const e of enemies)if(!e.dead&&!e.ally){const d=dist2(P.x,P.z,e.x,e.z);if(d<bd){bd=d;best=e}}
- if(!best||bd>110){caption("NO LOCK IN RANGE","red",.8);return}
- best.ally=6;best.state="chase";hackCd=approach==="hack"?0:P.hackCdMax;sfx.hack();
+ if(!best||bd>110)return;
+ best.ally=6;best.state="chase";sfx.hack();
  caption("LOCK BELIEVES YOU — HACKED","gold",1.1);addScore(120,best.x,best.z,"HACK");
  burst(best.x,1.6,best.z,"#d4a017",26,5,.7,.15);gainCombo(2)}
-function taunt(){if(tauntCd>0)return;tauntCd=3;P.tauntAnim=.6;
- roulette=clamp(roulette+16*P.rouletteRate*(P.augs.buffer?2:1),0,100);
- die=CORE.die_next(die,0,0,Math.random()<.5?1:0);sfx.taunt();announce("ZERO MANNERS");
- caption(TAUNTS[Math.floor(Math.random()*TAUNTS.length)],"red",1.1);
- burst(P.x,2,P.z,"#c1121f",20,4,.6,.15)}
 function rouletteSpin(){if(roulette<100){caption("HALO NOT FULL — "+Math.floor(roulette)+"%","red",.8);return}
  roulette=0;sfx.roulette();shake=.45;hitstop=.07;
  const roll=Math.random();
@@ -583,7 +549,7 @@ function killEnemy(e){e.dead=true;kills++;runKills++;gainCombo(1);soulEssence++;
  for(let i=0;i<n;i++)spawnOrb(e.x,e.z,e.boss?3:1);
  if(P.bloodclock){P.bloodCount++;if(P.bloodCount>=8){P.bloodCount=0;timer+=.4;
   caption("BLOODCLOCK +0.4s","gold",.8)}}
- if(e.boss){caption("DOOR CLOSED. MIRACLE LOGGED.","gold",1.6);stamp("herald","Tenth Herald Down")}}
+ if(e.boss){caption("HERALD FILED. MIRACLE LOGGED.","gold",1.6);stamp("herald","Tenth Herald Down")}}
 function spawnOrb(x,z,val){orbs.push({x:x+rand(-.6,.6),y:rand(.6,1.6),z:z+rand(-.6,.6),
  vx:rand(-3,3),vz:rand(-3,3),val,t:0})}
 function hurtPlayer(src){if(P.invuln>0||mode!=="play")return;
@@ -616,30 +582,26 @@ function spawnEnemy(kind){const a=rand(0,TAU),r=rand(7.5,10.5);
  else if(kind==="boss")Object.assign(base,{hp:34+room*3,maxHp:34+room*3,speed:3.1,r:1.5,boss:true,brute:true});
  else Object.assign(base,{hp:1.4,maxHp:1.4,speed:4.1,r:.6});
  base.speed*=1+(die-1)*.09+room*.012;if(runT<30)base.speed*=.72;enemies.push(base);return base}
-function startRoom(){timer=180;pulseT=0;pulseCount=0;runT=0;doorGates=[];cashGate=null;augDraftOpen=false;endless=false;chapter="decem";breatheT=0;bankedScore=0;soulEssence=0;gates=[];gateT=0;ghostGap=TUNE.ghostStartGap;runnerSpeed=TUNE.runnerBaseSpeed;speedBoost=0;mutation=0;drawCollage(0);enemies=[];shots=[];turrets=[];spawnT=0;roomDamage=false;
- perfectDodges=0;P.x=0;P.z=5;P.vx=P.vz=0;P.heat=0;P.overheated=false;P.reloading=0;
+function startRoom(){timer=180;pulseT=0;pulseCount=0;runT=0;cashGate=null;augDraftOpen=false;endless=false;chapter="decem";breatheT=0;bankedScore=0;soulEssence=0;gates=[];gateT=0;ghostGap=TUNE.ghostStartGap;runnerSpeed=TUNE.runnerBaseSpeed;speedBoost=0;mutation=0;drawCollage(0);enemies=[];shots=[];spawnT=0;roomDamage=false;
+ perfectDodges=0;P.x=0;P.z=5;P.vx=P.vz=0;
  mode="play";$("hud").style.display="block";$("touch").className="on";
  $("titleScr").classList.add("hidden");$("draftScr").classList.add("hidden");
  $("endScr").classList.add("hidden");$("pauseScr").classList.add("hidden");
- $("caseName").textContent="CASE FILE "+String(room).padStart(3,"0")+" · "+approach.toUpperCase();
+ $("caseName").textContent="CASE FILE "+String(room).padStart(3,"0")+" · BODY";
  $("caseNote").textContent=CASES[(room-1)%CASES.length];
- const bossRoom=false;
- if(approach==="hack")for(let i=0;i<2;i++)turrets.push({x:i?-8:8,z:-8,cd:rand(.4,1),face:0});
- if(bossRoom){spawnEnemy("boss");caption("CASE "+room+" — THE TENTH HERALD","red",1.5)}
- else caption("CASE "+room+" — "+DOORS.find(d=>d.id===approach).line,"",1.2);
+ caption("SLASH → GOLD → HALO","gold",1.4);
  sfx.door();burst(P.x,1.5,P.z,"#f2ead9",24,5,.7,.14);
  // opening rush so first second already pays
- const open=approach==="ghost"?2:approach==="combat"?5:4;
+ const open=5;
  for(let i=0;i<open;i++)spawnEnemy(i===open-1&&room>1?"runner":"imp");
  updateHUD()}
 let lastStartAt=-1000;function startRun(){const now=performance.now();if(now-lastStartAt<600)return;lastStartAt=now;
  try{audio()}catch(e){} if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();P=newPlayer();room=1;score=0;essence=0;combo=0;maxCombo=0;
- kills=0;runKills=0;die=1;roulette=35;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;approach="combat";totalPerfect=0;hackCd=0;tauntCd=0;
+ kills=0;runKills=0;die=1;roulette=35;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;
  orbs=[];parts=[];floaters=[];lockTarget=null;counterT=0;wheelOpen=false;customCombo=[0,1,0];unlockedMoves=[0,1,3];startRoom();
- caption("MOUSE TURNS THE SAINT · LMB SLASH · GOLD ESSENCE FEEDS YOU","gold",2)}
-function roomCleared(){mode="draft";doorMode=false;
- const ghostBonus=approach==="ghost"&&!roomDamage;
- let reward=100+room*25+(ghostBonus?300:0);
+ caption("SLASH → GOLD ESSENCE → HALO → AUGMENT","gold",2)}
+function roomCleared(){mode="draft";
+ let reward=100+room*25;
  if(!roomDamage){die=CORE.die_next(die,1,0,0);reward+=100}
  score+=reward;essence+=Math.round((6+room)*P.essenceMul);
  if(room===1)stamp("first","First Case Closed");
@@ -650,33 +612,23 @@ function roomCleared(){mode="draft";doorMode=false;
  sfx.stamp();
  $("draftStamp").textContent="CLOSED";$("draftKick").textContent="CONTRACT CLOSED · CASE "+room;
  $("draftTitle").textContent="CHOOSE AUGMENT";
- $("draftSub").textContent="DOOR CLOSED. MIRACLE LOGGED. Reward +"+reward+" score"+
-  (ghostBonus?" · GHOST BONUS — nobody saw saint":"")+
-  " · Essence "+essence+" · DIE "+die+" "+DIE_NAMES[die]+
-  ". Possibilities, not inventory: pick one, it stacks forever this run.";
+ $("draftSub").textContent="Reward +"+reward+" · Essence "+essence+" feeds score/combo/halo/petal · DIE "+die+" "+DIE_NAMES[die]+". Pick one: it changes a verb, stacks this run.";
  const pool=[...AUGS].sort(()=>Math.random()-.5);draftChoices=pool.slice(0,3);padSel=0;
  renderChoices();renderComboEdit();$("draftScr").classList.remove("hidden");$("touch").className=""}
 function renderChoices(){const box=$("choices");box.innerHTML="";
  draftChoices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";
-  if(doorMode){b.innerHTML='<div class="key">DOOR '+(i+1)+' · KEY '+(i+1)+'</div><h3>'+c.name+
-   '</h3><p><i>"'+c.line+'"</i></p><p>'+c.desc+"</p>"}
-  else{const owned=P.augs[c.id]||0;
+  {const owned=P.augs[c.id]||0;
    b.innerHTML='<div class="key">AUGMENT '+(i+1)+' · KEY '+(i+1)+(owned?" · OWNED x"+owned:"")+
    '</div><h3>'+c.name+'</h3><div class="rare">'+c.rare+'</div><p>'+c.desc+"</p>"}
   b.onclick=()=>pickChoice(i);box.appendChild(b)});highlightChoices()}
 function highlightChoices(){[...$("choices").children].forEach((el,i)=>{
  el.style.outline=(lastInput==="gamepad"&&i===padSel)?"3px solid #d4a017":""})}
-function pickChoice(i){if(mode!=="draft"&&mode!=="door")return;audio();
- if(!doorMode){const aug=draftChoices[i];if(!aug)return;
-  P.augs[aug.id]=(P.augs[aug.id]||0)+1;aug.apply();sfx.hack();
-  caption("AUGMENT INSTALLED — "+aug.name,"gold",1.1);
-  doorMode=true;mode="door";draftChoices=DOORS;padSel=0;
-  $("draftStamp").textContent="OPEN";$("draftKick").textContent="NEXT CONTRACT · CASE "+(room+1);
-  $("draftTitle").textContent="CHOOSE YOUR DOOR";
-  $("draftSub").textContent="Three ways in. Combat pays in blood, Hack pays in obedience, Ghost pays in silence.";
-  renderChoices()}
- else{approach=draftChoices[i].id;room++;startRoom()}}
-function cashOut(){if(mode==="play"||mode==="draft"||mode==="door")endRun(true)}
+function pickChoice(i){if(mode!=="draft")return;audio();
+ const aug=draftChoices[i];if(!aug)return;
+ P.augs[aug.id]=(P.augs[aug.id]||0)+1;aug.apply();sfx.hack();
+ caption("AUGMENT INSTALLED — "+aug.name,"gold",1.1);
+ $("draftScr").classList.add("hidden");$("touch").className="on";mode="play";updateHUD()}
+function cashOut(){if(mode==="play"||mode==="draft")endRun(true)}
 function rank(){return score>=20000?"SS — TENTH MIRACLE":score>=12000?"S — SAINT DECEM":
  score>=7000?"A — HALO":score>=4000?"B — PETAL":score>=1800?"C — THORN":"D — DUST"}
 function endRun(cashed){mode="end";hitstop=Math.max(hitstop,cashed?.15:.55);shake=Math.max(shake,.5);
@@ -687,7 +639,7 @@ function endRun(cashed){mode="end";hitstop=Math.max(hitstop,cashed?.15:.55);shak
  if(score>=12000)stamp("rankS","Rank S — Saint Decem");
  $("endStamp").textContent=cashed?"CLOSED":"DEAD";
  $("endKick").textContent=cashed?"CONTRACT CLOSED BY CHOICE":"CASE FILE TERMINATED";
- $("endTitle").textContent=cashed?"DOOR CLOSED. MIRACLE LOGGED.":chapter==="darling"?"DIE AGAIN DARLING":
+ $("endTitle").textContent=cashed?"CASE CLOSED. MIRACLE LOGGED.":chapter==="darling"?"DIE AGAIN DARLING":
   (timer<1.2?"ONE SECOND SHORT OF SAINTHOOD":"MACHINE KEPT CHANGE");
  $("endSub").textContent=cashed?"The saint leaves before the city learns his name.":
   "THE PRAYER ENDED. The tape keeps rolling without him.";
@@ -697,7 +649,7 @@ function endRun(cashed){mode="end";hitstop=Math.max(hitstop,cashed?.15:.55);shak
   "<div>MAX COMBO <b>"+maxCombo+"</b></div><div>PERFECT DODGES <b>"+totalPerfect+"</b></div>"+
   "<div>ESSENCE <b>"+essence+"</b></div><div>STAMPS <b>"+Object.keys(store.stamps).length+"</b></div>"+
   "<div>PULSES <b>"+pulseCount+"</b></div><div>LEVEL DIE <b>"+die+" "+DIE_NAMES[die]+"</b></div>"+
-  "<div>DOOR <b>"+approach.toUpperCase()+"</b></div><div>COMBO <b>"+customCombo.map(id=>MOVES[id].short).join(" > ")+"</b></div>"+
+  "<div>CHAPTER <b>"+(chapter==="darling"?"SOUL":"BODY")+"</b></div><div>COMBO <b>"+customCombo.map(id=>MOVES[id].short).join(" > ")+"</b></div>"+
   "<div>SOUL ESSENCE <b>"+soulEssence+"</b></div><div>ARCHIVE <b>"+(Object.values(store.stamps).join(" · ")||"no stamps yet")+"</b></div>"+
   "<div>CORE <b>"+coreName+"</b></div><div>RETRY <b>AGAIN. LOUDER. — same arena, instant</b></div>";
  $("endScr").classList.remove("hidden");sfx.stamp()}
@@ -720,9 +672,7 @@ function update(dt){elapsed+=dt;
  if(pulseT>=TUNE.pulseSeconds){pulseT-=TUNE.pulseSeconds;pulseWarned=false;pulseEvent()}
  if(augDraftOpen){augDraftT-=dt;if(augDraftT<=0)closeAugDraft()}
  gateLabelT-=dt;if(gateLabelT<=0){gateLabelT=.9;
-  for(const g of doorGates)floater(g.x,3.4,g.z,g.id.toUpperCase(),"#ffdf3d");
   if(cashGate)floater(cashGate.x,3.4,cashGate.z,"CASH OUT","#d4a017")}
- for(const g of[...doorGates])if(Math.hypot(P.x-g.x,P.z-g.z)<1.7)enterDoor(g);
  if(chapter==="darling"){gateT-=dt;
   speedBoost=Math.max(0,speedBoost-dt*.5);
   runnerSpeed=TUNE.runnerBaseSpeed+Math.min(4,pulseCount*.15)+speedBoost;
@@ -741,7 +691,7 @@ function update(dt){elapsed+=dt;
  if(cashGate&&Math.hypot(P.x-cashGate.x,P.z-cashGate.z)<1.7){cashGate=null;endRun(true);return}
  // spawn pacing: teach -> pressure -> climax, nothing after 8.5s elapsed
  spawnT-=dt;const el=pulseT;
- const cap=runT<30?4:Math.min(11,(approach==="ghost"?4:approach==="combat"?7:6)+die+Math.min(4,pulseCount>>1)); // teach clearable, density capped
+ const cap=runT<30?4:Math.min(11,6+die+Math.min(4,pulseCount>>1)); // teach clearable, density capped
  const alive=enemies.filter(e=>!e.dead).length;
  if(breatheT>0)breatheT-=dt;
  if(spawnT<=0&&alive<cap&&breatheT<=0){spawnT=runT<30?1.6:clamp(1.2-room*.05-die*.06-pulseCount*.025,.48,1.2); // fair DIE scaling
@@ -753,7 +703,6 @@ function update(dt){elapsed+=dt;
  // timers
  P.slashCd-=dt;P.chainT-=dt;if(P.chainT<=0)P.chain=0;
  P.slashAnim-=dt;P.dodgeT-=dt;P.dodgeCd-=dt;P.dashCd-=dt;P.invuln-=dt;P.tauntAnim-=dt;
- hackCd-=dt;tauntCd-=dt;if(P.reloadBonus>0)P.reloadBonus-=dt;
  if(counterT>0)counterT-=dt;if(P.guardBroken>0)P.guardBroken-=dt;
  P.guarding=(keys.KeyG||padGuard)&&P.guardBroken<=0&&P.dodgeT<=0;
  if(P.guarding)P.guardMeter=clamp(P.guardMeter-9*dt,0,100);
@@ -762,13 +711,10 @@ function update(dt){elapsed+=dt;
  if(lockTarget&&(lockTarget.dead||!enemies.includes(lockTarget)))lockTarget=null;
  if(P.charging)P.charge+=dt;
  if(comboT>0){comboT-=dt;if(comboT<=0)combo=0}
- if(P.reloading>0){P.reloadPos+=dt/.85;if(P.reloadPos>=1)finishReload()}
  // input buffer 120ms
  if(buffer.t>0){buffer.t-=dt;
-  const a=buffer.action,ready={slash:P.slashCd<=0,dodge:P.dodgeCd<=0,dash:P.dashCd<=0,
-   shoot:!P.overheated&&P.reloading<=0,reload:true,hack:true,taunt:tauntCd<=0,roulette:true}[a];
-  if(ready){buffer.t=0;
-   ({slash,dodge,dash,shoot,reload,hack,taunt,roulette:rouletteSpin})[a]()} }
+  const a=buffer.action,ready={slash:P.slashCd<=0,dodge:P.dodgeCd<=0,dash:P.dashCd<=0,roulette:true}[a];
+  if(ready){buffer.t=0;({slash,dodge,dash,roulette:rouletteSpin})[a]()} }
  if(keys.KeyJ&&P.slashCd<=0&&!P.charging)slash(); // hold J = repeat chain fallback
  // movement
  const mv=padMove||{x:0,z:0};
@@ -860,15 +806,7 @@ function update(dt){elapsed+=dt;
    if(e.stateT<=0){e.state="recover";e.stateT=e.brute?.8:.5}}
   else if(e.state==="recover"){e.stateT-=dt;if(e.stateT<=0)e.state="chase"}}
  enemies=enemies.filter(e=>!e.dead);
- // turrets (HACK door)
- for(const t of turrets){t.cd-=dt;let bd=1e9,be=null;
-  for(const e of enemies)if(!e.dead&&!(e.ally>0)){const d=dist2(t.x,t.z,e.x,e.z);
-   if(d<bd){bd=d;be=e}}
-  if(be){t.face=Math.atan2(be.z-t.z,be.x-t.x);
-   if(t.cd<=0){t.cd=.55;const d=Math.sqrt(bd)||1;
-    shots.push({x:t.x,z:t.z,vx:(be.x-t.x)/d*26,vz:(be.z-t.z)/d*26,t:0,dmg:1.3,friendly:true});
-    noise(.05,.03,2800)}}}
- // shots
+ // shots (enemy + hacked ally)
  for(const s of shots){s.t+=dt;s.x+=s.vx*dt;s.z+=s.vz*dt;
   if(s.friendly){for(const e of enemies)if(!e.dead&&!(e.ally>0)&&
     Math.hypot(e.x-s.x,e.z-s.z)<e.r+.35){damageEnemy(e,s.dmg,false,false);s.t=9;break}}
@@ -878,7 +816,7 @@ function update(dt){elapsed+=dt;
  for(const o of orbs){o.t+=dt;const dx=P.x-o.x,dz=P.z-o.z,d=Math.hypot(dx,dz)||1;
   if(d<7||o.t>.8){const pull=34/(d+.35);o.vx+=dx/d*pull*dt*9;o.vz+=dz/d*pull*dt*9} // vacuum 300ms feel: magnet always wins
   o.x+=o.vx*dt;o.z+=o.vz*dt;o.vx*=.9;o.vz*=.9;o.y=lerp(o.y,1.35,.14);
-  if(d<1){o.got=true;const v=CORE.essence_value(o.val,Math.round(P.essenceMul*10),approach==="ghost"?1:0);
+  if(d<1){o.got=true;const v=CORE.essence_value(o.val,Math.round(P.essenceMul*10),P.augs.ghost?1:0);
    essence+=v;essenceCollected+=v;essenceSinceHeal+=v;
    addScore(v*10,P.x,P.z,"ESSENCE"); // loot = score
    if(combo>0)comboT=Math.min(P.decay,comboT+.4); // loot = combo timer refresh
@@ -899,18 +837,12 @@ function updateHUD(){$("timerNum").textContent=(10-pulseT).toFixed(1);
  $("comboLab").textContent=combo>=3?("CHAIN x"+comboMul()+(combo>=25?" CROWNFIRE":"")+" · "+comboT.toFixed(1)+"s"):"";
  $("hp").innerHTML="PETALS "+"♥".repeat(Math.max(0,P.hp))+"♡".repeat(Math.max(0,P.maxHp-P.hp));
  $("scoreLine").textContent="SCORE "+score+" · KILLS "+runKills;
- $("essenceLine").textContent="◆ GOLD ESSENCE "+essence+" · PETAL "+essenceSinceHeal+"/12 · ULT 10+ · AIM "+aimMode.toUpperCase();
- $("moves").textContent="COMBO "+customCombo.map(id=>MOVES[id].short).join(" > ")+
+ $("essenceLine").textContent="◆ ESSENCE "+essence+" → SCORE·COMBO·HALO · PETAL "+essenceSinceHeal+"/12";
+  $("moves").textContent="CHAIN "+customCombo.map(id=>MOVES[id].short).join(" > ")+
   " · GUARD "+Math.round(P.guardMeter)+"%"+(counterT>0?" · COUNTER!":"");
  $("lockLab").textContent=lockTarget?"◎ LOCKED — "+lockTarget.kind.toUpperCase():chapter==="darling"?"DARLING GAP "+ghostGap.toFixed(1)+"m · SPEED "+runnerSpeed.toFixed(1):"";
  document.querySelector("#rouletteBar i").style.width=roulette+"%";
- document.querySelector("#heatBar i").style.width=P.heat+"%";
- const rz=$("reloadZone");
- if(P.reloading>0){rz.classList.remove("hidden");
-  rz.style.left=((.62-P.reloadZone/2)*100)+"%";rz.style.width=(P.reloadZone*100)+"%"}
- else rz.classList.add("hidden");
- $("die").innerHTML="LEVEL DIE <b>"+die+" "+DIE_NAMES[die]+"</b><br>CASE "+room+
-  " · "+approach.toUpperCase()+"<br>"+(endless?"ENDLESS":"RUN "+Math.ceil(timer)+"s")+" · PULSE "+pulseCount+"<br>ROULETTE "+Math.floor(roulette)+"%"}
+ $("die").innerHTML="LEVEL DIE <b>"+die+" "+DIE_NAMES[die]+"</b> — enemy speed<br>CASE "+room+" · "+(chapter==="darling"?"SOUL":"BODY")+"<br>"+(endless?"ENDLESS":"RUN "+Math.ceil(timer)+"s")+" · PULSE "+pulseCount+"<br>HALO "+Math.floor(roulette)+"%"+(roulette>=100?" — Q SPEND":"")}
 
 /* ===== render ===== */
 const BONE="#f2ead9",BLOOD="#c1121f",INK="#171116",GOLD="#d4a017",DARK="#241a20",MID="#3a2730";
@@ -1049,9 +981,6 @@ function render(t){
  camPos=[tx+orbit+sx,14.2+sy,tz+12.8];
  VP=mul(persp(1.02,cv.width/cv.height,.1,140),look(camPos,[tx,1,tz-1.5]));
  drawArena(t);
- for(const tr of turrets){blob(tr.x,tr.z,.8);
-  box(tr.x,.8,tr.z,1,1.6,1,-tr.face,MID);box(tr.x,1.9,tr.z,.8,.6,.8,-tr.face,GOLD);
-  box(tr.x+Math.cos(tr.face)*1.1,1.95,tr.z+Math.sin(tr.face)*1.1,1.6,.18,.18,-tr.face,BONE)}
  for(const e of enemies)drawEnemy(e,t);
  window.__noJitter=true;if(mode!=="title")drawSaint(t);
  else{const keep={...P};P.x=0;P.z=2;P.face=-Math.PI/2;P.aim=P.face;window.__noJitter=true;drawSaint(t);window.__noJitter=false;Object.assign(P,keep)}window.__noJitter=false;
@@ -1063,9 +992,6 @@ function render(t){
  // arena posters: procedural collage slabs
  for(let i=0;i<6;i++){const a=i/6*TAU+.9;
   box(Math.cos(a)*17.5,3.2+((i+mutation)%2),Math.sin(a)*17.5,2.6,3.6,.18,-a,(i+mutation)%2?BONE:BLOOD,0,(i%2?.06:-.06)+mutation*.05)}
- for(const g of doorGates){const c=g.id==="combat"?BLOOD:g.id==="hack"?GOLD:BONE;
-  box(g.x-1.1,2.2,g.z,.35,4.4,.35,0,c);box(g.x+1.1,2.2,g.z,.35,4.4,.35,0,c);
-  box(g.x,4.5,g.z,2.6,.45,.4,0,c);box(g.x,2.2,g.z,1.9,4.2,.08,0,c)}
  for(const gt of gates){box((gt.gap-1.6-9.5)/2+0,1.6,gt.z,Math.max(.1,(gt.gap-1.6)+9.5),3.2,.35,0,BLOOD);
   box((gt.gap+1.6+9.5)/2,1.6,gt.z,Math.max(.1,9.5-(gt.gap+1.6)),3.2,.35,0,BLOOD);
   box(gt.gap,3.5,gt.z,3.2,.4,.4,0,GOLD)}
@@ -1195,7 +1121,7 @@ function rank(){return["D — DUST","C — THORN","B — PETAL","A — HALO","S 
 function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  P.chain=(P.chainT>0)?(P.chain%customCombo.length)+1:1;P.chainT=.9;
  const move=MOVES[customCombo[P.chain-1]];
- P.slashCd=move.cd;P.slashAnim=.22;
+ P.slashCd=move.cd*(P.slashRate||1);P.slashAnim=.22;
  if(lockTarget&&!lockTarget.dead)P.aim=Math.atan2(lockTarget.z-P.z,lockTarget.x-P.x);
  else{let ba=null,bd=1e9;for(const e of enemies){if(e.dead||e.ally>0)continue;
    const d=Math.hypot(e.x-P.x,e.z-P.z),a=Math.atan2(e.z-P.z,e.x-P.x);
@@ -1248,7 +1174,7 @@ function dodge(){if(P.dodgeCd>0)return;
  burst(P.x,.8,P.z,kind==="duck"?"#d4a017":"#f2ead9",14,3.4,.4,.13);
  noise(.12,.05,900);floater(P.x,3.1,P.z,kind.toUpperCase(),"#f2ead9");
  if(perfect){slowmo=P.slowDur;counterT=1.25;perfectDodges++;totalPerfect++;
-  roulette=clamp(roulette+14,0,100);
+  roulette=clamp(roulette+14,0,100);if(P.hackOnPerfect)hackNearest();
   caption("PRAYED IN TIME — COUNTER OPEN","gold",1.15);announce("ZERO MANNERS");
   cutin("PRAYED IN TIME","HAND REMEMBERS");
   if(totalPerfect%3===0&&P.hp<P.maxHp){P.hp++;caption("PETAL RESTORED — PERFECT x3","gold",1.3)}
@@ -1287,7 +1213,7 @@ addEventListener("keydown",e=>{
   pickAugDraft(+e.code.slice(-1)-1);
  else if(mode==="play"&&wheelOpen&&["Digit1","Digit2","Digit3","Digit4"].includes(e.code))
   pickRoulette(+e.code.slice(-1)-1);
- else if((mode==="draft"||mode==="door")&&["Digit4","Digit5","Digit6","Digit7"].includes(e.code)){
+ else if((mode==="draft")&&["Digit4","Digit5","Digit6","Digit7"].includes(e.code)){
   const i=+e.code.slice(-1)-4;if(i<customCombo.length)cycleSlot(i)}
 });
 
@@ -1301,7 +1227,7 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
  announce("PULSE "+pulseCount);
  if(chapter==="darling"){const lx=rand(-6,6);for(let i=0;i<5;i++)spawnOrb(lx,-8-i*2,1)} // essence racing line
  if(pulseCount===1)caption("TEACH: KILL IMPS LMB/Z · WEAVE RMB · GUARD G · NO DAMAGE TIL 0:12","gold",2.4);
- if(pulseCount===2)caption("ONBOARDING — WALK THROUGH A DOOR","gold",2);
+ if(pulseCount===2)caption("KILL → VACUUM GOLD → CHARGE HALO [Q]","gold",2);
  if(pulseCount===3)caption("ONBOARDING — DRAFT 1-3, KEEP MOVING","gold",2);
  seed=CORE.rng_next(seed+pulseCount*977);
  $("caseName").textContent="CASE FILE "+String(room).padStart(3,"0")+" · PULSE "+pulseCount+
@@ -1317,9 +1243,9 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
  if(kind===1){cutin("PULSE — WAVE SURGE","TEN SECONDS VIOLENCE");announce("CROWD SCARED");
   const n=4+Math.min(6,pulseCount);
   for(let i=0;i<n;i++)spawnEnemy(i%4===3?"runner":i%5===4?"shield":"imp")}
- else if(kind===2){cutin("PULSE — CHOOSE A DOOR","WALK THROUGH. NO MENU.");
-  doorGates=[{x:-9,z:-9,id:"combat"},{x:0,z:-11,id:"hack"},{x:9,z:-9,id:"ghost"}];
-  caption("DOORS IN ARENA — COMBAT / HACK / GHOST","gold",1.6)}
+ else if(kind===2){cutin("PULSE — ESSENCE SURGE","VACUUM GOLD: SCORE + COMBO + HALO + PETAL");
+  for(let i=0;i<18;i++){const a=i/18*TAU;spawnOrb(Math.cos(a)*7,Math.sin(a)*7,2)}
+  caption("ESSENCE SURGE — RUN THE GOLD RING","gold",1.6)}
  else if(kind===3){cutin("PULSE — AUGMENT DROP","BULLET-TIME DRAFT 1-3");openAugDraft()}
  else if(kind===4){mutation++;roulette=clamp(roulette+35,0,100);
   cutin("PULSE — ARENA MUTATION","SIGNAL LOST. SAINT FOUND.");
@@ -1336,13 +1262,6 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
  if(pulseCount===2&&!unlockedMoves.includes(2))unlockedMoves.push(2);
  if(pulseCount===3&&!unlockedMoves.includes(4))unlockedMoves.push(4);
  updateHUD()}
-function enterDoor(g){approach=g.id;doorGates=[];room++;
- if(approach==="hack")turrets=[{x:-8,z:-8,cd:.5,face:0},{x:8,z:-8,cd:.8,face:0}];
- else turrets=[];
- cutin(g.id.toUpperCase()+" DOOR",DOORS.find(d=>d.id===g.id).line.toUpperCase());
- caption(DOORS.find(d=>d.id===g.id).line,"gold",1.4);sfx.door();
- const n=approach==="ghost"?2:approach==="combat"?6:4;
- for(let i=0;i<n;i++)spawnEnemy(i===n-1?"runner":"imp");updateHUD()}
 function openAugDraft(){const pool=[...AUGS].sort(()=>Math.random()-.5);
  draftChoices=pool.slice(0,3);augDraftOpen=true;augDraftT=3;
  const el=$("augDraft");
@@ -1383,7 +1302,7 @@ function drawCollage(seedN){const c=$("collage");if(!c)return;const g=c.getConte
  g.moveTo(cx-16,cy-30);g.lineTo(cx+22,cy-28);g.lineTo(cx+30,cy+62);g.stroke();
  g.strokeStyle="#d4a017";g.beginPath();g.arc(cx,cy-104,26,.4,5.4);g.stroke()}
 /* ===== DIE AGAIN DARLING chapter switch (shared essence/combo/DIE/augs) ===== */
-function switchChapter(){enemies=enemies.filter(e=>e.ally>0);doorGates=[];
+function switchChapter(){enemies=enemies.filter(e=>e.ally>0);
  if(chapter==="decem"){chapter="darling";P.x=0;P.z=7;scrollZ=0;
   cutin("DARLING AGAIN","KISS TIMER · DIE PRETTY");
   announce("CROWD SCARED");caption("CORRIDOR — A/D LANES · SLASH THE GHOSTS · 60s","gold",2);
@@ -1392,7 +1311,7 @@ function switchChapter(){enemies=enemies.filter(e=>e.ally>0);doorGates=[];
  else{chapter="decem";P.x=0;P.z=5;
   cutin("SAINT DECEM","ARENA = BODY · BOSS = MEMORY");
   slowmo=Math.max(slowmo,1.4);bossT=0;const b=spawnEnemy("boss");b.hp=b.maxHp=TUNE.heraldHP+Math.min(30,soulEssence); // boss=memory, fed by soul essence
-  doorGates=[{x:-9,z:-9,id:"combat"},{x:0,z:-11,id:"hack"},{x:9,z:-9,id:"ghost"}];
+  caption("SOUL ESSENCE "+soulEssence+" FED THE HERALD — SLASH, VACUUM, SPEND HALO","gold",1.8);
   typeCase("Ten seconds, my love. Make it ugly. Arena feeds the memory.")}
  drawCollage(pulseCount);sfx.door();sfx.noiseBurst(.4,.15,600)}
 
