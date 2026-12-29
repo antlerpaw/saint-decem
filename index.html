@@ -1195,6 +1195,10 @@ function boot(){
     i=>{if(i===0){hideMenu();G.mode='play'}else if(i===1){hideMenu();startRun(G)}
      else{muted=!muted;if(G.saveMeta)G.saveMeta();showPause()}})};
  $('pauseBtn').onclick=e=>{e.currentTarget.blur();if(G.mode==='pause'){hideMenu();G.mode='play'}else showPause()};
+ const autoPause=()=>{keys={};touchVec={x:0,y:0};queued={};inputQueue=[];
+  if(G&&G.mode==='play'&&!G.menu)showPause()};
+ addEventListener('blur',autoPause);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)autoPause()});
  addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;
   if(k==='m'){muted=!muted;if(G.saveMeta)G.saveMeta();if(G.mode==='pause')showPause();return}
   if((k==='escape'||k==='p')&&G.mode==='play'&&!G.menu){showPause();return}
