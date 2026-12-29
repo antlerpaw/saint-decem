@@ -211,6 +211,7 @@ body.tear #gl,body.chroma #gl{transform:none!important;filter:none!important}
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div>
  <div class="row"><button id="startBtn">▶ OPEN THE CASE</button><span class="sub" id="bestLine"></span></div>
+ <div class="row"><button class="ghost" id="dailyBtn">DAILY SEED</button><button class="ghost" id="randomBtn">RANDOM SEED</button><span class="sub" id="seedLine"></span></div>
  <div class="iconrow">
   <div class="iconbox"><svg viewBox="0 0 32 32"><path d="M6 16a10 10 0 1 1 3 7M6 23v-7h7"/></svg><span><b>MOUSE</b> TURN</span></div>
   <div class="iconbox"><svg viewBox="0 0 32 32"><path d="M5 27L24 8M20 4l8 8M7 21l4 4"/></svg><span><b>LMB</b> SLASH</span></div>
@@ -238,7 +239,7 @@ body.tear #gl,body.chroma #gl{transform:none!important;filter:none!important}
  <div class="kicker" id="endKick">CASE FILE CLOSED</div>
  <h1 style="font-size:clamp(40px,8vw,76px)" id="endTitle">THE PRAYER ENDED</h1>
  <p class="sub" id="endSub"></p><div class="controls" id="endStats"></div>
- <div class="row"><button id="againBtn">AGAIN. LOUDER.</button><button class="ghost" id="menuBtn">CASE ARCHIVE</button></div>
+ <div class="row"><button id="againBtn">AGAIN. LOUDER.</button><button class="ghost" id="sameSeedBtn">SAME SEED RETRY</button><button class="ghost" id="menuBtn">CASE ARCHIVE</button></div>
 </div></div>
 
 <div class="screen hidden" id="pauseScr"><div class="card panel">
@@ -384,6 +385,65 @@ const AUGS=[
 /* ONE LOOP: slash -> essence vacuum -> perfect weave counter -> halo spend -> aug draft -> runner soul -> Herald. No doors. */
 const TAUNTS=["Final prayer wasted.","Nine seconds. Saint bored.","Again. Louder.","Is that all the city sent?"];
 const DIE_NAMES=["","DUST","THORN","PETAL","HALO","DECEM"];
+/* ===== ROGUELIKE MAX: seed runs branching aug synergies relics curses blessings meta stamps daily seed death cash loop ===== */
+let seedMode="daily",runSeed=2077,runRngState=2077,branchCount=0,ashesEarned=0,runRelics=[],runCurses=[],runBlessings=[],runSynergies=[];
+function hashSeed(s){let x=2166136261;const t=String(s);for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return (x>>>0)%900000000+1000}
+function dailySeed(){try{const d=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Warsaw",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return hashSeed("DECEM-"+d)}catch(e){return hashSeed("DECEM-"+new Date().toISOString().slice(0,10))}}
+function srandInit(s){runRngState=(s>>>0)||2077}
+function srnd(){runRngState=(runRngState+0x6D2B79F5)>>>0;let t=runRngState;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}
+function srandi(n){return Math.floor(srnd()*n)}
+function hash01(a,b,c){let x=(runSeed^Math.imul(a+1,374761393)^Math.imul(b+1,668265263)^Math.imul(c+1,2246822519))>>>0;x=Math.imul(x^(x>>>13),1274126177);return ((x^(x>>>16))>>>0)/4294967296}
+function seedLabel(){return (seedMode==="daily"?"DAILY ":"SEED ")+runSeed}
+const RELICS=[
+ {id:"rose-heart",name:"ROSE HEART",desc:"+1 max petal, heal 1",apply:()=>{P.maxHp=Math.min(9,P.maxHp+1);P.hp=Math.min(P.maxHp,P.hp+1)}},
+ {id:"thorn-crown",name:"THORN CROWN",desc:"every 10 kills thorn nova",apply:()=>{P.thornCrown=true}},
+ {id:"gold-ledger",name:"GOLD LEDGER",desc:"essence worth +25%",apply:()=>{P.essenceMul=Math.min(2.6,P.essenceMul*1.25)}},
+ {id:"halo-bell",name:"HALO BELL",desc:"halo fills +35% faster",apply:()=>{P.rouletteRate=Math.min(2.4,P.rouletteRate*1.35)}},
+ {id:"mirror-eye",name:"MIRROR EYE",desc:"perfect window +40ms, perfect +10 halo",apply:()=>{P.perfectWin=Math.min(.30,P.perfectWin+.04);P.mirrorEye=true}},
+ {id:"ash-tea",name:"ASH TEA",desc:"combo decay +1s",apply:()=>{P.decay=Math.min(5,P.decay+1)}},
+ {id:"velvet-key",name:"VELVET KEY",desc:"refuse one fatal hit",apply:()=>{P.fatalGuard=true}},
+ {id:"darling-ribbon",name:"DARLING RIBBON",desc:"vacuum +2.5, speed +5%",apply:()=>{P.magnet=Math.min(12,(P.magnet||6)+2.5);P.speed=Math.min(14,P.speed*1.05)}}];
+const BLESSINGS=[
+ {id:"petal",name:"PETAL BLESSING",desc:"heal 2 petals",apply:()=>{P.hp=Math.min(P.maxHp,P.hp+2)}},
+ {id:"halo",name:"HALO BLESSING",desc:"+50 halo now",apply:()=>{roulette=clamp(roulette+50,0,100)}},
+ {id:"gold",name:"GOLD BLESSING",desc:"essence +20%",apply:()=>{P.essenceMul=Math.min(2.6,P.essenceMul*1.2)}},
+ {id:"swift",name:"SWIFT BLESSING",desc:"speed +8%, weave faster",apply:()=>{P.speed=Math.min(14,P.speed*1.08);P.stepCd=Math.max(.45,(P.stepCd||1)*.85)}}];
+const CURSES=[
+ {id:"thorn",name:"THORN CURSE",desc:"enemies +12% speed"},
+ {id:"hunger",name:"HUNGER CURSE",desc:"combo decays 20% faster"},
+ {id:"glass",name:"GLASS CURSE",desc:"-1 max petal, +25% damage"},
+ {id:"static",name:"STATIC CURSE",desc:"halo drains, essence charges double"}];
+const SYNERGIES=[
+ {id:"golden-vacuum",name:"GOLDEN VACUUM",a:"magnet",b:"vein",desc:"vacuum +2, essence +15%",apply:()=>{P.magnet=Math.min(12,(P.magnet||6)+2);P.essenceMul=Math.min(2.6,P.essenceMul*1.15)}},
+ {id:"ghost-lock",name:"GHOST LOCK",a:"ghost",b:"lock",desc:"perfect window +30ms",apply:()=>{P.perfectWin=Math.min(.30,P.perfectWin+.03)}},
+ {id:"echo-commandment",name:"ECHO COMMANDMENT",a:"echo",b:"combo",desc:"damage +15%",apply:()=>{P.dmg=Math.min(2.6,P.dmg*1.15)}},
+ {id:"blood-roulette",name:"BLOOD ROULETTE",a:"blood",b:"buffer",desc:"halo rate +25%",apply:()=>{P.rouletteRate=Math.min(2.4,P.rouletteRate*1.25)}},
+ {id:"velvet-step",name:"VELVET STEP",a:"velvet",b:"step",desc:"heal 1, weave faster",apply:()=>{P.hp=Math.min(P.maxHp,P.hp+1);P.stepCd=Math.max(.45,(P.stepCd||1)*.85)}},
+ {id:"over-hotkey",name:"OVERCLOCK HOTKEY",a:"over",b:"hotkey",desc:"slash rate +12%",apply:()=>{P.slashRate=Math.max(.55,P.slashRate*.88)}},
+ {id:"firm-magnet",name:"ALCHEMY MAGNET",a:"firm",b:"magnet",desc:"essence +15%",apply:()=>{P.essenceMul=Math.min(2.6,P.essenceMul*1.15)}},
+ {id:"mouse-halo",name:"SAINT STRAFE",a:"mouse",b:"halo",desc:"arc +12%, speed +5%",apply:()=>{P.arc=Math.min(3.1,P.arc*1.12);P.speed=Math.min(14,P.speed*1.05)}}];
+function hasCurse(id){return runCurses.some(c=>c.id===id)}
+function synergyHint(aug){const s=SYNERGIES.find(x=>(x.a===aug.id&&(P.augs[x.b]||0)>0)||(x.b===aug.id&&(P.augs[x.a]||0)>0));return s&&!runSynergies.includes(s.id)?" · SYNERGY: "+s.name:""}
+function checkSynergies(){for(const s of SYNERGIES){if(!runSynergies.includes(s.id)&&(P.augs[s.a]||0)>0&&(P.augs[s.b]||0)>0){runSynergies.push(s.id);s.apply();caption("AUG SYNERGY — "+s.name+": "+s.desc,"gold",2);announce("HALO COMBO");stamp("synergy-"+s.id,"Synergy "+s.name);if(typeof store!=="undefined"&&store.meta)store.meta.synergies=(store.meta.synergies||0)+1}}}
+function grantRelic(why){const pool=RELICS.filter(r=>!runRelics.some(x=>x.id===r.id));if(!pool.length){addScore(500,P.x,P.z,"RELIC DUPLICATE");return null}
+ const r=pool[Math.floor(hash01(level,roomIdx,runRelics.length*31+runKills)*pool.length)];runRelics.push(r);r.apply();
+ caption("RELIC — "+r.name+": "+r.desc,"gold",2.2);cutin("RELIC FILED",r.name);sfx.stamp();burst(P.x,2,P.z,"#d4a017",44,8,.9,.18);
+ stamp("relic-"+r.id,"Relic "+r.name);if(typeof store!=="undefined"&&store.meta)store.meta.relics=(store.meta.relics||0)+1;return r}
+function applyShrine(){const b=BLESSINGS[Math.floor(hash01(level,roomIdx,77)*BLESSINGS.length)];
+ const pool=CURSES.filter(c=>!hasCurse(c.id));const c=pool.length?pool[Math.floor(hash01(level,roomIdx,99)*pool.length)]:null;
+ runBlessings.push(b);b.apply();if(c){runCurses.push(c);if(c.id==="glass"){P.maxHp=Math.max(3,P.maxHp-1);P.hp=Math.min(P.hp,P.maxHp);P.dmg=Math.min(2.6,P.dmg*1.25)}}
+ caption("SHRINE — "+b.name+" + "+(c?c.name:"NO CURSE LEFT"),"gold",2.4);cutin("BLESSING AND CURSE",b.name+" / "+(c?c.name:"CLEAN"));
+ stamp("shrine","Shrine blessing and curse");if(c)stamp("curse-"+c.id,"Survived "+c.name);
+ if(typeof store!=="undefined"&&store.meta)store.meta.curses=(store.meta.curses||0)+(c?1:0);sfx.stamp();return{b,c}}
+function floorPlan(lv){const v=Math.floor(hash01(lv,0,555)*4);
+ if(lv===2)return[["combat","runner","branch","combat","elite","boss"],["combat","branch","runner","combat","elite","boss"],["runner","combat","branch","elite","combat","boss"],["combat","runner","combat","branch","elite","boss"]][v];
+ if(lv===4)return[["combat","branch","combat","elite","branch","boss"],["combat","combat","branch","elite","combat","boss"],["branch","combat","elite","combat","branch","boss"],["combat","elite","branch","combat","combat","boss"]][v];
+ return[["combat","combat","branch","combat","elite","boss"],["combat","branch","combat","branch","elite","boss"],["combat","combat","branch","elite","combat","boss"],["branch","combat","combat","branch","elite","boss"]][v]}
+function branchPair(){const opts=[{label:"LOOT",choice:"loot"},{label:"ELITE",choice:"elite"},{label:"SHRINE",choice:"shrine"},{label:"RELIC",choice:"relic"}];
+ const a=Math.floor(hash01(level,roomIdx,branchCount*17+3)*4);let b=Math.floor(hash01(level,roomIdx,branchCount*17+41)*4);if(b===a)b=(a+1+Math.floor(hash01(level,roomIdx,9)*3))%4;
+ return[Object.assign({x:-6},opts[a]),Object.assign({x:6},opts[b])]}
+function metaInit(){if(typeof store==="undefined")return;store.ashes=store.ashes||0;store.meta=Object.assign({runs:0,deaths:0,cashes:0,relics:0,curses:0,synergies:0,dailyBest:{},seedBest:{}},store.meta||{})}
+
 /* ===== state ===== */
 let mode="title"; // title play draft end pause
 let P,enemies=[],orbs=[],parts=[],shots=[],floaters=[];
@@ -420,9 +480,9 @@ let level=0,levelPulse=0,levelKills=0,levelLoop=0;
 let roomMod=0,flowT=0,flowChain=0; /* GAMEPLAY LEVEL PERFECT room geometry variety spawn choreography enemy pacing reinforcement elite enrage boss adds aug balance caps first10s metrics */ /* FLOW INTEGRATION seamless levels dopamine preserved */const ROOM_MODS=["","GOLD RUSH — DOUBLE ESSENCE","THORN STORM — FASTER IMPS","QUIET TAPE — SLOWER, RICHER","HALO RAIN — HALO DRIPS IN"];
 let floorRooms=["combat","combat","branch","combat","elite","boss"],roomIdx=0,roomType="combat",
 roomQuota=6,roomSpawned=0,roomKills=0,doorOpen=false,lootTaken=false,pendingFloor=null,visitedRooms=new Set([0]),spawnQueue=[],roomShape="RING",bossDown=false;
-const ROOM_LABEL={combat:"COMBAT ROOM",branch:"BRANCH HALL",loot:"LOOT ROOM",elite:"ELITE ROOM",boss:"BOSS ROOM",runner:"RUNNER CORRIDOR"};
+const ROOM_LABEL={combat:"COMBAT ROOM",branch:"BRANCH HALL",loot:"LOOT ROOM",elite:"ELITE ROOM",boss:"BOSS ROOM",runner:"RUNNER CORRIDOR",shrine:"SHRINE ROOM",relic:"RELIC VAULT"};
 function roomDoors(){if(!doorOpen)return[];
- if(roomType==="branch")return[{x:-6,label:"LOOT",choice:"loot"},{x:6,label:"ELITE",choice:"elite"}];
+ if(roomType==="branch")return branchPair();
  return[{x:0,label:roomIdx>=floorRooms.length-1?"EXIT FLOOR":"NEXT ROOM"}]}
 function drawMinimap(){const c=$("minimapCv");if(!c)return;const g=c.getContext("2d");
  g.clearRect(0,0,112,72);g.strokeStyle="rgba(242,234,217,.55)";g.lineWidth=2;
@@ -432,15 +492,15 @@ function drawMinimap(){const c=$("minimapCv");if(!c)return;const g=c.getContext(
   g.fillStyle=i===roomIdx?"#d4a017":visitedRooms.has(i)?"#c1121f":"#3a2730";
   g.fillRect(x-7,y-7,14,14);g.strokeRect(x-7,y-7,14,14);
   g.fillStyle="#f2ead9";g.font="bold 9px monospace";g.textAlign="center";
-  g.fillText({combat:"C",branch:"?",loot:"L",elite:"E",boss:"B",runner:"R"}[floorRooms[i]]||"C",x,y+3)}
- const o=$("objective");if(o)o.textContent=doorOpen?(roomType==="branch"?"CHOOSE: LOOT ← · ELITE →":"DOOR OPEN — GO NORTH ↑"):
-  roomType==="loot"?"TAKE THE GOLD CHEST":("CLEAR ROOM "+roomKills+"/"+roomQuota)}
+  g.fillText({combat:"C",branch:"?",loot:"L",elite:"E",boss:"B",runner:"R",shrine:"S",relic:"V"}[floorRooms[i]]||"C",x,y+3)}
+ const o=$("objective");if(o)o.textContent=doorOpen?(roomType==="branch"?("CHOOSE: "+branchPair()[0].label+" ← · "+branchPair()[1].label+" →"):"DOOR OPEN — GO NORTH ↑"):
+  roomType==="loot"?"TAKE THE GOLD CHEST":roomType==="shrine"?"TAKE BLESSING AND CURSE":roomType==="relic"?"TAKE THE RELIC":("CLEAR ROOM "+roomKills+"/"+roomQuota)}
 const ROOM_SHAPES=["RING","PILLARS","WALLGAP","FUNNEL","LANES","ALTAR"];
 function roomGeometry(){const L=LV();
  const shapeIdx=(level===0&&roomIdx===0)?0:(level*2+roomIdx)%6;
- roomShape=roomType==="boss"?"CATHEDRAL":roomType==="elite"?"ALTAR":roomType==="branch"?"FUNNEL":roomType==="loot"?"VAULT":roomType==="runner"?"CORRIDOR":ROOM_SHAPES[shapeIdx];
+ roomShape=roomType==="boss"?"CATHEDRAL":roomType==="elite"||roomType==="shrine"?"ALTAR":roomType==="branch"?"FUNNEL":roomType==="loot"||roomType==="relic"?"VAULT":roomType==="runner"?"CORRIDOR":ROOM_SHAPES[shapeIdx];
  if(roomType==="runner"){L.bx=7.5;L.bz=13.4;L.obstacles=[[-9,-6,2,6,2],[9,-6,2,6,2],[-9,4,2,6,2],[9,4,2,6,2]]}
- else if(roomType==="loot"){L.bx=9;L.bz=9;L.obstacles=[[-5,-5,1.6,1.6,1.8],[5,-5,1.6,1.6,1.8],[-5,5,1.6,1.6,1.8],[5,5,1.6,1.6,1.8]]}
+ else if(roomType==="loot"||roomType==="shrine"||roomType==="relic"){L.bx=9;L.bz=9;L.obstacles=[[-5,-5,1.6,1.6,1.8],[5,-5,1.6,1.6,1.8],[-5,5,1.6,1.6,1.8],[5,5,1.6,1.6,1.8]]}
  else if(roomType==="boss"){L.bx=12;L.bz=13.4;L.obstacles=[[-7,-8,1.8,1.8,2.2],[7,-8,1.8,1.8,2.2],[-7,0,1.8,1.8,2.2],[7,0,1.8,1.8,2.2],[-4,-11,3,1.4,1.6],[4,-11,3,1.4,1.6]]}
  else if(roomShape==="RING"){L.bx=13;L.bz=11.5;L.obstacles=[[-9,-8,2.4,2.4,1.6],[9,-8,2.4,2.4,1.6],[-9,7,2.4,2.4,1.6],[9,7,2.4,2.4,1.6]]}
  else if(roomShape==="PILLARS"){L.bx=13;L.bz=12;L.obstacles=[[-7,-6,1.8,1.8,2.2],[7,-6,1.8,1.8,2.2],[-7,1,1.8,1.8,2.2],[7,1,1.8,1.8,2.2],[-3.5,-2.5,1.6,1.6,2],[3.5,5,1.6,1.6,2]]}
@@ -451,10 +511,10 @@ function roomGeometry(){const L=LV();
  L.gates=[[-L.bx+2,-L.bz+2],[L.bx-2,-L.bz+2],[-L.bx+2,0],[L.bx-2,0],[0,-L.bz+2]]}
 function spawnKinds(){const pools=[["imp","imp","runner","imp","lancer","runner"],["imp","runner","shield","imp","sniper","runner","lancer"],["runner","lancer","imp","mirror","runner","shield"],["imp","sniper","mirror","lancer","bell","runner","shield"],["mirror","lancer","sniper","imp","bell","runner","shield"]];
  return pools[Math.min(4,level)]}
-function buildSpawnQueue(){spawnQueue=[];if(roomType==="loot")return;
+function buildSpawnQueue(){spawnQueue=[];if(roomType==="loot"||roomType==="shrine"||roomType==="relic")return;
  if(level===0&&roomIdx===0){spawnQueue=["imp","imp","imp","runner","imp","lancer"];roomQuota=6;return}
  if(roomType==="runner"){for(let k=0;k<roomQuota;k++)spawnQueue.push(k%3===2?"lancer":"runner");return}
- const pool=spawnKinds(),off=(level*3+roomIdx*2)%pool.length;
+ const pool=spawnKinds(),off=Math.floor(hash01(level,roomIdx,1234)*pool.length);
  for(let k=0;k<roomQuota;k++)spawnQueue.push(pool[(off+k)%pool.length])}
 function choreoSpawn(kind,idx){const e=spawnEnemy(kind),L=LV(),pat=(roomIdx+level)%4;
  if(level===0&&roomIdx===0&&idx<3){e.x=(idx-1)*2.7;e.z=P.z-4.6;e.hp=e.maxHp=1}
@@ -476,9 +536,9 @@ function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.a
  $("caseName").textContent="FLOOR "+(level+1)+"/5 · "+L.name+" · ROOM "+(roomIdx+1)+"/"+floorRooms.length+" "+ROOM_LABEL[roomType]+" · "+roomShape;
  typeCase(L.sub+" · "+(roomType==="loot"?"LOOT: GOLD = SCORE+COMBO+HALO+PETAL":roomType==="boss"?"BOSS: FILE IT, DOOR OPENS":"CLEAR ROOM → DOOR OPENS NORTH"));
  if(announceIt!==false){if(roomType==="elite"||roomType==="boss")cutin("ROOM "+(roomIdx+1)+" — "+ROOM_LABEL[roomType],"FLOOR "+(level+1)+" · "+L.name); /* no cutin flow kill normal rooms */
-  caption(roomType==="loot"?"LOOT ROOM — TAKE CHEST, THEN NORTH":roomType==="branch"?"BRANCH HALL — CLEAR, THEN CHOOSE LOOT OR ELITE":"CLEAR THE ROOM — DOOR OPENS NORTH","gold",1.8);sfx.door()}
- if(roomType==="loot"){for(let k=0;k<16;k++)spawnOrb(rand(-1.5,1.5),rand(-2.5,-.5),2);
-  floater(0,3,-1.5,"GOLD CHEST","#d4a017")}
+  caption(roomType==="loot"?"LOOT ROOM — TAKE CHEST, THEN NORTH":roomType==="shrine"?"SHRINE — BLESSING AND CURSE AT CENTER":roomType==="relic"?"RELIC VAULT — TAKE IT, THEN NORTH":roomType==="branch"?"BRANCH HALL — CLEAR, THEN CHOOSE YOUR POISON":"CLEAR THE ROOM — DOOR OPENS NORTH","gold",1.8);sfx.door()}
+ if(roomType==="loot"||roomType==="shrine"||roomType==="relic"){for(let k=0;k<16;k++)spawnOrb(rand(-1.5,1.5),rand(-2.5,-.5),2);
+  floater(0,3,-1.5,roomType==="shrine"?"SHRINE":roomType==="relic"?"RELIC":"GOLD CHEST","#d4a017")}
  else if(roomType==="boss"){const b=spawnEnemy(level===4?"boss":"brute");b.x=0;b.z=-8;b.elite=true;b.floorBoss=level<4;
   if(level===4){b.hp=b.maxHp=TUNE.heraldHP+Math.min(30,soulEssence)+levelLoop*15;slowmo=Math.max(slowmo,.8)}
   else{b.hp=b.maxHp=18+level*6;caption("FLOOR BOSS — BREAK IT, VACUUM THE FOUNTAIN","red",1.6)}
@@ -491,13 +551,14 @@ function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.a
  drawMinimap();updateHUD()}
 function checkRoomClear(){if(doorOpen||mode!=="play")return;
  const alive=enemies.filter(e=>!e.dead&&!(e.ally>0)).length;
- if(roomType==="loot"){if(!lootTaken&&Math.hypot(P.x,P.z+1.5)<2.2){lootTaken=true;doorOpen=true;
-   roulette=clamp(roulette+35,0,100);if(P.hp<P.maxHp)P.hp++;
-   caption("LOOT TAKEN — +HALO +PETAL · DOOR OPEN NORTH","gold",1.8);sfx.stamp();
+ if(roomType==="loot"||roomType==="shrine"||roomType==="relic"){if(!lootTaken&&Math.hypot(P.x,P.z+1.5)<2.2){lootTaken=true;doorOpen=true;roomsCleared++;
+   if(roomType==="shrine")applyShrine();else if(roomType==="relic")grantRelic("vault");
+   else{roulette=clamp(roulette+35,0,100);if(P.hp<P.maxHp)P.hp++;
+   caption("LOOT TAKEN — +HALO +PETAL · DOOR OPEN NORTH","gold",1.8);sfx.stamp()}
    for(let k=0;k<12;k++)spawnOrb(P.x,P.z,2);for(let k=0;k<8;k++)spawnOrb((k%3-1)*.9,P.z-2-k*1.15,1);flowT=Math.max(flowT,1.2);drawMinimap()}return}
  if(alive===0&&roomQuota>0&&(roomType==="boss"?bossDown:roomSpawned>=roomQuota)){doorOpen=true;bankedScore=score;roomsCleared++;if(firstRoomClearT<0)firstRoomClearT=runT;
   addScore(CORE.clear_bonus(level,roomIdx,roomDamage?0:1),P.x,P.z,"ROOM CLEAR");stamp("room"+level+"-"+roomIdx,"Room clear floor "+(level+1));
-  caption(roomType==="branch"?"ROOM CLEAR — CHOOSE DOOR: LOOT ← WEST · ELITE → EAST":"ROOM CLEAR — DOOR OPEN, GO NORTH ↑","gold",2.2);
+  caption(roomType==="branch"?("ROOM CLEAR — CHOOSE: "+branchPair()[0].label+" ← · "+branchPair()[1].label+" →"):"ROOM CLEAR — DOOR OPEN, GO NORTH ↑","gold",2.2);
   cutin("ROOM CLEAR","DOOR OPEN — NORTH");sfx.door();sfx.stamp();
   for(let k=0;k<10;k++)spawnOrb((k%3-1)*.9,P.z-2-k*1.15,1); /* door dopamine essence trail north */
   if(combo>0)comboT=Math.max(comboT,3);flowT=Math.max(flowT,1.2);drawMinimap()}}
@@ -506,14 +567,14 @@ function checkDoors(){if(!doorOpen)return;const L=LV();
   flowChain++;const fb=100+combo*10+flowChain*25;addScore(fb,P.x,P.z,"FLOW x"+flowChain); /* door dopamine flow bonus */
   roulette=clamp(roulette+8,0,100);if(combo>0)comboT=Math.max(comboT,3);
   burst(P.x,1.8,P.z,"#d4a017",36,8,.8,.17);sfx.perfect();floater(P.x,3.6,P.z,"FLOW x"+flowChain+" — CHAIN CARRIED","#ffdf3d");
-  if(d.choice){floorRooms.splice(roomIdx+1,0,d.choice);caption("BRANCH CHOSEN — "+d.label,"gold",1.4)}
+  if(d.choice){floorRooms.splice(roomIdx+1,0,d.choice);branchCount++;caption("BRANCH CHOSEN — "+d.label,"gold",1.4);stamp("branch-"+d.choice,"Branch "+d.label)}
   if(roomIdx>=floorRooms.length-1){advanceLevel();return}
   enterRoom(roomIdx+1);return}}
 function LV(){return LEVELS[level]}
 function collide(o,r){for(const b of LV().obstacles){const dx=o.x-b[0],dz=o.z-b[1],px=b[2]/2+r-Math.abs(dx),pz=b[3]/2+r-Math.abs(dz);
  if(px>0&&pz>0){if(px<pz)o.x=b[0]+(dx<0?-1:1)*(b[2]/2+r);else o.z=b[1]+(dz<0?-1:1)*(b[3]/2+r)}}}
 function setLevel(i,announceIt){level=((i%5)+5)%5;levelPulse=0;levelKills=0;mutation=level;pendingFloor=null;
- floorRooms=level===2?["combat","runner","branch","combat","elite","boss"]:["combat","combat","branch","combat","elite","boss"];
+ floorRooms=floorPlan(level);
  visitedRooms=new Set();const L=LV();
  if(announceIt){cutin("FLOOR "+(level+1)+" — "+L.name,L.sub+" · "+floorRooms.length+" ROOMS");
   caption("FLOOR "+(level+1)+"/5 — CLEAR ROOMS, DOORS OPEN NORTH","gold",2);sfx.door()}
@@ -525,15 +586,15 @@ function advanceLevel(){const cleared=LV().name;bankedScore=score;breatheT=3;
  caption("FLOOR CLEAR — CHOOSE 1 UPGRADE, NEXT FLOOR","gold",2);openAugDraft()} // level complete -> aug -> next floor
 function afterAugDraft(){if(pendingFloor!==null){const n=pendingFloor;pendingFloor=null;setLevel(n,true)}}
 let customCombo=[0,1,0],unlockedMoves=[0,1,3]; // move ids, see MOVES v4
-let store={best:0,bestRoom:0,stamps:{}};
-try{store=Object.assign(store,JSON.parse(localStorage.getItem("saint-decem-3d")||"{}"))}catch(e){}
+let store={best:0,bestRoom:0,stamps:{},ashes:0,meta:{runs:0,deaths:0,cashes:0,relics:0,curses:0,synergies:0,dailyBest:{},seedBest:{}}};
+try{store=Object.assign(store,JSON.parse(localStorage.getItem("saint-decem-3d")||"{}"))}catch(e){} metaInit();
 function save(){try{localStorage.setItem("saint-decem-3d",JSON.stringify(store))}catch(e){}}
 function newPlayer(){return{x:0,z:4,y:0,vy:0,face:-Math.PI/2,aim:-Math.PI/2,hp:5,maxHp:5,speed:9.5,
  dmg:1,arc:1.9,range:3.4,decay:2,perfectWin:.15,slowDur:.8,rouletteRate:1,essenceMul:1,
  slashRate:1,hackOnPerfect:false,chainMax:3,chain:0,chainT:0,slashCd:0,slashAnim:0,
  charge:0,charging:false,dodgeT:0,dodgeCd:0,dashCd:0,invuln:0,heat:0,overheated:false,
  fatalGuard:false,bloodclock:false,bloodCount:0,
- vx:0,vz:0,walk:0,tauntAnim:0,augs:{},guardMeter:100,guardBroken:0,weaveKind:"",y:0,vy:0,guarding:false}}
+ vx:0,vz:0,walk:0,tauntAnim:0,augs:{},guardMeter:100,guardBroken:0,weaveKind:"",y:0,vy:0,guarding:false,magnet:6,stepCd:1,goldVein:0,thornEcho:false,thornCrown:false,mirrorEye:false}}
 P=newPlayer();
 function caption(txt,cls,hold){const c=$("caption");c.textContent=txt;c.className=cls||"";captionT=hold||1.1}
 let stampToastT=0;function stamp(id,label){if(!store.stamps[id]){store.stamps[id]=label;save();
@@ -623,7 +684,7 @@ function updatePrompt(){const p=$("prompt");if(!p)return;
 function comboMul(){return combo>=50?4:combo>=25?3:combo>=10?2:1}
 function addScore(n,x,z,label){const v=Math.round(n*comboMul());score+=v;
  if(x!==undefined)floater(x,2.2,z,"+"+v+(label?" "+label:""),"#d4a017")}
-function gainCombo(n){const before=combo;combo+=n;comboT=Math.max(P.decay,CORE.combo_decay_ms(combo)/1000);maxCombo=Math.max(maxCombo,combo);
+function gainCombo(n){const before=combo;combo+=n;comboT=Math.max(P.decay,CORE.combo_decay_ms(combo)/1000)*(hasCurse("hunger")?.8:1);maxCombo=Math.max(maxCombo,combo);
  if(before<5&&combo>=5)announce("WARM HANDS"); if(before<10&&combo>=10)announce("SHOWING OFF");
  if(before<25&&combo>=25){announce("HALO COMBO");cutin("PRAY FASTER","HAND REMEMBERS")}
  if(before<50&&combo>=50){announce("CROWD SCARED");cutin("TEN SECONDS VIOLENCE","SAINT DECEM")} 
@@ -714,6 +775,8 @@ function killEnemy(e){e.dead=true;if(e.elite)eliteKills++;if(roomType==="boss"&&
  burst(e.x,1.4,e.z,"#f2ead9",12,4,.6,.13);
  const n=e.boss?18:e.brute?7:3;
  for(let i=0;i<n;i++)spawnOrb(e.x,e.z,e.boss?3:1);
+ if(P.thornCrown&&kills%10===0){caption("THORN CROWN NOVA","gold",.9);burst(e.x,1.8,e.z,"#c1121f",46,10,.9,.19);for(const o of[...enemies])if(o!==e&&!o.dead&&!o.ally&&Math.hypot(o.x-e.x,o.z-e.z)<5.5)damageEnemy(o,2.5,false,true)}
+ if(e.elite&&hash01(level,roomIdx,runKills*7)<(e.boss?1:.65))grantRelic(e.boss?"herald":"elite");
  if(P.bloodclock){P.bloodCount++;if(P.bloodCount>=8){P.bloodCount=0;timer+=.4;
   caption("BLOODCLOCK +0.4s","gold",.8)}}
  if(e.boss){caption("HERALD FILED. MIRACLE LOGGED.","gold",1.6);stamp("herald","Tenth Herald Down");
@@ -754,7 +817,7 @@ function spawnEnemy(kind){const g=LV().gates[Math.floor(Math.random()*LV().gates
  else Object.assign(base,{hp:1.4,maxHp:1.4,speed:4.1,r:.6});
  {const ki={imp:0,runner:1,shield:2,sniper:3,brute:4,boss:5,lancer:6,mirror:7,bell:8}[kind]||0;
   if(kind!=="boss"&&typeof CORE!=="undefined"){base.hp=base.maxHp=CORE.enemy_hp_x10(ki,room,die)/10}
-  if(roomMod===2)base.speed*=1.25; if(roomMod===3)base.speed*=.8}
+  if(roomMod===2)base.speed*=1.25; if(roomMod===3)base.speed*=.8; if(hasCurse("thorn"))base.speed*=1.12}
  if(Math.hypot(base.x-P.x,base.z-P.z)>10.5){const a=Math.atan2(base.z-P.z,base.x-P.x); // spawn in view
   base.x=clamp(P.x+Math.cos(a)*9.5,-LV().bx+1.5,LV().bx-1.5);
   base.z=clamp(P.z+Math.sin(a)*9.5,-LV().bz+1.5,LV().bz-1.5)}
@@ -769,11 +832,16 @@ function startRoom(){timer=300;level=0;levelPulse=0;levelKills=0;levelLoop=0;pul
  caption("SLASH → GOLD → HALO","gold",1.4);
  sfx.door();burst(P.x,1.5,P.z,"#f2ead9",24,5,.7,.14);
  setLevel(0,true);updateHUD()}
-let lastStartAt=-1000;function startRun(){const now=performance.now();if(now-lastStartAt<600)return;lastStartAt=now;
- try{audio()}catch(e){} if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();P=newPlayer();room=1;score=0;essence=0;combo=0;maxCombo=0;
- kills=0;runKills=0;die=1;roulette=35;flowChain=0;flowT=0;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;firstKillT=-1;rouletteCount=0;roomsCleared=0;damageTaken=0;eliteKills=0;teachStage=0;firstRoomClearT=-1;
+let lastStartAt=-1000;function startRun(forceSeed){const now=performance.now();if(now-lastStartAt<600&&!forceSeed)return;lastStartAt=now;
+ try{audio()}catch(e){} if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ metaInit();const urlSeed=new URLSearchParams(location.search).get("seed");
+ runSeed=forceSeed||(urlSeed?hashSeed(urlSeed):seedMode==="daily"?dailySeed():Math.floor(Math.random()*900000000)+1000);
+ seed=runSeed;srandInit(runSeed);branchCount=0;ashesEarned=0;runRelics=[];runCurses=[];runBlessings=[];runSynergies=[];
+ store.meta.runs++;if(seedMode==="daily"&&!urlSeed)stamp("daily-run","Daily seed run");save();
+ P=newPlayer();room=1;score=0;essence=0;combo=0;maxCombo=0;
+ kills=0;runKills=0;die=1;roulette=35+Math.min(30,Math.floor((store.ashes||0)/10));flowChain=0;flowT=0;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;firstKillT=-1;rouletteCount=0;roomsCleared=0;damageTaken=0;eliteKills=0;teachStage=0;firstRoomClearT=-1;
  orbs=[];parts=[];floaters=[];lockTarget=null;counterT=0;wheelOpen=false;customCombo=[0,1,0];unlockedMoves=[0,1,3];startRoom();
- caption("SLASH → GOLD ESSENCE → HALO → AUGMENT","gold",2)}
+ caption(seedLabel()+" — SLASH → GOLD → HALO → AUGMENT","gold",2.2)}
 function roomCleared(){mode="draft";
  let reward=100+room*25;
  if(!roomDamage){die=CORE.die_next(die,1,0,0);reward+=100}
@@ -792,14 +860,14 @@ function roomCleared(){mode="draft";
 function renderChoices(){const box=$("choices");box.innerHTML="";
  draftChoices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";
   {const owned=P.augs[c.id]||0;
-   b.innerHTML='<div class="key">UPGRADE '+(i+1)+' · KEY '+(i+1)+(owned?" · OWNED x"+owned:"")+
+   b.innerHTML='<div class="key">UPGRADE '+(i+1)+' · KEY '+(i+1)+(owned?" · OWNED x"+owned:"")+synergyHint(c)+
    '</div><h3>'+c.name+'</h3><div class="rare">'+c.rare+'</div><p>'+c.desc+"</p>"}
   b.onclick=()=>pickChoice(i);box.appendChild(b)});highlightChoices()}
 function highlightChoices(){[...$("choices").children].forEach((el,i)=>{
  el.style.outline=(lastInput==="gamepad"&&i===padSel)?"3px solid #d4a017":""})}
 function pickChoice(i){if(mode!=="draft")return;audio();
  const aug=draftChoices[i];if(!aug)return;
- P.augs[aug.id]=(P.augs[aug.id]||0)+1;aug.apply();sfx.hack();
+ P.augs[aug.id]=(P.augs[aug.id]||0)+1;aug.apply();checkSynergies();sfx.hack();
  caption("UPGRADE INSTALLED — "+aug.name,"gold",1.1);
  $("draftScr").classList.add("hidden");$("touch").className="on";mode="play";updateHUD()}
 function cashOut(){if(mode==="play"||mode==="draft")endRun(true)}
@@ -808,7 +876,14 @@ function rank(){return score>=20000?"SS — TENTH MIRACLE":score>=12000?"S — S
 function endRun(cashed){mode="end";hitstop=Math.max(hitstop,cashed?.15:.55);shake=Math.max(shake,.5);
  if(!cashed)cutin("SAINT DOWN","FULL DOSSIER BELOW");$("hud").style.display="none";$("touch").className="";
  $("draftScr").classList.add("hidden");
+ if(cashed)score+=flowChain*50+runRelics.length*100;
  if(!cashed)score=bankedScore+Math.floor(Math.max(0,score-bankedScore)*.5);
+ metaInit();ashesEarned=Math.floor(score/500)+roomsCleared*2+(cashed?10:5);store.ashes=(store.ashes||0)+ashesEarned;
+ if(cashed)store.meta.cashes++;else store.meta.deaths++;
+ store.meta.seedBest[runSeed]=Math.max(store.meta.seedBest[runSeed]||0,score);
+ if(seedMode==="daily"&&runSeed===dailySeed()){const dk=String(runSeed);store.meta.dailyBest[dk]=Math.max(store.meta.dailyBest[dk]||0,score);if(cashed)stamp("daily-cash","Daily seed cashed out")}
+ if(runCurses.length&&roomsCleared>=3)stamp("curse-survivor","Curse survivor");
+ if(cashed&&score>=10000)stamp("cash-10k","Cash out 10000");
  store.best=Math.max(store.best,score);store.bestRoom=Math.max(store.bestRoom,room);save();
  if(score>=10000)stamp("rankS","Rank S — Saint Decem");
  $("endStamp").textContent=cashed?"CLOSED":"DEAD";
@@ -825,6 +900,9 @@ function endRun(cashed){mode="end";hitstop=Math.max(hitstop,cashed?.15:.55);shak
   "<div>PULSES <b>"+pulseCount+"</b></div><div>LEVEL DIE <b>"+die+" "+DIE_NAMES[die]+"</b></div>"+
   "<div>CHAPTER <b>"+(chapter==="darling"?"SOUL":"BODY")+"</b></div><div>COMBO <b>"+customCombo.map(id=>MOVES[id].short).join(" > ")+"</b></div>"+
   "<div>SOUL ESSENCE <b>"+soulEssence+"</b></div><div>ARCHIVE <b>"+(Object.values(store.stamps).join(" · ")||"no stamps yet")+"</b></div>"+
+  "<div>SEED <b>"+seedLabel()+"</b></div><div>RELICS <b>"+(runRelics.map(r=>r.name).join(" · ")||"none")+"</b></div>"+
+  "<div>BLESSINGS <b>"+(runBlessings.map(b=>b.name).join(" · ")||"none")+"</b></div><div>CURSES <b>"+(runCurses.map(c=>c.name).join(" · ")||"none")+"</b></div>"+
+  "<div>SYNERGIES <b>"+(runSynergies.join(" · ")||"none")+"</b></div><div>ASHES <b>+"+ashesEarned+" (total "+store.ashes+") · META runs "+store.meta.runs+" deaths "+store.meta.deaths+" cashes "+store.meta.cashes+"</b></div>"+
   "<div>IDEAL PLAN METRICS <b>FIRST KILL "+(firstKillT<0?"—":firstKillT.toFixed(1)+"s")+" · FIRST ROOM "+(firstRoomClearT<0?"—":firstRoomClearT.toFixed(1)+"s")+" · ROOMS "+roomsCleared+" · ELITES "+eliteKills+" · DAMAGE "+damageTaken+" · PERFECT "+totalPerfect+" · ROULETTE "+rouletteCount+"</b>"+
   "<div>CORE <b>"+coreName+"</b></div><div>RETRY <b>AGAIN. LOUDER. — same arena, instant</b></div>";
  $("endScr").classList.remove("hidden");sfx.stamp()}
@@ -1003,7 +1081,7 @@ function update(dt){elapsed+=dt;
    essence+=v;essenceCollected+=v;essenceSinceHeal+=v;
    addScore(v*10,P.x,P.z,"ESSENCE"); // loot = score
    if(combo>0)comboT=Math.min(Math.max(P.decay,2.6),comboT+.5); /* loot combo refresh generous */
-   roulette=clamp(roulette+CORE.essence_halo_x10(v,Math.round(P.rouletteRate*10))/10,0,100); // loot = roulette charge, Rust core
+   roulette=clamp(roulette+CORE.essence_halo_x10(v,Math.round(P.rouletteRate*10))/10*(hasCurse("static")?2:1),0,100); // loot = roulette charge, Rust core
    if(!essenceSeen){essenceSeen=true;caption("GOLD ESSENCE = SCORE + COMBO TIME + ROULETTE · 12 = +1 PETAL","gold",2.2)}
    if(essenceSinceHeal>=12){essenceSinceHeal-=12;
     if(P.hp<P.maxHp){P.hp++;caption("ESSENCE x12 — PETAL RESTORED","gold",1.4);announce("HALO COMBO");sfx.perfect()}
@@ -1012,7 +1090,7 @@ function update(dt){elapsed+=dt;
    burst(P.x,1.5,P.z,"#d4a017",5,3,.35,.12);
    tone(990+combo*18+essenceSinceHeal*30,.07,"sine",.035,1480)}}
  orbs=orbs.filter(o=>!o.got&&o.t<8);
- if(roomMod===4)roulette=clamp(roulette+dt*2.2,0,100); // HALO RAIN modifier
+ if(roomMod===4)roulette=clamp(roulette+dt*2.2,0,100); if(hasCurse("static"))roulette=clamp(roulette-dt*1.2,0,100); // HALO RAIN modifier
  checkRoomClear();checkDoors();updateHUD()}
 let padMove=null;
 function updateHUD(){$("prompt").style.opacity=runT>25?.35:1;$("timerNum").textContent=(10-pulseT).toFixed(1);
@@ -1021,7 +1099,7 @@ function updateHUD(){$("prompt").style.opacity=runT>25?.35:1;$("timerNum").textC
  $("comboLab").textContent=combo>=3?("CHAIN x"+comboMul()+(combo>=25?" CROWNFIRE":"")+" · "+comboT.toFixed(1)+"s"):"";
  $("hp").innerHTML="PETALS "+"♥".repeat(Math.max(0,P.hp))+"♡".repeat(Math.max(0,P.maxHp-P.hp));
  $("scoreLine").textContent="SCORE "+score+" · RANK "+rank().split(" ")[0]+" · BANKED "+bankedScore+" · AT-RISK "+Math.max(0,score-bankedScore);
- $("essenceLine").textContent="◆ ESSENCE "+essence+" → SCORE·COMBO·HALO · PETAL "+essenceSinceHeal+"/12"+(roomMod?" · "+ROOM_MODS[roomMod].split(" —")[0]:"")+(doorOpen?" · FLOW SPRINT ↑":flowChain?" · FLOW x"+flowChain:"");
+ $("essenceLine").textContent="◆ ESSENCE "+essence+" → SCORE·COMBO·HALO · PETAL "+essenceSinceHeal+"/12"+(roomMod?" · "+ROOM_MODS[roomMod].split(" —")[0]:"")+(doorOpen?" · FLOW SPRINT ↑":flowChain?" · FLOW x"+flowChain:"")+" · "+seedLabel()+(runRelics.length?" · RELICS "+runRelics.length:"")+(runCurses.length?" · CURSED "+runCurses.length:"");
   $("moves").textContent="CHAIN "+customCombo.map(id=>MOVES[id].short).join(" > ")+
   " · GUARD "+Math.round(P.guardMeter)+"%"+(counterT>0?" · COUNTER!":"");
  $("lockLab").textContent=lockTarget?"◎ LOCKED — "+lockTarget.kind.toUpperCase():chapter==="darling"?"DARLING GAP "+ghostGap.toFixed(1)+"m · SPEED "+runnerSpeed.toFixed(1):"";
@@ -1417,7 +1495,7 @@ function dodge(){if(P.dodgeCd>0)return;
  burst(P.x,.8,P.z,kind==="duck"?"#d4a017":"#f2ead9",14,3.4,.4,.13);
  noise(.12,.05,900);floater(P.x,3.1,P.z,kind.toUpperCase(),"#f2ead9");
  if(perfect){slowmo=P.slowDur;counterT=1.25;perfectDodges++;totalPerfect++;
-  roulette=clamp(roulette+15,0,100);if(P.hackOnPerfect)hackNearest(); // perfect weave +15 halo
+  roulette=clamp(roulette+15+(P.mirrorEye?10:0),0,100);if(P.hackOnPerfect)hackNearest(); // perfect weave +15 halo
   caption("PRAYED IN TIME — COUNTER OPEN","gold",1.15);announce("ZERO MANNERS");
   cutin("PRAYED IN TIME","HAND REMEMBERS");
   if(totalPerfect%3===0&&P.hp<P.maxHp){P.hp++;caption("PETAL RESTORED — PERFECT x3","gold",1.3)}
@@ -1513,16 +1591,16 @@ function pickAugChoices(){const avail=AUGS.filter(a=>(P.augs[a.id]||0)<(AUG_MAX[
  for(let slot=0;slot<3&&avail.length;slot++){const want=CORE.aug_rarity_roll(seed+runKills*17+roomsCleared*131+slot*977+Math.floor(runT));
   let pool=avail.filter(a=>["COMMON","RARE","EPIC"].indexOf(a.rare)===want);
   if(!pool.length)pool=avail;
-  const pick=pool[Math.floor(Math.random()*pool.length)];out.push(pick);avail.splice(avail.indexOf(pick),1)}
+  const pick=pool[Math.floor(hash01(roomsCleared,slot,runKills*13+seed%997)*pool.length)];out.push(pick);avail.splice(avail.indexOf(pick),1)}
  return out}
 function openAugDraft(){draftChoices=pickAugChoices();augDraftOpen=true;augDraftT=3;
  const el=$("augDraft");
  el.innerHTML="<h2>CHOOSE 1 UPGRADE — KEEP MOVING</h2>"+
-  draftChoices.map((a,i)=>"<div><b>"+(i+1)+"</b> "+a.name+" ["+a.rare+((P.augs[a.id]||0)?" OWNED x"+P.augs[a.id]:"")+"] — "+a.desc+"</div>").join("");
+  draftChoices.map((a,i)=>"<div><b>"+(i+1)+"</b> "+a.name+" ["+a.rare+((P.augs[a.id]||0)?" OWNED x"+P.augs[a.id]:"")+synergyHint(a)+"] — "+a.desc+"</div>").join("");
  el.className="panel on";sfx.hack()}
 function closeAugDraft(){augDraftOpen=false;$("augDraft").className="panel"}
 function pickAugDraft(i){if(!augDraftOpen)return;const aug=draftChoices[i];if(!aug)return;
- P.augs[aug.id]=(P.augs[aug.id]||0)+1;aug.apply();closeAugDraft();
+ P.augs[aug.id]=(P.augs[aug.id]||0)+1;aug.apply();checkSynergies();closeAugDraft();
  caption("UPGRADE INSTALLED — "+aug.name,"gold",1.2);announce("SHOWING OFF");sfx.hack();afterAugDraft();
  burst(P.x,2,P.z,"#d4a017",36,7,.8,.16)}
 
@@ -1565,17 +1643,21 @@ $("endScr").addEventListener("pointerdown",e=>{if(mode!=="end")return;
  if(b&&b.id!=="againBtn")return;startRun()});
 try{$("startBtn").focus()}catch(e){}
 $("againBtn").onclick=()=>startRun();
+$("sameSeedBtn").onclick=()=>startRun(runSeed);
+function updateSeedLine(){const el=$("seedLine");if(el)el.textContent=seedMode==="daily"?"DAILY SEED "+dailySeed()+" · same for everyone today":"RANDOM SEED · new case every run"}
+$("dailyBtn").onclick=e=>{e.stopPropagation();seedMode="daily";updateSeedLine()};
+$("randomBtn").onclick=e=>{e.stopPropagation();seedMode="random";updateSeedLine()};updateSeedLine();
 $("menuBtn").onclick=()=>{$("endScr").classList.add("hidden");$("titleScr").classList.remove("hidden");mode="title";showBest()};
 $("resumeBtn").onclick=()=>pauseGame(false);
 $("quitBtn").onclick=()=>{pauseGame(false);cashOut()};
 $("cashBtn").onclick=()=>cashOut();
 $("muteBtn").textContent="SOUND: "+(muted?"OFF":"ON");$("muteBtn").onclick=e=>{muted=!muted;try{localStorage.setItem("saint-decem-muted",muted?"1":"0")}catch(x){}e.target.textContent="SOUND: "+(muted?"OFF":"ON")};
 $("archiveBtn").onclick=()=>{const b=$("archiveBox");b.classList.toggle("hidden");
- b.innerHTML="BEST "+store.best+" · BEST CASE "+store.bestRoom+"<br>EVIDENCE LOCKER — STAMPS FILED:<br>"+(Object.values(store.stamps).map(s=>"✓ "+s).join("<br>")||"none yet — close a case, darling")};
+ metaInit();b.innerHTML="BEST "+store.best+" · BEST CASE "+store.bestRoom+" · ASHES "+store.ashes+"<br>META runs "+store.meta.runs+" · deaths "+store.meta.deaths+" · cashes "+store.meta.cashes+" · relics "+store.meta.relics+" · curses "+store.meta.curses+" · synergies "+store.meta.synergies+"<br>EVIDENCE LOCKER — STAMPS FILED:<br>"+(Object.values(store.stamps).map(s=>"✓ "+s).join("<br>")||"none yet — close a case, darling")};
 $("psBtn").onclick=e=>{ps480=!ps480;resize();e.target.textContent="PS1: "+(ps480?"480p":"240p")};
 $("fxBtn").onclick=e=>{document.body.classList.toggle("fxoff");e.target.textContent="NOISE FX: "+(document.body.classList.contains("fxoff")?"OFF":"ON")};
 function showBest(){$("bestLine").textContent=store.best?
- "BEST "+store.best+" · CASE "+store.bestRoom+" · STAMPS "+Object.keys(store.stamps).length:""}
+ "BEST "+store.best+" · CASE "+store.bestRoom+" · STAMPS "+Object.keys(store.stamps).length+" · ASHES "+(store.ashes||0):""}
 showBest();updatePrompt();
 let last=performance.now();
 function frame(now){requestAnimationFrame(frame);
@@ -1593,5 +1675,6 @@ function frame(now){requestAnimationFrame(frame);
  const steps=dt>1/55?2:1;for(let s=0;s<steps;s++)update(dt/steps); // fixed-ish substeps
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  syncFloaters()}
+window.__SAINT={startRun,endRun,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,doorOpen,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo})};
 requestAnimationFrame(frame);
 </script></body></html>

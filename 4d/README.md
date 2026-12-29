@@ -118,3 +118,8 @@ Lena verdict: Godot port is not the same game; WebGL + Rust/WASM is flagship.
 - Audio: kill chord every 10 chain. Combo decay window grows with chain (Rust).
 - One view, one loop kept. Validator 130/130, DOM sim PASS (start, new kinds,
   kill, branch room modifier, pulse, render).
+
+
+## Roguelike max slice
+
+Seed runs (daily seed Europe/Warsaw, random seed, `?seed=` custom, same-seed retry), seeded floor plans and branch door pairs (loot/elite/shrine/relic), 8 relics, shrine blessing+curse pairs, 8 aug synergies with draft hints, meta stamps + ashes (death/cash loop, starting halo bonus), daily/seed bests in archive. Gameplay first, graphics unchanged.
