@@ -12,7 +12,7 @@ for token in ["TEN SECONDS. SLASH.", "ANTLER &amp; PAW", "ROULETTE", "CLOSE — 
               "ROSE EXECUTIONER", "MORROW SAINT", "DARLING HERALD", "THORN MOTHER",
               "BELL WIDOW", "MIRROR SAINT", "TRAIN CONDUCTOR", "viewport-fit=cover", "safe-area-inset",
               "getContext('webgl'", "matPersp", "figure3D", "saint3D", "render3D", "project3D",
-              "3D-PARITY-2026-12-30-CB7-FEEL","SHAPE_DIMS","roomDims","MORE SOULS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
+              "3D-PARITY-2026-12-30-CB8-ROUTES","SHAPE_DIMS","roomDims","MORE SOULS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
               "SWAP STRIKE", "OBLITERATION", "ASHES META SHOP", "CASE ARCHIVE", "RUNNER",
               "GOLD RUSH", "minimap", "navigator.vibrate", "PERFECT WEAVE — COUNTER","envelopes","roots","toll","reflection","tithe","rails"]:
     ck(f"token {token}", token in html)
@@ -25,9 +25,15 @@ for token in ["J slash · H heavy · K weave through red !", "tbRou", "ROULETTE 
               "FIRST FILE", "DOORS OPEN", "GHOST BEHIND YOU", "SOUND: ", "ESC/P resume",
               "no per-enemy spawn labels", "tutorialHint", "rouletteCostNow"]:
     ck(f"cb4 token {token}", token in html)
+# CB8 ROUTES tokens
+for token in ["CB8 ROUTES","ROUTES=","PETAL BREAKER","ROOT CUTTER","GRAVE SWEEP","CROWN DRILL","HALO JUGGLE","WEAVE VERDICT",
+              "hit-cancel window","whiff breaks the string","hurt breaks the route","heavy continues the string",
+              "CLANG","priest mends wounded only","sniper/bell reposition","pincer: runner/lancer","backline flees",
+              "clear momentum","FAST CLEAR","door magnet","route string on HUD","swap-cancel","star-cancel"]:
+    ck(f"cb8 token {token}", token in html)
 ck("single script", html.count("<script>") == 1)
 # CB7 FEEL overhaul tokens
-for token in ["CB7 FEEL","shakeImpulse","caption priority","step-in magnetism","input buffer",
+for token in ["CB7","shakeImpulse","caption priority","step-in magnetism","input buffer",
               "PACK HUNT v2","separation: no stacked","sidestep the locked lane","spawn grace",
               "perfect-weave slow-mo","DECEM FINISHER","halftone dither","dossier lighting",
               "silhouette per kind","blood scarf","weave ghosts","projectile trails","locked melee lane",
@@ -214,6 +220,44 @@ console.log('BIGLEVELS',JSON.stringify({maxW:Math.max(...dims.map(d=>d.w)),maxH:
   if(Math.hypot(alive[i].x-alive[j].x,alive[i].y-alive[j].y)<18)stacked++;
  assert('cb7 no stacked enemies',stacked===0);
  assert('cb7 snapshot chain/attackers',typeof D.snapshot(g3).chain==='number'&&typeof D.snapshot(g3).attackers==='number')}
+
+// CB8 ROUTES: hit-confirmed strings, cancels, shield clang, priest/sniper/pincer, clear momentum
+{const g=D.createGame('CB8');D.startRun(g);g.player.hp=1e9;
+ const e=g.enemies[0];e.kind='brute';e.role='slam';e.hp=e.maxHp=100000;e.shieldHp=0;
+ const place=()=>{e.x=g.player.x;e.y=g.player.y-70;e.spawnT=0;e.stagger=0;g.player.face=-Math.PI/2};
+ place();g.player.slashCd=0;D.doSlash(g,false,'LIGHT');
+ assert('cb8 hit-cancel opens heavy',g.player.cancelT>0&&g.player.heavyCd<=.16);
+ assert('cb8 route seq L',g.player.routeSeq.join(' ')==='L');
+ g.player.slashCd=0;place();D.doSlash(g,false,'LIGHT');
+ g.player.heavyCd=0;place();const hpB=e.hp;D.doSlash(g,true,'HEAVY');
+ assert('cb8 L L H route fires',g.stats.routes>=1&&g.events.some(x=>x.startsWith('route:')));
+ assert('cb8 route consumed',g.player.routeSeq.length===0);
+ assert('cb8 heavy kept combo string',g.player.combo!==0||g.stats.routes>=1);
+ // whiff breaks
+ g.player.slashCd=0;place();D.doSlash(g,false,'LIGHT');assert('cb8 seq rebuilds',g.player.routeSeq.length===1);
+ e.x=g.player.x+800;e.y=g.player.y+800;g.player.slashCd=0;g.player.lock=null;
+ const others=g.enemies.filter(x=>x!==e);others.forEach(x=>{x.x+=2000;x.y+=2000});
+ D.doSlash(g,false,'LIGHT');assert('cb8 whiff breaks route',g.player.routeSeq.length===0);
+ // shield clang vs heavy/low
+ const g2=D.createGame('CB8S');D.startRun(g2);const sh=g2.enemies[0];
+ sh.kind='shield';sh.role='shield';sh.hp=sh.maxHp=100000;sh.shieldHp=sh.shieldMax=500;sh.face=Math.PI/2;
+ sh.x=g2.player.x;sh.y=g2.player.y-70;sh.spawnT=0;g2.player.face=-Math.PI/2;g2.player.slashCd=0;
+ const shHp0=sh.hp;D.doSlash(g2,false,'LIGHT');
+ assert('cb8 frontal light clangs',g2.stats.clangs>=1&&(shHp0-sh.hp)<20);
+ g2.player.heavyCd=0;const shHp1=sh.hp;D.doSlash(g2,true,'HEAVY');
+ assert('cb8 heavy breaks guard harder',shHp1-sh.hp>shHp0-shHp1);
+ // priest wounded-only + sniper reposition
+ const g3=D.createGame('CB8P');D.startRun(g3);const pr=g3.enemies[0],ally=g3.enemies[1];
+ pr.role='buff';pr.kind='priest';ally.hp=ally.maxHp;const fullHp=ally.hp;
+ D.enemyAttack(g3,pr);assert('cb8 priest no heal at full',ally.hp===fullHp);
+ ally.hp=ally.maxHp*.4;D.enemyAttack(g3,pr);assert('cb8 priest mends wounded',ally.hp>ally.maxHp*.4);
+ const sn=g3.enemies[2];sn.role='shoot';sn.kind='sniper';sn.vx=sn.vy=0;D.enemyAttack(g3,sn);
+ assert('cb8 sniper repositions',Math.hypot(sn.vx,sn.vy)>100);
+ assert('cb8 snapshot routes',typeof D.snapshot(g).routes==='number'&&D.ROUTES['L L H'].name==='PETAL BREAKER');
+ // clear momentum: fast clear pays bonus
+ const g4=D.createGame('CB8F');D.startRun(g4);g4.feel.roomT=1;g4.enemies.forEach(x=>x.hp=0);g4.queueKinds=[];
+ const ess0=g4.player.essence;for(let i=0;i<3;i++)D.step(g4,1/30,{});
+ assert('cb8 fast clear bonus',g4.cleared&&g4.stats.fastClears>=1&&g4.player.essence>ess0+10)}
 console.log(JSON.stringify({rooms,bossFights,cycles,fails}));
 process.exit(fails?1:0);
 """

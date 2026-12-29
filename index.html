@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="build" content="3D-PARITY-2026-12-30-CB7-FEEL">
+<meta name="build" content="3D-PARITY-2026-12-30-CB8-ROUTES">
 <style>
 :root{--ink:#0a0908;--bone:#ece3d0;--paper:#d8cbb0;--blood:#c8102e;--blood2:#ff2a3c;--gold:#c9a227;--sick:#9aa04a;--silver:#b9bcc4;--teal:#1f6f6b;--mag:#a4135c;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -75,7 +75,7 @@ body.touch #touch{display:block}
 @media(prefers-reduced-motion:reduce){#grain{display:none}}
 #debilToast{position:absolute;left:50%;bottom:calc(18px + var(--sab));transform:translateX(-50%);z-index:40;background:rgba(10,9,8,.92);border:1.5px solid var(--bone);color:var(--bone);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;padding:6px 10px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#debilFps{position:absolute;right:calc(10px + var(--sar));bottom:calc(10px + var(--sab));z-index:40;background:rgba(10,9,8,.85);border:1px solid var(--gold);color:var(--gold);font-family:'Courier New',monospace;font-size:11px;padding:4px 7px;display:none;pointer-events:none}body.debilContrast canvas{filter:contrast(1.35) saturate(1.25) brightness(1.08)}body.debilCalm *,body.debilCalm *::before,body.debilCalm *::after{animation-duration:.001s!important;transition-duration:.001s!important}#debilClock{position:absolute;left:50%;top:calc(8px + var(--sat));transform:translateX(-50%);z-index:6;background:rgba(10,9,8,.78);border:1px solid rgba(236,227,208,.5);color:var(--paper);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;padding:3px 8px;pointer-events:none}#debilPad{position:absolute;left:calc(10px + var(--sal));bottom:calc(10px + var(--sab));z-index:40;width:10px;height:10px;border-radius:50%;background:#3a2f22;border:1px solid var(--bone);display:none;pointer-events:none}#debilPad.on{background:var(--gold)}#debilHelp{position:absolute;inset:12% 8%;z-index:50;background:rgba(10,9,8,.96);border:2px solid var(--bone);color:var(--bone);font-family:'Courier New',monospace;font-size:13px;line-height:1.9;padding:18px 20px;display:none;white-space:pre-wrap}</style></head><body>
 <div id="wrap"><div id="stage">
-<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB7 FEEL</div><canvas id="minimap" width="220" height="34"></canvas>
+<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB8 ROUTES</div><canvas id="minimap" width="220" height="34"></canvas>
 <div id="vignette"></div><div id="grain"></div>
 <div class="hud"><div class="stamp"><b id="floorLbl">FILE 001 · F1</b><small id="seedLbl">SEED —</small><div id="hpbar"><div id="hpfill"></div></div><div id="resbar"><div id="resfill"></div></div><div id="utbar"><div id="utfill"></div></div><small id="resLbl">RESONANCE — slash to feed it</small></div>
 <div id="clock"><i id="clockN">10</i></div>
@@ -228,20 +228,22 @@ const META=[
  {id:'seed',name:'HALO SEED',cost:25,desc:'Start with 30 resonance'},
  {id:'hands',name:'OLD HANDS',cost:40,desc:'+8% damage forever'},
  {id:'memory',name:'ASH MEMORY',cost:35,desc:'Start with ◆60 essence'}];
+/* CB8 ROUTES: hit-confirmed 3-move strings, God Hand route grammar. L light H heavy W low/sweep A air. Whiff or hurt breaks the string. */
+const ROUTES={'L L H':{name:'PETAL BREAKER',dmg:26,stagger:.85,launch:300},'L W H':{name:'ROOT CUTTER',dmg:22,stagger:.95,pierce:true},'W L H':{name:'GRAVE SWEEP',dmg:24,stagger:.8},'H L L':{name:'CROWN DRILL',dmg:20,stagger:.6,res:14},'L A L':{name:'HALO JUGGLE',dmg:18,stagger:.5,launch:380},'C L H':{name:'WEAVE VERDICT',dmg:34,stagger:1,pierce:true}};
 const MOVES=['THORN JAB','HALO UPPERCUT','DECEM RUSH','PETAL BREAKER','CROWN KICK'];
-const BUILD='3D-PARITY-2026-12-30-CB7-FEEL';
+const BUILD='3D-PARITY-2026-12-30-CB8-ROUTES';
 /* ===== CORE SIM ===== */
 function newPlayer(){return{x:W/2,y:640,vx:0,vy:0,r:19,face:-Math.PI/2,hp:120,maxHp:120,essence:0,
  weapon:0,power:0,dmgMul:1,speedMul:1,essMul:1,dodgeCdMul:1,resDecayMul:1,stars:1,starMul:1,utMul:1,
  thorns:0,vamp:0,crit:.08,magnet:170,slashCd:0,heavyCd:0,dodgeCd:0,starCd:0,powerCd:0,combo:0,comboT:0,
- res:0,resIdle:0,ut:0,ifr:0,dodgeT:0,slashAnim:0,slashDir:0,charge:0,hurtT:0,augs:[],air:0,vair:0,guard:100,guarding:false,tension:0,unleashT:0,tauntCd:0,lock:null,counterT:0,karma:0,saintLv:1,saintXp:0,mastery:[0,0,0],relics:[],blessings:[],curses:[],fatalGuard:false,comboWindow:1.1,route:'',lastMove:'',chain:0,chainT:0,moveX:0,moveY:0,bufSlash:0,bufHeavy:0,bufDodge:0,hurtDir:0,walkT:0}}
+ res:0,resIdle:0,ut:0,ifr:0,dodgeT:0,slashAnim:0,slashDir:0,charge:0,hurtT:0,augs:[],air:0,vair:0,guard:100,guarding:false,tension:0,unleashT:0,tauntCd:0,lock:null,counterT:0,karma:0,saintLv:1,saintXp:0,mastery:[0,0,0],relics:[],blessings:[],curses:[],fatalGuard:false,comboWindow:1.1,route:'',lastMove:'',routeSeq:[],routeName:'',cancelT:0,chain:0,chainT:0,moveX:0,moveY:0,bufSlash:0,bufHeavy:0,bufDodge:0,hurtDir:0,walkT:0}}
 function createGame(seed){
  const rng=makeRng(seed);
  const g={seed:String(seed),rng,mode:'title',time:0,cycle:1,floor:1,room:0,roomsPerFloor:6,
   player:newPlayer(),enemies:[],projs:[],orbs:[],parts:[],zones:[],floaters:[],queue:[],
   doors:[],cleared:false,hitstop:0,shake:0,clock:10,pulse:0,kills:0,runEss:0,boss:null,bossIdx:-1,
   lastBoss:-1,rouletteCost:40,roulette:null,menu:null,caption:'',captionT:0,rank:'—',dead:false,
-  stats:{rooms:0,bosses:0,perfect:0,damageTaken:0,hits:0,whiffs:0},floorUpgraded:false,attacker:null,events:[],shakeX:0,shakeY:0,slowT:0,captionPri:0,clockWarn:0,feel:{firstKillT:0,roomT:0},shape:'RING',district:0,modifier:MODIFIERS[0],obstacles:[],platforms:[],hazards:[],props:[],alcoves:[],secret:null,route:[],ashes:0,metaUp:{},stamps:{},ghostGap:999,gates:[],quota:0,spawned:0,queueKinds:[],roomKills:0,lastKillT:0,dims:roomDims('combat','RING')};
+  stats:{rooms:0,bosses:0,perfect:0,damageTaken:0,hits:0,whiffs:0,routes:0,clangs:0,fastClears:0},floorUpgraded:false,attacker:null,events:[],shakeX:0,shakeY:0,slowT:0,captionPri:0,clockWarn:0,feel:{firstKillT:0,roomT:0},shape:'RING',district:0,modifier:MODIFIERS[0],obstacles:[],platforms:[],hazards:[],props:[],alcoves:[],secret:null,route:[],ashes:0,metaUp:{},stamps:{},ghostGap:999,gates:[],quota:0,spawned:0,queueKinds:[],roomKills:0,lastKillT:0,dims:roomDims('combat','RING')};
  return g}
 function scale(g){return{hp:1+(g.cycle-1)*.58+(g.floor-1)*.17,dmg:1+(g.cycle-1)*.32+(g.floor-1)*.08,
  ess:1+(g.cycle-1)*.30+(g.floor-1)*.08}}
@@ -379,6 +381,13 @@ function burst(g,x,y,col,n,sp){for(let i=0;i<n;i++){const a=g.rng.next()*Math.PI
 function damageEnemy(g,e,dmg,dir,opts){
  opts=opts||{};if(e.hp<=0)return 0;
  let dealt=dmg;
+ /* CB8 shield counterplay: frontal light CLANGS off the guard; heavy, low sweep, counter and routes break it, backstab ignores it */
+ let clang=false;
+ if(e.role==='shield'&&e.shieldHp>0&&!opts.pierce&&opts.mode==='LIGHT'){
+  let fd=Math.atan2(g.player.y-e.y,g.player.x-e.x)-e.face;
+  while(fd>Math.PI)fd-=Math.PI*2;while(fd<-Math.PI)fd+=Math.PI*2;
+  if(Math.abs(fd)<1.15){clang=true;dealt*=.3;g.stats.clangs=(g.stats.clangs||0)+1;g.events.push('clang');
+   burst(g,e.x+Math.cos(e.face)*e.r,e.y-e.h*.6,'#ece3d0',10,300);say(g,'CLANG — HEAVY, LOW OR FLANK',1)}}
  if(e.shieldHp>0&&!opts.pierce){const absorbed=Math.min(e.shieldHp,dealt*.75);e.shieldHp-=absorbed;dealt-=absorbed;
   if(e.shieldHp<=0){e.stagger=Math.max(e.stagger,1.1);say(g,'SHIELD BROKEN',2);burst(g,e.x,e.y-50,'#b9bcc4',18,220)}}
  const crit=g.rng.next()<g.player.crit+(opts.crit||0);if(crit){dealt*=1.8;
@@ -386,7 +395,8 @@ function damageEnemy(g,e,dmg,dir,opts){
  let da2=Math.atan2(g.player.y-e.y,g.player.x-e.x)-e.face;
  while(da2>Math.PI)da2-=Math.PI*2;while(da2<-Math.PI)da2+=Math.PI*2;
  if(Math.abs(da2)>2.2&&e.kind!=='boss'){dealt*=1.6;g.player.karma+=15;g.events.push('backstab')}
- e.hp-=dealt;e.flash=.14;e.vx+=Math.cos(dir)*(opts.kb||160);e.vy+=Math.sin(dir)*(opts.kb||160)*.7;
+ e.hp-=dealt;e.flash=.14;if(clang){g.player.vx-=Math.cos(dir)*150;g.player.vy-=Math.sin(dir)*110} /* clang pushes saint back */
+ e.vx+=Math.cos(dir)*(clang?30:(opts.kb||160));e.vy+=Math.sin(dir)*(opts.kb||160)*.7;
  if(opts.stagger)e.stagger=Math.max(e.stagger,opts.stagger);
  e.poise-=dealt;if(e.poise<=0&&e.kind!=='boss'){e.poise=e.maxHp*.55;e.stagger=Math.max(e.stagger,.55);g.events.push('poiseBreak')}
  burst(g,e.x,e.y-e.h*.55,crit?'#c9a227':'#c8102e',crit?16:8,260);
@@ -419,8 +429,14 @@ function killEnemy(g,e){
 function checkClear(g){
  if(g.cleared||g.enemies.some(e=>e.hp>0)||(g.queueKinds&&g.queueKinds.length))return;
  g.cleared=true;g.stats.rooms++;openDoors(g);g.events.push('clear');
- if(g.roomType==='combat'||g.roomType==='elite'||g.roomType==='runner'){gainEssence(g,10+g.floor*2);
-  g.player.res=clamp(g.player.res+10,0,100);say(g,'DOORS OPEN ◆'+(10+g.floor*2),3)}
+ if(g.roomType==='combat'||g.roomType==='elite'||g.roomType==='runner'){
+  /* CB8 clear momentum: fast clears pay, essence vacuums home, doors are the dopamine */
+  const par=14+g.quota*1.6,fast=g.feel.roomT<par?Math.round((par-g.feel.roomT)*.8):0;
+  if(fast>0){g.stats.fastClears=(g.stats.fastClears||0)+1}
+  gainEssence(g,10+g.floor*2+fast);
+  g.player.res=clamp(g.player.res+10+(fast?12:0),0,100);
+  for(const o of g.orbs)o.t=Math.max(o.t,1.2);
+  say(g,fast?'FAST CLEAR +◆'+fast+' — DOORS OPEN':'DOORS OPEN ◆'+(10+g.floor*2),3)}
  if(g.roomType==='relic'&&!g.menu)g.menu={kind:'relic',sel:0,choices:g.rng.shuffle(RELICS).slice(0,3)};
  else if(g.roomType==='elite'&&!g.menu)g.menu={kind:'aug',sel:0,choices:augDraft(g,3)};
  else if(!g.menu)say(g,'CHOOSE A DOOR',2);
@@ -435,7 +451,7 @@ function hurtPlayer(g,dmg,src){
  if(p.guarding&&p.guard>0){p.guard=Math.max(0,p.guard-dmg*1.6);p.ifr=.3;g.events.push('guard');
   if(p.guard<=0){say(g,'GUARD BREAK',2);p.ifr=.1}return false}
  if(p.hp<p.maxHp*.5)dmg*=1-.08*augCount(p,'lastward');
- p.hp-=dmg;p.ifr=.65;p.hurtT=.3;p.chain=0;g.stats.damageTaken+=dmg;shakeImpulse(g,src?Math.atan2(p.y-src.y,p.x-src.x):p.face,7);p.hurtDir=src?Math.atan2(src.y-p.y,src.x-p.x):p.face;g.events.push('hurt');
+ p.hp-=dmg;p.routeSeq=[]; /* CB8 hurt breaks the route string */p.ifr=.65;p.hurtT=.3;p.chain=0;g.stats.damageTaken+=dmg;shakeImpulse(g,src?Math.atan2(p.y-src.y,p.x-src.x):p.face,7);p.hurtDir=src?Math.atan2(src.y-p.y,src.x-p.x):p.face;g.events.push('hurt');
  p.res=Math.max(0,p.res-18);burst(g,p.x,p.y-40,'#ff2a3c',12,220);
  if(src&&src.hp>0&&p.thorns){damageEnemy(g,src,p.thorns,Math.atan2(src.y-p.y,src.x-p.x),{kb:220});
   if(src.hp<=0&&hasSynergy(p,'thorn-choir'))p.hp=Math.min(p.maxHp,p.hp+4)}
@@ -451,7 +467,7 @@ function doSlash(g,heavy,mode){
  /* soft lock: face nearest in reach, God Hand readability */
  const near=(p.lock&&p.lock.hp>0)?p.lock:nearestEnemy(g,p.x,p.y,w.reach+90);
  if(near)p.face=Math.atan2(near.y-p.y,near.x-p.x);
- p.combo=heavy?0:(p.combo+1)%5;p.comboT=p.comboWindow;p.slashAnim=.18;p.slashDir=p.face+(p.combo-1)*.5;
+ p.combo=(p.combo+1)%5; /* CB8 heavy continues the string, never resets it */p.comboT=p.comboWindow;p.slashAnim=.18;p.slashDir=p.face+(p.combo-1)*.5;
  const finisher=!heavy&&p.combo===4;
  if(near){const nd=Math.hypot(near.x-p.x,near.y-p.y); /* CB7 step-in magnetism: slash closes the last gap */
   if(nd>w.reach*.5&&nd<w.reach+150){const pull=clamp((nd-w.reach*.55)*3.2,120,430);
@@ -461,23 +477,36 @@ function doSlash(g,heavy,mode){
   *(heavy?1+.15*augCount(p,'heavyink'):1)
   *(mode==='COUNTER'?1+.25*augCount(p,'counteredge'):1)
   *(p.hp<p.maxHp*.5?1+.12*augCount(p,'lastlight'):1);
- let hit=0;
+ let hit=0;const hitList=[];
  for(const e of g.enemies.slice()){if(e.hp<=0)continue;
   const d=Math.hypot(e.x-p.x,e.y-p.y);if(d>w.reach+e.r)continue;
   let da=Math.atan2(e.y-p.y,e.x-p.x)-p.face;while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;
-  if(Math.abs(da)<(finisher?w.arc*.68:w.arc/2)&&d<w.reach*(finisher?1.18:1)+e.r){hit++;
+  if(Math.abs(da)<(finisher?w.arc*.68:w.arc/2)&&d<w.reach*(finisher?1.18:1)+e.r){hit++;hitList.push(e);
    if(e.doomed){g.stats.obliterations=(g.stats.obliterations||0)+1;say(g,'OBLITERATION',3);damageEnemy(g,e,9999,p.face,{kb:600,pierce:true})}
-   else{damageEnemy(g,e,dmg,p.face,{kb:heavy?420:190,stagger:heavy||mode==='LOW'?.55:.18});
+   else{damageEnemy(g,e,dmg,p.face,{kb:heavy?420:190,stagger:heavy||mode==='LOW'?.55:.18,mode:heavy?'HEAVY':mode});
     if(mode==='HIGH'||p.air>10){e.vair=260;e.air=Math.max(e.air,30)} /* juggle launch */
     if(e.hp>0&&e.hp<e.maxHp*.18&&e.stagger>0)e.doomed=true}}}
  if(hit&&heavy){p.guard=clamp(p.guard+3*augCount(p,'heavybell'),0,100);
   if(hasSynergy(p,'iron-verse'))p.res=clamp(p.res+5,0,100)}
- if(hit){g.hitstop=Math.max(g.hitstop,heavy?.10:finisher?.085:.04+Math.min(hit,4)*.008);
+ if(hit){/* CB8 hit-cancel window: landing a blow opens the next verb early */
+  p.cancelT=.24;p.slashCd=Math.min(p.slashCd,.07);p.heavyCd=Math.min(p.heavyCd,heavy?.34:.16);
+  const code=mode==='COUNTER'?'C':heavy?'H':mode==='LOW'?'W':mode==='HIGH'?'A':'L';
+  p.routeSeq.push(code);if(p.routeSeq.length>3)p.routeSeq.shift();
+  const rt=ROUTES[p.routeSeq.join(' ')];
+  if(rt&&p.routeSeq.length===3){const primary=hitList[0];
+   g.stats.routes=(g.stats.routes||0)+1;p.routeName=rt.name;p.routeSeq=[];
+   if(primary&&primary.hp>0){damageEnemy(g,primary,rt.dmg*p.dmgMul,p.face,{kb:540,stagger:rt.stagger,pierce:!!rt.pierce,mode:'ROUTE'});
+    if(rt.launch&&primary.hp>0){primary.vair=rt.launch;primary.air=Math.max(primary.air,34)}}
+   for(const o of hitList.slice(1))if(o.hp>0)o.stagger=Math.max(o.stagger,rt.stagger*.6);
+   p.res=clamp(p.res+8+(rt.res||0),0,100);p.ut=clamp(p.ut+6,0,100);
+   g.hitstop=Math.max(g.hitstop,.13);shakeImpulse(g,p.face,7);
+   say(g,'ROUTE — '+rt.name,3);g.events.push('route:'+rt.name)}
+  g.hitstop=Math.max(g.hitstop,heavy?.10:finisher?.085:.04+Math.min(hit,4)*.008);
   shakeImpulse(g,p.face,heavy?6:finisher?5.5:2+hit);
   p.res=clamp(p.res+hit*2.2,0,100);p.resIdle=0;p.tension=clamp(p.tension+hit*2,0,100);if(mode==='COUNTER')p.counterT=0;
   if(finisher)say(g,'DECEM FINISHER',2);
   if(p.weapon===1&&p.combo===2)gainEssence(g,3)}
- else{g.stats.whiffs++;g.events.push('whiff')}
+ else{g.stats.whiffs++;if(p.routeSeq.length)g.events.push('routeBreak');p.routeSeq=[];p.comboT=Math.min(p.comboT,.35);g.events.push('whiff')} /* CB8 whiff breaks the string */
  g.events.push(heavy?'heavy':'slash')}
 function doDodge(g,dx,dy){
  const p=g.player;if(p.dodgeCd>0)return;
@@ -493,12 +522,12 @@ function doTaunt(g){const p=g.player;if(p.tauntCd>0)return;p.tauntCd=4;
  if(p.tension>=100){p.tension=0;p.unleashT=6;say(g,'SAINT UNLEASH',3)}
  else{p.tension=clamp(p.tension+18,0,100);say(g,'TAUNT — COME ON');
   for(const e of g.enemies)if(e.hp>0)e.cool=Math.min(e.cool,.4)}}
-function doSwap(g){const p=g.player;p.weapon=(p.weapon+1)%WEAPONS.length;say(g,WEAPONS[p.weapon].name+' — SWAP STRIKE');
+function doSwap(g){const p=g.player;if(p.cancelT>0){p.slashCd=0;p.heavyCd=Math.min(p.heavyCd,.1);g.events.push('cancel')} /* CB8 swap-cancel */p.weapon=(p.weapon+1)%WEAPONS.length;say(g,WEAPONS[p.weapon].name+' — SWAP STRIKE');
  for(const e of g.enemies.slice())if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<130)
   damageEnemy(g,e,18*p.dmgMul,Math.atan2(e.y-p.y,e.x-p.x),{kb:380,stagger:.5});
  burst(g,p.x,p.y-50,'#ece3d0',16,260)}
 function doLock(g){const p=g.player;p.lock=nearestEnemy(g,p.x,p.y,560);say(g,p.lock?'LOCK: '+p.lock.name:'NO LOCK')}
-function doStar(g){const p=g.player;if(p.starCd>0)return;p.starCd=.5*(1-.1*augCount(p,'starclock'));
+function doStar(g){const p=g.player;if(p.starCd>0)return;if(p.cancelT>0){p.slashCd=0;g.events.push('cancel')} /* CB8 star-cancel */p.starCd=.5*(1-.1*augCount(p,'starclock'));
  if(hasSynergy(p,'rose-hour'))p.res=clamp(p.res+2,0,100);
  for(let i=0;i<p.stars;i++){const t=nearestEnemy(g,p.x,p.y,520);
   const a=t?Math.atan2(t.y-p.y,t.x-p.x)+(i-(p.stars-1)/2)*.16:p.face;
@@ -577,8 +606,10 @@ function menuPick(g,i){const cs=menuChoices(g),c=cs[i];if(!c)return false;
 function enemyAttack(g,e){
  const p=g.player,d=Math.hypot(p.x-e.x,p.y-e.y);
  if(e.role==='shoot'){const a=Math.atan2(p.y-e.y,p.x-e.x);
-  g.projs.push({x:e.x,y:e.y-e.h*.7,vx:Math.cos(a)*330,vy:Math.sin(a)*330,r:7,dmg:e.dmg,friendly:false,t:0,col:e.accent,sym:'●',src:e});return}
- if(e.role==='buff'){for(const o of g.enemies)if(o.hp>0&&o!==e){o.hp=Math.min(o.maxHp,o.hp+14);burst(g,o.x,o.y-o.h,'#c8102e',5,90)}return}
+  g.projs.push({x:e.x,y:e.y-e.h*.7,vx:Math.cos(a)*330,vy:Math.sin(a)*330,r:7,dmg:e.dmg,friendly:false,t:0,col:e.accent,sym:'●',src:e});
+  const strafe=(e.seed%2<1?1:-1);e.vx+=Math.cos(a+Math.PI/2*strafe)*330;e.vy+=Math.sin(a+Math.PI/2*strafe)*330; /* CB8 sniper/bell reposition after firing: never a turret */
+  g.events.push('sniperReposition');return}
+ if(e.role==='buff'){let healed=0;for(const o of g.enemies)if(o.hp>0&&o!==e&&o.hp<o.maxHp*.92&&Math.hypot(o.x-e.x,o.y-e.y)<340&&healed<3){o.hp=Math.min(o.maxHp,o.hp+12);healed++;burst(g,o.x,o.y-o.h,'#c8102e',5,90)}if(healed)g.events.push('priestHeal');return} /* CB8 priest mends wounded only, max 3, in range — kill or stagger the priest */
  if(e.role==='boss')return bossPattern(g,e);
  const reach=e.r+p.r+(e.role==='slam'?58:e.role==='lunge'||e.role==='dash'?52:30);
  let da=Math.atan2(p.y-e.y,p.x-e.x)-(e.attackDir!==undefined?e.attackDir:e.face);
@@ -660,10 +691,14 @@ function stepEnemy(g,e,dt){
  else if(e.state==='recover'){if(e.t>.5)e.state='chase'}
  else{
   const slotR=e.role==='shoot'?305:e.role==='buff'?275:e.role==='boss'?150:isAttacker?e.r+p.r+14:158+(e.seed%3)*26;
-  const sx=p.x+Math.cos(e.slot+g.time*.14)*slotR,sy=p.y+Math.sin(e.slot+g.time*.14)*slotR*.82;
+  /* CB8 pincer: runner/lancer hold the saint's blind side, priest/sniper flee a close saint */
+  const flank=(e.role==='pincer'||e.kind==='lancer')&&!isAttacker;
+  const slotA=flank?p.face+Math.PI+(e.seed%1-.5)*1.1:e.slot+g.time*.14;
+  const sx=p.x+Math.cos(slotA)*slotR,sy=p.y+Math.sin(slotA)*slotR*.82;
   const tx=isAttacker?p.x:sx,ty=isAttacker?p.y:sy;
   const tdx=tx-e.x,tdy=ty-e.y,td=Math.hypot(tdx,tdy)||1;
   let dir=td>26?1:td<12?-.45:0;
+  if((e.role==='buff'||e.role==='shoot')&&d<165)dir=-1.15; /* CB8 backline flees: chase them down or route through */
   if(e.hp<e.maxHp*.22&&e.role==='chase')dir=-.8;
   const hunt=d>520?1.38:1; /* far souls hunt, never idle across the big level */
   const feint=(e.role==='runner'||e.role==='lancer'||e.role==='mirror')?Math.sin(g.time*3.1+e.seed*5)*.5:0;
@@ -674,7 +709,7 @@ function stepEnemy(g,e,dt){
    if(od>0&&od<o.r+e.r+30){mx+=ox/od*170-oy/od*90;my+=oy/od*170+ox/od*90}} /* steer around pillars */
   e.cool-=dt;
   const range=e.role==='shoot'?440:e.role==='buff'?999:e.role==='boss'?999:e.r+p.r+38;
-  if(e.cool<=0&&d<range&&(isAttacker||e.role==='boss')&&(e.role==='boss'||e.role==='shoot'||e.role==='buff'||winding<budget)){
+  if(e.cool<=0&&d<range&&(isAttacker||e.role==='boss')&&(e.role==='boss'||winding<budget)){ /* CB8 ranged telegraphs count toward the budget: no pileup */
    if(!g.attacker&&e.role!=='boss')g.attacker=e;
    e.state='wind';e.attackDir=Math.atan2(dy,dx);e.lockX=p.x;e.lockY=p.y;
    e.wind=e.role==='boss'?.62:e.role==='slam'?.72:e.role==='lunge'||e.role==='dash'?.52:.46;
@@ -725,7 +760,7 @@ function step(g,dt,input){
  if(p.air>0||p.vair>0){p.air+=p.vair*dt;p.vair-=980*dt;if(p.air<=0){p.air=0;p.vair=0;burst(g,p.x,p.y,'#ece3d0',6,120)}}
  for(const k of['slashCd','heavyCd','dodgeCd','starCd','powerCd','ifr','hurtT','slashAnim'])
   p[k]=Math.max(0,p[k]-dt);
- p.comboT-=dt;if(p.comboT<=0)p.combo=0;p.chainT-=dt;if(p.chainT<=0)p.chain=0;
+ p.cancelT=Math.max(0,p.cancelT-dt);p.comboT-=dt;if(p.comboT<=0){p.combo=0;p.routeSeq=[]}p.chainT-=dt;if(p.chainT<=0)p.chain=0;
  p.resIdle+=dt;if(p.resIdle>4)p.res=Math.max(0,p.res-dt*7*p.resDecayMul);
  const sp=282*p.speedMul*WEAPONS[p.weapon].speed*(p.dodgeT>0?.25:1)*(g.cleared?1.28:1)*(1+p.res/900);
  p.dodgeT=Math.max(0,p.dodgeT-dt);
@@ -788,7 +823,7 @@ function step(g,dt,input){
  g.parts=g.parts.filter(pt=>pt.t<pt.life);
  /* doors: physical, side walls, only when open */
  if(g.cleared&&!g.menu)for(const d of g.doors)
-  if(Math.hypot(p.x-d.x,p.y-d.y)<52){advance(g,d);break}
+  if(Math.hypot(p.x-d.x,p.y-d.y)<66){advance(g,d);break} /* CB8 door magnet: clear momentum flows through */
  updateRank(g)}
 function tutorialHint(g){
  if(g.roomType==='runner'&&g.mode==='play')return 'GHOST BEHIND YOU — keep running north through gates';
@@ -799,7 +834,7 @@ function tutorialHint(g){
 function snapshot(g){return{mode:g.mode,cycle:g.cycle,floor:g.floor,room:g.room,roomType:g.roomType,
  hp:Math.round(g.player.hp),essence:g.player.essence,kills:g.kills,enemies:g.enemies.filter(e=>e.hp>0).length,
  doors:g.doors.map(d=>({side:d.side,type:d.type,open:d.open})),cleared:g.cleared,boss:g.boss?g.boss.name:null,
- rank:g.rank,rouletteCost:rouletteCostNow(g),hint:tutorialHint(g),ghostGap:Math.round(g.ghostGap),shape:g.shape,arena:{w:ARENA.w,h:ARENA.h},dims:g.dims,quota:g.quota,roomKills:g.roomKills,queue:g.queueKinds?g.queueKinds.length:0,district:DISTRICTS[g.district].name,modifier:g.modifier.name,bosses:BOSSES.length,karma:g.player.karma,saintLv:g.player.saintLv,tension:Math.round(g.player.tension),chain:g.player.chain,combo:g.player.combo,firstKillT:Math.round(g.feel.firstKillT*100)/100,attackers:g.enemies.filter(e=>e.hp>0&&e.state==='wind').length,build:BUILD}}
+ rank:g.rank,rouletteCost:rouletteCostNow(g),hint:tutorialHint(g),ghostGap:Math.round(g.ghostGap),shape:g.shape,arena:{w:ARENA.w,h:ARENA.h},dims:g.dims,quota:g.quota,roomKills:g.roomKills,queue:g.queueKinds?g.queueKinds.length:0,district:DISTRICTS[g.district].name,modifier:g.modifier.name,bosses:BOSSES.length,karma:g.player.karma,saintLv:g.player.saintLv,tension:Math.round(g.player.tension),chain:g.player.chain,combo:g.player.combo,routeSeq:g.player.routeSeq.join(' '),routes:g.stats.routes||0,clangs:g.stats.clangs||0,fastClears:g.stats.fastClears||0,firstKillT:Math.round(g.feel.firstKillT*100)/100,attackers:g.enemies.filter(e=>e.hp>0&&e.state==='wind').length,build:BUILD}}
 /* ===== RENDER — Silver Case dossier prayer, PS1 blood halftone, bone saint ===== */
 const cv=typeof document!=='undefined'?document.getElementById('cv'):null;
 const ctx=cv?cv.getContext('2d'):null;
@@ -1357,7 +1392,7 @@ function syncHud(){
  $('rouLbl').textContent=p.essence>=rc?'E ROULETTE ◆'+rc+' ✓':'E ROULETTE ◆'+rc+' · NEED ◆'+(rc-p.essence);
  $('resLbl').textContent='RESONANCE '+Math.floor(p.res)+'% · UT '+Math.floor(p.ut)+'% · AUG '+p.augs.length;
  $('utfill').style.width=p.ut+'%';
- $('comboLbl').textContent=p.chain>1?p.chain+' CHAIN':p.combo>0?MOVES[p.combo]:'';
+ $('comboLbl').textContent=p.routeSeq.length?p.routeSeq.join('·')+' ROUTE':p.chain>1?p.chain+' CHAIN':p.combo>0?MOVES[p.combo]:''; /* CB8 route string on HUD */
  document.body.classList.toggle('lowhp',p.hp<p.maxHp*.3&&G.mode==='play');
  document.body.classList.toggle('clockwarn',G.clock<=3&&G.mode==='play');
  const hint=tutorialHint(G),hintEl=$('hint');hintEl.textContent=hint;hintEl.style.display=hint&&G.captionT<=0?'block':'none'; /* HUD dedupe: one voice at a time */
@@ -1578,5 +1613,5 @@ function debilHelpInit(){if(typeof document==='undefined')return;const el=docume
 debilHelpInit();
 if(typeof document!=='undefined')boot();
 if(typeof module!=='undefined')module.exports={createGame,startRun,startRoom,step,snapshot,spawnBoss,bossPattern,
- openRoulette,roulettePick,rouletteCostNow,augCount,augAvailable,augPool,acquireAug,hasSynergy,tutorialHint,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,SHAPE_DIMS,roomDims,CAM,camFollow,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
+ openRoulette,roulettePick,rouletteCostNow,augCount,augAvailable,augPool,acquireAug,hasSynergy,tutorialHint,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,doDodge,doStar,damageEnemy,enemyAttack,ROUTES,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,SHAPE_DIMS,roomDims,CAM,camFollow,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
 </script></body></html>
