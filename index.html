@@ -51,6 +51,8 @@ body.clockwarn #clock{border-color:var(--blood2);box-shadow:0 0 18px rgba(255,42
 .btn:active,.btn.sel{background:var(--blood);border-color:#5d0714;transform:translateX(3px)}
 .btn small{display:block;letter-spacing:.05em;font-weight:400;opacity:.85;margin-top:3px;font-size:11px}
 .btn:disabled{opacity:.42}
+.archiveRow{border-bottom:1px solid #8d7c62;padding:9px 0;font:11px/1.5 'Courier New',monospace;overflow-wrap:anywhere}
+.archiveRow strong{display:block;font-size:12px}.archiveSeed{color:#6b1923}
 .kbd{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.06em}
 .hook{font-family:Impact,'Arial Narrow',sans-serif;font-size:38px;line-height:.95;letter-spacing:.04em;margin:10px 0 4px}.hook span{color:#c1121f;font-size:52px;text-shadow:4px 4px 0 rgba(23,19,16,.2)}
 .bigstamp{position:absolute;right:14px;top:54px;border:3px solid var(--blood);color:var(--blood);padding:3px 8px;font-family:'Courier New',monospace;font-weight:900;letter-spacing:.2em;transform:rotate(9deg);opacity:.9}
@@ -90,7 +92,7 @@ body.touch #touch{display:block}
 <button class="btn" id="playBtn">▶ OPEN THE FILE<small>Endless roguelike · portrait · seed <span id="titleSeed"></span></small></button>
 <button class="btn" id="howBtn">HOW TO BLEED<small>Inside the case file</small></button>
 <button class="btn" id="metaBtn">ASHES META SHOP<small>Permanent upgrades between runs</small></button>
-<button class="btn" id="archBtn">CASE ARCHIVE<small>Stamps, bests, boss roster</small></button>
+<button class="btn" id="archBtn">CASE ARCHIVE<small>Recent runs and boss stamps</small></button>
 <p class="kbd" id="bestLbl"></p></div></div>
 <div class="panel" id="menuP"><div class="card" id="menuCard"></div></div>
 </div></div>
@@ -1207,6 +1209,62 @@ function listMenu(title,sub,items,onPick,extra){
    (i+1)+'. '+it.label+'<small>'+it.desc+'</small></button>').join('')+(extra||''));
   $('menuCard').querySelectorAll('.btn').forEach(b=>b.onclick=()=>{b.blur();onPick(+b.dataset.i)})};
  draw();return draw}
+/* The archive keeps completed runs separate from permanent upgrades and best score. */
+const HISTORY_KEY='decem-run-history', HISTORY_LIMIT=10;
+function readStoredJSON(key,fallback){
+ try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}
+ catch(e){return fallback}}
+function writeStoredJSON(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+function readRunHistory(){
+ const data=readStoredJSON(HISTORY_KEY,[]);
+ if(!Array.isArray(data))return [];
+ return data.filter(r=>r&&typeof r==='object'&&typeof r.seed==='string'&&
+  Number.isInteger(r.cycle)&&r.cycle>0&&Number.isInteger(r.floor)&&r.floor>=1&&r.floor<=5&&
+  Number.isInteger(r.kills)&&r.kills>=0&&Number.isInteger(r.bosses)&&r.bosses>=0&&
+  typeof r.rank==='string'&&typeof r.date==='string'&&!Number.isNaN(Date.parse(r.date)))
+  .slice(0,HISTORY_LIMIT)}
+function recordRun(g){
+ const entry={seed:g.seed,cycle:g.cycle,floor:g.floor,kills:g.kills,
+  bosses:g.stats.bosses,rank:g.rank,date:new Date().toISOString()};
+ return writeStoredJSON(HISTORY_KEY,[entry,...readRunHistory()].slice(0,HISTORY_LIMIT))}
+function clearRunHistory(){return writeStoredJSON(HISTORY_KEY,[])}
+function updateBest(g){
+ const best=readStoredJSON('decem-best',null),score=g.cycle*1000+g.floor*100+g.kills;
+ if(!best||typeof best.score!=='number'||score>best.score)
+  writeStoredJSON('decem-best',{score,cycle:g.cycle,kills:g.kills})}
+function refreshBestLabel(){
+ const best=readStoredJSON('decem-best',null);
+ $('bestLbl').textContent=best&&Number.isFinite(best.cycle)&&Number.isFinite(best.kills)?
+  'BEST: CYCLE '+best.cycle+' · KILLS '+best.kills+' · 3D BUILD '+BUILD:'SLASH · WEAVE'}
+function showArchive(message){
+ const runs=readRunHistory();
+ showMenu('<h2>CASE FILE · LAST 10 RUNS</h2><h1 style="font-size:32px">CASE ARCHIVE</h1>'+
+  '<div class="rule"></div><div id="historyList"></div><p class="kbd" id="historyNote"></p>'+
+  '<button class="btn" id="stampsBtn">BOSS STAMPS<small>View the boss roster</small></button>'+
+  '<button class="btn" id="clearHistoryBtn">CLEAR HISTORY<small>Erase the recorded runs</small></button>'+
+  '<button class="btn" id="archiveBack">BACK<small>Return to title</small></button>');
+ const list=$('historyList');
+ if(!runs.length){const empty=document.createElement('p');empty.textContent='No runs recorded yet. The next tape ends here.';list.appendChild(empty)}
+ runs.forEach((run,i)=>{
+  const row=document.createElement('div');row.className='archiveRow';
+  const head=document.createElement('strong');head.textContent=String(i+1).padStart(2,'0')+' · RANK '+run.rank+' · CYCLE '+run.cycle+' / FLOOR '+run.floor;
+  const detail=document.createElement('div');detail.textContent='KILLS '+run.kills+' · BOSSES '+run.bosses+' · '+new Date(run.date).toLocaleString();
+  const seed=document.createElement('div');seed.className='archiveSeed';seed.textContent='SEED '+run.seed;
+  row.append(head,detail,seed);list.appendChild(row)});
+ $('historyNote').textContent=message||'';
+ $('clearHistoryBtn').disabled=!runs.length;
+ $('clearHistoryBtn').onclick=()=>showArchive(clearRunHistory()?'RUN HISTORY CLEARED.':'COULD NOT CLEAR HISTORY · STORAGE UNAVAILABLE.');
+ $('archiveBack').onclick=()=>hideMenu();
+ $('stampsBtn').onclick=()=>showBossStamps()}
+function showBossStamps(){
+ showMenu('<h2>CASE FILE · BOSS STAMPS</h2><h1 style="font-size:32px">THE ROSTER</h1>'+
+  '<div class="rule"></div><div id="stampList"></div><button class="btn" id="stampsBack">BACK TO ARCHIVE</button>');
+ const list=$('stampList');
+ BOSSES.forEach(b=>{const row=document.createElement('div');row.className='archiveRow';
+  const name=document.createElement('strong');name.textContent=(G.stamps[b.id]?'✓ ':'· ')+b.name;
+  const desc=document.createElement('div');desc.textContent=b.desc;row.append(name,desc);list.appendChild(row)});
+ $('stampsBack').onclick=()=>showArchive()}
 let redrawMenu=null;
 function syncMenus(){
  if(!G)return;
@@ -1225,12 +1283,10 @@ function syncMenus(){
    i=>{if(menuPick(G,i)){syncMenus.open=null;hideMenu();beep(520,.1,'triangle',.06)}});return}
  if(!G.menu&&G.mode!=='roulette'&&syncMenus.open&&G.mode==='play'){syncMenus.open=null;hideMenu()}
  if(G.mode==='dead'&&syncMenus.open!=='dead'){syncMenus.open='dead';
-  const best=JSON.parse(localStorage.getItem('decem-best')||'{}');
-  const score=G.cycle*1000+G.floor*100+G.kills;
-  if(!best.score||score>best.score)localStorage.setItem('decem-best',JSON.stringify({score,cycle:G.cycle,kills:G.kills}));
+  updateBest(G);const saved=recordRun(G);refreshBestLabel();
   listMenu('THE TAPE ENDS','RANK '+G.rank+' · CYCLE '+G.cycle+' FLOOR '+G.floor,
    [{label:'REWIND — NEW RUN',desc:'Kills '+G.kills+' · bosses '+G.stats.bosses+' · essence '+G.runEss},
-    {label:'TITLE',desc:'Back to the case file.'}],
+    {label:'TITLE',desc:saved?'Back to the case file. Run recorded.':'Back to the case file. Storage unavailable.'}],
    i=>{syncMenus.open=null;hideMenu();if(i===0)startRun(G);else{G.mode='title';$('titleP').classList.add('on')}})}}
 function syncHud(){
  if(!G)return;const p=G.player;
@@ -1303,16 +1359,13 @@ function boot(){
  startRoom(G,'combat');G.mode='title';
  $('metaLbl').textContent='ASHES '+G.ashes+' · STAMPS '+Object.keys(G.stamps).length+'/'+BOSSES.length+' · '+BUILD;
  $('titleSeed').textContent=seed;
- const best=JSON.parse(localStorage.getItem('decem-best')||'null');
- $('bestLbl').textContent=best?('BEST: CYCLE '+best.cycle+' · KILLS '+best.kills+' · 3D BUILD '+BUILD):'SLASH · WEAVE';
+ refreshBestLabel();
  $('playBtn').onclick=e=>{e.currentTarget.blur();$('titleP').classList.remove('on');startRun(G);beep(196,.2,'triangle',.07)};
  $('metaBtn').onclick=()=>{listMenu('ASHES META SHOP','ASHES '+G.ashes,
   META.map(m=>({label:m.name+' — '+m.cost+' ASHES'+(G.metaUp[m.id]?' ✓':''),desc:m.desc,disabled:!!G.metaUp[m.id]||G.ashes<m.cost})),
   i=>{const m=META[i];if(m&&!G.metaUp[m.id]&&G.ashes>=m.cost){G.ashes-=m.cost;G.metaUp[m.id]=true;G.saveMeta();
    $('metaLbl').textContent='ASHES '+G.ashes+' · '+m.name+' OWNED'}hideMenu()})};
- $('archBtn').onclick=()=>{listMenu('CASE ARCHIVE','STAMPS '+Object.keys(G.stamps).length+'/'+BOSSES.length,
-  BOSSES.map(b=>({label:(G.stamps[b.id]?'✓ ':'· ')+b.name,desc:b.desc})),
-  ()=>hideMenu())};
+ $('archBtn').onclick=()=>showArchive();
  $('howBtn').onclick=()=>{listMenu('HOW TO BLEED','READ THE FILE',[
    {label:'SLASH / WEAVE',desc:'J slash · H heavy · K weave through red ! · SPACE jump. Touch buttons say the same.'},
    {label:'TEN SECONDS',desc:'Every 10s the DECEM PULSE staggers nearby enemies and feeds resonance.'},
@@ -1327,6 +1380,7 @@ function boot(){
      else{muted=!muted;if(G.saveMeta)G.saveMeta();showPause()}})};
  $('pauseBtn').onclick=e=>{e.currentTarget.blur();if(G.mode==='pause'){hideMenu();G.mode='play'}else showPause()};
  addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;
+  if(G.mode==='title'&&$('menuP').classList.contains('on')){if(k==='escape')hideMenu();return}
   if(k==='m'){muted=!muted;if(G.saveMeta)G.saveMeta();if(G.mode==='pause')showPause();return}
   if((k==='escape'||k==='p')&&G.mode==='play'&&!G.menu){showPause();return}
   if((k==='escape'||k==='p')&&G.mode==='pause'){hideMenu();G.mode='play';return}
