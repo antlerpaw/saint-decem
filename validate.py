@@ -70,6 +70,7 @@ chk("amazing game slice", "draft skip with teeth" in html and "near miss next go
 chk("roguelike floor graph", "ROGUELIKE FLOOR GRAPH" in html and '"REST ♥"' in html and '"SHOP $40"' in html and "route ahead preview" in html)
 chk("endless act cycle", "ENDLESS ACT" in html and "ACT_FLOORS=5" in html and "boss distance minimal" in html)
 chk("boss roster rotation", "BOSS ROSTER" in html and "no immediate repeat" in html and html.count('adds:"')>=6)
+chk("wet dossier art", "WET DOSSIER TAPE-10 NOIR" in html and "broken clock halo" in html and "TENTH SAINT" in html and "DARLING STATIC" in html and "HERALD LEDGER" in html)
 chk("no cash out", not re.search(r"cashGate|cashOut|cashBtn|quitBtn|CASH OUT|CASH-OUT", html))
 chk("old roulette no circle wheel", "godWheel" not in html and "wheelCenter" not in html and "rouletteList" in html)
 # zip root
