@@ -43,6 +43,7 @@ exit door (or clear the kill quota) to open the way.
   Rows: 1 Thorn Halo, 2 Second Hand, 3 Gold Tithe, 4 Petal Verdict.
   Q again, Esc or CLOSE walks away, no spend.
 - T / D-pad left taunt: +18 Tension, enemies nearby get angry.
+- Mobile combat: floating left-thumb stick (touch anywhere on the left anchors it, rescaled deadzone, tilt = walk/run), two-deep input queue with dodge priority (240ms touch buffer), wide touch aim assist with gap-closer lunge, neutral WEAVE escapes the attacker, button haptics, fast adaptive resolution, single-step portrait updates.
   Hits, kills and perfect weaves also build Tension (small damage
   bonus as it rises). At 100, T = Saint Unleash for 6s: +35%
   damage, +16% speed, halo does not leak. Switching weapon mid-chain

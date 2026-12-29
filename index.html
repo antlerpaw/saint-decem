@@ -616,6 +616,11 @@ html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;user-
  .tbtn{min-width:58px;min-height:58px}
  #pauseTouch{width:52px;height:52px}
 }
+/* MOBILE COMBAT ABSOLUTE floating stick thumb anchor hit slop */
+#stick.floating{position:fixed;z-index:16;margin:0;transform:translate(-50%,-50%);border-color:rgba(255,223,61,.85);background:rgba(13,10,12,.5)}
+.tbtn{position:relative}
+.tbtn:after{content:"";position:absolute;inset:-7px;border-radius:inherit}
+#stick:after{content:"";position:absolute;inset:-18px;border-radius:50%}
 </style></head><body><svg width='0' height='0' style='position:absolute' aria-hidden='true'><defs><symbol id='i-petal' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3C21 9 21 16 16 22 11 16 11 9 16 3Z'/><path d='M16 22v7M10 26c4-3 8-3 12 0'/></symbol><symbol id='i-orb' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='8'/><path d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M25 7l-3 3'/></symbol><symbol id='i-halo' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='16' cy='13' rx='12' ry='6'/><ellipse cx='16' cy='13' rx='6' ry='2.6'/></symbol><symbol id='i-thorn' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 27C12 18 20 10 27 5M12 21l-5 1 3-5M18 15l-5 1 3-5M23 10l-4 1 2-4'/></symbol><symbol id='i-hand' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M10 28V13M15 28V8M20 28V10M25 28V15M10 20c-4-1-5-6-2-8 2 2 2 5 2 8ZM8 28h19'/></symbol><symbol id='i-tithe' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='11'/><path d='M16 9v14M20 12c-1-2-7-2-7 1 0 4 8 2 8 5 0 3-7 3-8 0'/></symbol><symbol id='i-verdict' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c5 6 5 13 0 19-5-6-5-13 0-19Z'/><path d='M6 27h20M10 23l6 4 6-4'/></symbol><symbol id='i-katana' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 27L23 9M23 9l4-5-1 6M9 19l4 4M5 27l-2 2'/></symbol><symbol id='i-claw' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4c3 8 3 16-2 24M16 3c3 9 3 17-2 25M25 4c3 8 3 16-2 24'/></symbol><symbol id='i-staff' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 12v17M16 12a6 6 0 1 1 6-6M22 6l4-3'/></symbol><symbol id='i-star' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l3 8 9-3-6 7 6 7-9-3-3 8-3-8-9 3 6-7-6-7 9 3Z'/></symbol><symbol id='i-jump' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V8M8 15l8-8 8 8M7 28h18'/></symbol><symbol id='i-weave' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 22c6-13 16-15 23-6M28 16l-7-1 3-6M6 27c7-4 14-4 20 0'/></symbol><symbol id='i-door' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M9 28V6h14v22M9 28h14M19 17h.1M16 3v3'/></symbol><symbol id='i-skull' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 20a8 8 0 1 1 16 0v6H8Z'/><circle cx='12' cy='16' r='2'/><circle cx='20' cy='16' r='2'/><path d='M13 26v3M19 26v3'/></symbol><symbol id='i-pulse' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 16h7l3-8 5 16 3-8h8'/></symbol><symbol id='i-karma' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c4 6 8 9 8 15a8 8 0 1 1-16 0c0-6 4-9 8-15Z'/><path d='M16 14c2 3 4 4 4 7a4 4 0 1 1-8 0c0-3 2-4 4-7Z'/></symbol><symbol id='i-shield' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l10 4v9c0 7-4 10-10 13C10 26 6 23 6 16V7Z'/><path d='M11 16l4 4 7-8'/></symbol><symbol id='i-die' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='22' height='22' rx='4'/><circle cx='11' cy='11' r='1.8'/><circle cx='21' cy='11' r='1.8'/><circle cx='16' cy='16' r='1.8'/><circle cx='11' cy='21' r='1.8'/><circle cx='21' cy='21' r='1.8'/></symbol><symbol id='i-lock' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='10'/><circle cx='16' cy='16' r='3'/><path d='M16 2v6M16 24v6M2 16h6M24 16h6'/></symbol><symbol id='i-ash' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 27c2-8 6-13 9-20 3 7 7 12 9 20M11 27h10M13 20h6'/></symbol><symbol id='i-seed' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V15M16 15C16 9 12 6 6 6c0 6 4 9 10 9ZM16 12c0-6 4-9 10-9 0 6-4 9-10 9Z'/></symbol><symbol id='i-archive' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 10h22v17H5zM3 10l3-5h20l3 5M12 16h8'/></symbol><symbol id='i-sound' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13v6h5l8 7V6l-8 7Z'/><path d='M22 11c3 3 3 7 0 10M25 8c5 5 5 11 0 16'/></symbol><symbol id='i-up' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V6M8 13l8-8 8 8'/></symbol><symbol id='i-rose' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='13' r='7'/><path d='M16 8a5 5 0 1 1-5 5 3.5 3.5 0 1 0 3.5-3.5M16 20v9M16 25c-4 0-6-2-7-5 4 0 6 2 7 5Z'/></symbol></defs></svg>
 <canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
@@ -1270,8 +1275,12 @@ function floater(x,y,z,txt,color){txt=String(txt);if(/^(\d+|CRIT |HIT x|CLANG|BL
 
 /* ===== input: keyboard / mouse / gamepad / touch ===== */
 const keys={},pressed={};let mouse={x:innerWidth/2,y:innerHeight/3,down:false,rdown:false};
-let buffer={action:null,t:0}; // 150ms input buffer combat feel timing
-function queue(a){buffer={action:a,t:.15}}
+let buffer=[]; // MOBILE COMBAT ABSOLUTE two deep input queue dodge priority no eaten inputs
+function queue(a){const t=lastInput==="touch"?.24:.15;
+ if(a==="dodge")buffer=buffer.filter(b=>b.action!=="slash");
+ if(buffer.length&&buffer[buffer.length-1].action===a){buffer[buffer.length-1].t=t;return}
+ if(buffer.length>=2&&a!=="dodge")return; /* cap protects queued dodge */
+ buffer.push({action:a,t});if(buffer.length>2)buffer.shift()}
 addEventListener("keydown",e=>{if(e.repeat)return;keys[e.code]=true;pressed[e.code]=true;lastInput="keyboard";
  if(["Space","ArrowUp","ArrowDown"].includes(e.code))e.preventDefault();
  if(mode==="title"){ /* KEYBOARD ONLY PERFECT title meta seed settings */
@@ -1338,24 +1347,35 @@ function pollPad(dt){const g=pad();if(!g)return null;
  if(mode==="draft"){
   if(b(14))padSel=(padSel+2)%3; if(b(15))padSel=(padSel+1)%3; highlightChoices()}
  updatePrompt();return mv}
-/* touch fallback MOBILE PORTRAIT floating thumb stick deadzone multitouch */
+/* MOBILE COMBAT ABSOLUTE floating thumb stick rescaled deadzone curve multitouch */
 let touchMove={x:0,z:0};
 const stick=$("stick"),nub=$("nub");
-if(stick){let sid=null;
+if(stick){let sid=null,ox=0,oy=0;
  const setNub=(dx,dz)=>{nub.style.left=(50+dx*31)+"%";nub.style.top=(50+dz*31)+"%"};
- stick.addEventListener("pointerdown",e=>{e.preventDefault();audio();lastInput="touch";sid=e.pointerId;
-  try{stick.setPointerCapture(sid)}catch(x){}const r=stick.getBoundingClientRect();
-  let dx=(e.clientX-r.left-r.width/2)/(r.width*.38),dz=(e.clientY-r.top-r.height/2)/(r.height*.38);
-  const l=Math.hypot(dx,dz);if(l>1){dx/=l;dz/=l}if(l<.12){dx=0;dz=0}touchMove={x:dx,z:dz};setNub(dx,dz)});
- stick.addEventListener("pointermove",e=>{if(e.pointerId!==sid)return;e.preventDefault();lastInput="touch";
+ const applyStick=(cx,cy)=>{const r=stick.getBoundingClientRect(),rad=Math.max(44,r.width*.42);
+  let dx=(cx-ox)/rad,dz=(cy-oy)/rad;const l=Math.hypot(dx,dz);
+  if(l<.08){touchMove={x:0,z:0};setNub(0,0);return}
+  const mag=Math.min(1,(l-.08)/.92),curved=Math.pow(mag,1.18); /* fine tilt walks, full tilt runs */
+  touchMove={x:dx/l*curved,z:dz/l*curved};setNub(dx/l*Math.min(1,l),dz/l*Math.min(1,l))};
+ const begin=(e,cx,cy)=>{audio();lastInput="touch";sid=e.pointerId;ox=cx;oy=cy;
   const r=stick.getBoundingClientRect();
-  let dx=(e.clientX-r.left-r.width/2)/(r.width*.38),dz=(e.clientY-r.top-r.height/2)/(r.height*.38);
-  const l=Math.hypot(dx,dz);if(l>1){dx/=l;dz/=l}if(l<.12){dx=0;dz=0}touchMove={x:dx,z:dz};setNub(dx,dz)});
- const end=e=>{if(e.pointerId===sid){sid=null;touchMove={x:0,z:0};setNub(0,0)}};
- stick.addEventListener("pointerup",end);stick.addEventListener("pointercancel",end);
+  stick.classList.add("floating");
+  stick.style.left=clamp(cx,r.width/2+4,innerWidth*.52)+"px";
+  stick.style.top=clamp(cy,innerHeight*.42,innerHeight-r.height/2-4)+"px";
+  ox=parseFloat(stick.style.left);oy=parseFloat(stick.style.top);applyStick(e.clientX,e.clientY)};
+ stick.addEventListener("pointerdown",e=>{e.preventDefault();const r=stick.getBoundingClientRect();
+  begin(e,r.left+r.width/2,r.top+r.height/2)});
+ addEventListener("pointerdown",e=>{if(mode!=="play"||sid!==null||e.pointerType==="mouse")return;
+  if(e.clientX>innerWidth*.46||e.clientY<innerHeight*.38)return;
+  if(e.target.closest&&e.target.closest("button,.panel,.screen,#wheel,#augDraft"))return;
+  e.preventDefault();begin(e,e.clientX,e.clientY)},{passive:false}); /* left thumb anywhere anchors stick */
+ addEventListener("pointermove",e=>{if(e.pointerId!==sid)return;e.preventDefault();lastInput="touch";applyStick(e.clientX,e.clientY)},{passive:false});
+ const end=e=>{if(e.pointerId===sid){sid=null;touchMove={x:0,z:0};setNub(0,0);
+  stick.classList.remove("floating");stick.style.left="";stick.style.top=""}};
+ addEventListener("pointerup",end);addEventListener("pointercancel",end);
  stick.addEventListener("contextmenu",e=>e.preventDefault())}
 document.querySelectorAll(".tbtn").forEach(b=>{let bid=null;
- b.addEventListener("pointerdown",e=>{e.preventDefault();audio();lastInput="touch";bid=e.pointerId;
+ b.addEventListener("pointerdown",e=>{e.preventDefault();audio();lastInput="touch";bid=e.pointerId;if(navigator.vibrate)navigator.vibrate(6); /* MOBILE COMBAT ABSOLUTE button haptic tick */
   try{b.setPointerCapture(bid)}catch(x){}b.classList.add("held");
   if(b.dataset.t==="pause"){if(mode==="play")pauseGame(true);return}
   queue(b.dataset.t);
@@ -1708,10 +1728,10 @@ function update(dt){elapsed+=dt;
  if(utCd>0)utCd-=dt;if(P.charging&&utCd>0){P.charging=false;P.charge=0;utAbsorbed=0}if(P.charging)P.charge=Math.min(1.4,P.charge+dt); /* UT RETHINK cooldown charge cap */
  if(flowT>0)flowT-=dt;
  if(comboT>0&&!doorOpen&&!augDraftOpen){comboT-=dt;if(comboT<=0){combo=0;flowChain=0}} /* combo preserved door walk draft */
- // input buffer 120ms
- if(buffer.t>0){buffer.t-=dt;
-  const a=buffer.action,ready={slash:P.slashCd<=0,dodge:P.dodgeCd<=0,dash:P.dashCd<=0,roulette:true,weapon:true,jump:true,shuriken:true}[a];
-  if(ready){buffer.t=0;({slash,dodge,dash,roulette:rouletteSpin,weapon:switchWeapon,jump:jumpSaint,shuriken:throwShuriken})[a]()} }
+ // MOBILE COMBAT ABSOLUTE queued inputs expire individually dodge jumps slash
+ for(const b of buffer)b.t-=dt;buffer=buffer.filter(b=>b.t>0);
+ if(buffer.length){const a=buffer[0].action,ready={slash:P.slashCd<=0,dodge:P.dodgeCd<=0,dash:P.dashCd<=0,roulette:true,weapon:true,jump:true,shuriken:true}[a];
+  if(ready){buffer.shift();({slash,dodge,dash,roulette:rouletteSpin,weapon:switchWeapon,jump:jumpSaint,shuriken:throwShuriken})[a]()} }
  if(keys.KeyJ&&P.slashCd<=0&&!P.charging)slash(); // hold J = repeat chain fallback
  // movement
  const prevPz=P.z; /* TRAIN CORRIDOR gate crossing */
@@ -1721,7 +1741,7 @@ function update(dt){elapsed+=dt;
  const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
  const accel=P.dodgeT>0?2.2:(mx||mz?30:38); // accel <=80ms, hard stop <=60ms
  const analog=Math.min(1,ml); // analog magnitude: tilt = walk, full = run
- const spd=P.speed*(unleashT>0?1.16:1)*(P.charging&&P.charge>.2?.42:doorOpen?1.38:roomType==="runner"?1.14:flowT>0?1.18:1); /* UT RETHINK charge slows saint */ /* door sprint flow speed */
+ const spd=P.speed*(ml>0?.38+.62*analog:1)*(unleashT>0?1.16:1)*(P.charging&&P.charge>.2?.42:doorOpen?1.38:roomType==="runner"?1.14:flowT>0?1.18:1); /* MOBILE COMBAT ABSOLUTE analog tilt speed UT charge slows door sprint */
  P.vx=lerp(P.vx,mx*spd,clamp(accel*dt,0,1));
  P.vz=lerp(P.vz,mz*spd,clamp(accel*dt,0,1));
  if((doorOpen||flowT>0)&&Math.hypot(P.vx,P.vz)>7&&Math.random()<dt*22)parts.push({x:P.x,y:.7,z:P.z,vx:rand(-1,1),vy:rand(.5,2),vz:rand(-1,1),t:0,life:.4,color:"#d4a017",size:.15,rot:rand(0,3)}); /* gold flow trail */
@@ -1745,8 +1765,10 @@ function update(dt){elapsed+=dt;
   const dx=mouse.x-sp[0],dy=mouse.y-sp[1];
   if(Math.hypot(dx,dy)>10){P.aim=Math.atan2(dy,dx);aimMode="mouse"}}
  else if(ml>.25)P.aim=Math.atan2(mz,mx);
- else if(lastInput!=="keyboard"){let bd=1e9,be=null;for(const e of enemies)if(!e.dead&&!e.ally){
-   const d=dist2(P.x,P.z,e.x,e.z);if(d<bd){bd=d;be=e}}
+ else if(lastInput!=="keyboard"){let bs=1e9,be=null;for(const e of enemies)if(!e.dead&&!e.ally){
+   const d=dist2(P.x,P.z,e.x,e.z);if(d>121)continue;
+   const score=d-(e.state==="windup"?36:0)-(e.doomed?25:0)-(e.boss?16:0);
+   if(score<bs){bs=score;be=e}} /* MOBILE COMBAT ABSOLUTE touch face attacker first */
   if(be){P.aim=Math.atan2(be.z-P.z,be.x-P.x);aimMode="touch-auto"}}
  if(chapter==="darling"&&aimMode==="move")P.aim=-Math.PI/2; // runner faces corridor, RS/mouse still turn
  {const turn=12.566*dt,d=angDiff(P.aim,P.face); // 720 deg/s rotation, visible and snappy
@@ -2326,11 +2348,15 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  if(atkKind!=="LIGHT")floater(P.x,3.4,P.z,atkKind==="LOW"?"LOW SWEEP — TRIP":"HIGH CUT — LAUNCH","#ffdf3d");
  P.slashCd=move.cd*WPN.cd*(P.slashRate||1)*(airSlash?.8:1);P.slashAnim=.22;
  if(lockTarget&&!lockTarget.dead)P.aim=Math.atan2(lockTarget.z-P.z,lockTarget.x-P.x);
- else{let ba=null,bd=1e9;const kbOnly=lastInput==="keyboard"&&elapsed-mouseMovedAt>3;
+ else{let ba=null,bd=1e9,bt=null;const kbOnly=lastInput==="keyboard"&&elapsed-mouseMovedAt>3,touchAim=lastInput==="touch";
    for(const e of enemies){if(e.dead||e.ally>0)continue;
-   const d=Math.hypot(e.x-P.x,e.z-P.z),a=Math.atan2(e.z-P.z,e.x-P.x);
-   if(d<(kbOnly?9.5:P.range+2.2)&&Math.abs(angDiff(a,P.aim))<(kbOnly?1.25:.52)&&d<bd){bd=d;ba=a}} /* KEYBOARD ONLY PERFECT aim assist mouse unchanged */
-  if(ba!==null)P.aim=ba}
+   const d=Math.hypot(e.x-P.x,e.z-P.z),a=Math.atan2(e.z-P.z,e.x-P.x),ad=Math.abs(angDiff(a,P.aim));
+   const score=d+ad*2.4-(e.doomed?1.2:0);
+   if(d<(kbOnly?9.5:touchAim?P.range+3.6:P.range+2.2)&&ad<(kbOnly?1.25:touchAim?.98:.52)&&score<bd){bd=score;ba=a;bt=e}} /* MOBILE COMBAT ABSOLUTE touch aim assist wide cone best target KEYBOARD ONLY PERFECT mouse unchanged */
+  if(ba!==null){P.aim=ba;
+   if(touchAim&&bt){const td=Math.hypot(bt.x-P.x,bt.z-P.z);
+    if(td>P.range*.82&&td<P.range+3.6){const pull=Math.min(11,(td-P.range*.72)*3.2);
+     P.vx+=Math.cos(P.aim)*pull;P.vz+=Math.sin(P.aim)*pull}}}} /* touch gap closer lunge */
  P.face=P.aim; // slash snaps facing, katana shows direction
  const counter=counterT>0,crit=slowmo>0||counter;lastCounter=counter;
  /* lock step gap closer counter dash */
@@ -2385,7 +2411,7 @@ function dodge(){if(P.dodgeCd>0)return;
  else if(hasDir&&Math.abs(rel)>.75){kind="sidestep";speed=26;inv=.28}
  P.weaveKind=kind;P.dodgeT=kind==="backflip"?.42:.28;P.dodgeCd=.35*(P.stepCd||1); // weave cooldown 350ms, SAINT STEP cuts it
  P.invuln=Math.max(P.invuln,inv);
- const a=hasDir?Math.atan2(mz,mx):P.aim+Math.PI; // no input = duck back
+ const a=hasDir?Math.atan2(mz,mx):(lastInput==="touch"&&perfectSrc?Math.atan2(P.z-perfectSrc.z,P.x-perfectSrc.x):P.aim+Math.PI); /* MOBILE COMBAT ABSOLUTE neutral weave escapes attacker */
  P.vx=Math.cos(a)*speed;P.vz=Math.sin(a)*speed;
  burst(P.x,.8,P.z,kind==="duck"?"#d4a017":"#f2ead9",14,3.4,.4,.13);
  noise(.12,.05,900);floater(P.x,3.1,P.z,kind.toUpperCase(),"#f2ead9");
@@ -2554,9 +2580,9 @@ function frame(now){requestAnimationFrame(frame);
  document.body.classList.toggle("menu",mode!=="play");
  let rawDt=(now-last)/1000;last=now;
  if(rawDt>0&&rawDt<.25){frameEma=frameEma*.94+rawDt*1000*.06;qualityT+=rawDt;
-  if(qualityT>2.5){qualityT=0;
-   if(frameEma>21&&qualityScale>.6){qualityScale=Math.max(.6,qualityScale-.15);resize()}
-   else if(frameEma<12.5&&qualityScale<1){qualityScale=Math.min(1,qualityScale+.1);resize()}}} /* MOBILE PERF adaptive quality */
+   if(qualityT>1){qualityT=0;
+   if(frameEma>19&&qualityScale>.5){qualityScale=Math.max(.5,qualityScale-.2);resize()}
+   else if(frameEma<12&&qualityScale<1){qualityScale=Math.min(1,qualityScale+.08);resize()}}} /* MOBILE COMBAT ABSOLUTE fast adaptive quality */
  let dt=clamp(rawDt,0,1/30);frameDt=dt; // frame dt clamp 33ms: no jump after hitch
  padMove=pollPad(dt);
  if(hitstop>0){hitstop=Math.min(hitstop,.09)-dt;dt*=.16} // hitstop freeze tiers combat feel
@@ -2566,9 +2592,9 @@ function frame(now){requestAnimationFrame(frame);
  if(announcerT>0){announcerT-=dt;if(announcerT<=0)$("announcer").className=""}
  if(cutinT>0){cutinT-=dt;if(cutinT<=0)$("cutin").className=""}
  if(mode==="pause")dt=0;
- const steps=dt>1/55?2:1;for(let s=0;s<steps;s++)update(dt/steps); // fixed-ish substeps
+ const steps=(dt>1/55&&lastInput!=="touch"&&viewAspect>=1)?2:1;for(let s=0;s<steps;s++)update(dt/steps); /* MOBILE COMBAT ABSOLUTE single step portrait touch */
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  syncFloaters()}
-window.__SAINT={startRun,enterRoom,setLevel,damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,gainBeat,releaseResonance,checkDoors,advanceLevel,pickAugDraft,openAugDraft,resonanceName,nextResonanceName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,roomDoors,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,selectWheel,moveWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,seedStream,seedProgression,pickAugChoices,state:()=>({mode,runSeed,seedMode,seedTier:seedProgression().tier,seedRoute:seedProgression().route,floorSeed:floorSeed(),draftCount,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,doors:roomDoors(),timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,resonance,resonanceCount,resonanceStyle:{...resonanceStyle},resonanceLast,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q}))})};
+window.__SAINT={startRun,enterRoom,setLevel,queue,update:(dt)=>update(dt),setTouch:(x,z)=>{lastInput="touch";touchMove={x,z}},buffer:()=>buffer.map(b=>b.action),damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,gainBeat,releaseResonance,checkDoors,advanceLevel,pickAugDraft,openAugDraft,resonanceName,nextResonanceName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,roomDoors,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,selectWheel,moveWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,seedStream,seedProgression,pickAugChoices,state:()=>({mode,runSeed,seedMode,seedTier:seedProgression().tier,seedRoute:seedProgression().route,floorSeed:floorSeed(),draftCount,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,doors:roomDoors(),timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},lastInput,aimMode,buffer:buffer.map(b=>b.action),px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,resonance,resonanceCount,resonanceStyle:{...resonanceStyle},resonanceLast,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q}))})};
 requestAnimationFrame(frame);
 </script></body></html>
