@@ -141,3 +141,24 @@ Seed runs (daily seed Europe/Warsaw, random seed, `?seed=` custom, same-seed ret
 - Combo routes (SKY/CROWN/BREAK/HALO), cancels, juggle, guard break, counter, enemy states incl. DOOMED; enemies punish UT charging.
 
 - Weapons: R / RB / touch WEAPON cycles DECEM KATANA, THORN CLAWS (fast), HALO STAFF (wide launcher), each with own 5-move moveset.
+
+## Progression + roulette rethink (2026-12-29)
+Halo is earned by skill, not vacuum: essence drip is tiny (Rust
+`essence_halo_x10` factor 6 -> 1), kill +0.5, perfect weave +6 is the main
+source, idle halo leaks when combo drops, start halo 0, 10s cooldown after
+spending. Powers no longer clear rooms or print essence: 1 THORN HALO [70]
+orbiting thorns, 2 SECOND HAND [55] 1.3s borrowed time, 3 GOLD TITHE [35]
+essence +50% with halo gain halved, 4 PETAL VERDICT [65] launch blast and
+heal only after 3 marked kills. Q / Esc / CLOSE button closes the wheel
+with no spend. Roulette upgrade augments unlock by Saint level
+(THORN HALO+, SECOND HAND+, GOLD TITHE+, PETAL VERDICT+, HALO DEBT,
+SAINT PATIENCE) with tradeoffs.
+Progression: Saint XP/levels (draft only on even milestone levels and floor
+clear; pulse draft cut), weapon mastery ranks per weapon, permanent Ashes
+meta shop on the title screen (petal vessel, halo seed, ash memory, old
+hands). Floors are 7 bigger district rooms (21-24u half-extents, CROSS and
+COURTYARD shapes, 4 platforms, 3 hazards, 6 props) with role-anchored enemy
+squads (sniper/bell back corners, shield front, mirror behind, runner/lancer
+flanks, leap onto platforms). Quotas and rewards trimmed so upgrades are
+not flooded. Combat feel: 150ms buffer, hit-confirm cancel, whiff recovery,
+hitstop tiers, hitstun/wall-splat enemy reactions, weapon-switch keeps chain.
