@@ -4,6 +4,8 @@
 
 Ten seconds. One saint. No mercy. SIGNAL LOST. SAINT FOUND.
 
+Portrait polish: touch grid fits 320px with safe areas, announcer below HUD pills, list roulette rows shrink, no attack popup text, resonance idle grace 7.5s.
+
 One continuous 180-second contract: ten action beats build DECEM RESONANCE. Lock on, weave with direction,
 guard, counter, launch and juggle thorn imps, edit your own combo between
 cases. DECEM RESONANCE: kills, perfect weaves, counters and essence petals earn beats; at ten, your dominant style releases (BLADE shockwave / GRACE borrowed beat / GREED golden return). No center-top counter, no clock.

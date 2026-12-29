@@ -59,6 +59,9 @@ chk("doors frozen at entry", html.index("roomDoorSet=computeRoomDoors()") < html
 chk("render frozen doors", "const doors=roomDoors();" in html)
 chk("mobile combat absolute","MOBILE COMBAT ABSOLUTE" in html and "floating thumb stick" in html and "two deep input queue" in html and "touch aim assist wide cone" in html and "analog tilt speed" in html and "neutral weave escapes attacker" in html)
 chk("room completable failsafes", "clearWatchAt" in html and "elapsed-clearWatchAt>12" in html and 'choreoSpawn("sniper",2).x=' not in html and "safePoint guaranteed grid fallback" in html)
+chk("perfection portrait polish", "PERFECTION PORTRAIT POLISH" in html and "touch grid fits 320" in html and "announcer below pills" in html and "roulette rows shrink" in html)
+chk("no attack popups extended", "UT HIT|SHURIKEN|WHIFF|EXPOSED" in html)
+chk("resonance grace pace", "resonanceIdleSeconds:7.5" in html and "perfectWindow:.17" in html)
 chk("old roulette no circle wheel", "godWheel" not in html and "wheelCenter" not in html and "rouletteList" in html)
 # zip root
 zp = root/"saint-decem-v4.zip"
