@@ -226,3 +226,7 @@ Shield/mirror carry integrity pips (3/2): frontal light hits clang and crack 1 p
 ## Door placement
 
 Doors never clip walls/voids: placement scans for a slot whose corridor rectangle is clear of obstacles and inside the side walls, branch doors stay strictly left/right, the north-wall gap is flush with corridor walls, and the exit trigger only fires inside the gap.
+
+## Phone UI
+
+Portrait is one-screen: no title scroll, no silhouette/iconrow overlap, compact 2x2 meta, glass-pill HUD in corners with clear center, round glass touch buttons sized to fit 320px phones, pause clear of combo/minimap.

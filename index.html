@@ -347,6 +347,78 @@ button:focus-visible,.choice:focus-visible,.slot:focus-visible{outline:3px solid
  .iconrow{grid-template-columns:repeat(3,1fr)}
  #wheel h2{font-size:27px}
 }
+
+/* PHONE UI MODERN PEAK title HUD touch one-screen no overlap no scroll */
+@media(orientation:portrait) and (max-width:700px){
+ /* TITLE one screen */
+ #titleScr{overflow:hidden;padding:calc(var(--sat) + 10px) 14px calc(var(--sab) + 10px);
+  background:linear-gradient(180deg,rgba(8,5,7,.55),rgba(8,5,7,.92) 62%)}
+ #titleScr .card{display:flex;flex-direction:column;height:100%;max-height:100%;overflow:hidden;gap:7px;padding:0}
+ #titleScr .silhouette{display:none}
+ #titleScr .bigstamp{top:2px;right:2px;font-size:13px;padding:2px 8px;border-width:2px}
+ #titleScr .kicker{font-size:10px;letter-spacing:.34em}
+ #titleScr h1{margin:0;line-height:.84}
+ #titleScr h1 .saint{font-size:12.5vw;letter-spacing:.14em}
+ #titleScr h1 .decem{font-size:21.5vw}
+ #titleScr .tag{font-size:12px;letter-spacing:.28em;margin:2px 0 4px}
+ #titleScr .row{margin:0;gap:8px;flex-wrap:nowrap}
+ #startBtn{position:static;flex:1 1 auto;min-height:60px;font-size:23px;padding:12px;letter-spacing:.3em;border-radius:14px}
+ #bestLine{align-self:center;font-size:11px;white-space:nowrap}
+ #metaShop{grid-template-columns:1fr 1fr;gap:7px;padding:8px;margin:0;border-radius:14px}
+ #metaShop .ashHead{font-size:12px}
+ #metaShop button{min-height:46px;padding:7px 9px!important;border-radius:11px;font-size:11px}
+ #metaShop button small{display:none}
+ #metaShop button .cost{margin-left:auto;color:#ffdf3d;font-weight:900}
+ #titleScr .row button{flex:1 1 0;min-height:44px;padding:9px 6px;font-size:12px;border-radius:11px}
+ #seedLine{align-self:center;font-size:11px;white-space:nowrap}
+ #titleScr .iconrow{display:none}
+ #titleScr .loopStrip{justify-content:center;margin:2px 0;gap:8px}
+ #titleScr .loopStrip .ic{width:21px;height:21px}
+ #archiveBox{overflow:auto;min-height:0;font-size:11px}
+ /* HUD glass pills, corners only, center clear */
+ #casebar{top:calc(var(--sat) + 8px);left:10px;max-width:32vw;padding:6px 9px;font-size:10.5px;border-radius:999px}
+ #timer{top:calc(var(--sat) + 4px);padding:2px 14px 4px;border-radius:0 0 16px 16px}
+ #timerNum{font-size:34px;line-height:1}
+ #timerLab{font-size:9px;letter-spacing:.2em}
+ #minimap{top:calc(var(--sat) + 8px);right:10px;width:74px;padding:5px 6px;border-radius:14px}
+ #minimapCv{width:60px;height:38px}
+ #objective{font-size:10.5px;margin-top:2px}
+ #left{top:auto;bottom:calc(var(--sab) + 198px);left:10px;width:148px;max-width:42vw;
+  padding:7px 10px;font-size:11px;line-height:1.45;border-radius:16px}
+ #combo{top:calc(var(--sat) + 104px);right:10px;padding:3px 10px;border-radius:14px}
+ #comboNum{font-size:34px}
+ #pauseTouch{top:calc(var(--sat) + 168px);right:12px;width:42px;height:42px;font-size:13px}
+ #caption{bottom:37%;font-size:14px;padding:5px 13px;border-radius:999px;max-width:92vw}
+ #announcer{top:15%;right:10px;font-size:19px;max-width:58vw}
+ #cutin{top:10.5%;font-size:23px;padding:5px 30px 5px 13px;max-width:96vw}
+ #prompt{bottom:calc(var(--sab) + 198px);font-size:11px;padding:5px 11px}
+ /* TOUCH round glass, fits 320px */
+ #touch{padding:0 10px calc(var(--sab) + 12px);align-items:flex-end}
+ #stick{width:116px;height:116px;border-radius:50%;background:rgba(13,10,12,.42);border:2px solid rgba(242,234,217,.4)}
+ #nub{width:50px;height:50px;background:rgba(242,234,217,.85)}
+ .tgroup{grid-template-columns:52px 52px 78px;grid-template-rows:52px 52px 58px;gap:7px}
+ .tbtn{min-width:0;min-height:0;border-radius:50%;background:rgba(13,10,12,.58);
+  border:2px solid rgba(242,234,217,.5);box-shadow:0 4px 14px rgba(0,0,0,.45);color:#f2ead9}
+ .tbtn .ic{width:22px;height:22px}
+ .tbtn span{font-size:8px;letter-spacing:.1em}
+ .tbtn[data-t="slash"]{border-radius:26px;background:rgba(193,18,31,.82);border-color:#f2ead9}
+ .tbtn[data-t="slash"] .ic{width:30px;height:30px}
+ .tbtn[data-t="slash"] span{font-size:10px}
+ .tbtn[data-t="dodge"]{border-radius:999px;background:rgba(212,160,23,.78);color:#0d0a0c;border-color:#ffdf3d}
+ .tbtn:active,.tbtn.held{transform:scale(.93);filter:brightness(1.5)}
+}
+@media(orientation:portrait) and (max-width:380px){
+ #stick{width:104px;height:104px}
+ .tgroup{grid-template-columns:48px 48px 70px;grid-template-rows:48px 48px 54px;gap:6px}
+ #left{bottom:calc(var(--sab) + 182px);width:136px}
+ #prompt{bottom:calc(var(--sab) + 182px)}
+ #titleScr h1 .decem{font-size:20.5vw}
+}
+@media(orientation:portrait) and (max-height:700px){
+ #titleScr .loopStrip{display:none}
+ #metaShop button{min-height:42px}
+ #startBtn{min-height:54px}
+}
 </style></head><body><svg width='0' height='0' style='position:absolute' aria-hidden='true'><defs><symbol id='i-petal' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3C21 9 21 16 16 22 11 16 11 9 16 3Z'/><path d='M16 22v7M10 26c4-3 8-3 12 0'/></symbol><symbol id='i-orb' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='8'/><path d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M25 7l-3 3'/></symbol><symbol id='i-halo' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='16' cy='13' rx='12' ry='6'/><ellipse cx='16' cy='13' rx='6' ry='2.6'/></symbol><symbol id='i-thorn' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 27C12 18 20 10 27 5M12 21l-5 1 3-5M18 15l-5 1 3-5M23 10l-4 1 2-4'/></symbol><symbol id='i-hand' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M10 28V13M15 28V8M20 28V10M25 28V15M10 20c-4-1-5-6-2-8 2 2 2 5 2 8ZM8 28h19'/></symbol><symbol id='i-tithe' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='11'/><path d='M16 9v14M20 12c-1-2-7-2-7 1 0 4 8 2 8 5 0 3-7 3-8 0'/></symbol><symbol id='i-verdict' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c5 6 5 13 0 19-5-6-5-13 0-19Z'/><path d='M6 27h20M10 23l6 4 6-4'/></symbol><symbol id='i-katana' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 27L23 9M23 9l4-5-1 6M9 19l4 4M5 27l-2 2'/></symbol><symbol id='i-claw' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4c3 8 3 16-2 24M16 3c3 9 3 17-2 25M25 4c3 8 3 16-2 24'/></symbol><symbol id='i-staff' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 12v17M16 12a6 6 0 1 1 6-6M22 6l4-3'/></symbol><symbol id='i-star' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l3 8 9-3-6 7 6 7-9-3-3 8-3-8-9 3 6-7-6-7 9 3Z'/></symbol><symbol id='i-jump' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V8M8 15l8-8 8 8M7 28h18'/></symbol><symbol id='i-weave' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 22c6-13 16-15 23-6M28 16l-7-1 3-6M6 27c7-4 14-4 20 0'/></symbol><symbol id='i-door' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M9 28V6h14v22M9 28h14M19 17h.1M16 3v3'/></symbol><symbol id='i-skull' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 20a8 8 0 1 1 16 0v6H8Z'/><circle cx='12' cy='16' r='2'/><circle cx='20' cy='16' r='2'/><path d='M13 26v3M19 26v3'/></symbol><symbol id='i-pulse' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 16h7l3-8 5 16 3-8h8'/></symbol><symbol id='i-karma' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c4 6 8 9 8 15a8 8 0 1 1-16 0c0-6 4-9 8-15Z'/><path d='M16 14c2 3 4 4 4 7a4 4 0 1 1-8 0c0-3 2-4 4-7Z'/></symbol><symbol id='i-shield' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l10 4v9c0 7-4 10-10 13C10 26 6 23 6 16V7Z'/><path d='M11 16l4 4 7-8'/></symbol><symbol id='i-die' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='22' height='22' rx='4'/><circle cx='11' cy='11' r='1.8'/><circle cx='21' cy='11' r='1.8'/><circle cx='16' cy='16' r='1.8'/><circle cx='11' cy='21' r='1.8'/><circle cx='21' cy='21' r='1.8'/></symbol><symbol id='i-lock' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='10'/><circle cx='16' cy='16' r='3'/><path d='M16 2v6M16 24v6M2 16h6M24 16h6'/></symbol><symbol id='i-ash' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 27c2-8 6-13 9-20 3 7 7 12 9 20M11 27h10M13 20h6'/></symbol><symbol id='i-seed' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V15M16 15C16 9 12 6 6 6c0 6 4 9 10 9ZM16 12c0-6 4-9 10-9 0 6-4 9-10 9Z'/></symbol><symbol id='i-archive' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 10h22v17H5zM3 10l3-5h20l3 5M12 16h8'/></symbol><symbol id='i-sound' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13v6h5l8 7V6l-8 7Z'/><path d='M22 11c3 3 3 7 0 10M25 8c5 5 5 11 0 16'/></symbol><symbol id='i-up' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V6M8 13l8-8 8 8'/></symbol><symbol id='i-rose' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='13' r='7'/><path d='M16 8a5 5 0 1 1-5 5 3.5 3.5 0 1 0 3.5-3.5M16 20v9M16 25c-4 0-6-2-7-5 4 0 6 2 7 5Z'/></symbol></defs></svg>
 <canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
