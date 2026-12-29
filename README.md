@@ -18,18 +18,18 @@ presentation; harsh-noise collage cut-ins and announcer.
 
 ## Controls
 - WASD/arrows move, mouse aim. Gamepad: LS move, RS aim.
-- LMB / J / RT slash (hold = Ultimate Technique). Custom combo chain.
-- RMB / Shift / K / LT weave: direction matters — forward/none duck,
-  sideways sidestep, back backflip. Perfect weave opens COUNTER window.
-  Dodge cancels slash recovery.
-- Tab / LB lock-on (press again to cycle). G / D-pad up guard (meter breaks).
-- Space / A dash. F / RB gun-blade, R / B active reload in the gold zone.
-- Q / Y Saint Roulette wheel: time slows, pick 1-4 (Rose Storm, Time Stops
-  Praying, Essence Rain, Petal Bomb), Q again lets the halo decide.
-- E / X hack. T / stick-click taunt: roulette faster, LEVEL DIE may rise.
-- Augment draft is bullet-time 1-3 while moving; combo slots editable on the
-  draft screen (keys 4-7 / click, moves unlock by pulse). Esc/Start pause, Back cash out.
-- Touch fallback: virtual stick + buttons, auto-aim.
+- LMB / J / RT slash; hold to absorb essence, release for Ultimate
+  Technique. Custom combo chain. R / RB cycles weapon (katana, claws,
+  staff). F / D-pad right throws shuriken (cancels slash recovery).
+- RMB / Shift / K / LT weave: direction matters (duck, sidestep,
+  backflip). Perfect weave opens the COUNTER window and earns halo.
+- Space / A jump; near a wall while moving = wall run; Space in air =
+  air dash. Tab / LB lock-on. G / D-pad up guard (meter breaks).
+- Q / Y Saint Roulette: 1 Thorn Halo, 2 Second Hand, 3 Gold Tithe,
+  4 Petal Verdict. Q again, Esc or CLOSE walks away with no spend.
+- Augment draft is bullet-time 1-3 while moving; combo slots editable on
+  the draft screen. Esc/Start pause. Touch: stick + SLASH (hold = UT),
+  WEAVE, HALO, WEAPON, JUMP, STAR, auto-aim.
 
 Moves: Thorn Jab, Halo Uppercut (launcher), Decem Rush, Petal Breaker
 (sweep; slams airborne enemies), Crown Kick. Airborne enemies can be juggled

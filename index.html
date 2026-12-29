@@ -197,12 +197,12 @@ body.tear #gl,body.chroma #gl{transform:none!important;filter:none!important}
  </div>
  <div id="die" class="panel"></div><div id="minimap" class="panel"><div style="font-size:10px;letter-spacing:.2em">MINIMAP</div><canvas id="minimapCv" width="112" height="72"></canvas><div id="objective">OBJECTIVE</div></div>
  <div id="caption" aria-live="polite"></div>
- <div id="prompt" class="panel">WASD move · MOUSE TURN · LMB slash · RMB weave · Tab lock · Q halo</div>
+ <div id="prompt" class="panel">WASD · LMB HOLD=UT · RMB weave · F shuriken · R weapon · Space jump/wall · Q halo</div>
 </div>
 
 <div id="touch"><div id="stick"><div id="nub"></div></div>
 <div class="tgroup"><button class="tbtn" data-t="slash">SLASH</button><button class="tbtn" data-t="dodge">WEAVE</button>
-<button class="tbtn" data-t="roulette">HALO</button><button class="tbtn" data-t="weapon">WEAPON</button></div></div>
+<button class="tbtn" data-t="roulette">HALO</button><button class="tbtn" data-t="weapon">WEAPON</button><button class="tbtn" data-t="jump">JUMP</button><button class="tbtn" data-t="shuriken">STAR</button></div></div>
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
@@ -806,8 +806,11 @@ if(stick){let sid=null;
   if(l>1){dx/=l;dz/=l}touchMove={x:dx,z:dz};nub.style.left=(31+dx*30)+"px";nub.style.top=(31+dz*30)+"px"});
  const end=e=>{if(e.pointerId===sid){sid=null;touchMove={x:0,z:0};nub.style.left="31px";nub.style.top="31px"}};
  stick.addEventListener("pointerup",end);stick.addEventListener("pointercancel",end)}
-document.querySelectorAll(".tbtn").forEach(b=>b.addEventListener("pointerdown",e=>{
- e.preventDefault();audio();queue(b.dataset.t)}));
+document.querySelectorAll(".tbtn").forEach(b=>{b.addEventListener("pointerdown",e=>{
+ e.preventDefault();audio();queue(b.dataset.t);
+ if(b.dataset.t==="slash"&&mode==="play"){P.charging=true;P.charge=0;utAbsorbed=0}}); /* touch hold UT */
+ b.addEventListener("pointerup",()=>{if(b.dataset.t==="slash")releaseUT()});
+ b.addEventListener("pointercancel",()=>{if(b.dataset.t==="slash")releaseUT()})});
 function updatePrompt(){const p=$("prompt");if(!p)return;
  p.textContent=lastInput==="gamepad"
   ?"LS move · RT slash hold UT · LT weave · A jump/wall · D-right shuriken · Y halo"
@@ -1114,8 +1117,8 @@ function update(dt){elapsed+=dt;
  if(comboT>0&&!doorOpen&&!augDraftOpen){comboT-=dt;if(comboT<=0){combo=0;flowChain=0}} /* combo preserved door walk draft */
  // input buffer 120ms
  if(buffer.t>0){buffer.t-=dt;
-  const a=buffer.action,ready={slash:P.slashCd<=0,dodge:P.dodgeCd<=0,dash:P.dashCd<=0,roulette:true,weapon:true}[a];
-  if(ready){buffer.t=0;({slash,dodge,dash,roulette:rouletteSpin,weapon:switchWeapon})[a]()} }
+  const a=buffer.action,ready={slash:P.slashCd<=0,dodge:P.dodgeCd<=0,dash:P.dashCd<=0,roulette:true,weapon:true,jump:true,shuriken:true}[a];
+  if(ready){buffer.t=0;({slash,dodge,dash,roulette:rouletteSpin,weapon:switchWeapon,jump:jumpSaint,shuriken:throwShuriken})[a]()} }
  if(keys.KeyJ&&P.slashCd<=0&&!P.charging)slash(); // hold J = repeat chain fallback
  // movement
  const mv=padMove||{x:0,z:0};
