@@ -12,7 +12,7 @@ for token in ["TEN SECONDS. SLASH.", "ANTLER &amp; PAW", "ROULETTE", "CLOSE — 
               "ROSE EXECUTIONER", "MORROW SAINT", "DARLING HERALD", "THORN MOTHER",
               "BELL WIDOW", "MIRROR SAINT", "TRAIN CONDUCTOR", "viewport-fit=cover", "safe-area-inset",
               "getContext('webgl'", "matPersp", "figure3D", "saint3D", "render3D", "project3D",
-              "3D-PARITY-2026-12-30-CB6","SHAPE_DIMS","roomDims","MORE SOULS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
+              "3D-PARITY-2026-12-30-CB7-FEEL","SHAPE_DIMS","roomDims","MORE SOULS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
               "SWAP STRIKE", "OBLITERATION", "ASHES META SHOP", "CASE ARCHIVE", "RUNNER",
               "GOLD RUSH", "minimap", "navigator.vibrate", "PERFECT WEAVE — COUNTER","envelopes","roots","toll","reflection","tithe","rails"]:
     ck(f"token {token}", token in html)
@@ -26,6 +26,14 @@ for token in ["J slash · H heavy · K weave through red !", "tbRou", "ROULETTE 
               "no per-enemy spawn labels", "tutorialHint", "rouletteCostNow"]:
     ck(f"cb4 token {token}", token in html)
 ck("single script", html.count("<script>") == 1)
+# CB7 FEEL overhaul tokens
+for token in ["CB7 FEEL","shakeImpulse","caption priority","step-in magnetism","input buffer",
+              "PACK HUNT v2","separation: no stacked","sidestep the locked lane","spawn grace",
+              "perfect-weave slow-mo","DECEM FINISHER","halftone dither","dossier lighting",
+              "silhouette per kind","blood scarf","weave ghosts","projectile trails","locked melee lane",
+              "perfect-weave window","hurt direction","noiseHit","musicTick","metronome music",
+              "comboLbl","utbar","first-10: opening pack","waves overlap the tail","essence always comes home"]:
+    ck(f"cb7 token {token}", token in html)
 # CB6 pedał: title case-only SLASH WEAVE hook, no controls shopping list on title
 for token in ["SLASH. WEAVE.", "windCol", "#bfefff", "#ffd23d", "windup:reflection", "windup:rails", "lockX"]:
     ck(f"cb6 token {token}", token in html)
@@ -177,6 +185,35 @@ console.log('BIGLEVELS',JSON.stringify({maxW:Math.max(...dims.map(d=>d.w)),maxH:
   g.projs=[];g.zones=[];D.bossPattern(g,b);
   if(pat==='reflection')assert('reflection visible color',g.projs.some(pr=>pr.col==='#bfefff')&&g.projs.every(pr=>pr.col!=='#171310'));
   else assert('rails gold zones',g.zones.length>=7&&g.zones.every(z=>z.col==='#ffd23d'))}}
+// CB7 FEEL asserts: first-10 loop, buffer, step-in, sidestep fairness, budget, chain
+{const g=D.createGame('CB7');D.startRun(g);
+ const near0=Math.min(...g.enemies.filter(e=>e.hp>0).map(e=>Math.hypot(e.x-g.player.x,e.y-g.player.y)));
+ assert('cb7 opening pack in frame <380',near0<380);
+ assert('cb7 spawn grace',g.enemies.every(e=>e.spawnT>0));
+ // input buffer: press slash during cooldown, it fires when ready
+ g.player.slashCd=.12;const wh0=g.stats.whiffs+g.stats.hits;
+ D.step(g,1/30,{slash:true});for(let i=0;i<8;i++)D.step(g,1/30,{});
+ assert('cb7 buffered slash fires',g.stats.whiffs+g.stats.hits>wh0||g.player.slashAnim>0);
+ // step-in: slash from just outside reach closes distance
+ const e=g.enemies.find(x=>x.hp>0);e.x=g.player.x;e.y=g.player.y-190;e.spawnT=0;
+ const d0=Math.hypot(e.x-g.player.x,e.y-g.player.y);g.player.slashCd=0;g.player.face=-Math.PI/2;
+ D.doSlash(g,false,'LIGHT');for(let i=0;i<6;i++)D.step(g,1/30,{});
+ assert('cb7 slash step-in closes',Math.hypot(e.x-g.player.x,e.y-g.player.y)<d0-12);
+ // sidestep fairness: locked melee lane misses a perpendicular saint
+ const g2=D.createGame('CB7B');D.startRun(g2);const m=g2.enemies[0];
+ m.x=g2.player.x;m.y=g2.player.y-60;m.spawnT=0;m.state='wind';m.wind=.01;m.attackDir=Math.PI/2;m.role='chase';m.dmg=50;
+ g2.player.x+=95;const hp0=g2.player.hp;g2.player.ifr=0;
+ for(let i=0;i<4;i++)D.step(g2,1/30,{});
+ assert('cb7 sidestep locked lane safe',g2.player.hp===hp0);
+ // attacker budget + separation after 3s of pack pressure
+ const g3=D.createGame('CB7C');D.startRun(g3);g3.player.hp=1e9;let maxWind=0;
+ for(let i=0;i<180;i++){D.step(g3,1/30,{});maxWind=Math.max(maxWind,g3.enemies.filter(x=>x.hp>0&&x.state==='wind'&&x.role!=='boss').length)}
+ assert('cb7 attacker budget floor1 <=1',maxWind<=1);
+ const alive=g3.enemies.filter(x=>x.hp>0);let stacked=0;
+ for(let i=0;i<alive.length;i++)for(let j=i+1;j<alive.length;j++)
+  if(Math.hypot(alive[i].x-alive[j].x,alive[i].y-alive[j].y)<18)stacked++;
+ assert('cb7 no stacked enemies',stacked===0);
+ assert('cb7 snapshot chain/attackers',typeof D.snapshot(g3).chain==='number'&&typeof D.snapshot(g3).attackers==='number')}
 console.log(JSON.stringify({rooms,bossFights,cycles,fails}));
 process.exit(fails?1:0);
 """

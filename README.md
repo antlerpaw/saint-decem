@@ -4,9 +4,9 @@
 
 Official Antler & Paw Labs product. Endless portrait roguelike slasher, rebuilt from scratch 2026-12-30 — clean architecture, no legacy debt.
 
-Play (cache-busted, never grade stale fallback): https://antlerpaw.github.io/saint-decem/?v=cb6
+Play (cache-busted, never grade stale fallback): https://antlerpaw.github.io/saint-decem/?v=cb7feel
 
-Build stamp on title/HUD must read `3D · BUILD 2026-12-30 · PARITY · CB6`. If it does not, you are on a stale cache — hard-refresh / use the versioned link above.
+Build stamp on title/HUD must read `3D · BUILD 2026-12-30 · PARITY · CB7 FEEL`. If it does not, you are on a stale cache — hard-refresh / use the versioned link above.
 
 ## The loop
 Slash → essence → resonance → roulette augs → door choice → boss → next cycle.
@@ -80,7 +80,7 @@ HUD decluttered: no per-enemy spawn labels (boss/elite/windup `!` only), no top
 text line, no duplicate quota line, stamps carry HP/resonance/essence only.
 First room teaches itself: hint bar counts souls to door-unlock, then names both
 doors; roulette shortfall is explicit (`NEED ◆X`, press E while short explains
-instead of opening a disabled list). Stamp: `CB4 OSAKA`, link `?v=cb6`.
+instead of opening a disabled list). Stamp: `CB4 OSAKA`, link `?v=cb7feel`.
 
 ## Boss patterns (CB5)
 All 12 bosses now own a distinct pattern (was 6 shared): petals, static,
@@ -89,7 +89,7 @@ roots (Thorn Mother cross), toll (Bell Widow ring + bolt), reflection
 (Mirror Saint mirrored fan), tithe (Gold Tithe coin rain), rails (Train
 Conductor lanes + charge). Validator proves 12 distinct patterns, each
 firing telegraphed threats in phase 1 and 2, every boss killable.
-Stamp: `CB5 BOSSES`, link `?v=cb6`.
+Stamp: `CB5 BOSSES`, link `?v=cb7feel`.
 
 ## CB6 — case-only hook + windup color/sound
 Title is case-only: TEN SECONDS. SLASH. WEAVE. — no controls shopping list
@@ -98,4 +98,25 @@ silver-blue (#bfefff, was near-black) with a glass-chime cue and a locked
 mirror-point preview; Train Conductor rails windup is gold (#ffd23d) lanes
 previewed at the locked player lane with a train-horn cue. Windup target is
 snapshotted at windup start, so the preview is exactly what fires.
-Stamp: `CB6`, link `?v=cb6`.
+Stamp: `CB6`, link `?v=cb7feel`.
+
+## CB7 FEEL — major gameplay overhaul (Lena + DAO steer)
+First-10-seconds loop first (pedał): opening pack spawns in frame ahead of the
+saint, spawn-grace rings, waves overlap the tail at hunt distance, clear pays
+◆ + resonance and DOORS OPEN, post-clear speed. Combat (cwel): slash step-in
+magnetism, combo finisher, hitstop tiers, directional screenshake, hit
+streaks, input buffer (presses never eaten), weave cancels recovery,
+perfect-weave slow-mo + gold window, locked melee lanes (sidestep = safe).
+Enemy AI: pack-hunt v2 — attacker budget (1, then 2 from floor 3), ring
+slots, separation, obstacle steering, role unlocks + caps, shield/boss slow
+turn, poise breaks, hunt speed. Graphics: dossier shader lighting + halftone
+dither + rose glow, per-kind silhouettes (brute shoulders, sniper gun, priest
+mitre, bell body, runner scarf, hound), saint blood scarf + weave ghosts,
+banners, floor cracks, projectile trails. Audio: noise hits, pitch-ladder
+slash, kill/hurt/perfect/clear cues, metronome music (bass/hat/resonance arp).
+HUD: chain counter, UT bar, souls + weapon, low-HP/clock warning states,
+hurt-direction arc, caption priority. Bosses +45% HP — a fight, not a bump.
+Bot metrics vs CB6: first room clear 8.57s -> 6.45s, damage taken 5 -> 1.8,
+essence 59.8 -> 67; floor4 clear 16.8s -> 11.5s. Validator 116/116,
+sim 600 rooms / 120 boss fights / 40 cycles / 0 fails.
+Stamp: `CB7 FEEL`, link `?v=cb7feel`.
