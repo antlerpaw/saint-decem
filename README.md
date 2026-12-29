@@ -2,9 +2,9 @@
 
 Ten seconds. One saint. No mercy. SIGNAL LOST. SAINT FOUND.
 
-One continuous 180-second contract: something big happens every ten seconds (PULSE). Lock on, weave with direction,
+One continuous 180-second contract: ten action beats build DECEM RESONANCE. Lock on, weave with direction,
 guard, counter, launch and juggle thorn imps, edit your own combo between
-cases. PULSE every 10.0s: wave surge / doors appear in the arena (walk
+cases. DECEM RESONANCE: kills, perfect weaves, counters and essence petals earn beats; at ten, your dominant style releases (BLADE shockwave / GRACE borrowed beat / GREED golden return). No center-top counter, no clock.
 through COMBAT, HACK or GHOST, no menu stop) / augment draft in 3s
 bullet-time (keys 1-3 while moving) / arena mutation + halo charge / boss
 phase. Cash-out gates appear periodically; survive 180s or die for rank.
@@ -57,7 +57,7 @@ exit door (or clear the kill quota) to open the way.
   jump + SLASH = HIGH cut (launch); long-hold absorbs essence,
   release with 3+ = UT dash-slash through your aim (8+ = Lv2
   shockwave), 2.5s cooldown, charging slows you.
-- PULSE every 10s is a predictable room beat previewed under the
+- DECEM RESONANCE is earned, never timed: ten pips in the left HUD, style letter shows the coming release, idle/hurt decays beats, roulette costs -10 at 7+ beats.
   timer: FLOW (door open), TRAIN (runner), PRESSURE (boss/elite),
   GOLD / SURGE / HALO rotating in combat. It never extends the
   kill quota; surge only pulls from the existing spawn queue. Portrait-first mobile:
@@ -94,7 +94,7 @@ hand-drawn saint sprite strokes), FMV cut-ins, grain/scanlines with NOISE FX
 toggle + reduced-motion respect. Every 60s the chapter switches: SAINT
 DECEM arena (God Hand combat, boss on return) <-> DIE AGAIN DARLING
 ghost corridor runner (lanes, stream ghosts). Essence/combo/DIE/augs/case
-file shared. Breathe every 3 pulses: 5s, score banked, cash gate, death
+file shared. Every 3rd resonance banks score; cash gate at 18 resonances, death
 loses only half the at-risk score. Perfect weave x3 restores a petal.
 
 Bridge: Decem dies every ten seconds, Darling ghost collects. Arena=body,
@@ -103,7 +103,7 @@ Halftone / Collage / Harsh Noise / Darling. Jitter on enemies/environment,
 never player/HUD; enemies animate 12fps, player smooth; PS1 240p/480p
 toggle. Runner thorn gates with perfect-gate bonus, cloud corridor.
 
-Boss/runner slice integrated: pulse announced at T-1s, Herald 3 phases
+Boss/runner slice integrated: resonance pips warn by filling, Herald 3 phases
 (dash/slam duel, thorn nova + acolyte summon + mercy heal, noise phase +
 final prayer channel, 60s escape window, HERALD FILED seal), darling ghost
 rubber-band gap (violence = speed: kills/gates/near-misses boost speed and
@@ -124,7 +124,7 @@ Pulse kinds: wave surge, essence surge, aug draft, arena mutation, Herald.
 perfect gates) -> 4 Harsh Noise Maze (static walls, ambush mouths) ->
 5 Darling Herald Cathedral (nave pillars, altar, rose window, Herald).
 Each map: own layout/obstacle collision, spawn gates, palette, props,
-level card + objective quota; clear quota by pulse 6 (overtime until
+level card + objective quota; clear quota at your pace (overtime until
 clear) to advance, Herald kill files cathedral and loops harder.
 
 Epic element numbers: see saint-decem-swarm/element-epic.md (accel/stop, chain 600ms, weave 250/350ms, lock 9u/60deg break 12u, roulette costs 100/70/50/60, essence vacuum 4.5u/14u/s overflow +250, draft 0.2x skip +30, live rank S=10000, cut-in throttle 4s, mute persisted).
@@ -152,7 +152,7 @@ Lena verdict: Godot port is not the same game; WebGL + Rust/WASM is flagship.
   SAINT STEP (weave cd -35%), GOLD VEIN (+2 orbs/kill).
 - Audio: kill chord every 10 chain. Combo decay window grows with chain (Rust).
 - One view, one loop kept. Validator 130/130, DOM sim PASS (start, new kinds,
-  kill, branch room modifier, pulse, render).
+  kill, branch room modifier, resonance, render).
 
 
 ## Roguelike max slice
@@ -162,7 +162,7 @@ Seed runs (daily seed Europe/Warsaw, random seed, `?seed=` custom, same-seed ret
 
 ## Floors fix + combat max (2026-12-29)
 
-- Floors: 10 rooms/floor (+branch inserts), runner north door reachable, ghost never skips floor, Herald escape opens door, pulse never overwrites floor draft, empty-draft and queue-exhausted failsafes, wider door trigger, cash gate moved to south-west corner at 5 min.
+- Floors: 10 rooms/floor (+branch inserts), runner north door reachable, ghost never skips floor, Herald escape opens door, resonance never overwrites floor draft, empty-draft and queue-exhausted failsafes, wider door trigger, cash gate moved to south-west corner at 5 min.
 - Bigger levels: rooms 17-19u half-extents, obstacle spread, camera follow .8.
 - Longer round: 1200s timer then endless, quotas 9-28/room, elite 13+.
 - Smarter enemies: flank slots, separation, shield bodyguard, mirror back-hunt, sniper range-band/strafe/lead shots, runner/lancer/mirror feints, low-HP retreat, real telegraph budget.
@@ -189,7 +189,7 @@ with no spend. Roulette upgrade augments unlock by Saint level
 (THORN HALO+, SECOND HAND+, GOLD TITHE+, PETAL VERDICT+, HALO DEBT,
 SAINT PATIENCE) with tradeoffs.
 Progression: Saint XP/levels (draft only on even milestone levels and floor
-clear; pulse draft cut), weapon mastery ranks per weapon, permanent Ashes
+clear; resonance draft cut), weapon mastery ranks per weapon, permanent Ashes
 meta shop on the title screen (petal vessel, halo seed, ash memory, old
 hands). Floors are 7 bigger district rooms (21-24u half-extents, CROSS and
 COURTYARD shapes, 4 platforms, 3 hazards, 6 props) with role-anchored enemy
@@ -249,3 +249,5 @@ Portrait is one-screen: no title scroll, no silhouette/iconrow overlap, compact 
 - Playtester coherence: touch secondary buttons are icon-only with bigger gaps; palette semantics are red = danger, gold = interactive/reward, bone = structure, plum = floor (no random red/gold slabs); results stats are labelled, stamp toast/archive are readable cards; onboarding is plain numbered verbs and the objective is always clear room -> door / boss.
 - Graphics: PS1 look ditched — crisp HD framebuffer at device pixels (capped, adaptive), antialiasing, smooth shading, no pixelation/jitter/dither/letterbox. Avant-garde poster UI and palette semantics stay.
 - Essence/texts: nearby essence orbs merge into fewer bigger gold orbs with a bone core, captions/floaters are deduped and capped, HUD essence icons are spaced on one row.
+
+- Seed progression: immutable run seed, named deterministic streams (map/branch/relic/shrine/aug/spawn), floor seed evolves by floor+loop, route glyphs on title, same seed = same route/drafts/spawns.
