@@ -299,7 +299,7 @@ let die=1,roulette=0,approach="combat",spawnT=0,shake=0,hitstop=0,slowmo=0,timeS
 let captionT=0,roomDamage=false,perfectDodges=0,totalPerfect=0,hackCd=0,tauntCd=0;
 let draftChoices=[],doorMode=false,elapsed=0,lastInput="keyboard";
 let lockTarget=null,counterT=0,wheelOpen=false,announcerT=0,cutinT=0,seed=2077;
-let pulseT=0,pulseCount=0,runT=0,doorGates=[],cashGate=null,augDraftOpen=false,augDraftT=0,mutation=0,gateLabelT=0;
+let pulseT=0,pulseCount=0,runT=0,doorGates=[],cashGate=null,augDraftOpen=false,augDraftT=0,endless=false,mutation=0,gateLabelT=0;
 let customCombo=[0,1,0],unlockedMoves=[0,1,3]; // move ids, see MOVES v4
 let store={best:0,bestRoom:0,stamps:{}};
 try{store=Object.assign(store,JSON.parse(localStorage.getItem("saint-decem-3d")||"{}"))}catch(e){}
@@ -538,7 +538,7 @@ function spawnEnemy(kind){const a=rand(0,TAU),r=rand(11,13.5);
  else if(kind==="boss")Object.assign(base,{hp:34+room*3,maxHp:34+room*3,speed:3.1,r:1.5,boss:true,brute:true});
  else Object.assign(base,{hp:1.4,maxHp:1.4,speed:4.1,r:.6});
  base.speed*=1+(die-1)*.09+room*.012;enemies.push(base);return base}
-function startRoom(){timer=180;pulseT=0;pulseCount=0;runT=0;doorGates=[];cashGate=null;augDraftOpen=false;mutation=0;enemies=[];shots=[];turrets=[];spawnT=0;roomDamage=false;
+function startRoom(){timer=180;pulseT=0;pulseCount=0;runT=0;doorGates=[];cashGate=null;augDraftOpen=false;endless=false;mutation=0;enemies=[];shots=[];turrets=[];spawnT=0;roomDamage=false;
  perfectDodges=0;P.x=0;P.z=5;P.vx=P.vz=0;P.heat=0;P.overheated=false;P.reloading=0;
  mode="play";$("hud").style.display="block";$("touch").className="on";
  $("titleScr").classList.add("hidden");$("draftScr").classList.add("hidden");
@@ -600,7 +600,8 @@ function pickChoice(i){if(mode!=="draft"&&mode!=="door")return;audio();
 function cashOut(){if(mode==="play"||mode==="draft"||mode==="door")endRun(true)}
 function rank(){return score>=20000?"SS — TENTH MIRACLE":score>=12000?"S — SAINT DECEM":
  score>=7000?"A — HALO":score>=4000?"B — PETAL":score>=1800?"C — THORN":"D — DUST"}
-function endRun(cashed){mode="end";$("hud").style.display="none";$("touch").className="";
+function endRun(cashed){mode="end";hitstop=Math.max(hitstop,cashed?.15:.55);shake=Math.max(shake,.5);
+ if(!cashed)cutin("SAINT DOWN","FULL DOSSIER BELOW");$("hud").style.display="none";$("touch").className="";
  $("draftScr").classList.add("hidden");
  if(!cashed)score=Math.floor(score*.5);
  store.best=Math.max(store.best,score);store.bestRoom=Math.max(store.bestRoom,room);save();
@@ -615,7 +616,10 @@ function endRun(cashed){mode="end";$("hud").style.display="none";$("touch").clas
   "<div>RANK <b>"+rank()+"</b></div><div>SCORE <b>"+score+"</b> (best "+store.best+")</div>"+
   "<div>CASES <b>"+room+"</b></div><div>KILLS <b>"+runKills+"</b></div>"+
   "<div>MAX COMBO <b>"+maxCombo+"</b></div><div>PERFECT DODGES <b>"+totalPerfect+"</b></div>"+
-  "<div>ESSENCE <b>"+essence+"</b></div><div>STAMPS <b>"+Object.keys(store.stamps).length+"</b></div>";
+  "<div>ESSENCE <b>"+essence+"</b></div><div>STAMPS <b>"+Object.keys(store.stamps).length+"</b></div>"+
+  "<div>PULSES <b>"+pulseCount+"</b></div><div>LEVEL DIE <b>"+die+" "+DIE_NAMES[die]+"</b></div>"+
+  "<div>DOOR <b>"+approach.toUpperCase()+"</b></div><div>COMBO <b>"+customCombo.map(id=>MOVES[id].short).join(" > ")+"</b></div>"+
+  "<div>CORE <b>"+coreName+"</b></div><div>RETRY <b>AGAIN. LOUDER. — same arena, instant</b></div>";
  $("endScr").classList.remove("hidden");sfx.stamp()}
 function pauseGame(on){if(on&&mode==="play"){mode="pause";$("pauseScr").classList.remove("hidden")}
  else if(!on&&mode==="pause"){mode="play";$("pauseScr").classList.add("hidden")}}
@@ -630,7 +634,8 @@ function update(dt){elapsed+=dt;
  for(const f of floaters){f.t+=dt;f.y+=dt*1.4}floaters=floaters.filter(f=>f.t<.9);
  if(mode!=="play")return;
  timer-=dt;runT+=dt;pulseT+=dt;
- if(timer<=0){timer=0;caption("180 SECONDS SURVIVED","gold",2);endRun(true);return}
+ if(timer<=0&&!endless){endless=true;timer=9999;cutin("180 SURVIVED — ENDLESS","CASH GATE OR DIE SAINT");
+  if(!cashGate)cashGate={x:0,z:11.5};announce("ZERO MANNERS")}
  if(pulseT>=10){pulseT-=10;pulseEvent()}
  if(augDraftOpen){augDraftT-=dt;if(augDraftT<=0)closeAugDraft()}
  gateLabelT-=dt;if(gateLabelT<=0){gateLabelT=.9;
@@ -640,7 +645,7 @@ function update(dt){elapsed+=dt;
  if(cashGate&&Math.hypot(P.x-cashGate.x,P.z-cashGate.z)<1.7){cashGate=null;endRun(true);return}
  // spawn pacing: teach -> pressure -> climax, nothing after 8.5s elapsed
  spawnT-=dt;const el=pulseT;
- const cap=(approach==="ghost"?4:approach==="combat"?9:7)+die+Math.min(6,pulseCount>>1);
+ const cap=(runT<30?5:(approach==="ghost"?4:approach==="combat"?9:7)+die+Math.min(6,pulseCount>>1));
  const alive=enemies.filter(e=>!e.dead).length;
  if(spawnT<=0&&alive<cap){spawnT=clamp(1.15-room*.06-die*.07-pulseCount*.03,.3,1.15);
   const roll=Math.random();
@@ -766,7 +771,7 @@ function updateHUD(){$("timerNum").textContent=(10-pulseT).toFixed(1);
   rz.style.left=((.62-P.reloadZone/2)*100)+"%";rz.style.width=(P.reloadZone*100)+"%"}
  else rz.classList.add("hidden");
  $("die").innerHTML="LEVEL DIE <b>"+die+" "+DIE_NAMES[die]+"</b><br>CASE "+room+
-  " · "+approach.toUpperCase()+"<br>RUN "+Math.ceil(timer)+"s · PULSE "+pulseCount+"<br>ROULETTE "+Math.floor(roulette)+"%"}
+  " · "+approach.toUpperCase()+"<br>"+(endless?"ENDLESS":"RUN "+Math.ceil(timer)+"s")+" · PULSE "+pulseCount+"<br>ROULETTE "+Math.floor(roulette)+"%"}
 
 /* ===== render ===== */
 const BONE="#f2ead9",BLOOD="#c1121f",INK="#171116",GOLD="#d4a017",DARK="#241a20",MID="#3a2730";
@@ -1107,6 +1112,11 @@ function typeCase(note){const el=$("caseNote");let i=0;el.textContent="";
  const iv=setInterval(()=>{el.textContent=note.slice(0,++i);
   if(i>=note.length)clearInterval(iv)},18)}
 function pulseEvent(){pulseCount++;room=pulseCount+1;
+ tone(58,.22,"sine",.16,42);setTimeout(()=>tone(52,.26,"sine",.14,38),180); // pulse heartbeat
+ announce("PULSE "+pulseCount);
+ if(pulseCount===1)caption("ONBOARDING — SLASH, WEAVE BACK, GUARD [G]","gold",2);
+ if(pulseCount===2)caption("ONBOARDING — WALK THROUGH A DOOR","gold",2);
+ if(pulseCount===3)caption("ONBOARDING — DRAFT 1-3, KEEP MOVING","gold",2);
  seed=CORE.rng_next(seed+pulseCount*977);
  $("caseName").textContent="CASE FILE "+String(room).padStart(3,"0")+" · PULSE "+pulseCount;
  typeCase(CASES[pulseCount%CASES.length]);
@@ -1114,6 +1124,10 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
  document.body.classList.add("tear");setTimeout(()=>document.body.classList.remove("tear"),140);
  if(!roomDamage&&pulseCount%2===0){die=CORE.die_next(die,1,0,0)}
  roomDamage=false;
+ if(pulseCount%6===0){cutin("MINIBOSS — CHOOSE A DOOR","SLOW-MO. WALK THROUGH.");
+  slowmo=Math.max(slowmo,1.6);const b=spawnEnemy("boss");b.hp=b.maxHp=30+pulseCount*3;
+  doorGates=[{x:-9,z:-9,id:"combat"},{x:0,z:-11,id:"hack"},{x:9,z:-9,id:"ghost"}];
+  updateHUD();return}
  const kind=pulseCount%5;
  if(kind===1){cutin("PULSE — WAVE SURGE","TEN SECONDS VIOLENCE");announce("CROWD SCARED");
   const n=4+Math.min(6,pulseCount);
@@ -1129,8 +1143,8 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
  else{cutin("PULSE — BOSS PHASE","THE HAND REMEMBERS");announce("HALO COMBO");
   const b=spawnEnemy("boss");b.hp=b.maxHp=26+pulseCount*4;
   caption("THE TENTH HERALD — PHASE "+Math.ceil(pulseCount/5),"red",1.6)}
- if(pulseCount%3===0&&!cashGate){cashGate={x:0,z:11.5};
-  caption("CASH-OUT GATE OPEN — SOUTH","gold",1.6)}
+ if(pulseCount===12&&!cashGate){cashGate={x:0,z:11.5};
+  caption("CASH-OUT GATE OPEN — SOUTH · 2 MINUTES","gold",1.8)}
  if(pulseCount===2&&!unlockedMoves.includes(2))unlockedMoves.push(2);
  if(pulseCount===3&&!unlockedMoves.includes(4))unlockedMoves.push(4);
  updateHUD()}
