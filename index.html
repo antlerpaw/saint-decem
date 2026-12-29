@@ -536,6 +536,34 @@ button{border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 #scoreLine,#essenceLine{display:flex;align-items:center;gap:6px;letter-spacing:.02em;white-space:nowrap}
 #scoreLine .ic,#essenceLine .ic{width:17px;height:17px;color:#d4a017}
 #caption{pointer-events:none}
+
+/* UI OVERFLOW FIX floaters lanes clamp pulse combo no overlap text fits */
+#announcer{left:50%;right:auto;top:calc(var(--sat,0px) + 86px);transform:translateX(-50%);text-align:center;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;font-size:clamp(15px,2.4vw,24px);letter-spacing:.14em;padding:5px 16px;border-radius:999px;background:rgba(10,7,9,.88);border:1px solid rgba(255,223,61,.65);color:#ffdf3d;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+#combo{max-width:36vw;overflow:hidden;white-space:nowrap;z-index:12}
+#comboNum,#comboLab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#timerLab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+#caption{z-index:12;text-align:center;line-height:1.25;overflow-wrap:break-word;hyphens:none;max-height:3.2em;overflow:hidden}
+#left{overflow:hidden}
+#scoreLine,#essenceLine,#moves,#lockLab,#hp{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#minimap{overflow:hidden}
+#mapHead{overflow:hidden}
+#mapShape{overflow:hidden;text-overflow:ellipsis}
+#cutin{max-width:94vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cutin small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stampToast{overflow-wrap:break-word}
+.floater{white-space:nowrap;max-width:86vw;overflow:hidden;text-overflow:ellipsis;background:rgba(10,7,9,.72);padding:2px 9px;border-radius:999px;border:1px solid rgba(242,234,217,.22)}
+@media(orientation:portrait) and (max-width:700px){
+ #announcer{top:calc(var(--sat) + 74px);font-size:15px;padding:4px 12px;max-width:88vw}
+ #combo{top:calc(var(--sat) + 118px);max-width:32vw}
+ #caption{bottom:34%;font-size:13.5px;max-width:90vw;padding:5px 12px}
+ #left{font-size:10.5px}
+ .floater{font-size:12.5px!important;letter-spacing:.05em;padding:2px 8px}
+ #cutin{font-size:21px}
+}
+@media(orientation:landscape) and (pointer:coarse) and (max-height:500px){
+ #announcer{top:76px}
+ #caption{bottom:24%;font-size:13px}
+}
 </style></head><body><svg width='0' height='0' style='position:absolute' aria-hidden='true'><defs><symbol id='i-petal' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3C21 9 21 16 16 22 11 16 11 9 16 3Z'/><path d='M16 22v7M10 26c4-3 8-3 12 0'/></symbol><symbol id='i-orb' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='8'/><path d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M25 7l-3 3'/></symbol><symbol id='i-halo' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='16' cy='13' rx='12' ry='6'/><ellipse cx='16' cy='13' rx='6' ry='2.6'/></symbol><symbol id='i-thorn' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 27C12 18 20 10 27 5M12 21l-5 1 3-5M18 15l-5 1 3-5M23 10l-4 1 2-4'/></symbol><symbol id='i-hand' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M10 28V13M15 28V8M20 28V10M25 28V15M10 20c-4-1-5-6-2-8 2 2 2 5 2 8ZM8 28h19'/></symbol><symbol id='i-tithe' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='11'/><path d='M16 9v14M20 12c-1-2-7-2-7 1 0 4 8 2 8 5 0 3-7 3-8 0'/></symbol><symbol id='i-verdict' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c5 6 5 13 0 19-5-6-5-13 0-19Z'/><path d='M6 27h20M10 23l6 4 6-4'/></symbol><symbol id='i-katana' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 27L23 9M23 9l4-5-1 6M9 19l4 4M5 27l-2 2'/></symbol><symbol id='i-claw' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4c3 8 3 16-2 24M16 3c3 9 3 17-2 25M25 4c3 8 3 16-2 24'/></symbol><symbol id='i-staff' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 12v17M16 12a6 6 0 1 1 6-6M22 6l4-3'/></symbol><symbol id='i-star' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l3 8 9-3-6 7 6 7-9-3-3 8-3-8-9 3 6-7-6-7 9 3Z'/></symbol><symbol id='i-jump' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V8M8 15l8-8 8 8M7 28h18'/></symbol><symbol id='i-weave' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 22c6-13 16-15 23-6M28 16l-7-1 3-6M6 27c7-4 14-4 20 0'/></symbol><symbol id='i-door' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M9 28V6h14v22M9 28h14M19 17h.1M16 3v3'/></symbol><symbol id='i-skull' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 20a8 8 0 1 1 16 0v6H8Z'/><circle cx='12' cy='16' r='2'/><circle cx='20' cy='16' r='2'/><path d='M13 26v3M19 26v3'/></symbol><symbol id='i-pulse' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 16h7l3-8 5 16 3-8h8'/></symbol><symbol id='i-karma' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c4 6 8 9 8 15a8 8 0 1 1-16 0c0-6 4-9 8-15Z'/><path d='M16 14c2 3 4 4 4 7a4 4 0 1 1-8 0c0-3 2-4 4-7Z'/></symbol><symbol id='i-shield' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l10 4v9c0 7-4 10-10 13C10 26 6 23 6 16V7Z'/><path d='M11 16l4 4 7-8'/></symbol><symbol id='i-die' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='22' height='22' rx='4'/><circle cx='11' cy='11' r='1.8'/><circle cx='21' cy='11' r='1.8'/><circle cx='16' cy='16' r='1.8'/><circle cx='11' cy='21' r='1.8'/><circle cx='21' cy='21' r='1.8'/></symbol><symbol id='i-lock' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='10'/><circle cx='16' cy='16' r='3'/><path d='M16 2v6M16 24v6M2 16h6M24 16h6'/></symbol><symbol id='i-ash' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 27c2-8 6-13 9-20 3 7 7 12 9 20M11 27h10M13 20h6'/></symbol><symbol id='i-seed' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V15M16 15C16 9 12 6 6 6c0 6 4 9 10 9ZM16 12c0-6 4-9 10-9 0 6-4 9-10 9Z'/></symbol><symbol id='i-archive' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 10h22v17H5zM3 10l3-5h20l3 5M12 16h8'/></symbol><symbol id='i-sound' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13v6h5l8 7V6l-8 7Z'/><path d='M22 11c3 3 3 7 0 10M25 8c5 5 5 11 0 16'/></symbol><symbol id='i-up' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V6M8 13l8-8 8 8'/></symbol><symbol id='i-rose' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='13' r='7'/><path d='M16 8a5 5 0 1 1-5 5 3.5 3.5 0 1 0 3.5-3.5M16 20v9M16 25c-4 0-6-2-7-5 4 0 6 2 7 5Z'/></symbol></defs></svg>
 <canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
@@ -1165,7 +1193,7 @@ function newPlayer(){return{x:0,z:4,y:0,vy:0,face:-Math.PI/2,aim:-Math.PI/2,hp:5
  fatalGuard:false,bloodclock:false,bloodCount:0,thornLv:0,secondLv:0,titheLv:0,verdictLv:0,haloDebt:0,patience:0,
  vx:0,vz:0,walk:0,tauntAnim:0,augs:{},guardMeter:100,guardBroken:0,weaveKind:"",y:0,vy:0,guarding:false,magnet:6,stepCd:1,goldVein:0,thornEcho:false,thornCrown:false,mirrorEye:false}}
 P=newPlayer();
-let lastCap="";function caption(txt,cls,hold){if(txt===lastCap&&captionT>0)return;if(cls!=="red"&&captionT>.55&&(hold||1.1)<1.3)return; /* texts spam combine visibility caption priority */lastCap=txt;const c=$("caption");c.textContent=txt;c.className=cls||"";captionT=Math.min(hold||1.1,1.6)} /* UI TEXT CUT caption dedupe short hold */
+let lastCap="";function caption(txt,cls,hold){if(txt===lastCap&&captionT>0)return;if(cls!=="red"&&captionT>.55&&(hold||1.1)<1.3)return; /* texts spam combine visibility caption priority */if(txt.length>64)txt=txt.slice(0,63)+"…";lastCap=txt;const c=$("caption");c.textContent=txt; /* UI OVERFLOW FIX caption fits two lines */c.className=cls||"";captionT=Math.min(hold||1.1,1.6)} /* UI TEXT CUT caption dedupe short hold */
 let stampToastT=0;function stamp(id,label){if(!store.stamps[id]){store.stamps[id]=label;save();
  const t=$("stampToast");t.innerHTML="<small>✓ STAMP FILED — THANK YOU</small><b>"+label+"</b>"; /* results stamps readable */t.className="on";stampToastT=2.2;
  caption("✓ "+label,"gold",1.4);sfx.stamp();showBest()}} // stamp never silent
@@ -1173,7 +1201,7 @@ function burst(x,y,z,color,n,spd,life,size){for(let i=0;i<n;i++){const a=rand(0,
  parts.push({x,y,z,vx:Math.cos(a)*s,vy:rand(1,5),vz:Math.sin(a)*s,t:0,life:rand(.4,1)*(life||.7),
  color,size:(size||.16)*rand(.6,1.5),rot:rand(0,TAU)})}
  const partCap=Math.round(260*qualityScale);if(parts.length>partCap)parts.splice(0,parts.length-partCap)} // readability cap, player never lost
-function floater(x,y,z,txt,color){if(floaters.some(f=>f.txt===txt&&f.t<.45))return;if(floaters.length>8)floaters.shift();floaters.push({x,y,z,txt,color:color||"#f2ead9",t:0})} /* texts spam floater cap dedupe */
+function floater(x,y,z,txt,color){txt=String(txt).replace("KILL — ESSENCE FOUNTAIN","+ESSENCE").replace("DOOMED — SLASH TO OBLITERATE","DOOMED ✕").replace("UT NEEDS 3 ESSENCE — ","UT ").replace(/ FINISHER$/," ✦").replace(" — CHAIN CARRIED","").replace("HEAVY — CROWN FALLS","HEAVY").replace("LOW SWEEP — TRIP","LOW SWEEP").replace("HIGH CUT — LAUNCH","HIGH CUT");if(txt.length>24)txt=txt.slice(0,23)+"…";const dup=floaters.find(f=>f.txt===txt&&f.t<.6);if(dup){dup.t=0;dup.x=x;dup.y=y;dup.z=z;return}const num=txt.match(/^\+(\d+)(.*)$/);if(num){const agg=floaters.find(f=>f.agg===num[2]&&f.t<.7);if(agg){agg.val+=+num[1];agg.txt="+"+agg.val+agg.agg;agg.t=0;agg.x=x;agg.z=z;return}}if(floaters.length>=6)floaters.shift();const lane=floaters.length;floaters.push({x,y:y+lane*.55,z,txt,color:color||"#f2ead9",t:0,lane,agg:num?num[2]:null,val:num?+num[1]:0})} /* UI OVERFLOW FIX floater lanes clamp aggregate shorten dedupe floater cap dedupe */
 
 /* ===== input: keyboard / mouse / gamepad / touch ===== */
 const keys={},pressed={};let mouse={x:innerWidth/2,y:innerHeight/3,down:false,rdown:false};
@@ -1544,7 +1572,7 @@ function update(dt){elapsed+=dt;
   if(!cashGate)cashGate={x:-LV().bx+3.5,z:LV().bz-3.5};announce("ZERO MANNERS")}
  if(runT<12){const stages=[[0.2,"1 · SLASH THE ENEMIES"],[3.5,"2 · COLLECT GOLD ESSENCE — 18 = +1 PETAL"],[6.5,"3 · WEAVE THROUGH ATTACKS TO COUNTER"],[9,"4 · PULSE EVERY 10s — CLEAR THE ROOM, TAKE THE DOOR"]]; /* coherence onboarding objective plain verbs FIRST 10S */
   while(teachStage<stages.length&&runT>=stages[teachStage][0]){caption(stages[teachStage][1],"gold",1.6);teachStage++}}
- if(pulseT>=9&&!pulseWarned){pulseWarned=true;announce("PULSE IN 1");tone(58,.2,"sine",.15,42)}
+ if(pulseT>=9&&!pulseWarned){pulseWarned=true;announce("PULSE 1s");tone(58,.2,"sine",.15,42)}
  if(pulseT>=TUNE.pulseSeconds){pulseT-=TUNE.pulseSeconds;pulseWarned=false;pulseEvent()}
  if(titheT>0)titheT-=dt;if(verdictT>0)verdictT-=dt;if(rouletteCd>0)rouletteCd-=dt;
  if(combo<=0&&roulette>0&&!wheelOpen)roulette=Math.max(0,roulette-dt*.45*(1+(P.haloDebt||0)*.6)*Math.pow(.5,P.patience||0)); /* halo leak idle decay */
@@ -1773,7 +1801,7 @@ function updateHUD(force){const nowMs=performance.now();if(!force&&nowMs-hudT<90
  $("prompt").style.opacity=runT>14?0:1;$("timerNum").textContent=(10-pulseT).toFixed(1);$("timerLab").innerHTML=IC("pulse")+" "+nextPulseName();
  $("timerNum").className=(10-pulseT)<2?"low":"";
  $("comboNum").textContent=combo>=3?combo:"";
- $("comboLab").textContent=combo>=3?("x"+comboMul()+(combo>=25?" 🔥":"")+" · "+comboT.toFixed(1)+"s"):"";
+ $("comboLab").textContent=combo>=3?("x"+comboMul()+" · "+comboT.toFixed(1)+"s"):"";
  $("hp").innerHTML=IC("petal").repeat(Math.max(0,P.hp))+IC("petal","off").repeat(Math.max(0,P.maxHp-P.hp));
  $("scoreLine").innerHTML="★ "+score+" · "+IC("karma")+karma+" "+rank().split(" ")[0]+(P.charging?(P.charge<.5?" · HEAVY":" · UT "+utAbsorbed+"/8"):utCd>0?" · UT "+utCd.toFixed(1):"");
  $("essenceLine").innerHTML=IC("orb")+essence+" · Lv"+saintLv+" · "+IC("petal")+essenceSinceHeal+"/18"+(roomMod?" · "+ROOM_MODS[roomMod].split(" —")[0]:"")+(doorOpen?" · ↑":flowChain?" · FLOW x"+flowChain:"")+(runRelics.length?" · "+IC("archive")+runRelics.length:"")+(runCurses.length?" · "+IC("skull")+runCurses.length:"");
@@ -2036,8 +2064,9 @@ function syncFloaters(){while(floaterEls.length<floaters.length){
  floaterEls.forEach((el,i)=>{const f=floaters[i];
   if(!f){el.style.display="none";return}
   const p=project(f.x,f.y,f.z);if(!p){el.style.display="none";return}
-  el.style.display="block";el.style.left=p[0]+"px";el.style.top=p[1]+"px";
-  el.style.color=f.color;el.style.opacity=1-f.t/.9;el.textContent=f.txt})}
+  const half=Math.min(innerWidth*.43,40+f.txt.length*4.2);const cx=Math.max(half+6,Math.min(innerWidth-half-6,p[0]));const cy=Math.max(118,Math.min(innerHeight*.62,p[1]-i*24)); /* UI OVERFLOW FIX floater viewport clamp lane offset */
+  el.style.display="block";el.style.left=cx+"px";el.style.top=cy+"px";
+  el.style.color=f.color;el.style.opacity=Math.max(0,1-f.t/.9);el.textContent=f.txt})}
 /* cold-open typewriter */
 (function(){const el=document.querySelector("#titleScr .kicker"),full=el.textContent;let i=0;
  el.textContent="";const iv=setInterval(()=>{el.textContent=full.slice(0,++i);
@@ -2100,7 +2129,7 @@ sfx.cutin=function(){sfx.noiseBurst(.22,.12,500);tone(98,.25,"sawtooth",.12,49)}
 /* cut-ins + announcer (DAO copy) */
 let lastCutin=-9;function cutin(main,sub){if(elapsed-lastCutin<4&&!/LEVEL|ROULETTE|HALO|HERALD|VERDICT/.test(main))return;lastCutin=elapsed;const c=$("cutin");c.innerHTML=main+"<small>"+sub+"</small>";
  c.className="on";cutinT=.6;sfx.cutin()}
-function announce(txt){const a=$("announcer");a.textContent=txt;a.className="on";announcerT=1.15}
+function announce(txt){const a=$("announcer");a.textContent=txt.length>26?txt.slice(0,25)+"…":txt; /* UI OVERFLOW FIX pulse announcer fits */a.className="on";announcerT=1.15}
 
 /* custom combo moves (God Hand edit-your-chain) */
 /* COMBAT MAX moveset lunge knock poise finisher air slash counter dash lock step */
