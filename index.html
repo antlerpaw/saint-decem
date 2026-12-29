@@ -398,17 +398,17 @@ if(window.visualViewport)visualViewport.addEventListener("resize",resize);
 const VS=["attribute vec3 p;","attribute vec3 c;","uniform mat4 m;","varying vec3 v;",
 "void main(){","v=c;","gl_Position=m*vec4(p,1.0);","}"].join("\n");
 const FS=["precision mediump float;","varying vec3 v;","uniform vec3 tint;","uniform float fog;",
-"void main(){","vec3 col=v*tint;","col=mix(col,vec3(0.05,0.04,0.05),fog);",
+"uniform float alpha;","void main(){","vec3 col=v*tint;","col=mix(col,vec3(0.05,0.04,0.05),fog);",
 "float d=mod(gl_FragCoord.x+gl_FragCoord.y,2.0)*0.045;",
-"col=floor((col+d)*14.0)/14.0;","gl_FragColor=vec4(col,0.94);","}"].join("\n");
-let prog=null,aP=-1,aC=-1,uM=null,uT=null,uF=null;
+"col=floor((col+d)*14.0)/14.0;","gl_FragColor=vec4(col,alpha);","}"].join("\n");
+let prog=null,aP=-1,aC=-1,uM=null,uT=null,uF=null,uA=null;
 function sh(t,src){const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);
  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){shaderLog+=(t===gl.VERTEX_SHADER?"VS: ":"FS: ")+(gl.getShaderInfoLog(o)||"compile failed")+" ";return null}return o}
 if(gl){const vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,FS);
  if(vs&&fs){prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
-  if(gl.getProgramParameter(prog,gl.LINK_STATUS)){glOK=true;gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+  if(gl.getProgramParameter(prog,gl.LINK_STATUS)){glOK=true;gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA); /* CAMERA FADE transparent not darkened */
    aP=gl.getAttribLocation(prog,"p");aC=gl.getAttribLocation(prog,"c");
-   uM=gl.getUniformLocation(prog,"m");uT=gl.getUniformLocation(prog,"tint");uF=gl.getUniformLocation(prog,"fog")}
+   uM=gl.getUniformLocation(prog,"m");uT=gl.getUniformLocation(prog,"tint");uF=gl.getUniformLocation(prog,"fog");uA=gl.getUniformLocation(prog,"alpha")}
   else shaderLog+="LINK: "+(gl.getProgramInfoLog(prog)||"link failed")}}
 if(!glOK)showRenderErr(shaderLog||"WebGL unavailable");
 resize();
@@ -449,17 +449,21 @@ function proj2(x,y,z){const m=VP,v=[x,y,z,1],o=[0,0,0,0];
  if(o[3]<=0.1)return null;return[(o[0]/o[3]*.5+.5)*cv2.width,(-o[1]/o[3]*.5+.5)*cv2.height,cv2.height/o[3]]}
 function draw(m,x,y,z,sx,sy,sz,ry,color,rx,rz){
  if(Math.abs(x-camPos[0])>62||z-camPos[2]>26||camPos[2]-z>78)return; /* MOBILE PERF distance cull */
+ let fadeA=.96; /* CAMERA FADE objects front camera transparent */
+ if(typeof P!=="undefined"&&P&&mode==="play"&&sy>1.15&&z>P.z+1.1&&z<camPos[2]-.5&&
+  Math.abs(x-P.x)<sx/2+1.5&&Math.hypot(x-P.x,z-P.z)>1.6)
+  fadeA=.22+.3*clamp((z-P.z-1.1)/7,0,1);
  if(window.__ms){const a=window.__ms;x=a[0]+(x-a[0])*a[2];z=a[1]+(z-a[1])*a[2];y*=a[2]*.9;sx*=a[2];sy*=a[2]*.9;sz*=a[2]} // CAMERA FAR MODELS SHORTER saint squash Y
  if(!glOK){const q=proj2(x,y,z);if(!q)return;
   const w=clamp(Math.max(sx,sz)*q[2]*.9,2,cv2.width*1.2),h=clamp(sy*q[2]*.9,2,cv2.height*1.2);
-  ctx2.globalAlpha=.96;ctx2.fillStyle=color;ctx2.fillRect(q[0]-w/2,q[1]-h/2,w,h);
+  ctx2.globalAlpha=fadeA;ctx2.fillStyle=color;ctx2.fillRect(q[0]-w/2,q[1]-h/2,w,h);
   ctx2.globalAlpha=.35;ctx2.fillStyle="#000";ctx2.fillRect(q[0]-w/2,q[1]+h/4,w,h/4);ctx2.globalAlpha=1;return}
  if(window.__jitter)ry=(ry||0)+Math.sin(elapsed*7+x*3.1+z*2.3)*.006; // PS1 jitter: vertex jitter ONLY enemies, never player/HUD/world/camera
  if(draw._buf!==m.buf){draw._buf=m.buf;gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aC);
  gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(aC,3,gl.FLOAT,false,24,12)} /* MOBILE PERF bind once per mesh */
  gl.uniformMatrix4fv(uM,false,mul(VP,model(x,y,z,sx,sy,sz,ry,rx,rz)));
  const c=hex(color),d=Math.hypot(x-camPos[0],z-camPos[2]);
- gl.uniform3f(uT,c[0],c[1],c[2]);gl.uniform1f(uF,clamp((d-17)/34,0,.68));
+ gl.uniform3f(uT,c[0],c[1],c[2]);gl.uniform1f(uF,clamp((d-17)/34,0,.68));if(uA)gl.uniform1f(uA,fadeA);
  gl.drawArrays(gl.TRIANGLES,0,m.n)}
 
 /* ===== original synth audio ===== */
@@ -904,28 +908,41 @@ let buffer={action:null,t:0}; // 150ms input buffer combat feel timing
 function queue(a){buffer={action:a,t:.15}}
 addEventListener("keydown",e=>{if(e.repeat)return;keys[e.code]=true;pressed[e.code]=true;lastInput="keyboard";
  if(["Space","ArrowUp","ArrowDown"].includes(e.code))e.preventDefault();
- if(mode==="title"&&(e.code==="Enter"||e.code==="NumpadEnter"||e.code==="Space")){e.preventDefault();startRun()}
+ if(mode==="title"){ /* KEYBOARD ONLY PERFECT title meta seed settings */
+  const ae=document.activeElement,aeBtn=ae&&ae.tagName==="BUTTON"&&ae.id!=="startBtn";
+  if((e.code==="Enter"||e.code==="NumpadEnter"||e.code==="Space")&&!aeBtn){e.preventDefault();startRun()}
+  else if(e.code==="KeyD")$("dailyBtn").click();
+  else if(e.code==="KeyN")$("randomBtn").click();
+  else if(e.code==="KeyM")$("muteBtn").click();
+  else if(e.code==="KeyX")$("fxBtn").click();
+  else if(e.code==="KeyP")$("psBtn").click();
+  else if(e.code==="KeyA")$("archiveBtn").click();
+  else if(["Digit1","Digit2","Digit3","Digit4"].includes(e.code))
+   buyMeta(META_UP[+e.code.slice(-1)-1].id)}
  else if(mode==="play"){
   if(e.code==="Escape"){if(wheelOpen)closeWheel();else pauseGame(true)} /* roulette close Esc no spend */
   if(e.code==="KeyJ"){queue("slash");P.charging=true;P.charge=0;utAbsorbed=0} if(e.code==="KeyF")throwShuriken(); if(e.code==="KeyR")switchWeapon(); if(e.code==="KeyK"||e.code==="ShiftLeft"||e.code==="ShiftRight")queue("dodge");
   if(e.code==="KeyL")queue("roulette"); if(e.code==="Space")jumpSaint();
-  if(e.code==="KeyZ")queue("slash"); if(e.code==="KeyX")queue("dodge");
+  if(e.code==="KeyZ"){queue("slash");P.charging=true;P.charge=0;utAbsorbed=0} if(e.code==="KeyX")queue("dodge");
   if(e.code==="KeyC")toggleWheel();
- }else if(mode==="pause"&&(e.code==="Escape"||e.code==="Enter"))pauseGame(false);
- else if((mode==="draft")&&["Digit1","Digit2","Digit3"].includes(e.code))
-  pickChoice(+e.code.slice(-1)-1);
- else if(mode==="end"&&(e.code==="Enter"||e.code==="NumpadEnter"||e.code==="Space"||e.code==="KeyR")){e.preventDefault();startRun()} // retry <300ms, same place
+ }else if(mode==="pause"){if(e.code==="Escape"||e.code==="Enter")pauseGame(false);
+  else if(e.code==="KeyQ"){pauseGame(false);cashOut()}} /* KEYBOARD ONLY PERFECT pause quit */
+ else if(mode==="draft"){if(["Digit1","Digit2","Digit3"].includes(e.code))pickChoice(+e.code.slice(-1)-1);
+  else if(e.code==="KeyC")cashOut()}
+ else if(mode==="end"){const ae=document.activeElement,aeBtn=ae&&ae.tagName==="BUTTON"&&ae.id!=="againBtn";
+  if((e.code==="Enter"||e.code==="NumpadEnter"||e.code==="Space"||e.code==="KeyR")&&!aeBtn){e.preventDefault();startRun()}
+  else if(e.code==="KeyT")startRun(runSeed);
+  else if(e.code==="KeyM")$("menuBtn").click()}
  updatePrompt()});
-addEventListener("keyup",e=>{keys[e.code]=false;if(e.code==="KeyJ")releaseUT()});
-cv.addEventListener("mousemove",e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouseMovedAt=elapsed;lastInput="keyboard"});
-cv.addEventListener("mousedown",e=>{audio();lastInput="keyboard";
- if(mode!=="play")return;
+addEventListener("keyup",e=>{keys[e.code]=false;if(e.code==="KeyJ"||e.code==="KeyZ")releaseUT()});
+addEventListener("mousemove" /* MOUSE PERFECT window listener canvas pointer none */,e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouseMovedAt=elapsed;lastInput="keyboard"});
+addEventListener("mousedown",e=>{if(mode!=="play")return;audio();lastInput="keyboard"; /* MOUSE PERFECT */
  if(e.button===0){mouse.down=true;P.charging=true;P.charge=0;queue("slash")}
  if(e.button===2){mouse.rdown=true;queue("dodge")}});
 addEventListener("mouseup",e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouseMovedAt=elapsed;if(e.button===0){mouse.down=false;
  releaseUT()}
  if(e.button===2)mouse.rdown=false});
-cv.addEventListener("contextmenu",e=>e.preventDefault());
+addEventListener("contextmenu",e=>{if(mode==="play")e.preventDefault()});
 /* gamepad */
 let padPrev=[],padIndex=-1,padSel=0,padGuard=false;
 addEventListener("gamepadconnected",e=>{padIndex=e.gamepad.index;lastInput="gamepad";
@@ -988,7 +1005,7 @@ function updatePrompt(){const p=$("prompt");if(!p)return;
  p.textContent=lastInput==="touch"?"STICK move · hold SLASH = UT · WEAVE perfect · HALO spend"
   :lastInput==="gamepad"
   ?"LS move · RT slash hold UT · LT weave · A jump/wall · D-right shuriken · Y halo"
-  :"WASD · LMB HOLD=UT · RMB weave · F shuriken · R weapon · Space jump/wall · Q halo"}
+  :"WASD move · LMB/J tap light hold heavy/UT · RMB/K weave · G guard · Tab lock · F star · R weapon · Space jump · Q halo"}
 
 /* ===== combat ===== */
 function comboMul(){return combo>=50?4:combo>=25?3:combo>=10?2:1}
@@ -1427,10 +1444,11 @@ function update(dt){elapsed+=dt;
  // essence vacuum
  for(const o of orbs){o.t+=dt;const dx=P.x-o.x,dz=P.z-o.z,d=Math.hypot(dx,dz)||1;
   const absorbing=P.charging&&P.charge>.5;
-  if(absorbing&&d<10){o.vx=dx/d*26;o.vz=dz/d*26} /* essence UT charge absorb orbs */
+  if(P.charging&&d<10){o.vx=dx/d*(absorbing?26:12);o.vz=dz/d*(absorbing?26:12)} /* UT RETHINK orbs held while charging then absorbed */
   else if(o.t>.16&&d<(P.magnet||6)){o.vx=dx/d*19;o.vz=dz/d*19} /* essence vacuum fast dopamine */
   o.x+=o.vx*dt;o.z+=o.vz*dt;o.vx*=.9;o.vz*=.9;o.y=lerp(o.y,1.35,.14);
-  if(d<1){o.got=true;if(P.charging&&P.charge>.5){utAbsorbed+=o.val;burst(P.x,2,P.z,"#d4a017",6,3,.3,.13);
+  if(d<1&&P.charging&&P.charge<=.5){o.x=P.x-dx/d*1.15;o.z=P.z-dz/d*1.15;continue} /* UT RETHINK orb waits for absorb window */
+  if(d<1){o.got=true;if(P.charging&&P.charge>.5){utAbsorbed+=1; /* UT RETHINK count orbs not value */burst(P.x,2,P.z,"#d4a017",6,3,.3,.13);
    floater(P.x,3.4,P.z,"UT ESSENCE "+utAbsorbed,"#ffdf3d");continue}
   const v=Math.round(CORE.essence_value(o.val,Math.round(P.essenceMul*10),P.augs.ghost?1:0)*(titheT>0?1.5+(P.titheLv||0)*.25:1)); /* gold tithe taxed */
    essence+=v;essenceCollected+=v;essenceSinceHeal+=v;
@@ -1863,9 +1881,10 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  if(atkKind!=="LIGHT")floater(P.x,3.4,P.z,atkKind==="LOW"?"LOW SWEEP — TRIP":"HIGH CUT — LAUNCH","#ffdf3d");
  P.slashCd=move.cd*WPN.cd*(P.slashRate||1)*(airSlash?.8:1);P.slashAnim=.22;
  if(lockTarget&&!lockTarget.dead)P.aim=Math.atan2(lockTarget.z-P.z,lockTarget.x-P.x);
- else{let ba=null,bd=1e9;for(const e of enemies){if(e.dead||e.ally>0)continue;
+ else{let ba=null,bd=1e9;const kbOnly=lastInput==="keyboard"&&elapsed-mouseMovedAt>3;
+   for(const e of enemies){if(e.dead||e.ally>0)continue;
    const d=Math.hypot(e.x-P.x,e.z-P.z),a=Math.atan2(e.z-P.z,e.x-P.x);
-   if(d<P.range+2.2&&Math.abs(angDiff(a,P.aim))<.52&&d<bd){bd=d;ba=a}} // autoaim 30deg cone
+   if(d<(kbOnly?9.5:P.range+2.2)&&Math.abs(angDiff(a,P.aim))<(kbOnly?1.25:.52)&&d<bd){bd=d;ba=a}} /* KEYBOARD ONLY PERFECT aim assist mouse unchanged */
   if(ba!==null)P.aim=ba}
  P.face=P.aim; // slash snaps facing, katana shows direction
  const counter=counterT>0,crit=slowmo>0||counter;lastCounter=counter;
@@ -1973,7 +1992,7 @@ function rouletteSpin(){toggleWheel()}
 
 /* v4 keys: Tab lock, Q wheel, 1-4 wheel pick, 4-7 combo edit in draft */
 addEventListener("keydown",e=>{
- if(e.code==="Tab"){e.preventDefault();if(mode==="play")cycleLock()}
+ if(e.code==="Tab"&&mode==="play"){e.preventDefault();cycleLock()} /* KEYBOARD ONLY PERFECT tab menus focus lock in play */
  if(mode==="play"&&e.code==="KeyQ"&&!e.repeat)toggleWheel();
  else if(mode==="play"&&augDraftOpen&&["Digit1","Digit2","Digit3"].includes(e.code))
   pickAugDraft(+e.code.slice(-1)-1);

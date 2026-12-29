@@ -23,6 +23,13 @@ exit door (or clear the kill quota) to open the way.
 
 ## Controls
 - WASD/arrows move, mouse aim. Gamepad: LS move, RS aim.
+  Keyboard-only complete: J/Z slash (tap light, short-hold heavy,
+  long-hold UT), K/X/Shift weave, G guard, Tab lock, F star,
+  R weapon, Space jump/wall, Q roulette + 1-4, Esc pause (Q quits
+  from pause), draft 1-3 + 4-7 combo slots + C cash out, title
+  D daily / N random / M mute / X FX / P PS1 / A archive / 1-4 meta,
+  end R retry / T same seed / M menu, Tab focus in menus.
+  Objects between camera and saint fade transparent (not darkened).
 - LMB / J / RT slash; hold to absorb essence, release for Ultimate
   Technique. Custom combo chain. R / RB cycles weapon (katana, claws,
   staff). F / D-pad right throws shuriken (cancels slash recovery).
