@@ -1350,6 +1350,11 @@ function boot(){
  /* touch */
  if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
  const stick=$('stick'),nub=$('nub');let stickId=null;
+ addEventListener('resize',()=>{
+  if(stickId!==null&&stick.hasPointerCapture(stickId))stick.releasePointerCapture(stickId);
+  stickId=null;touchVec={x:0,y:0};nub.style.transform='translate(-50%,-50%)';
+  stick.style.left='';stick.style.top='';stick.style.bottom='';
+ });
  const setStick=e=>{const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   let dx=(e.clientX-cx)/(r.width/2),dy=(e.clientY-cy)/(r.height/2);
   const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}touchVec={x:dx,y:dy};
