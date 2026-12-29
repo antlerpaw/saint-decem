@@ -148,6 +148,20 @@ body.menu #grain,body.menu #scan{display:none}
 #rouletteBar{height:14px}
 @media(max-width:700px){#die{display:block;bottom:auto;top:110px;left:14px}#left{right:14px}}
 @media(prefers-reduced-motion:reduce){.silhouette{animation:none}}
+/* Osaka peak: readable under pressure */
+.panel{background:rgba(10,7,9,.93);border:2px solid rgba(242,234,217,.55)}
+#caption{background:rgba(10,7,9,.88);border:2px solid rgba(212,160,23,.7);padding:6px 18px;max-width:92vw;white-space:normal;font-weight:700}
+#timer{background:rgba(10,7,9,.72);padding:2px 18px 6px;border-bottom:3px solid #c1121f}
+#combo{background:rgba(10,7,9,.66);padding:4px 14px;border-right:4px solid #d4a017}
+#hp{font-size:20px;letter-spacing:.18em;color:#ffdf3d}
+#essenceLine{font-weight:700;font-size:14px}
+#rouletteBar{height:18px;border:2px solid rgba(242,234,217,.7)}
+#prompt{font-size:12px;background:rgba(10,7,9,.88)}
+body:not(.menu) .sticker{opacity:.35}
+#casebar{font-size:13px;font-weight:700}
+#die{font-size:14px;line-height:1.7}
+#announcer{text-shadow:3px 3px 0 #000,0 0 18px rgba(212,160,23,.8)}
+@media(max-width:700px){#caption{font-size:16px;bottom:24%}#combo{top:16%}#timerNum{font-size:52px}}
 </style></head><body>
 <canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
@@ -875,7 +889,7 @@ function update(dt){elapsed+=dt;
  orbs=orbs.filter(o=>!o.got&&o.t<8);
  updateHUD()}
 let padMove=null;
-function updateHUD(){$("timerNum").textContent=(10-pulseT).toFixed(1);
+function updateHUD(){$("prompt").style.opacity=runT>25?.35:1;$("timerNum").textContent=(10-pulseT).toFixed(1);
  $("timerNum").className=(10-pulseT)<2?"low":"";
  $("comboNum").textContent=combo>=3?combo:"";
  $("comboLab").textContent=combo>=3?("CHAIN x"+comboMul()+(combo>=25?" CROWNFIRE":"")+" · "+comboT.toFixed(1)+"s"):"";
@@ -981,10 +995,12 @@ function drawSaint(t){const bob=Math.abs(Math.sin(P.walk))*.14+(P.y||0),
  if(P.charging){const r=.8+P.charge*2.2;
   for(let i=0;i<10;i++){const a=i/10*TAU-t*6;
    box(P.x+Math.cos(a)*r,.25,P.z+Math.sin(a)*r,.4,.18,.4,-a,GOLD)}}}
-function drawEnemy(e,t){t=Math.floor(t*12)/12;const s=(e.boss?2.1:e.brute?1.55:e.runner?.9:1.12)*1.28; // 12fps enemies, player smooth
+function drawEnemy(e,t){t=Math.floor(t*12)/12;const s=(e.boss?2.1:e.brute?1.55:e.runner?.9:1.12)*1.42; // peak silhouette scale // 12fps enemies, player smooth
  const bob=Math.abs(Math.sin(e.walk))*.12*s,flash=e.flash>0;
  const body=flash?"#ffffff":e.ally>0?GOLD:e.boss?"#8f1220":e.brute?"#a31624":e.shield?"#6d4a63":"#c1121f";
  blob(e.x,e.z,.7*s);
+ if(e.state==="windup")for(let i=0;i<8;i++){const a=i/8*TAU+t*7; // gold telegraph ring, readable under pressure
+  box(e.x+Math.cos(a)*1.5*s,.18,e.z+Math.sin(a)*1.5*s,.5,.16,.5,-a,e.stateT<P.perfectWin?GOLD:BLOOD)}
  box(e.x,.85*s+e.y+bob,e.z,.95*s,1.35*s,.7*s,-e.face,body,e.state==="windup"?.45:.12);
  box(e.x,1.85*s+e.y+bob,e.z,.66*s,.62*s,.66*s,-e.face,flash?"#fff":"#f2ead9");
  // thorn horns
