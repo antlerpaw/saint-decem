@@ -93,3 +93,10 @@ level card + objective quota; clear quota by pulse 6 (overtime until
 clear) to advance, Herald kill files cathedral and loops harder.
 
 Epic element numbers: see saint-decem-swarm/element-epic.md (accel/stop, chain 600ms, weave 250/350ms, lock 9u/60deg break 12u, roulette costs 100/70/50/60, essence vacuum 4.5u/14u/s overflow +250, draft 0.2x skip +30, live rank S=10000, cut-in throttle 4s, mute persisted).
+
+## Whole roguelike levels + one view (2026-12-29)
+- 5 floors (Tape/Halftone/Collage/Noise/Darling), each a multi-room level: combat rooms, branch hall (choose LOOT west or ELITE east door), combat, elite room, boss room. Collage floor has a 3D runner corridor room, same camera.
+- Room clear -> north door opens (gold) -> walk through corridor -> next room. Locked doors show red bars. Minimap + objective top-right. Floor clear -> aug draft -> next floor, different theme/layout/geometry per room (pillar, wall/gap, crate/cross, corridor, cathedral).
+- One view: 3D world is the only gameplay view; 2D is clean HUD/menu/dossier only. Collage backdrop, stickers, grain, scanlines, halftone and screen tear/chromatic are off during combat. Readability first.
+- Jump fix: camera exponential smoothing, frame dt clamp 33ms with substeps, PS1 vertex jitter only on enemies (never player/world/HUD/camera), capped smooth shake with dt decay, gentle hitstop, render on game time.
+- One loop kept: SLASH -> GOLD ESSENCE -> HALO -> AUGMENT -> HERALD.
