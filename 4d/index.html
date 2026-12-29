@@ -315,6 +315,7 @@ function proj2(x,y,z){const m=VP,v=[x,y,z,1],o=[0,0,0,0];
  for(let r=0;r<4;r++)o[r]=m[r]*v[0]+m[4+r]*v[1]+m[8+r]*v[2]+m[12+r]*v[3];
  if(o[3]<=0.1)return null;return[(o[0]/o[3]*.5+.5)*cv2.width,(-o[1]/o[3]*.5+.5)*cv2.height,cv2.height/o[3]]}
 function draw(m,x,y,z,sx,sy,sz,ry,color,rx,rz){
+ if(window.__ms){const a=window.__ms;x=a[0]+(x-a[0])*a[2];z=a[1]+(z-a[1])*a[2];y*=a[2];sx*=a[2];sy*=a[2];sz*=a[2]} // VISIBILITY FIX model scale
  if(!glOK){const q=proj2(x,y,z);if(!q)return;
   const w=clamp(Math.max(sx,sz)*q[2]*.9,2,cv2.width*1.2),h=clamp(sy*q[2]*.9,2,cv2.height*1.2);
   ctx2.globalAlpha=.96;ctx2.fillStyle=color;ctx2.fillRect(q[0]-w/2,q[1]-h/2,w,h);
@@ -324,7 +325,7 @@ function draw(m,x,y,z,sx,sy,sz,ry,color,rx,rz){
  gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(aC,3,gl.FLOAT,false,24,12);
  gl.uniformMatrix4fv(uM,false,mul(VP,model(x,y,z,sx,sy,sz,ry,rx,rz)));
  const c=hex(color),d=Math.hypot(x-camPos[0],z-camPos[2]);
- gl.uniform3f(uT,c[0],c[1],c[2]);gl.uniform1f(uF,clamp((d-11)/30,0,.88));
+ gl.uniform3f(uT,c[0],c[1],c[2]);gl.uniform1f(uF,clamp((d-17)/34,0,.68));
  gl.drawArrays(gl.TRIANGLES,0,m.n)}
 
 /* ===== original synth audio ===== */
@@ -389,19 +390,19 @@ ghostGap=12,runnerSpeed=9,speedBoost=0,pulseWarned=false,bossT=0;
 const TUNE={pulseSeconds:10,runChapterSeconds:60,bossWindowSeconds:60,heraldHP:60,ghostStartGap:12,runnerBaseSpeed:9,telegraphBudget:3,perfectWindow:.15};let mutation=0,gateLabelT=0;
 /* ===== chapter levels: each a different map, one loop ===== */
 const LEVELS=[
- {name:"TAPE ARENA RING",sub:"SLASH → GOLD → HALO",floor:"#2e1d27",accent:"#c1121f",prop:"#f2ead9",bx:13.4,bz:13.4,spawn:[0,5],quota:12,
+ {name:"TAPE ARENA RING",sub:"SLASH → GOLD → HALO",floor:"#533144",accent:"#c1121f",prop:"#f2ead9",bx:13.4,bz:13.4,spawn:[0,5],quota:12,
   obstacles:[[-9,-9,2.4,2.4,1.6],[9,-9,2.4,2.4,1.6],[-9,9,2.4,2.4,1.6],[9,9,2.4,2.4,1.6]],
   gates:[[0,-12],[12,0],[0,12],[-12,0]]},
- {name:"HALFTONE PILLARS",sub:"WEAVE BETWEEN THE DOTS",floor:"#241a20",accent:"#d4a017",prop:"#f2ead9",bx:13.4,bz:13.4,spawn:[0,10],quota:16,
+ {name:"HALFTONE PILLARS",sub:"WEAVE BETWEEN THE DOTS",floor:"#43303e",accent:"#d4a017",prop:"#f2ead9",bx:13.4,bz:13.4,spawn:[0,10],quota:16,
   obstacles:[[-7,-7,1.8,1.8,6],[0,-7,1.8,1.8,7],[7,-7,1.8,1.8,6],[-7,0,1.8,1.8,7],[7,0,1.8,1.8,7],[-7,7,1.8,1.8,6],[0,7,1.8,1.8,7],[7,7,1.8,1.8,6]],
   gates:[[-12,-12],[12,-12],[-12,12],[12,12],[0,-12]]},
- {name:"COLLAGE CORRIDOR",sub:"RUN THE SOUL · PERFECT GATES FEED HALO",floor:"#1c1a2e",accent:"#cfd8ff",prop:"#c1121f",bx:8.5,bz:13.4,spawn:[0,7],quota:14,
+ {name:"COLLAGE CORRIDOR",sub:"RUN THE SOUL · PERFECT GATES FEED HALO",floor:"#34305c",accent:"#cfd8ff",prop:"#c1121f",bx:8.5,bz:13.4,spawn:[0,7],quota:14,
   obstacles:[[-10,-6,2,6,5],[10,-6,2,6,5],[-10,4,2,6,5],[10,4,2,6,5]],
   gates:[[-6,-13],[0,-13],[6,-13]]},
- {name:"HARSH NOISE MAZE",sub:"STATIC WALLS · AMBUSH MOUTHS",floor:"#120d11",accent:"#ff2233",prop:"#d4a017",bx:13.4,bz:13.4,spawn:[0,11],quota:20,
+ {name:"HARSH NOISE MAZE",sub:"STATIC WALLS · AMBUSH MOUTHS",floor:"#2b1e28",accent:"#ff2233",prop:"#d4a017",bx:13.4,bz:13.4,spawn:[0,11],quota:20,
   obstacles:[[-6,-8,10,1.2,3.4],[7,-3,1.2,10,3.4],[-7,2,1.2,10,3.4],[4,6,12,1.2,3.4],[-4,-1,6,1.2,3.4]],
   gates:[[-12,-12],[12,-8],[-12,6],[12,12]]},
- {name:"DARLING HERALD CATHEDRAL",sub:"SOUL FED THE MEMORY · FILE THE HERALD",floor:"#2a1220",accent:"#d4a017",prop:"#c1121f",bx:11,bz:13.4,spawn:[0,10],quota:1,
+ {name:"DARLING HERALD CATHEDRAL",sub:"SOUL FED THE MEMORY · FILE THE HERALD",floor:"#4d2440",accent:"#d4a017",prop:"#c1121f",bx:11,bz:13.4,spawn:[0,10],quota:1,
   obstacles:[[-7,-8,1.8,1.8,8],[7,-8,1.8,1.8,8],[-7,-2,1.8,1.8,8],[7,-2,1.8,1.8,8],[-7,4,1.8,1.8,8],[7,4,1.8,1.8,8],[0,-11,6,1.6,2.2]],
   gates:[[-10,-10],[10,-10],[-10,8],[10,8]]}];
 let level=0,levelPulse=0,levelKills=0,levelLoop=0;
@@ -434,7 +435,7 @@ function roomGeometry(){const L=LV(),seedN=level*10+roomIdx;
 function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.add(i);
  roomKills=0;roomSpawned=0;doorOpen=false;lootTaken=false;enemies=enemies.filter(e=>e.ally>0);shots=[];gates=[];
  chapter=roomType==="runner"?"darling":"decem";roomGeometry();const L=LV();
- P.x=0;P.z=L.bz-2.6;P.vx=P.vz=0;P.face=P.aim=-Math.PI/2;camTX=P.x*.42;camTZ=P.z*.42-1.5; // snap camera on room change only
+ P.x=0;P.z=L.bz-2.6;P.vx=P.vz=0;P.face=P.aim=-Math.PI/2;camTX=P.x*.78;camTZ=P.z*.78-1.2; // snap camera on room change only, camera closer
  roomQuota=roomType==="loot"?0:roomType==="boss"?1:roomType==="elite"?5+level:roomType==="branch"?5+level:6+level*2+roomIdx;
  if(roomType==="runner")roomQuota=8+level;
  $("caseName").textContent="FLOOR "+(level+1)+"/5 · "+L.name+" · ROOM "+(roomIdx+1)+"/"+floorRooms.length+" "+ROOM_LABEL[roomType];
@@ -449,7 +450,7 @@ function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.a
   for(let k=0;k<3;k++)spawnEnemy(k%2?"runner":"imp");roomQuota+=3}
  else if(roomType==="elite"){const b=spawnEnemy("brute");b.x=0;b.z=-7;b.hp=b.maxHp=12+level*4;
   for(let k=0;k<3;k++)spawnEnemy(k%2?"shield":"runner")}
- else{const n=Math.min(4,roomQuota);for(let k=0;k<n;k++)spawnEnemy(roomType==="runner"&&k%2?"runner":"imp")}
+ else{const n=Math.min(4,roomQuota);for(let k=0;k<n;k++){const e=spawnEnemy(roomType==="runner"&&k%2?"runner":"imp");e.x=(k-(n-1)/2)*3.4;e.z=P.z-6.5-(k%2)*2}} // spawn in view arc
  drawMinimap();updateHUD()}
 function checkRoomClear(){if(doorOpen||mode!=="play")return;
  const alive=enemies.filter(e=>!e.dead&&!(e.ally>0)).length;
@@ -697,6 +698,9 @@ function spawnEnemy(kind){const g=LV().gates[Math.floor(Math.random()*LV().gates
  else if(kind==="sniper")Object.assign(base,{hp:2,maxHp:2,speed:2.8,r:.6,sniper:true,shootT:rand(1,2)});
  else if(kind==="boss")Object.assign(base,{hp:34+room*3,maxHp:34+room*3,speed:3.1,r:1.5,boss:true,brute:true});
  else Object.assign(base,{hp:1.4,maxHp:1.4,speed:4.1,r:.6});
+ if(Math.hypot(base.x-P.x,base.z-P.z)>10.5){const a=Math.atan2(base.z-P.z,base.x-P.x); // spawn in view
+  base.x=clamp(P.x+Math.cos(a)*9.5,-LV().bx+1.5,LV().bx-1.5);
+  base.z=clamp(P.z+Math.sin(a)*9.5,-LV().bz+1.5,LV().bz-1.5)}
  base.speed*=1+(die-1)*.09+room*.012;if(runT<30)base.speed*=.72;enemies.push(base);roomSpawned++;return base}
 function startRoom(){timer=300;level=0;levelPulse=0;levelKills=0;levelLoop=0;pulseT=0;pulseCount=0;runT=0;cashGate=null;augDraftOpen=false;endless=false;chapter="decem";breatheT=0;bankedScore=0;soulEssence=0;gates=[];gateT=0;ghostGap=TUNE.ghostStartGap;runnerSpeed=TUNE.runnerBaseSpeed;speedBoost=0;mutation=0;enemies=[];shots=[];spawnT=0;roomDamage=false;
  perfectDodges=0;P.x=0;P.z=5;P.vx=P.vz=0;
@@ -974,30 +978,33 @@ function drawArena(t){const L=LV();
  box(-L.bx-1,.35,0,.5,.7,L.bz*2+2,0,L.accent);box(L.bx+1,.35,0,.5,.7,L.bz*2+2,0,L.accent);
  // obstacles: real layout, real collision
  for(const b of L.obstacles){blob(b[0],b[1],Math.max(b[2],b[3])*.55);
-  box(b[0],b[4]/2,b[1],b[2],b[4],b[3],0,level===3?"#171116":MID);
-  box(b[0],b[4]+.18,b[1],b[2]+.35,.36,b[3]+.35,0,L.accent);
-  box(b[0],b[4]+.55,b[1],.5,.4,.5,t,L.prop)}
+  const oh=Math.min(b[4],1.45); // low props: pillars half height, never block models
+  box(b[0],oh/2,b[1],b[2],oh,b[3],0,"#5a3d4c");
+  box(b[0],oh+.11,b[1],b[2]+.3,.22,b[3]+.3,0,L.accent);
+  box(b[0],oh+.38,b[1],.3,.3,.3,t*1.5,GOLD)}
  // ROOM WALLS + DOORS + CORRIDORS: whole level, not an arena
  {const doors=roomType==="branch"&&doorOpen?roomDoors():[{x:0,label:"NORTH"}];
-  const wallH=3.4;
+  const wallH=3.0;
   // north wall segments leaving door gaps
   let segs=[[-L.bx-1,L.bx+1]];
   for(const d of doors){const out=[];for(const s of segs){if(d.x-1.7>s[0])out.push([s[0],d.x-1.7]);if(d.x+1.7<s[1])out.push([d.x+1.7,s[1]])}segs=out}
   for(const s of segs)if(s[1]>s[0])box((s[0]+s[1])/2,wallH/2,-L.bz-1,s[1]-s[0],wallH,.7,0,MID);
-  box(0,wallH/2,L.bz+1,L.bx*2+2,wallH,.7,0,MID); // south wall (entrance behind)
-  box(-L.bx-1,wallH/2,0,.7,wallH,L.bz*2+2,0,MID);box(L.bx+1,wallH/2,0,.7,wallH,L.bz*2+2,0,MID);
+  box(0,.35,L.bz+1,L.bx*2+2,.7,.7,0,L.accent); // south entrance sill, camera never blocked
+  box(-L.bx-1,.9,0,.7,1.8,L.bz*2+2,0,MID);box(L.bx+1,.9,0,.7,1.8,L.bz*2+2,0,MID);box(-L.bx-1,1.95,0,.9,.3,L.bz*2+2,0,L.accent);box(L.bx+1,1.95,0,.9,.3,L.bz*2+2,0,L.accent);
   for(const d of doors){ // corridor beyond door + frame + locked bars / open glow
    box(d.x,-.4,-L.bz-5,4.6,.8,8,0,L.floor);
    box(d.x-2.3,wallH/2,-L.bz-5,.6,wallH,8,0,MID);box(d.x+2.3,wallH/2,-L.bz-5,.6,wallH,8,0,MID);
    box(d.x-1.85,2,-L.bz-1,.35,4,.5,0,GOLD);box(d.x+1.85,2,-L.bz-1,.35,4,.5,0,GOLD);
    box(d.x,4.15,-L.bz-1,4.1,.45,.55,0,doorOpen?GOLD:BLOOD);
+   box(d.x,3.4,-L.bz-1,.34,3.6,.34,0,doorOpen?GOLD:BLOOD); // objective marker light pillar
+   box(d.x,5.6+Math.sin(t*4)*.35,-L.bz-1,.85,.85,.85,t*2.4,doorOpen?GOLD:BLOOD,0,.78); // objective marker diamond
    if(doorOpen){for(let i=0;i<5;i++)box(d.x,0.25+i*.02,-L.bz-1.6-i*1.1,3.2,.12,.8,0,GOLD)}
    else for(let i=-2;i<=2;i++)box(d.x+i*.68,1.7,-L.bz-1,.16,3.4,.16,0,BLOOD)}
   if(roomType==="loot"&&!lootTaken){box(0,.65,-1.5,2,1.3,1.4,0,"#5c0a13");box(0,1.45,-1.5,2.2,.35,1.6,0,GOLD);
    box(0,2.1,-1.5,.6,.6,.6,t*2,GOLD)}}
  // spawn gates: enemies enter here, telegraphed by gold posts
- for(const g of L.gates){box(g[0]-1,1.6,g[1],.3,3.2,.3,0,GOLD);box(g[0]+1,1.6,g[1],.3,3.2,.3,0,GOLD);
-  box(g[0],3.35,g[1],2.3,.35,.35,0,L.accent);box(g[0],.12,g[1],2,.1,2,0,L.accent)}
+ for(const g of L.gates){box(g[0]-1,1.1,g[1],.3,2.2,.3,0,GOLD);box(g[0]+1,1.1,g[1],.3,2.2,.3,0,GOLD);
+  box(g[0],2.35,g[1],2.3,.35,.35,0,L.accent);box(g[0],.12,g[1],2,.1,2,0,L.accent)}
  if(level===0){for(let i=0;i<10;i++){const a=i/10*TAU+t*.05; // tape ring petals
    box(Math.cos(a)*9.5,.16,Math.sin(a)*9.5,1.7,.3,.8,-a,i%2?BLOOD:"#7d0d18",0,.25)}
   box(0,.1,0,.5,.2,7,0,BLOOD);box(0,.1,0,7,.2,.5,0,BLOOD)}
@@ -1019,11 +1026,11 @@ function drawArena(t){const L=LV();
  for(let i=0;i<=12;i++){const a=Math.PI*i/12;
   box(Math.cos(a)*12,Math.sin(a)*8.5,-14.5,1.15,1.15,.8,0,i%2?BLOOD:"#8f0f1d",0,a)}
  // falling petals ambient
- for(let i=0;i<26;i++){const px=((i*53)%28)-14+Math.sin(t*.7+i)*1.2,
+ for(let i=0;i<10;i++){const px=((i*53)%28)-14+Math.sin(t*.7+i)*1.2,
    py=9-((t*.55+i*.83)%9),pz=((i*31)%24)-13;
-  box(px,py,pz,.34,.06,.22,t+i,i%3?BLOOD:BONE,t*.8,i)}
+  box(px,py,pz,.22,.05,.15,t+i,i%3?BLOOD:BONE,t*.8,i)}
 }
-function drawSaint(t){const bob=Math.abs(Math.sin(P.walk))*.14+(P.y||0),
+function drawSaint(t){window.__ms=[P.x,P.z,1.6];const bob=Math.abs(Math.sin(P.walk))*.14+(P.y||0),
  inv=P.invuln>0&&Math.floor(t*18)%2===0,body=inv?GOLD:chapter==="darling"?"#cfd8ff":BONE;
  blob(P.x,P.z,.75);
  for(let i=0;i<8;i++){const a=i/8*TAU+t*4;box(P.x+Math.cos(a)*1.05,.22,P.z+Math.sin(a)*1.05,.4,.14,.4,-a,GOLD)}
@@ -1071,11 +1078,13 @@ function drawSaint(t){const bob=Math.abs(Math.sin(P.walk))*.14+(P.y||0),
    box(P.x+Math.cos(a)*1.5,.3,P.z+Math.sin(a)*1.5,.45,.2,.45,-a,GOLD)}
  if(P.charging){const r=.8+P.charge*2.2;
   for(let i=0;i<10;i++){const a=i/10*TAU-t*6;
-   box(P.x+Math.cos(a)*r,.25,P.z+Math.sin(a)*r,.4,.18,.4,-a,GOLD)}}}
-function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smooth positions (no jump)const s=(e.boss?2.1:e.brute?1.55:e.runner?.9:1.12)*1.42; // peak silhouette scale // 12fps enemies, player smooth
+   box(P.x+Math.cos(a)*r,.25,P.z+Math.sin(a)*r,.4,.18,.4,-a,GOLD)}}
+ window.__ms=null}
+function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smooth positions (no jump)
+ const s=(e.boss?1.9:e.brute?1.5:e.runner?.95:1.15)*1.78; // VISIBILITY FIX enemies 2x bright silhouettes // peak silhouette scale // 12fps enemies, player smooth
  const bob=Math.abs(Math.sin(e.walk))*.12*s,flash=e.flash>0;
- const body=flash?"#ffffff":e.ally>0?GOLD:e.boss?"#8f1220":e.brute?"#a31624":e.shield?"#6d4a63":"#c1121f";
- blob(e.x,e.z,.7*s);
+ const body=flash?"#ffffff":e.ally>0?GOLD:e.boss?"#c1121f":e.brute?"#d61c2e":e.shield?"#9a6a8c":"#e01e33";
+ blob(e.x,e.z,.7*s);box(e.x,3.35*s+e.y+Math.sin(t*5+e.walk)*.18,e.z,.42,.42,.42,t*3,e.ally>0?GOLD:"#ff2233",0,.78); // enemy objective marker
  if(e.state==="windup")for(let i=0;i<8;i++){const a=i/8*TAU+t*7; // gold telegraph ring, readable under pressure
   box(e.x+Math.cos(a)*1.5*s,.18,e.z+Math.sin(a)*1.5*s,.5,.16,.5,-a,e.stateT<P.perfectWin?GOLD:BLOOD)}
  box(e.x,.85*s+e.y+bob,e.z,.95*s,1.35*s,.7*s,-e.face,body,e.state==="windup"?.45:.12);
@@ -1127,13 +1136,13 @@ function render(t){
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
  else{ctx2.globalAlpha=.88;ctx2.fillStyle=slowmo>0?"#1a1208":"#141016";
   ctx2.fillRect(0,0,cv2.width,cv2.height);ctx2.globalAlpha=1}
- const tx=mode==="title"?0:P.x*.42+Math.cos(P.aim)*.8,tz=mode==="title"?0:P.z*.42+Math.sin(P.aim)*.8; // camera smoothing target, camera lookahead .8u
+ const tx=mode==="title"?0:P.x*.78+Math.cos(P.aim)*.7,tz=mode==="title"?0:P.z*.78-1.2+Math.sin(P.aim)*.7; // camera smoothing target, camera lookahead .8u
  const damp=1-Math.exp(-5.5*Math.max(frameDt,.001));camTX=lerp(camTX,tx,damp);camTZ=lerp(camTZ,tz,damp);
  const orbit=mode==="title"?Math.sin(t*.16)*7:0;
  shake=Math.min(shake,.2)*Math.exp(-7*Math.max(frameDt,.001)); // capped smooth shake, dt decay
  const sx=Math.sin(t*61)*shake*.5,sy=Math.cos(t*53)*shake*.3;
- camPos=[camTX+orbit+sx,14.2+sy,camTZ+12.8];const tx2=camTX,tz2=camTZ;
- VP=mul(persp(1.02,cv.width/cv.height,.1,140),look(camPos,[tx2,1,tz2-1.5]));
+ camPos=[camTX+orbit+sx,(mode==="title"?11:9.0)+sy,camTZ+(mode==="title"?11:8.4)];const tx2=camTX,tz2=camTZ; // camera closer lower
+ VP=mul(persp(1.02,cv.width/cv.height,.1,140),look(camPos,[tx2,1.3,tz2-1.0]));
  drawArena(t);
  for(const e of enemies)drawEnemy(e,t);
  if(mode!=="title")drawSaint(t);
@@ -1189,6 +1198,7 @@ function syncFloaters(){while(floaterEls.length<floaters.length){
  el.textContent="";const iv=setInterval(()=>{el.textContent=full.slice(0,++i);
   if(i>=full.length)clearInterval(iv)},24)})();
 
+/* VISIBILITY FIX camera closer lower low props objective marker spawn in view bright silhouettes */
 /* rotation 720deg/s mouse turn RS aim wedge autoaim 30deg essence purpose petal heal vacuum dopamine */
 /* ===== v4 GOD HAND core: Rust/WASM + identical JS fallback ===== */
 const CORE_FALLBACK={
