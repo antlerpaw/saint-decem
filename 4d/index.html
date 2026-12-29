@@ -7,7 +7,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#0d0a0c;color:#f2ead9;
 font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;user-select:none;-webkit-user-select:none;touch-action:none}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+#collage{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
 .frame{position:fixed;width:34px;height:34px;border:2px solid rgba(242,234,217,.55);pointer-events:none;z-index:5}
 .f1{top:10px;left:10px;border-right:0;border-bottom:0}.f2{top:10px;right:10px;border-left:0;border-bottom:0}
 .f3{bottom:10px;left:10px;border-right:0;border-top:0}.f4{bottom:10px;right:10px;border-left:0;border-top:0}
@@ -73,7 +74,7 @@ color:#f2ead9;box-shadow:none;font-weight:400;letter-spacing:0}
 #left{min-width:170px;font-size:11px;bottom:190px}#die{display:none}.controls{display:none}}
 
 /* ===== v4 harsh-noise collage layer (original) ===== */
-#halftone{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+#halftone{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
 background-image:radial-gradient(circle,#f2ead9 1px,transparent 1.4px);background-size:7px 7px}
 #scan{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.20;
 background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.55) 3px 4px)}
@@ -106,8 +107,14 @@ border:2px solid #f2ead9;color:#f2ead9;box-shadow:4px 4px 0 #c1121f}
 background:#f2ead9;color:#0d0a0c;padding:3px 10px;transform:rotate(-6deg);font-size:14px;opacity:.88}
 .sticker.r{background:#c1121f;color:#f2ead9;transform:rotate(5deg)}
 #augDraft{position:fixed;left:50%;bottom:9%;transform:translateX(-50%) rotate(-1deg);z-index:15;display:none;padding:12px 18px;pointer-events:none;text-align:center}#augDraft.on{display:block}#augDraft h2{font-family:Impact,sans-serif;font-weight:400;color:#d4a017;letter-spacing:.08em;font-size:26px}#augDraft div{font-size:13px;line-height:1.8;letter-spacing:.1em}#augDraft b{color:#ffdf3d}
+.card{clip-path:polygon(0 1.5%,3% 0,97% .8%,100% 4%,99.4% 96%,96% 100%,2% 99.2%,0 95%)}
+.card::before{content:"";position:absolute;top:-12px;left:42%;width:130px;height:26px;background:rgba(242,234,217,.55);transform:rotate(-3deg);z-index:2}
+body.fxoff #halftone,body.fxoff #scan,body.fxoff #grain,body.fxoff .sticker{display:none}
+body.menu #grain,body.menu #scan{display:none}
+@media(prefers-reduced-motion:reduce){#grain,#scan{animation:none;display:none}#cutin{transition:none}#timerNum.low{animation:none}}
 @media(max-width:700px){.sticker{display:none}#cutin{font-size:26px}}
 </style></head><body>
+<canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
 <div class="frame f1"></div><div class="frame f2"></div><div class="frame f3"></div><div class="frame f4"></div>
 <div id="rec"><b>●</b> REC&nbsp; CAM 10 · TAPE10 NOISE CONFESSION</div>
@@ -142,6 +149,7 @@ background:#f2ead9;color:#0d0a0c;padding:3px 10px;transform:rotate(-6deg);font-s
  <div class="bigstamp">OPEN</div>
  <div class="kicker">CASE FILE 001 · SURVEILLANCE TAPE · SIGNAL LOST. SAINT FOUND.</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
+ <div class="tag" style="color:#d4a017">× DIE AGAIN DARLING — one case, two chapters</div>
  <div class="tag">Ten seconds. One saint. No mercy.</div>
  <p class="sub">Decem means ten. Ten seconds is a religion. A 3D arena slasher: one continuous 180-second contract: something big happens every ten seconds. Slash thorn imps, weave at the last instant, hack what you cannot cut,
  Every 10s PULSE: wave surge, doors appear in the arena (walk through COMBAT, HACK or GHOST), augment draft in bullet-time, arena mutation, boss phase. Cash-out gates appear — take one or push deeper. Lock on, weave with direction, guard, counter, juggle. The hand remembers.</p>
@@ -155,7 +163,7 @@ background:#f2ead9;color:#0d0a0c;padding:3px 10px;transform:rotate(-6deg);font-s
   <div><b>180s continuous</b> · PULSE every 10s · doors/cash gates in arena, no menu stops</div><div>Perfect weave = <b>COUNTER</b> window. Launcher = juggle. Slam them down.</div>
  </div>
  <div class="row"><button id="startBtn">OPEN THE CASE — 10 SECONDS</button>
- <button class="ghost" id="muteBtn">SOUND: ON</button><span class="sub" id="bestLine"></span></div>
+ <button class="ghost" id="muteBtn">SOUND: ON</button><button class="ghost" id="fxBtn">NOISE FX: ON</button><span class="sub" id="bestLine"></span></div>
  <p class="sub" id="padLine" style="margin-top:10px">Keyboard + mouse ready. Press any gamepad button to connect a controller.</p>
 </div></div>
 
@@ -191,12 +199,12 @@ const angDiff=(a,b)=>{let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;r
 const dist2=(x1,z1,x2,z2)=>{const dx=x2-x1,dz=z2-z1;return dx*dx+dz*dz};
 
 /* ===== custom WebGL, zero libraries ===== */
-const cv=$("gl"),gl=cv.getContext("webgl",{antialias:true});
+const cv=$("gl"),gl=cv.getContext("webgl",{antialias:false,alpha:true});
 if(!gl){document.body.innerHTML="<p style='padding:40px'>WebGL unavailable. The tape cannot play.</p>";throw new Error("no webgl")}
-function resize(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;gl.viewport(0,0,cv.width,cv.height)}
+function resize(){cv.width=426;cv.height=240;gl.viewport(0,0,426,240)} // PS1 framebuffer, nearest upscale
 addEventListener("resize",resize);resize();
 const VS="attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;void main(){v=c;gl_Position=m*vec4(p,1.);}";
-const FS="precision mediump float;varying vec3 v;uniform vec3 tint;uniform float fog;void main(){vec3 col=v*tint;col=mix(col,vec3(.05,.04,.05),fog);gl_FragColor=vec4(col,1.);}";
+const FS="precision mediump float;varying vec3 v;uniform vec3 tint;uniform float fog;void main(){vec3 col=v*tint;col=mix(col,vec3(.05,.04,.05),fog);float d=mod(gl_FragCoord.x+gl_FragCoord.y,2.)*.045;col=floor((col+d)*14.)/14.;gl_FragColor=vec4(col,.94);}";
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
 const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));
 gl.linkProgram(prog);gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
@@ -235,11 +243,13 @@ function model(x,y,z,sx,sy,sz,ry,rx,rz){const cy=Math.cos(ry||0),sy2=Math.sin(ry
 let VP=I4(),camPos=[0,18,17];
 const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
 function draw(m,x,y,z,sx,sy,sz,ry,color,rx,rz){
+ x=Math.round(x*7)/7;z=Math.round(z*7)/7;y=Math.round(y*7)/7; // PS1 vertex snapping
+ ry=(ry||0)+Math.sin(elapsed*9+x*3.1+z*2.3)*.012; // wobbly polygons
  gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aC);
  gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(aC,3,gl.FLOAT,false,24,12);
  gl.uniformMatrix4fv(uM,false,mul(VP,model(x,y,z,sx,sy,sz,ry,rx,rz)));
  const c=hex(color),d=Math.hypot(x-camPos[0],z-camPos[2]);
- gl.uniform3f(uT,c[0],c[1],c[2]);gl.uniform1f(uF,clamp((d-26)/46,0,.82));
+ gl.uniform3f(uT,c[0],c[1],c[2]);gl.uniform1f(uF,clamp((d-11)/30,0,.88));
  gl.drawArrays(gl.TRIANGLES,0,m.n)}
 
 /* ===== original synth audio ===== */
@@ -299,7 +309,8 @@ let die=1,roulette=0,approach="combat",spawnT=0,shake=0,hitstop=0,slowmo=0,timeS
 let captionT=0,roomDamage=false,perfectDodges=0,totalPerfect=0,hackCd=0,tauntCd=0;
 let draftChoices=[],doorMode=false,elapsed=0,lastInput="keyboard";
 let lockTarget=null,counterT=0,wheelOpen=false,announcerT=0,cutinT=0,seed=2077;
-let pulseT=0,pulseCount=0,runT=0,doorGates=[],cashGate=null,augDraftOpen=false,augDraftT=0,endless=false,mutation=0,gateLabelT=0;
+let pulseT=0,pulseCount=0,runT=0,doorGates=[],cashGate=null,augDraftOpen=false,augDraftT=0,endless=false,
+chapter="decem",breatheT=0,bankedScore=0,scrollZ=0;mutation=0,gateLabelT=0;
 let customCombo=[0,1,0],unlockedMoves=[0,1,3]; // move ids, see MOVES v4
 let store={best:0,bestRoom:0,stamps:{}};
 try{store=Object.assign(store,JSON.parse(localStorage.getItem("saint-decem-3d")||"{}"))}catch(e){}
@@ -538,7 +549,7 @@ function spawnEnemy(kind){const a=rand(0,TAU),r=rand(11,13.5);
  else if(kind==="boss")Object.assign(base,{hp:34+room*3,maxHp:34+room*3,speed:3.1,r:1.5,boss:true,brute:true});
  else Object.assign(base,{hp:1.4,maxHp:1.4,speed:4.1,r:.6});
  base.speed*=1+(die-1)*.09+room*.012;enemies.push(base);return base}
-function startRoom(){timer=180;pulseT=0;pulseCount=0;runT=0;doorGates=[];cashGate=null;augDraftOpen=false;endless=false;mutation=0;enemies=[];shots=[];turrets=[];spawnT=0;roomDamage=false;
+function startRoom(){timer=180;pulseT=0;pulseCount=0;runT=0;doorGates=[];cashGate=null;augDraftOpen=false;endless=false;chapter="decem";breatheT=0;bankedScore=0;mutation=0;drawCollage(0);enemies=[];shots=[];turrets=[];spawnT=0;roomDamage=false;
  perfectDodges=0;P.x=0;P.z=5;P.vx=P.vz=0;P.heat=0;P.overheated=false;P.reloading=0;
  mode="play";$("hud").style.display="block";$("touch").className="on";
  $("titleScr").classList.add("hidden");$("draftScr").classList.add("hidden");
@@ -603,7 +614,7 @@ function rank(){return score>=20000?"SS — TENTH MIRACLE":score>=12000?"S — S
 function endRun(cashed){mode="end";hitstop=Math.max(hitstop,cashed?.15:.55);shake=Math.max(shake,.5);
  if(!cashed)cutin("SAINT DOWN","FULL DOSSIER BELOW");$("hud").style.display="none";$("touch").className="";
  $("draftScr").classList.add("hidden");
- if(!cashed)score=Math.floor(score*.5);
+ if(!cashed)score=bankedScore+Math.floor(Math.max(0,score-bankedScore)*.5);
  store.best=Math.max(store.best,score);store.bestRoom=Math.max(store.bestRoom,room);save();
  if(score>=12000)stamp("rankS","Rank S — Saint Decem");
  $("endStamp").textContent=cashed?"CLOSED":"DEAD";
@@ -647,9 +658,12 @@ function update(dt){elapsed+=dt;
  spawnT-=dt;const el=pulseT;
  const cap=(runT<30?5:(approach==="ghost"?4:approach==="combat"?9:7)+die+Math.min(6,pulseCount>>1));
  const alive=enemies.filter(e=>!e.dead).length;
- if(spawnT<=0&&alive<cap){spawnT=clamp(1.15-room*.06-die*.07-pulseCount*.03,.3,1.15);
+ if(breatheT>0)breatheT-=dt;
+ if(spawnT<=0&&alive<cap&&breatheT<=0){spawnT=clamp(1.15-room*.06-die*.07-pulseCount*.03,.3,1.15);
   const roll=Math.random();
-  spawnEnemy(el>7&&roll<.3?"brute":roll<.18&&pulseCount>2?"shield":roll<.32&&pulseCount>1?"sniper":
+  if(chapter==="darling"){const e=spawnEnemy(roll<.25?"runner":"imp");
+   e.x=rand(-8,8);e.z=-14;e.stream=true}
+  else spawnEnemy(el>7&&roll<.3?"brute":roll<.18&&pulseCount>2?"shield":roll<.32&&pulseCount>1?"sniper":
    roll<.55?"runner":"imp")}
  // timers
  P.slashCd-=dt;P.chainT-=dt;if(P.chainT<=0)P.chain=0;
@@ -680,6 +694,7 @@ function update(dt){elapsed+=dt;
  P.vx=lerp(P.vx,mx*P.speed,clamp(accel*dt,0,1));
  P.vz=lerp(P.vz,mz*P.speed,clamp(accel*dt,0,1));
  P.x=clamp(P.x+P.vx*dt,-13.4,13.4);P.z=clamp(P.z+P.vz*dt,-13.4,13.4);
+ if(chapter==="darling"){P.x=clamp(P.x,-8.5,8.5);P.z=clamp(P.z,0,11);scrollZ+=dt*(9+die);P.aim=-Math.PI/2}
  P.walk+=Math.hypot(P.vx,P.vz)*dt*1.6;
  // aim: gamepad right stick > mouse > move dir > nearest enemy (touch)
  if(padMove&&(padMove.ax||padMove.az))P.aim=Math.atan2(padMove.az,padMove.ax);
@@ -711,6 +726,9 @@ function update(dt){elapsed+=dt;
     shots.push({x:e.x,z:e.z,vx:dx/d*13,vz:dz/d*13,t:0,dmg:1,friendly:false});
     noise(.08,.04,2000)}
    continue}
+  if(e.stream&&chapter==="darling"){e.z+=dt*(7.5+die*1.1);e.x+=clamp(P.x-e.x,-1,1)*dt*1.4;
+   if(e.z>12.5){e.dead=true;if(Math.abs(e.x-P.x)<1.3)hurtPlayer(e);
+    else floater(e.x,2.4,e.z,"GHOST PASSED","#f2ead9")}}
   if(e.state==="chase"){
    const orbit=(e.runner?Math.sin(elapsed*3+e.walk)*.7:0)+(die>=3?Math.sin(e.walk*1.7)*.55:0); // surround weave at DIE>=3
    e.x+=(dx/d*e.speed-Math.sin(e.face)*orbit*e.speed*.5)*dt;
@@ -718,7 +736,7 @@ function update(dt){elapsed+=dt;
    if(die>=3&&!e.ally&&Math.random()<dt*.35&&d<4.5)e.blockT=.7; // enemy guard personality
    if(e.blockT>0)e.blockT-=dt;
    if(d<e.r+1.15&&telegraphs<3){e.state="windup";e.feint=die>=4&&Math.random()<.3;
-    e.stateT=e.brute?.42:.34-(die-1)*.02;telegraphs++}}
+    e.stateT=Math.max(.26,.30-(die-1)*.01);telegraphs++}}
   else if(e.state==="windup"){e.stateT-=dt;
    if(e.feint&&e.stateT<.14){e.feint=false;e.state="chase";e.x+=Math.sin(e.face)*2.2;e.z-=Math.cos(e.face)*2.2;
     floater(e.x,2.6,e.z,"FEINT","#ff3345")} 
@@ -792,6 +810,9 @@ function drawArena(t){
  for(let i=0;i<26;i++){const a=i/26*TAU,h=5+((i*37)%11);
   box(Math.cos(a)*30,h/2-1,Math.sin(a)*30,4.5,h,4.5,-a,i%3?"#120d11":"#1e141b");
   if(i%4===0)box(Math.cos(a)*29.6,h*.62,Math.sin(a)*29.6,.5,.7,.5,-a,GOLD)} // lit windows
+ if(chapter==="darling"){for(let i=0;i<10;i++){const zz=((i*4+scrollZ)%40)-20;
+   box(-9.5,2.6,zz,.7,5.2,.7,0,i%2?BLOOD:MID);box(9.5,2.6,zz,.7,5.2,.7,0,i%2?MID:BLOOD);
+   box(0,.06,zz,19,.08,.5,0,"#33222b")}}
  // rose arch behind arena
  for(let i=0;i<=12;i++){const a=Math.PI*i/12;
   box(Math.cos(a)*12,Math.sin(a)*8.5,-14.5,1.15,1.15,.8,0,i%2?BLOOD:"#8f0f1d",0,a)}
@@ -801,8 +822,9 @@ function drawArena(t){
   box(px,py,pz,.34,.06,.22,t+i,i%3?BLOOD:BONE,t*.8,i)}
 }
 function drawSaint(t){const bob=Math.abs(Math.sin(P.walk))*.14+(P.y||0),
- inv=P.invuln>0&&Math.floor(t*18)%2===0,body=inv?GOLD:BONE;
+ inv=P.invuln>0&&Math.floor(t*18)%2===0,body=inv?GOLD:chapter==="darling"?"#cfd8ff":BONE;
  blob(P.x,P.z,.75);
+ for(let i=0;i<8;i++){const a=i/8*TAU+t*4;box(P.x+Math.cos(a)*1.05,.22,P.z+Math.sin(a)*1.05,.4,.14,.4,-a,GOLD)} // brightest on screen
  const lean=clamp(Math.hypot(P.vx,P.vz)/26,0,.5);
  // legs
  box(P.x-Math.sin(P.face)*.24,.5+bob,P.z+Math.cos(P.face)*.24,.34,1,.34,-P.face,INK,Math.sin(P.walk)*.7);
@@ -871,7 +893,7 @@ function drawEnemy(e,t){const s=e.boss?2.1:e.brute?1.55:e.runner?.85:1;
   box(e.x,3.05*s+e.y,e.z,w,.16,.1,0,"#000000");
   box(e.x-(w-w*f)/2,3.06*s+e.y,e.z,w*f,.13,.11,0,e.ally>0?GOLD:BLOOD)}}
 function render(t){
- gl.clearColor(slowmo>0?.09:.05,slowmo>0?.07:.035,.06,1);
+ gl.clearColor(slowmo>0?.09:.05,slowmo>0?.07:.035,.06,.90); // collage shows through
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const tx=mode==="title"?0:P.x*.42,tz=mode==="title"?0:P.z*.42;
  const orbit=mode==="title"?Math.sin(t*.16)*7:0;
@@ -909,7 +931,7 @@ function render(t){
 /* ===== Silver Case film-window: letterbox + grain + floaters ===== */
 const film=document.createElement("style");
 film.textContent=".bar16{position:fixed;left:0;right:0;height:4.5vh;background:#000;z-index:8;pointer-events:none}"+
-"#grain{position:fixed;inset:-40px;z-index:7;pointer-events:none;opacity:.10;"+
+"#grain{position:fixed;inset:-40px;z-index:7;pointer-events:none;opacity:.08;"+
 "background:repeating-conic-gradient(#fff 0 .0001%,#000 .0002% .0003%);background-size:180px 180px;"+
 "animation:gr .18s steps(3) infinite}@keyframes gr{0%{transform:translate(0,0)}33%{transform:translate(-14px,9px)}66%{transform:translate(11px,-13px)}}"+
 ".floater{position:fixed;z-index:11;pointer-events:none;font-weight:700;letter-spacing:.1em;"+
@@ -973,7 +995,7 @@ sfx.cutin=function(){sfx.noiseBurst(.22,.12,500);tone(98,.25,"sawtooth",.12,49)}
 
 /* cut-ins + announcer (DAO copy) */
 function cutin(main,sub){const c=$("cutin");c.innerHTML=main+"<small>"+sub+"</small>";
- c.className="on";cutinT=.85;sfx.cutin()}
+ c.className="on";cutinT=.6;sfx.cutin()}
 function announce(txt){const a=$("announcer");a.textContent=txt;a.className="on";announcerT=1.15}
 
 /* custom combo moves (God Hand edit-your-chain) */
@@ -1067,6 +1089,8 @@ function dodge(){if(P.dodgeCd>0)return;
  if(perfect){slowmo=P.slowDur;counterT=1.25;perfectDodges++;totalPerfect++;
   roulette=clamp(roulette+14,0,100);
   caption("PRAYED IN TIME — COUNTER OPEN","gold",1.15);announce("ZERO MANNERS");
+  cutin("PRAYED IN TIME","HAND REMEMBERS");
+  if(totalPerfect%3===0&&P.hp<P.maxHp){P.hp++;caption("PETAL RESTORED — PERFECT x3","gold",1.3)}
   sfx.perfect();sfx.noiseBurst(.18,.09,2400);addScore(150,P.x,P.z,"PERFECT");
   if(perfectDodges>=5)stamp("dodge5","Golden Rose — 5 Perfect Dodges")}
  P.slashCd=Math.min(P.slashCd,.04)} // dodge-cancel, always
@@ -1124,10 +1148,7 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
  document.body.classList.add("tear");setTimeout(()=>document.body.classList.remove("tear"),140);
  if(!roomDamage&&pulseCount%2===0){die=CORE.die_next(die,1,0,0)}
  roomDamage=false;
- if(pulseCount%6===0){cutin("MINIBOSS — CHOOSE A DOOR","SLOW-MO. WALK THROUGH.");
-  slowmo=Math.max(slowmo,1.6);const b=spawnEnemy("boss");b.hp=b.maxHp=30+pulseCount*3;
-  doorGates=[{x:-9,z:-9,id:"combat"},{x:0,z:-11,id:"hack"},{x:9,z:-9,id:"ghost"}];
-  updateHUD();return}
+ if(pulseCount%6===0){switchChapter();updateHUD();return}
  const kind=pulseCount%5;
  if(kind===1){cutin("PULSE — WAVE SURGE","TEN SECONDS VIOLENCE");announce("CROWD SCARED");
   const n=4+Math.min(6,pulseCount);
@@ -1139,10 +1160,13 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
  else if(kind===4){mutation++;roulette=clamp(roulette+35,0,100);
   cutin("PULSE — ARENA MUTATION","SIGNAL LOST. SAINT FOUND.");
   caption("HALO CHARGED +35% · ARENA MUTATED x"+mutation,"gold",1.5);
-  burst(0,3,0,"#c1121f",80,12,1,.2)}
+  burst(0,3,0,"#c1121f",80,12,1,.2);drawCollage(mutation*7+pulseCount)}
  else{cutin("PULSE — BOSS PHASE","THE HAND REMEMBERS");announce("HALO COMBO");
   const b=spawnEnemy("boss");b.hp=b.maxHp=26+pulseCount*4;
   caption("THE TENTH HERALD — PHASE "+Math.ceil(pulseCount/5),"red",1.6)}
+ if(pulseCount%3===0){breatheT=5;bankedScore=score;
+  caption("BREATHE — SCORE BANKED "+bankedScore+" · AT-RISK "+(score-bankedScore),"gold",1.8);
+  if(!cashGate)cashGate={x:0,z:11.5}}
  if(pulseCount===12&&!cashGate){cashGate={x:0,z:11.5};
   caption("CASH-OUT GATE OPEN — SOUTH · 2 MINUTES","gold",1.8)}
  if(pulseCount===2&&!unlockedMoves.includes(2))unlockedMoves.push(2);
@@ -1167,6 +1191,47 @@ function pickAugDraft(i){if(!augDraftOpen)return;const aug=draftChoices[i];if(!a
  caption("AUGMENT INSTALLED — "+aug.name,"gold",1.2);announce("SHOWING OFF");sfx.hack();
  burst(P.x,2,P.z,"#d4a017",36,7,.8,.16)}
 
+
+/* ===== mixed-media collage backdrop: procedural dossier/halftone/tape ===== */
+function drawCollage(seedN){const c=$("collage");if(!c)return;const g=c.getContext("2d");
+ let sd=2077+seedN*131;const rnd=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};
+ g.fillStyle="#141014";g.fillRect(0,0,640,360);
+ for(let i=0;i<26;i++){g.fillStyle=["#241a20","#3a2730","#5c0a13","#1c1419"][i%4];
+  g.save();g.translate(rnd()*640,rnd()*360);g.rotate((rnd()-.5)*.5);
+  g.fillRect(-60,-40,rnd()*170+40,rnd()*110+30);g.restore()}
+ // halftone dots
+ g.fillStyle="rgba(242,234,217,.20)";
+ for(let y=4;y<360;y+=9)for(let x=4;x<640;x+=9)if(((x+y)/9)%3<1){g.beginPath();g.arc(x,y,1.3,0,7);g.fill()}
+ // dossier lines + tape + stamps (original text)
+ g.fillStyle="rgba(242,234,217,.5)";g.font="11px monospace";
+ const words=["CASE FILE 010","SIGNAL LOST. SAINT FOUND.","TAPE10 NOISE CONFESSION",
+  "PRAY FASTER","HAND REMEMBERS","DIE AGAIN DARLING","TEN SECONDS VIOLENCE"];
+ for(let i=0;i<9;i++)g.fillText(words[i%words.length],rnd()*460,rnd()*340+14);
+ for(let i=0;i<7;i++){g.save();g.translate(rnd()*640,rnd()*360);g.rotate((rnd()-.5)*.8);
+  g.fillStyle="rgba(242,234,217,.35)";g.fillRect(-45,-9,90,18);g.restore()}
+ for(let i=0;i<4;i++){g.save();g.translate(80+rnd()*480,50+rnd()*260);g.rotate(-.14);
+  g.strokeStyle="#c1121f";g.lineWidth=3;g.strokeRect(-52,-16,104,32);
+  g.fillStyle="#c1121f";g.font="bold 15px monospace";g.fillText(i%2?"OPEN":"CLOSED",-26,5);g.restore()}
+ // hand-drawn sprite overlay: saint silhouette strokes
+ g.strokeStyle="rgba(242,234,217,.75)";g.lineWidth=3;g.beginPath();
+ const cx=520,cy=250;g.moveTo(cx,cy-90);g.lineTo(cx-16,cy-30);g.lineTo(cx-34,cy+60);
+ g.moveTo(cx,cy-90);g.lineTo(cx+20,cy-34);g.lineTo(cx+58,cy-64);
+ g.moveTo(cx-16,cy-30);g.lineTo(cx+22,cy-28);g.lineTo(cx+30,cy+62);g.stroke();
+ g.strokeStyle="#d4a017";g.beginPath();g.arc(cx,cy-104,26,.4,5.4);g.stroke()}
+/* ===== DIE AGAIN DARLING chapter switch (shared essence/combo/DIE/augs) ===== */
+function switchChapter(){enemies=enemies.filter(e=>e.ally>0);doorGates=[];
+ if(chapter==="decem"){chapter="darling";P.x=0;P.z=7;scrollZ=0;
+  cutin("DIE AGAIN DARLING","GHOST CHAPTER — RUN, DARLING");
+  announce("CROWD SCARED");caption("CORRIDOR — A/D LANES · SLASH THE GHOSTS · 60s","gold",2);
+  typeCase("Darling died at second ten. She runs anyway.");
+  for(let i=0;i<5;i++){const e=spawnEnemy("imp");e.x=rand(-8,8);e.z=-6-i*3;e.stream=true}}
+ else{chapter="decem";P.x=0;P.z=5;
+  cutin("SAINT DECEM","ARENA CHAPTER — BOSS DOOR");
+  slowmo=Math.max(slowmo,1.4);const b=spawnEnemy("boss");b.hp=b.maxHp=30+pulseCount*3;
+  doorGates=[{x:-9,z:-9,id:"combat"},{x:0,z:-11,id:"hack"},{x:9,z:-9,id:"ghost"}];
+  typeCase("The arena missed him. It brought a herald.")}
+ drawCollage(pulseCount);sfx.door();sfx.noiseBurst(.4,.15,600)}
+
 /* ===== wiring + main loop ===== */
 $("startBtn").onclick=()=>startRun();
 $("againBtn").onclick=()=>startRun();
@@ -1175,11 +1240,13 @@ $("resumeBtn").onclick=()=>pauseGame(false);
 $("quitBtn").onclick=()=>{pauseGame(false);cashOut()};
 $("cashBtn").onclick=()=>cashOut();
 $("muteBtn").onclick=e=>{muted=!muted;e.target.textContent="SOUND: "+(muted?"OFF":"ON")};
+$("fxBtn").onclick=e=>{document.body.classList.toggle("fxoff");e.target.textContent="NOISE FX: "+(document.body.classList.contains("fxoff")?"OFF":"ON")};
 function showBest(){$("bestLine").textContent=store.best?
  "BEST "+store.best+" · CASE "+store.bestRoom+" · STAMPS "+Object.keys(store.stamps).length:""}
 showBest();updatePrompt();
 let last=performance.now();
 function frame(now){requestAnimationFrame(frame);
+ document.body.classList.toggle("menu",mode!=="play");
  let dt=Math.min(.05,(now-last)/1000);last=now;
  padMove=pollPad(dt);
  if(hitstop>0){hitstop-=dt;dt*=.06}

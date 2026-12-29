@@ -14,7 +14,7 @@ for t in ["THORN JAB","HALO UPPERCUT","DECEM RUSH","PETAL BREAKER","CROWN KICK",
           "TAPE10 NOISE CONFESSION","HAND REMEMBERS","ZERO MANNERS","SHOWING OFF",
           "HALO COMBO","CROWD SCARED","COMBAT","HACK","GHOST","Kick door. Pray later.",
           "Lock believes you.","Nobody saw saint.","DOOR CLOSED. MIRACLE LOGGED.",
-          "MACHINE KEPT CHANGE","PULSE","WAVE SURGE","CHOOSE A DOOR","BULLET-TIME DRAFT","ARENA MUTATION","BOSS PHASE","CASH-OUT GATE","180","halftone","scan","cutin","announcer","noiseBurst"]:
+          "MACHINE KEPT CHANGE","PULSE","WAVE SURGE","CHOOSE A DOOR","BULLET-TIME DRAFT","ARENA MUTATION","BOSS PHASE","CASH-OUT GATE","180","DIE AGAIN DARLING","GHOST CHAPTER","BREATHE","BANKED","426","pixelated","vertex snapping","collage","fxoff","halftone","scan","cutin","announcer","noiseBurst"]:
     chk("token "+t, t in html)
 chk("english only no polish diacritics", not re.search(r"[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]", html))
 chk("10 augs", html.count('rare:"') >= 10)

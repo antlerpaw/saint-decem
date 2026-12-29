@@ -1,4 +1,4 @@
-# SAINT DECEM v4 — 10-Second Arena Slasher
+# SAINT DECEM × DIE AGAIN DARLING v4 — 10-Second Arena Slasher
 
 Ten seconds. One saint. No mercy. SIGNAL LOST. SAINT FOUND.
 
@@ -50,3 +50,14 @@ works offline in the zip. Hand-authored code geometry, zero AI graphics,
 original synth audio (harsh-noise bursts included, kept under hit feedback).
 
 Antler & Paw Labs. Hand remembers. Pray faster.
+
+## PS1 mixed media + duo chapters
+426x240 framebuffer nearest-upscaled (pixelated), vertex snapping/jitter,
+wobbly polygons, dithering + limited palette in shader, fog wall, chunky
+low-poly. Procedural collage backdrop (dossier/halftone/tape/stamps,
+hand-drawn saint sprite strokes), FMV cut-ins, grain/scanlines with NOISE FX
+toggle + reduced-motion respect. Every 60s the chapter switches: SAINT
+DECEM arena (God Hand combat, boss + doors on return) <-> DIE AGAIN DARLING
+ghost corridor runner (lanes, stream ghosts). Essence/combo/DIE/augs/case
+file shared. Breathe every 3 pulses: 5s, score banked, cash gate, death
+loses only half the at-risk score. Perfect weave x3 restores a petal.
