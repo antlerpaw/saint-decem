@@ -238,6 +238,62 @@ html,body{height:100dvh;overscroll-behavior:none;-webkit-tap-highlight-color:tra
  #timerNum{font-size:38px}#combo{top:15%}#comboNum{font-size:42px}
  #minimap{top:52px;width:96px}#caption{bottom:26%}
 }
+
+/* MENUS STYLISH READABLE dossier poster hierarchy focus touch */
+.screen{background:radial-gradient(ellipse at 50% 34%,rgba(193,18,31,.24),rgba(8,5,7,.93) 72%)}
+.card{background:rgba(13,10,12,.94);border:2px solid rgba(242,234,217,.5);box-shadow:10px 10px 0 rgba(193,18,31,.45)}
+.kicker{color:#d4a017;font-weight:700}
+.sub{color:rgba(242,234,217,.78)}
+button{transition:transform .08s,background .12s,color .12s}
+button:active{transform:translate(2px,2px);box-shadow:3px 3px 0 #000}
+button:focus-visible,.choice:focus-visible,.slot:focus-visible{outline:3px solid #ffdf3d;outline-offset:2px}
+#titleScr{background:linear-gradient(90deg,rgba(8,5,7,.95) 0 52%,rgba(8,5,7,.38) 78%,rgba(193,18,31,.22))}
+#titleScr .card{max-width:680px}
+#titleScr .kicker{font-size:12px}
+#titleScr h1{margin:4px 0 2px}
+#titleScr .tag{color:#d4a017;font-weight:700;margin:6px 0 14px}
+#startBtn{background:#c1121f;border-color:#f2ead9;letter-spacing:.22em}
+#startBtn:hover,#startBtn:focus{background:#f2ead9;color:#0d0a0c}
+#bestLine{color:#ffdf3d;font-weight:700;letter-spacing:.1em}
+#metaShop{margin-top:14px;padding:10px 12px;border:1px dashed rgba(212,160,23,.55);background:rgba(212,160,23,.06);color:#d4a017}
+#metaShop button{border-color:rgba(242,234,217,.55);color:#f2ead9;letter-spacing:.04em;text-align:left}
+#metaShop button:hover{background:rgba(212,160,23,.25);color:#fff}
+.iconrow{margin:16px 0 8px}
+.iconbox{background:rgba(8,5,7,.82);border-color:rgba(242,234,217,.38)}
+#seedLine{color:rgba(242,234,217,.75)}
+#archiveBox{border:1px solid rgba(242,234,217,.35);padding:10px 12px;background:rgba(8,5,7,.85);color:#f2ead9}
+#draftScr .card,#endScr .card{max-width:920px}
+#draftTitle,#endTitle{color:#f2ead9;text-shadow:4px 4px 0 #c1121f}
+.choice{background:linear-gradient(180deg,rgba(242,234,217,.09),rgba(242,234,217,.03));border:2px solid rgba(242,234,217,.45)}
+.choice:hover,.choice:focus{background:rgba(193,18,31,.4);border-color:#ffdf3d;transform:translateY(-3px)}
+.choice .key{display:inline-block;background:#d4a017;color:#0d0a0c;padding:2px 8px;font-weight:900}
+.choice p{color:rgba(242,234,217,.92)}
+.comboEdit{background:rgba(8,5,7,.7)}
+.slot:hover{background:rgba(212,160,23,.28);color:#fff}
+#endStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+#endStats div{border:1px solid rgba(242,234,217,.35);background:rgba(242,234,217,.05);padding:9px 11px}
+#endStats b{color:#ffdf3d}
+#pauseScr .card{max-width:560px;text-align:center}
+#pauseScr .row{justify-content:center}
+#wheel{background:rgba(10,7,9,.96);border:2px solid #d4a017;box-shadow:10px 10px 0 rgba(193,18,31,.55)}
+.wheelPick,.augPick{border-left:8px solid #c1121f;background:rgba(242,234,217,.07);color:#f2ead9}
+.wheelPick:hover:not(:disabled),.augPick:hover{background:rgba(212,160,23,.3);border-left-color:#ffdf3d;color:#fff}
+.wheelPick b,.augPick b{color:#ffdf3d}
+#augDraft{background:rgba(10,7,9,.94);border:2px solid rgba(212,160,23,.75)}
+@media(orientation:portrait) and (max-width:700px){
+ #titleScr{background:linear-gradient(180deg,rgba(8,5,7,.82),rgba(8,5,7,.96) 58%)}
+ #titleScr h1 .saint{font-size:clamp(44px,14vw,58px)}
+ #titleScr h1 .decem{font-size:clamp(68px,22vw,88px)}
+ #titleScr .tag{font-size:13px;letter-spacing:.16em}
+ #startBtn{position:sticky;bottom:calc(var(--sab) + 10px);z-index:3;box-shadow:6px 6px 0 #000,0 0 24px rgba(193,18,31,.65)}
+ #metaShop{display:block;font-size:11px}
+ #metaShop button{display:block;width:100%;margin:6px 0!important;padding:10px!important}
+ .iconrow{display:grid;grid-template-columns:repeat(3,1fr)}
+ .iconbox{justify-content:center;text-align:center;flex-direction:column;gap:4px;letter-spacing:.06em}
+ #draftTitle,#endTitle{font-size:clamp(34px,11vw,48px)!important}
+ .choice{min-height:0}
+ #endStats{grid-template-columns:1fr 1fr}
+}
 </style></head><body>
 <canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
