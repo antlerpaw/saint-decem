@@ -155,7 +155,7 @@ body.menu #grain,body.menu #scan{display:none}
 #combo{background:rgba(10,7,9,.66);padding:4px 14px;border-right:4px solid #d4a017}
 #hp{font-size:20px;letter-spacing:.18em;color:#ffdf3d}
 #essenceLine{font-weight:700;font-size:14px}
-#rouletteBar{height:18px;border:2px solid rgba(242,234,217,.7)}
+#rouletteBar{height:14px;width:140px;border:2px solid rgba(242,234,217,.7)} /* ROULETTE BALANCE short bar */
 #prompt{font-size:12px;background:rgba(10,7,9,.88)}
 body:not(.menu) .sticker{opacity:.35}
 #casebar{font-size:13px;font-weight:700}
@@ -192,7 +192,7 @@ body.tear #gl,body.chroma #gl{transform:none!important;filter:none!important}
  <div id="combo"><div id="comboNum"></div><div id="comboLab"></div></div>
  <div id="left" class="panel">
   <div id="hp"></div><div id="scoreLine"></div><div id="essenceLine" style="color:#d4a017"></div>
-  <div>HALO ROULETTE [Q] — SPEND AT 100%</div><div class="bar" id="rouletteBar"><i style="width:0%"></i></div>
+  <div>HALO [Q]</div><div class="bar" id="rouletteBar"><i style="width:0%"></i></div>
   <div id="moves" style="opacity:.85"></div><div id="lockLab"></div><div id="coreLine">CORE: LOADING…</div>
  </div>
  <div id="die" class="panel"></div><div id="minimap" class="panel"><div style="font-size:10px;letter-spacing:.2em">MINIMAP</div><canvas id="minimapCv" width="112" height="72"></canvas><div id="objective">OBJECTIVE</div></div>
@@ -202,7 +202,7 @@ body.tear #gl,body.chroma #gl{transform:none!important;filter:none!important}
 
 <div id="touch"><div id="stick"><div id="nub"></div></div>
 <div class="tgroup"><button class="tbtn" data-t="slash">SLASH</button><button class="tbtn" data-t="dodge">WEAVE</button>
-<button class="tbtn" data-t="roulette">HALO</button></div></div>
+<button class="tbtn" data-t="roulette">HALO</button><button class="tbtn" data-t="weapon">WEAPON</button></div></div>
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
@@ -371,7 +371,7 @@ const AUGS=[
  {id:"mouse",name:"MOUSE SAINT",rare:"COMMON",desc:"+18% slash arc and range. Aim is a form of prayer.",apply:()=>{P.arc=Math.min(2.9,P.arc*1.15);P.range=Math.min(4.6,P.range*1.12)}},
  {id:"over",name:"OVERCLOCK",rare:"RARE",desc:"+20% slash damage, capped, combo decays slower.",apply:()=>{P.dmg=Math.min(2.2,P.dmg*1.20);P.decay=Math.min(4,P.decay+.6)}},
  {id:"ghost",name:"SYNAPTIC GHOST",rare:"RARE",desc:"GHOST: perfect-weave window +60ms, slow-mo longer, counter hits harder.",apply:()=>{P.perfectWin=Math.min(.27,P.perfectWin+.05);P.slowDur=Math.min(1.6,P.slowDur+.3)}},
- {id:"buffer",name:"BUFFER ROULETTE",rare:"RARE",desc:"Halo Roulette fills 30% faster, capped from essence and perfect weaves.",apply:()=>P.rouletteRate=Math.min(2,P.rouletteRate*1.3)},
+ {id:"buffer",name:"BUFFER ROULETTE",rare:"RARE",desc:"Halo Roulette fills 30% faster, capped from essence and perfect weaves.",apply:()=>P.rouletteRate=Math.min(1.6,P.rouletteRate*1.3)},
  {id:"firm",name:"FIRMWARE ALCHEMY",rare:"COMMON",desc:"Essence worth +35%, capped: faster score, combo, halo and petal heal.",apply:()=>{P.essenceMul=Math.min(2.2,P.essenceMul*1.35)}},
  {id:"hotkey",name:"HOTKEY",rare:"COMMON",desc:"Slash chain 15% faster. Same verbs, hotter hands.",apply:()=>{P.slashRate=Math.max(.62,P.slashRate*.88)}},
  {id:"velvet",name:"VELVET PLATING",rare:"EPIC",desc:"+1 petal of health now, survive one fatal hit per run.",apply:()=>{P.maxHp=Math.min(8,P.maxHp+1);P.hp=Math.min(P.maxHp,P.hp+1);P.fatalGuard=true}},
@@ -398,14 +398,14 @@ const RELICS=[
  {id:"rose-heart",name:"ROSE HEART",desc:"+1 max petal, heal 1",apply:()=>{P.maxHp=Math.min(9,P.maxHp+1);P.hp=Math.min(P.maxHp,P.hp+1)}},
  {id:"thorn-crown",name:"THORN CROWN",desc:"every 10 kills thorn nova",apply:()=>{P.thornCrown=true}},
  {id:"gold-ledger",name:"GOLD LEDGER",desc:"essence worth +25%",apply:()=>{P.essenceMul=Math.min(2.6,P.essenceMul*1.25)}},
- {id:"halo-bell",name:"HALO BELL",desc:"halo fills +35% faster",apply:()=>{P.rouletteRate=Math.min(2.4,P.rouletteRate*1.35)}},
+ {id:"halo-bell",name:"HALO BELL",desc:"halo fills +35% faster",apply:()=>{P.rouletteRate=Math.min(1.8,P.rouletteRate*1.35)}},
  {id:"mirror-eye",name:"MIRROR EYE",desc:"perfect window +40ms, perfect +10 halo",apply:()=>{P.perfectWin=Math.min(.30,P.perfectWin+.04);P.mirrorEye=true}},
  {id:"ash-tea",name:"ASH TEA",desc:"combo decay +1s",apply:()=>{P.decay=Math.min(5,P.decay+1)}},
  {id:"velvet-key",name:"VELVET KEY",desc:"refuse one fatal hit",apply:()=>{P.fatalGuard=true}},
  {id:"darling-ribbon",name:"DARLING RIBBON",desc:"vacuum +2.5, speed +5%",apply:()=>{P.magnet=Math.min(12,(P.magnet||6)+2.5);P.speed=Math.min(14,P.speed*1.05)}}];
 const BLESSINGS=[
  {id:"petal",name:"PETAL BLESSING",desc:"heal 2 petals",apply:()=>{P.hp=Math.min(P.maxHp,P.hp+2)}},
- {id:"halo",name:"HALO BLESSING",desc:"+50 halo now",apply:()=>{roulette=clamp(roulette+50,0,100)}},
+ {id:"halo",name:"HALO BLESSING",desc:"+25 halo now",apply:()=>{roulette=clamp(roulette+25,0,100)}},
  {id:"gold",name:"GOLD BLESSING",desc:"essence +20%",apply:()=>{P.essenceMul=Math.min(2.6,P.essenceMul*1.2)}},
  {id:"swift",name:"SWIFT BLESSING",desc:"speed +8%, weave faster",apply:()=>{P.speed=Math.min(14,P.speed*1.08);P.stepCd=Math.max(.45,(P.stepCd||1)*.85)}}];
 const CURSES=[
@@ -417,7 +417,7 @@ const SYNERGIES=[
  {id:"golden-vacuum",name:"GOLDEN VACUUM",a:"magnet",b:"vein",desc:"vacuum +2, essence +15%",apply:()=>{P.magnet=Math.min(12,(P.magnet||6)+2);P.essenceMul=Math.min(2.6,P.essenceMul*1.15)}},
  {id:"ghost-lock",name:"GHOST LOCK",a:"ghost",b:"lock",desc:"perfect window +30ms",apply:()=>{P.perfectWin=Math.min(.30,P.perfectWin+.03)}},
  {id:"echo-commandment",name:"ECHO COMMANDMENT",a:"echo",b:"combo",desc:"damage +15%",apply:()=>{P.dmg=Math.min(2.6,P.dmg*1.15)}},
- {id:"blood-roulette",name:"BLOOD ROULETTE",a:"blood",b:"buffer",desc:"halo rate +25%",apply:()=>{P.rouletteRate=Math.min(2.4,P.rouletteRate*1.25)}},
+ {id:"blood-roulette",name:"BLOOD ROULETTE",a:"blood",b:"buffer",desc:"halo rate +25%",apply:()=>{P.rouletteRate=Math.min(1.8,P.rouletteRate*1.25)}},
  {id:"velvet-step",name:"VELVET STEP",a:"velvet",b:"step",desc:"heal 1, weave faster",apply:()=>{P.hp=Math.min(P.maxHp,P.hp+1);P.stepCd=Math.max(.45,(P.stepCd||1)*.85)}},
  {id:"over-hotkey",name:"OVERCLOCK HOTKEY",a:"over",b:"hotkey",desc:"slash rate +12%",apply:()=>{P.slashRate=Math.max(.55,P.slashRate*.88)}},
  {id:"firm-magnet",name:"ALCHEMY MAGNET",a:"firm",b:"magnet",desc:"essence +15%",apply:()=>{P.essenceMul=Math.min(2.6,P.essenceMul*1.15)}},
@@ -452,6 +452,7 @@ let room=1,timer=10,score=0,essence=0,combo=0,comboT=0,maxCombo=0,kills=0,runKil
 let die=1,roulette=0,spawnT=0,shake=0,hitstop=0,slowmo=0,timeScale=1;
 let captionT=0,roomDamage=false,perfectDodges=0,totalPerfect=0;
 let firstKillT=-1,rouletteCount=0,roomsCleared=0,damageTaken=0,eliteKills=0,teachStage=0,firstRoomClearT=-1; // IDEAL PLAN metrics first-kill perfect roulette
+let curWeapon=0,weaponSwitches=0; /* WEAPONS switchable movesets katana claws staff */ let karma=0,utAbsorbed=0,utCount=0,obliterations=0,shurikenCd=0,wallT=0,routeHist=[],roomProps=[],hazards=[],platforms=[],secret=null,setpieceT=16,setpieceName=""; /* NINJA GAIDEN essence UT obliteration wall run shuriken karma rank enemy aggression */ /* LEVEL INTEREST hazards platforms secrets setpieces verticality interactive props */ /* COMBAT DEPTH combo routes cancels juggle guard break counter UT enemy states */
 let draftChoices=[],elapsed=0,lastInput="keyboard";
 let essenceCollected=0,essenceSinceHeal=0,essenceSeen=false,mouseMovedAt=-9,aimMode="move";
 let lockTarget=null,counterT=0,wheelOpen=false,announcerT=0,cutinT=0,seed=2077;
@@ -525,9 +526,46 @@ function choreoSpawn(kind,idx){const e=spawnEnemy(kind),L=LV(),pat=(roomIdx+leve
  else if(pat===2){e.x=clamp(((idx*37)%9-4)*1.9,-L.bx+2,L.bx-2);e.z=-L.bz+2.6+(idx%3)}
  else{const a=-Math.PI/2+(idx%5-2)*.55;e.x=clamp(P.x+Math.cos(a)*8.5,-L.bx+1.6,L.bx-1.6);e.z=clamp(P.z+Math.sin(a)*8.5,-L.bz+1.6,L.bz-1.6)}
  e.x=clamp(e.x,-L.bx+1.4,L.bx-1.4);e.z=clamp(e.z,-L.bz+1.4,L.bz-1.4);return e}
+function buildRoomFeatures(){const L=LV(),h=(k)=>hash01(level*7+roomIdx,k*13+5);
+ platforms=[{x:-L.bx+4.5,z:-4,w:6,d:7,h:.9},{x:L.bx-4.5,z:2,w:6,d:7,h:1.5},{x:0,z:-L.bz+5,w:7,d:4.5,h:2.1}]; /* platforms verticality high ground */
+ hazards=[{x:(h(1)-.5)*L.bx,z:-3+h(2)*6,r:2.6,ph:h(3)*6,kind:"thorn"},{x:(h(4)-.5)*L.bx,z:4+h(5)*5,r:2.2,ph:h(6)*6,kind:level>=2?"static":"thorn"}]; /* hazards thorn static */
+ roomProps=[{x:-6+h(7)*4,z:-8,kind:"barrel",hp:1,used:false},{x:6-h(8)*4,z:-6,kind:"barrel",hp:1,used:false},
+  {x:(h(9)-.5)*10,z:-10,kind:"statue",hp:1,used:false},{x:(h(10)-.5)*12,z:6,kind:"bell",hp:1,used:false}]; /* interactive props barrel statue bell */
+ secret={x:(h(11)<.5?-1:1)*(L.bx-2),z:-L.bz+2.2,found:false}; /* secrets corner alcove */
+ setpieceName=["FALLING ROSE GATE","BELL TOLL AMBUSH","STATIC CHOIR","THORN WAVE","DARLING MIRROR"][level];setpieceT=15+h(12)*8; /* setpieces per floor */}
+function groundYAt(x,z){let g=0;for(const pf of platforms)if(Math.abs(x-pf.x)<pf.w/2&&Math.abs(z-pf.z)<pf.d/2)g=Math.max(g,pf.h);return g}
+function karmaRank(){return karma>=9000?"MASTER NINJA":karma>=5500?"GREATER SAINT":karma>=3200?"HEAD SAINT":karma>=1700?"SAINT":karma>=800?"ACOLYTE":"DUST"} /* karma rank */
+function gainKarma(n,label){karma+=Math.round(n);if(label&&n>=120)floater(P.x,3.8,P.z,"KARMA +"+Math.round(n)+" "+label,"#ffdf3d")}
+function throwShuriken(){if(shurikenCd>0||mode!=="play")return;shurikenCd=.45;P.slashCd=Math.min(P.slashCd,.04); /* shuriken cancels slash recovery */
+ for(let i=-1;i<=1;i++){const a=P.aim+i*.16;shots.push({x:P.x,z:P.z,vx:Math.cos(a)*27,vz:Math.sin(a)*27,t:0,dmg:.75,friendly:true,star:true})}
+ noise(.09,.05,3200);floater(P.x,3,P.z,"SHURIKEN","#f2ead9")} /* shuriken throw */
+function jumpSaint(){if(mode!=="play")return;const L=LV(),nearWall=Math.abs(P.x)>L.bx-1.6||Math.abs(P.z)>L.bz-1.6;
+ if(P.y>groundYAt(P.x,P.z)+.2){dash();return} /* air dash cancel */
+ if(nearWall&&(Math.abs(P.vx)+Math.abs(P.vz)>4)){wallT=.85;P.vy=7.5;P.y=Math.max(P.y,1.2);P.invuln=Math.max(P.invuln,.5);
+  const along=Math.abs(P.x)>Math.abs(P.z)?Math.sign(P.vz||-1):0;
+  if(along)P.vz=along*17;else P.vx=Math.sign(P.vx||1)*17;
+  caption("WALL RUN — SAINT ON THE TAPE","gold",.9);gainKarma(40);burst(P.x,1.6,P.z,"#d4a017",18,5,.5,.14);return} /* wall run jump */
+ P.vy=10.5;P.y=groundYAt(P.x,P.z)+.05;P.slashCd=Math.min(P.slashCd,.05);noise(.1,.04,700)} /* jump cancels recovery */
+function releaseUT(){if(!P.charging)return;const held=P.charge;P.charging=false;P.charge=0;
+ if(mode!=="play"||held<.45){utAbsorbed=0;return}
+ const lvl=utAbsorbed>=8?2:utAbsorbed>=3?1:0,r=(3.6+lvl*2.2)*(curWeapon===2?1.35:curWeapon===1?.85:1),dmg=1.6+lvl*2.6;utCount++;
+ cutin(lvl===2?"ULTIMATE TECHNIQUE — DECEM":"ULTIMATE TECHNIQUE","ESSENCE "+utAbsorbed+" ABSORBED");
+ caption("ESSENCE UT Lv"+lvl+" — "+utAbsorbed+" ORBS","gold",1.4);hitstop=Math.max(hitstop,.12);shake=Math.max(shake,.45);
+ burst(P.x,1.6,P.z,"#d4a017",70+lvl*40,11,1,.2);sfx.roulette();gainKarma(150+lvl*220,"UT");
+ for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-P.x,e.z-P.z)<r+e.r)damageEnemy(e,dmg,true,true);
+ utAbsorbed=0} /* essence UT charge release */
+function hitProp(pr){if(pr.used)return;pr.used=true;
+ if(pr.kind==="barrel"){burst(pr.x,1.2,pr.z,"#ff7a1a",60,10,.9,.2);shake=Math.max(shake,.4);sfx.noiseBurst(.35,.16,500);
+  caption("BARREL — TAPE EXPLODES","gold",.9);gainKarma(60);
+  for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-pr.x,e.z-pr.z)<4.6)damageEnemy(e,3.2,true,true);
+  if(Math.hypot(P.x-pr.x,P.z-pr.z)<2.2)hurtPlayer({x:pr.x,z:pr.z})}
+ else if(pr.kind==="statue"){caption("ESSENCE STATUE — FOUNTAIN","gold",1);for(let i=0;i<14;i++)spawnOrb(pr.x,pr.z,2);gainKarma(80)}
+ else{caption("BELL TOLL — ENEMIES STUNNED","gold",1.1);sfx.perfect();
+  for(const e of enemies)if(!e.dead&&!(e.ally>0)&&!e.boss){e.state="recover";e.stateT=Math.max(e.stateT,1.3);e.staggerT=1.3}gainKarma(90)}}
+
 function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.add(i);
  roomKills=0;roomSpawned=0;doorOpen=false;lootTaken=false;bossDown=false;roomDamage=false;enemies=enemies.filter(e=>e.ally>0);shots=[];gates=[];
- chapter=roomType==="runner"?"darling":"decem";roomGeometry();const L=LV();
+ chapter=roomType==="runner"?"darling":"decem";roomGeometry();buildRoomFeatures();const L=LV();
  P.x=clamp(P.x*.35,-3,3);P.z=L.bz-2.6;P.vx*=.4;P.vz=Math.min(P.vz,-8);P.face=P.aim=-Math.PI/2; /* seamless transition momentum carry camera glide no snap */
  if(combo>0)comboT=Math.max(comboT,2.6); /* combo carry across rooms */
  for(const o of orbs){o.x=P.x+rand(-2.5,2.5);o.z=P.z+rand(-3,1);o.t=Math.min(o.t,.25)} /* essence carry vacuum continues */
@@ -560,7 +598,7 @@ function checkRoomClear(){if(doorOpen||mode!=="play")return;
  const alive=enemies.filter(e=>!e.dead&&!(e.ally>0)).length;
  if(roomType==="loot"||roomType==="shrine"||roomType==="relic"){if(!lootTaken&&Math.hypot(P.x,P.z+1.5)<2.2){lootTaken=true;doorOpen=true;roomsCleared++;
    if(roomType==="shrine")applyShrine();else if(roomType==="relic")grantRelic("vault");
-   else{roulette=clamp(roulette+35,0,100);if(P.hp<P.maxHp)P.hp++;
+   else{roulette=clamp(roulette+15,0,100);if(P.hp<P.maxHp)P.hp++;
    caption("LOOT TAKEN — +HALO +PETAL · DOOR OPEN NORTH","gold",1.8);sfx.stamp()}
    for(let k=0;k<12;k++)spawnOrb(P.x,P.z,2);for(let k=0;k<8;k++)spawnOrb((k%3-1)*.9,P.z-2-k*1.15,1);flowT=Math.max(flowT,1.2);drawMinimap()}return}
  /* FLOORS FIX clear failsafe boss down opens door adds optional queue exhausted never softlocks */
@@ -573,7 +611,7 @@ function checkRoomClear(){if(doorOpen||mode!=="play")return;
 function checkDoors(){if(!doorOpen)return;const L=LV();
  for(const d of roomDoors())if(P.z<-L.bz+2.4&&Math.abs(P.x-d.x)<2.7){ /* FLOORS FIX wider door trigger */
   flowChain++;const fb=100+combo*10+flowChain*25;addScore(fb,P.x,P.z,"FLOW x"+flowChain); /* door dopamine flow bonus */
-  roulette=clamp(roulette+8,0,100);if(combo>0)comboT=Math.max(comboT,3);
+  roulette=clamp(roulette+3,0,100);if(combo>0)comboT=Math.max(comboT,3);
   burst(P.x,1.8,P.z,"#d4a017",36,8,.8,.17);sfx.perfect();floater(P.x,3.6,P.z,"FLOW x"+flowChain+" — CHAIN CARRIED","#ffdf3d");
   if(d.choice){floorRooms.splice(roomIdx+1,0,d.choice);branchCount++;caption("BRANCH CHOSEN — "+d.label,"gold",1.4);stamp("branch-"+d.choice,"Branch "+d.label)}
   if(roomIdx>=floorRooms.length-1){advanceLevel();return}
@@ -623,8 +661,8 @@ addEventListener("keydown",e=>{if(e.repeat)return;keys[e.code]=true;pressed[e.co
  if(mode==="title"&&(e.code==="Enter"||e.code==="NumpadEnter"||e.code==="Space")){e.preventDefault();startRun()}
  else if(mode==="play"){
   if(e.code==="Escape")pauseGame(true);
-  if(e.code==="KeyJ")queue("slash"); if(e.code==="KeyK"||e.code==="ShiftLeft"||e.code==="ShiftRight")queue("dodge");
-  if(e.code==="KeyL")queue("roulette"); if(e.code==="Space")queue("dash");
+  if(e.code==="KeyJ"){queue("slash");P.charging=true;P.charge=0;utAbsorbed=0} if(e.code==="KeyF")throwShuriken(); if(e.code==="KeyR")switchWeapon(); if(e.code==="KeyK"||e.code==="ShiftLeft"||e.code==="ShiftRight")queue("dodge");
+  if(e.code==="KeyL")queue("roulette"); if(e.code==="Space")jumpSaint();
   if(e.code==="KeyZ")queue("slash"); if(e.code==="KeyX")queue("dodge");
   if(e.code==="KeyC")toggleWheel();
  }else if(mode==="pause"&&(e.code==="Escape"||e.code==="Enter"))pauseGame(false);
@@ -632,14 +670,14 @@ addEventListener("keydown",e=>{if(e.repeat)return;keys[e.code]=true;pressed[e.co
   pickChoice(+e.code.slice(-1)-1);
  else if(mode==="end"&&(e.code==="Enter"||e.code==="NumpadEnter"||e.code==="Space"||e.code==="KeyR")){e.preventDefault();startRun()} // retry <300ms, same place
  updatePrompt()});
-addEventListener("keyup",e=>keys[e.code]=false);
+addEventListener("keyup",e=>{keys[e.code]=false;if(e.code==="KeyJ")releaseUT()});
 cv.addEventListener("mousemove",e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouseMovedAt=elapsed;lastInput="keyboard"});
 cv.addEventListener("mousedown",e=>{audio();lastInput="keyboard";
  if(mode!=="play")return;
  if(e.button===0){mouse.down=true;P.charging=true;P.charge=0;queue("slash")}
  if(e.button===2){mouse.rdown=true;queue("dodge")}});
 addEventListener("mouseup",e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouseMovedAt=elapsed;if(e.button===0){mouse.down=false;
- P.charging=false;P.charge=0}
+ releaseUT()}
  if(e.button===2)mouse.rdown=false});
 cv.addEventListener("contextmenu",e=>e.preventDefault());
 /* gamepad */
@@ -656,16 +694,16 @@ function pollPad(dt){const g=pad();if(!g)return null;
  const b=i=>padPressed(g,i);
  // RT slash, LT weave, Y halo, LB lock: four verbs only
  if(b(7)){lastInput="gamepad";if(mode==="play"){P.charging=true;P.charge=0;queue("slash")}}
- if(g.buttons[7]&&!g.buttons[7].pressed&&P.charging){P.charging=false;P.charge=0}
+ if(g.buttons[7]&&!g.buttons[7].pressed&&P.charging)releaseUT()
  if(b(6))queue("dodge");                  // LT weave
- if(b(0)){if(mode==="play")queue("dash");else if(mode==="draft")pickChoice(padSel);
+ if(b(0)){if(mode==="play")jumpSaint();else if(mode==="draft")pickChoice(padSel);
   else if(mode==="title"||mode==="end")startRun()}
  if(b(3))toggleWheel();                   // Y roulette wheel
  if(b(4))cycleLock();                     // LB lock-on
  padGuard=!!(g.buttons[12]&&g.buttons[12].pressed); // D-pad up guard hold
  if(wheelOpen){if(b(12))pickRoulette(0);if(b(13))pickRoulette(2);if(b(14))pickRoulette(3);if(b(15))pickRoulette(1)}
- if(b(2))queue("slash");                  // X slash
- if(b(1)||b(5))queue("dodge");            // B/RB weave
+ if(b(2))queue("slash"); if(b(15)&&!wheelOpen)throwShuriken(); // X slash, D-right shuriken
+ if(b(1))queue("dodge"); if(b(5))switchWeapon(); // B weave RB weapon
  if(b(9)){if(mode==="play")pauseGame(true);else if(mode==="pause")pauseGame(false)} // Start
  if(b(8)&&mode==="play")cashOut();        // Back
  if(mode==="draft"){
@@ -685,8 +723,8 @@ document.querySelectorAll(".tbtn").forEach(b=>b.addEventListener("pointerdown",e
  e.preventDefault();audio();queue(b.dataset.t)}));
 function updatePrompt(){const p=$("prompt");if(!p)return;
  p.textContent=lastInput==="gamepad"
-  ?"LS move · RS TURN/AIM · RT slash · LT weave · LB lock · Y halo"
-  :"WASD move · MOUSE TURN · LMB slash · RMB weave · Tab lock · Q halo"}
+  ?"LS move · RT slash hold UT · LT weave · A jump/wall · D-right shuriken · Y halo"
+  :"WASD · LMB HOLD=UT · RMB weave · F shuriken · R weapon · Space jump/wall · Q halo"}
 
 /* ===== combat ===== */
 function comboMul(){return combo>=50?4:combo>=25?3:combo>=10?2:1}
@@ -723,7 +761,7 @@ function dodge(){if(P.dodgeCd>0)return;
  P.dodgeT=.28;P.dodgeCd=.5;P.invuln=Math.max(P.invuln,.34);
  P.vx=Math.cos(a)*24;P.vz=Math.sin(a)*24;
  burst(P.x,.8,P.z,"#f2ead9",12,3,.4,.13);noise(.12,.05,900);
- if(perfect){slowmo=P.slowDur;perfectDodges++;totalPerfect++;roulette=clamp(roulette+14,0,100);
+ if(perfect){slowmo=P.slowDur;perfectDodges++;totalPerfect++;roulette=clamp(roulette+7,0,100);
   caption("PRAYED IN TIME — PERFECT DODGE","gold",1.1);sfx.perfect();addScore(150,P.x,P.z,"PERFECT");
   if(perfectDodges>=5)stamp("dodge5","Golden Rose — 5 Perfect Dodges")}
  P.slashCd=Math.min(P.slashCd,.05)} // dodge cancels slash recovery
@@ -747,6 +785,9 @@ function rouletteSpin(){if(roulette<100){caption("HALO NOT FULL — "+Math.floor
  else{caption("SAINT ROULETTE — ESSENCE RAIN","gold",1.4);
   for(let i=0;i<26;i++)spawnOrb(P.x+rand(-6,6),P.z+rand(-6,6),2)}}
 function damageEnemy(e,dmg,launcher,crit){if(e.dead)return;
+ if(e.doomed&&!e.boss&&!e.ally){e.hp=0;obliterations++;gainKarma(260,"OBLITERATION");
+  cutin("OBLITERATION","THE HAND REMEMBERS");caption("OBLITERATION — DOOMED ENEMY ERASED","gold",1.2);
+  burst(e.x,1.6,e.z,"#ff2233",70,11,1,.22);hitstop=Math.max(hitstop,.14);killEnemy(e);return} /* obliteration doomed finisher */
  if(e.shield&&!e.ally){const a=Math.atan2(P.z-e.z,P.x-e.x);
   if(Math.abs(angDiff(a,e.face))<1.2&&!crit){floater(e.x,2.4,e.z,"CLANG","#f2ead9");noise(.08,.07,2400);return}}
  if(e.blockT>0&&!crit&&!launcher){e.blockHits=(e.blockHits||0)+1;floater(e.x,2.6,e.z,"BLOCKED","#f2ead9");
@@ -771,11 +812,12 @@ function damageEnemy(e,dmg,launcher,crit){if(e.dead)return;
    caption(e.boss?"HERALD ENRAGED — FINISH THE PRAYER":"ELITE ENRAGED — BURST IT","red",1.3);announce("CROWD SCARED")}
   if(e.floorBoss&&e.hp>0&&!e.summoned&&e.hp<e.maxHp*.5){e.summoned=true;roomQuota+=2;
    choreoSpawn("lancer",4);choreoSpawn("runner",5);caption("FLOOR BOSS CALLS THE ESCORT","red",1.2)}
-  if(e.hp<=0)killEnemy(e);else sfx.slash(combo)}
-function killEnemy(e){e.dead=true;if(e.elite)eliteKills++;if(roomType==="boss"&&(e.boss||e.floorBoss))bossDown=true;if(firstKillT<0){firstKillT=runT;caption("FIRST KILL "+runT.toFixed(1)+"s — IDEAL PLAN","gold",1)}kills++;runKills++;levelKills++;roomKills++;gainCombo(1);soulEssence++;
+  if(e.hp>0&&e.hp<=e.maxHp*.3&&!e.boss&&(e.staggerT>0||e.air||e.state==="recover")){if(!e.doomed){e.doomed=true;floater(e.x,3.6,e.z,"DOOMED — SLASH TO OBLITERATE","#ff2233")}} /* enemy states doomed */
+ if(e.hp<=0)killEnemy(e);else sfx.slash(combo)}
+function killEnemy(e){e.dead=true;if(e.elite)eliteKills++;if(roomType==="boss"&&(e.boss||e.floorBoss))bossDown=true;if(firstKillT<0){firstKillT=runT;caption("FIRST KILL "+runT.toFixed(1)+"s — IDEAL PLAN","gold",1)}kills++;runKills++;levelKills++;roomKills++;gainCombo(1);soulEssence++;gainKarma(30+combo*4+(e.brute?120:0)+(e.boss?900:0));
  if(chapter==="darling"){speedBoost=Math.min(4,speedBoost+.5);ghostGap=Math.min(20,ghostGap+.8)}
  if(e.boss){score+=3000*die;stamp("herald","HERALD FILED");cutin("HERALD FILED","SEAL ON CASE FILE");slowmo=Math.max(slowmo,1);for(let i=0;i<20;i++)spawnOrb(e.x,e.z,2)}
- roulette=clamp(roulette+(e.boss?45:e.brute?12:6)*P.rouletteRate,0,100);
+ roulette=clamp(roulette+(e.boss?18:e.brute?5:2)*P.rouletteRate,0,100);
  {const ki=e.boss?5:e.bell?8:e.mirror?7:e.lancer?6:e.brute?4:e.sniper?3:e.shield?2:e.runner?1:0;
   addScore(CORE.score_value(ki,die),e.x,e.z,e.boss?"HERALD DOWN":e.bell?"BELL FILED":e.mirror?"MIRROR CRACKED":"");
   const extra=CORE.loot_orbs(ki)-7+(P.goldVein||0)+(roomMod===1?4:0);
@@ -800,6 +842,7 @@ function killEnemy(e){e.dead=true;if(e.elite)eliteKills++;if(roomType==="boss"&&
 function spawnOrb(x,z,val){orbs.push({x:x+rand(-.6,.6),y:rand(.6,1.6),z:z+rand(-.6,.6),
  vx:rand(-3,3),vz:rand(-3,3),val,t:0})}
 function hurtPlayer(src){if(P.invuln>0||mode!=="play")return;
+ if(P.y>1.7&&src&&src.state){floater(P.x,3.4,P.z,"HIGH GROUND","#ffdf3d");return} /* platforms verticality melee cannot reach */
  if(runT<12){P.invuln=.8;caption("TEACHING TAPE — NO DAMAGE YET, WEAVE!","gold",.9);return} // first-hit protection
  if(P.guarding&&P.guardBroken<=0&&src&&src.x!==undefined){
   const a=Math.atan2(src.z-P.z,src.x-P.x);
@@ -856,8 +899,8 @@ let lastStartAt=-1000;function startRun(forceSeed){const now=performance.now();i
  seed=runSeed;srandInit(runSeed);branchCount=0;ashesEarned=0;runRelics=[];runCurses=[];runBlessings=[];runSynergies=[];
  store.meta.runs++;if(seedMode==="daily"&&!urlSeed)stamp("daily-run","Daily seed run");save();
  P=newPlayer();room=1;score=0;essence=0;combo=0;maxCombo=0;
- kills=0;runKills=0;die=1;roulette=35+Math.min(30,Math.floor((store.ashes||0)/10));flowChain=0;flowT=0;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;firstKillT=-1;rouletteCount=0;roomsCleared=0;damageTaken=0;eliteKills=0;teachStage=0;firstRoomClearT=-1;
- orbs=[];parts=[];floaters=[];lockTarget=null;counterT=0;wheelOpen=false;customCombo=[0,1,0];unlockedMoves=[0,1,3];startRoom();
+ kills=0;runKills=0;die=1;roulette=15+Math.min(15,Math.floor((store.ashes||0)/10));flowChain=0;flowT=0;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;firstKillT=-1;rouletteCount=0;roomsCleared=0;damageTaken=0;eliteKills=0;teachStage=0;firstRoomClearT=-1;
+ orbs=[];parts=[];floaters=[];lockTarget=null;counterT=0;karma=0;utAbsorbed=0;utCount=0;obliterations=0;routeHist=[];wheelOpen=false;customCombo=[0,1,0];unlockedMoves=[0,1,3];startRoom();
  caption(seedLabel()+" — SLASH → GOLD → HALO → AUGMENT","gold",2.2)}
 function roomCleared(){mode="draft";
  let reward=100+room*25;
@@ -915,12 +958,12 @@ function endRun(cashed){mode="end";hitstop=Math.max(hitstop,cashed?.15:.55);shak
   "<div>MAX COMBO <b>"+maxCombo+"</b></div><div>PERFECT DODGES <b>"+totalPerfect+"</b></div>"+
   "<div>ESSENCE <b>"+essence+"</b></div><div>STAMPS <b>"+Object.keys(store.stamps).length+"</b></div>"+
   "<div>PULSES <b>"+pulseCount+"</b></div><div>LEVEL DIE <b>"+die+" "+DIE_NAMES[die]+"</b></div>"+
-  "<div>CHAPTER <b>"+(chapter==="darling"?"SOUL":"BODY")+"</b></div><div>COMBO <b>"+customCombo.map(id=>MOVES[id].short).join(" > ")+"</b></div>"+
+  "<div>CHAPTER <b>"+(chapter==="darling"?"SOUL":"BODY")+"</b></div><div>COMBO <b>"+customCombo.map(id=>weaponMoves()[id].short).join(" > ")+"</b></div>"+
   "<div>SOUL ESSENCE <b>"+soulEssence+"</b></div><div>ARCHIVE <b>"+(Object.values(store.stamps).join(" · ")||"no stamps yet")+"</b></div>"+
   "<div>SEED <b>"+seedLabel()+"</b></div><div>RELICS <b>"+(runRelics.map(r=>r.name).join(" · ")||"none")+"</b></div>"+
   "<div>BLESSINGS <b>"+(runBlessings.map(b=>b.name).join(" · ")||"none")+"</b></div><div>CURSES <b>"+(runCurses.map(c=>c.name).join(" · ")||"none")+"</b></div>"+
   "<div>SYNERGIES <b>"+(runSynergies.join(" · ")||"none")+"</b></div><div>ASHES <b>+"+ashesEarned+" (total "+store.ashes+") · META runs "+store.meta.runs+" deaths "+store.meta.deaths+" cashes "+store.meta.cashes+"</b></div>"+
-  "<div>IDEAL PLAN METRICS <b>FIRST KILL "+(firstKillT<0?"—":firstKillT.toFixed(1)+"s")+" · FIRST ROOM "+(firstRoomClearT<0?"—":firstRoomClearT.toFixed(1)+"s")+" · ROOMS "+roomsCleared+" · ELITES "+eliteKills+" · DAMAGE "+damageTaken+" · PERFECT "+totalPerfect+" · ROULETTE "+rouletteCount+"</b>"+
+  "<div>IDEAL PLAN METRICS <b>FIRST KILL "+(firstKillT<0?"—":firstKillT.toFixed(1)+"s")+" · FIRST ROOM "+(firstRoomClearT<0?"—":firstRoomClearT.toFixed(1)+"s")+" · ROOMS "+roomsCleared+" · ELITES "+eliteKills+" · DAMAGE "+damageTaken+" · PERFECT "+totalPerfect+" · ROULETTE "+rouletteCount+" · KARMA "+karma+" "+karmaRank()+" · UT "+utCount+" · OBLITERATIONS "+obliterations+"</b>"+
   "<div>CORE <b>"+coreName+"</b></div><div>RETRY <b>AGAIN. LOUDER. — same arena, instant</b></div>";
  $("endScr").classList.remove("hidden");sfx.stamp()}
 function pauseGame(on){if(on&&mode==="play"){mode="pause";$("pauseScr").classList.remove("hidden")}
@@ -959,7 +1002,7 @@ function update(dt){elapsed+=dt;
   for(const gt of gates){gt.z+=dt*(7.5+die*1.1);
    if(!gt.passed&&gt.z>=P.z){gt.passed=true;
     if(Math.abs(P.x-gt.gap)<1.5){addScore(200,P.x,P.z,"PERFECT GATE");gainCombo(3);levelKills+=2;roomKills=Math.min(roomQuota,roomKills+1);
-     caption("PERFECT GATE — +ROULETTE FOR ARENA","gold",1);sfx.perfect();roulette=clamp(roulette+12,0,100);for(let i=0;i<4;i++)spawnOrb(P.x,P.z-2-i,1);speedBoost=Math.min(4,speedBoost+1);ghostGap=Math.min(20,ghostGap+1.5)}
+     caption("PERFECT GATE — +ROULETTE FOR ARENA","gold",1);sfx.perfect();roulette=clamp(roulette+6,0,100);for(let i=0;i<4;i++)spawnOrb(P.x,P.z-2-i,1);speedBoost=Math.min(4,speedBoost+1);ghostGap=Math.min(20,ghostGap+1.5)}
     else if(P.invuln<=0){hurtPlayer({x:gt.gap,z:P.z+2});caption("THORN GATE — DARLING BLEEDS","red",1)}}}
   gates=gates.filter(gt=>gt.z<14)}
  if(cashGate&&Math.hypot(P.x-cashGate.x,P.z-cashGate.z)<1.7){cashGate=null;endRun(true);return}
@@ -979,15 +1022,16 @@ function update(dt){elapsed+=dt;
  P.guarding=(keys.KeyG||padGuard)&&P.guardBroken<=0&&P.dodgeT<=0;
  if(P.guarding)P.guardMeter=clamp(P.guardMeter-9*dt,0,100);
  else P.guardMeter=clamp(P.guardMeter+22*dt,0,100);
- if(P.y>0||P.vy>0){P.y+=P.vy*dt;P.vy-=26*dt;if(P.y<0){P.y=0;P.vy=0}}
+ shurikenCd-=dt;if(wallT>0){wallT-=dt;P.y=Math.max(P.y,1.5);P.vy=0;if(Math.random()<dt*30)burst(P.x,P.y,P.z,"#d4a017",2,2,.3,.12)}
+ {const gy=groundYAt(P.x,P.z);if(P.y>gy||P.vy>0){P.y+=P.vy*dt;P.vy-=26*dt;if(P.y<gy){P.y=gy;P.vy=0}}else P.y=gy} /* platforms verticality ground */
  if(lockTarget&&(lockTarget.dead||!enemies.includes(lockTarget)||dist2(P.x,P.z,lockTarget.x,lockTarget.z)>324)){lockTarget=null;const n=enemies.filter(e=>!e.dead&&!e.ally).sort((a,b)=>dist2(P.x,P.z,a.x,a.z)-dist2(P.x,P.z,b.x,b.z))[0];if(n&&dist2(P.x,P.z,n.x,n.z)<144)lockTarget=n} // break 12u, retarget
  if(P.charging)P.charge+=dt;
  if(flowT>0)flowT-=dt;
  if(comboT>0&&!doorOpen&&!augDraftOpen){comboT-=dt;if(comboT<=0){combo=0;flowChain=0}} /* combo preserved door walk draft */
  // input buffer 120ms
  if(buffer.t>0){buffer.t-=dt;
-  const a=buffer.action,ready={slash:P.slashCd<=0,dodge:P.dodgeCd<=0,dash:P.dashCd<=0,roulette:true}[a];
-  if(ready){buffer.t=0;({slash,dodge,dash,roulette:rouletteSpin})[a]()} }
+  const a=buffer.action,ready={slash:P.slashCd<=0,dodge:P.dodgeCd<=0,dash:P.dashCd<=0,roulette:true,weapon:true}[a];
+  if(ready){buffer.t=0;({slash,dodge,dash,roulette:rouletteSpin,weapon:switchWeapon})[a]()} }
  if(keys.KeyJ&&P.slashCd<=0&&!P.charging)slash(); // hold J = repeat chain fallback
  // movement
  const mv=padMove||{x:0,z:0};
@@ -1041,7 +1085,7 @@ function update(dt){elapsed+=dt;
      phase===2?"HERALD PHASE 2":"HERALD PHASE 3 — FINISH THE PRAYER");
     if(phase===2){if(P.hp<=1&&P.hp<P.maxHp)P.hp++; // mercy heal once
      for(let i=0;i<2;i++){const a=spawnEnemy("shield");a.x=e.x+rand(-4,4);a.z=e.z+rand(-3,3)}}
-    if(phase===3){roulette=clamp(roulette+30,0,100);choreoSpawn("lancer",6);choreoSpawn("lancer",7);caption("HERALD PHASE 3 — LANCERS JOIN THE PRAYER","red",1.4)}}
+    if(phase===3){roulette=clamp(roulette+12,0,100);choreoSpawn("lancer",6);choreoSpawn("lancer",7);caption("HERALD PHASE 3 — LANCERS JOIN THE PRAYER","red",1.4)}}
    e.speed=(phase===3?4.8:4.2);
    e.novaT=(e.novaT||3)-dt;
    if(phase>=2&&e.novaT<=0){e.novaT=4.5;caption("THORN NOVA — CUT THE PRAYER","red",.9);
@@ -1084,8 +1128,9 @@ function update(dt){elapsed+=dt;
     if(sd>0&&sd<1.7){mx2+=sx/sd*(1.7-sd)*1.4;mz2+=sz/sd*(1.7-sd)*1.4}} /* separation no stacking */
    const orbit=(e.runner?Math.sin(elapsed*3+e.walk)*.7:0)+(die>=3?Math.sin(e.walk*1.7)*.55:0);
    const ml2=Math.hypot(mx2,mz2)||1;
-   e.x+=(mx2/ml2*e.speed-Math.sin(e.face)*orbit*e.speed*.35)*dt;
-   e.z+=(mz2/ml2*e.speed+Math.cos(e.face)*orbit*e.speed*.35)*dt;
+   const aggro=(P.charging&&P.charge>.3&&!(e.ally>0))?1.3:1; /* enemy aggression punish UT charge */
+   e.x+=(mx2/ml2*e.speed*aggro-Math.sin(e.face)*orbit*e.speed*.35)*dt;
+   e.z+=(mz2/ml2*e.speed*aggro+Math.cos(e.face)*orbit*e.speed*.35)*dt;
    if(die>=3&&!e.ally&&Math.random()<dt*.35&&d<4.5)e.blockT=.7;
    if(e.blockT>0)e.blockT-=dt;
    if(e.retreatT<=0&&d<e.r+1.25&&telegraphs<3){e.state="windup";
@@ -1105,16 +1150,25 @@ function update(dt){elapsed+=dt;
   else if(e.state==="recover"){e.stateT-=dt;if(e.stateT<=0)e.state="chase"}}
  enemies=enemies.filter(e=>!e.dead);
  // shots (enemy + hacked ally)
- for(const s of shots){s.t+=dt;s.x+=s.vx*dt;s.z+=s.vz*dt;
+ for(const s of shots){s.t+=dt;
+  if(s.star){let bt=null,bd=1e9;for(const e of enemies)if(!e.dead&&!(e.ally>0)){const dd=dist2(s.x,s.z,e.x,e.z);if(dd<bd){bd=dd;bt=e}}
+   if(bt&&bd<90){const a=Math.atan2(bt.z-s.z,bt.x-s.x),ca=Math.atan2(s.vz,s.vx),na=ca+clamp(angDiff(a,ca),-3.2*dt,3.2*dt);
+    s.vx=Math.cos(na)*27;s.vz=Math.sin(na)*27}} /* shuriken homing */
+  s.x+=s.vx*dt;s.z+=s.vz*dt;
+  if(s.friendly)for(const pr of roomProps)if(!pr.used&&Math.hypot(pr.x-s.x,pr.z-s.z)<1){hitProp(pr);s.t=9;break}
   if(s.friendly){for(const e of enemies)if(!e.dead&&!(e.ally>0)&&
     Math.hypot(e.x-s.x,e.z-s.z)<e.r+.35){damageEnemy(e,s.dmg,false,false);s.t=9;break}}
   else if(Math.hypot(P.x-s.x,P.z-s.z)<.8){hurtPlayer(s);s.t=9}}
- shots=shots.filter(s=>s.t<1.6&&Math.abs(s.x)<16&&Math.abs(s.z)<16);
+ shots=shots.filter(s=>s.t<1.6&&Math.abs(s.x)<24&&Math.abs(s.z)<24);
  // essence vacuum
  for(const o of orbs){o.t+=dt;const dx=P.x-o.x,dz=P.z-o.z,d=Math.hypot(dx,dz)||1;
-  if(o.t>.16&&d<(P.magnet||6)){o.vx=dx/d*19;o.vz=dz/d*19} /* essence vacuum fast dopamine */
+  const absorbing=P.charging&&P.charge>.35;
+  if(absorbing&&d<10){o.vx=dx/d*26;o.vz=dz/d*26} /* essence UT charge absorb orbs */
+  else if(o.t>.16&&d<(P.magnet||6)){o.vx=dx/d*19;o.vz=dz/d*19} /* essence vacuum fast dopamine */
   o.x+=o.vx*dt;o.z+=o.vz*dt;o.vx*=.9;o.vz*=.9;o.y=lerp(o.y,1.35,.14);
-  if(d<1){o.got=true;const v=CORE.essence_value(o.val,Math.round(P.essenceMul*10),P.augs.ghost?1:0)*(essenceRainT>0?3:1);
+  if(d<1){o.got=true;if(P.charging&&P.charge>.35){utAbsorbed+=o.val;burst(P.x,2,P.z,"#d4a017",6,3,.3,.13);
+   floater(P.x,3.4,P.z,"UT ESSENCE "+utAbsorbed,"#ffdf3d");continue}
+  const v=CORE.essence_value(o.val,Math.round(P.essenceMul*10),P.augs.ghost?1:0)*(essenceRainT>0?3:1);
    essence+=v;essenceCollected+=v;essenceSinceHeal+=v;
    addScore(v*10,P.x,P.z,"ESSENCE"); // loot = score
    if(combo>0)comboT=Math.min(Math.max(P.decay,2.6),comboT+.5); /* loot combo refresh generous */
@@ -1127,7 +1181,19 @@ function update(dt){elapsed+=dt;
    burst(P.x,1.5,P.z,"#d4a017",5,3,.35,.12);
    tone(990+combo*18+essenceSinceHeal*30,.07,"sine",.035,1480)}}
  orbs=orbs.filter(o=>!o.got&&o.t<8);
- if(roomMod===4)roulette=clamp(roulette+dt*2.2,0,100); if(hasCurse("static"))roulette=clamp(roulette-dt*1.2,0,100); // HALO RAIN modifier
+ if(roomMod===4)roulette=clamp(roulette+dt*0.8,0,100); if(hasCurse("static"))roulette=clamp(roulette-dt*1.2,0,100); // HALO RAIN modifier
+ for(const hz of hazards){const active=Math.sin(elapsed*1.7+hz.ph)>-.2;hz.active=active;
+  if(active&&P.y<.6&&Math.hypot(P.x-hz.x,P.z-hz.z)<hz.r)hurtPlayer({x:hz.x,z:hz.z});
+  if(active)for(const e of enemies)if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-hz.x,e.z-hz.z)<hz.r&&Math.random()<dt*.9)damageEnemy(e,.5,false,false)} /* hazards hurt both */
+ if(secret&&!secret.found&&Math.hypot(P.x-secret.x,P.z-secret.z)<2.4){secret.found=true;
+  caption("SECRET — TAPE ALCOVE FOUND","gold",1.6);stamp("secret-"+level+"-"+roomIdx,"Secret alcove");
+  for(let i=0;i<16;i++)spawnOrb(secret.x,secret.z,2);gainKarma(300,"SECRET");sfx.perfect()} /* secrets */
+ setpieceT-=dt;if(setpieceT<=0&&mode==="play"){setpieceT=20;cutin("SETPIECE — "+setpieceName,"FLOOR "+(level+1));
+  if(level===1)for(const e of enemies)if(!e.dead&&!(e.ally>0)&&!e.boss){e.state="recover";e.stateT=1.2}
+  else if(level===2)for(let i=0;i<10;i++){const a=i/10*TAU;shots.push({x:0,z:-8,vx:Math.cos(a)*8,vz:Math.sin(a)*8,t:0,dmg:1,friendly:false})}
+  else if(level===3)for(let i=0;i<14;i++)spawnOrb(rand(-9,9),rand(-9,3),2);
+  else for(let i=0;i<12;i++)spawnOrb(rand(-8,8),rand(-10,0),2);
+  gainKarma(100,"SETPIECE")} /* setpieces */
  checkRoomClear();checkDoors();updateHUD()}
 let padMove=null;
 function updateHUD(){$("prompt").style.opacity=runT>25?.35:1;$("timerNum").textContent=(10-pulseT).toFixed(1);
@@ -1135,11 +1201,11 @@ function updateHUD(){$("prompt").style.opacity=runT>25?.35:1;$("timerNum").textC
  $("comboNum").textContent=combo>=3?combo:"";
  $("comboLab").textContent=combo>=3?("CHAIN x"+comboMul()+(combo>=25?" CROWNFIRE":"")+" · "+comboT.toFixed(1)+"s"):"";
  $("hp").innerHTML="PETALS "+"♥".repeat(Math.max(0,P.hp))+"♡".repeat(Math.max(0,P.maxHp-P.hp));
- $("scoreLine").textContent="SCORE "+score+" · RANK "+rank().split(" ")[0]+" · BANKED "+bankedScore+" · AT-RISK "+Math.max(0,score-bankedScore);
+ $("scoreLine").textContent="SCORE "+score+" · KARMA "+karma+" "+karmaRank()+" · RANK "+rank().split(" ")[0]+(P.charging&&P.charge>.35?" · UT "+utAbsorbed:"");
  $("essenceLine").textContent="◆ ESSENCE "+essence+" → SCORE·COMBO·HALO · PETAL "+essenceSinceHeal+"/12"+(roomMod?" · "+ROOM_MODS[roomMod].split(" —")[0]:"")+(doorOpen?" · FLOW SPRINT ↑":flowChain?" · FLOW x"+flowChain:"")+" · "+seedLabel()+(runRelics.length?" · RELICS "+runRelics.length:"")+(runCurses.length?" · CURSED "+runCurses.length:"");
-  $("moves").textContent="CHAIN "+customCombo.map(id=>MOVES[id].short).join(" > ")+
+  $("moves").textContent=WEAPONS[curWeapon].name+" [R] · "+customCombo.map(id=>weaponMoves()[id].short).join(" > ")+
   " · GUARD "+Math.round(P.guardMeter)+"%"+(counterT>0?" · COUNTER!":"");
- $("lockLab").textContent=lockTarget?"◎ LOCKED — "+lockTarget.kind.toUpperCase():chapter==="darling"?"DARLING GAP "+ghostGap.toFixed(1)+"m · SPEED "+runnerSpeed.toFixed(1):"";
+ $("lockLab").textContent=lockTarget?"◎ LOCKED — "+lockTarget.kind.toUpperCase()+" · "+(lockTarget.doomed?"DOOMED":lockTarget.state.toUpperCase()):chapter==="darling"?"DARLING GAP "+ghostGap.toFixed(1)+"m · SPEED "+runnerSpeed.toFixed(1):"";
  document.querySelector("#rouletteBar i").style.width=roulette+"%";
  $("die").innerHTML="LEVEL DIE <b>"+die+" "+DIE_NAMES[die]+"</b><br>FLOOR "+(level+1)+"/5 "+LV().name+"<br>ROOM "+(roomIdx+1)+"/"+floorRooms.length+" "+ROOM_LABEL[roomType]+"<br>OBJECTIVE "+(doorOpen?"DOOR OPEN ↑ NORTH":roomType==="loot"?"TAKE CHEST":Math.min(roomKills,roomQuota)+"/"+roomQuota+" KILLS")+" · PULSE "+(10-pulseT).toFixed(0)+"s<br>HALO "+Math.floor(roulette)+"%"+(roulette>=100?" — Q SPEND":"");drawMinimap()}
 
@@ -1180,6 +1246,16 @@ function drawArena(t){const L=LV();
    else for(let i=-2;i<=2;i++)box(d.x+i*.68,1.7,-L.bz-1,.16,3.4,.16,0,BLOOD)}
   if(roomType==="loot"&&!lootTaken){box(0,.65,-1.5,2,1.3,1.4,0,"#5c0a13");box(0,1.45,-1.5,2.2,.35,1.6,0,GOLD);
    box(0,2.1,-1.5,.6,.6,.6,t*2,GOLD)}}
+ for(const pf of platforms){box(pf.x,pf.h/2,pf.z,pf.w,pf.h,pf.d,0,"#4a3040");box(pf.x,pf.h+.08,pf.z,pf.w+.3,.16,pf.d+.3,0,GOLD);
+  box(pf.x,pf.h+.45,pf.z,.4,.4,.4,t*2,GOLD)} /* platforms verticality draw */
+ for(const hz of hazards){const on=hz.active!==false;
+  for(let i=0;i<12;i++){const a=i/12*TAU;box(hz.x+Math.cos(a)*hz.r,.35,hz.z+Math.sin(a)*hz.r,.28,on?1.1:.35,.28,-a,on?"#ff2233":MID,0,.4)}
+  box(hz.x,.07,hz.z,hz.r*1.5,.1,hz.r*1.5,t*.4,on?"#5c0a13":"#33222b")} /* hazards draw */
+ for(const pr of roomProps)if(!pr.used){
+  if(pr.kind==="barrel"){box(pr.x,.75,pr.z,1.1,1.5,1.1,0,"#8f0f1d");box(pr.x,1.6,pr.z,1.25,.25,1.25,0,GOLD)}
+  else if(pr.kind==="statue"){box(pr.x,1,pr.z,.8,2,.8,0,BONE);box(pr.x,2.4,pr.z,.55,.55,.55,t*2,GOLD)}
+  else{box(pr.x,1.8,pr.z,.25,3.6,.25,0,MID);box(pr.x,3.4,pr.z,1.1,1,1.1,t,GOLD)}} /* interactive props draw */
+ if(secret&&!secret.found)box(secret.x,1+Math.sin(t*3)*.2,secret.z,.35,.35,.35,t*2,"#7d0d18"); /* secret faint glint */
  // spawn gates: enemies enter here, telegraphed by gold posts
  for(const g of L.gates){box(g[0]-1,1.1,g[1],.3,2.2,.3,0,GOLD);box(g[0]+1,1.1,g[1],.3,2.2,.3,0,GOLD);
   box(g[0],2.35,g[1],2.3,.35,.35,0,L.accent);box(g[0],.12,g[1],2,.1,2,0,L.accent)}
@@ -1263,6 +1339,7 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
  const bob=Math.abs(Math.sin(e.walk))*.12*s,flash=e.flash>0;
  const body=flash?"#ffffff":e.ally>0?GOLD:e.boss?"#c1121f":e.bell?"#d4a017":e.mirror?"#cfd8ff":e.lancer?"#ff7a1a":e.brute?"#d61c2e":e.shield?"#9a6a8c":"#e01e33";
  blob(e.x,e.z,.7*s);box(e.x,3.35*s+e.y+Math.sin(t*5+e.walk)*.18,e.z,.42,.42,.42,t*3,e.ally>0?GOLD:"#ff2233",0,.78); // enemy objective marker
+ if(e.doomed){box(e.x,4.1*s+e.y,e.z,1.1,.22,.22,t*4,"#ff2233",0,.78);box(e.x,4.1*s+e.y,e.z,.22,1.1,.22,t*4,"#ff2233")} /* doomed obliteration marker */
  if(e.state==="windup")for(let i=0;i<8;i++){const a=i/8*TAU+t*7; // gold telegraph ring, readable under pressure
   box(e.x+Math.cos(a)*1.5*s,.18,e.z+Math.sin(a)*1.5*s,.5,.16,.5,-a,e.stateT<P.perfectWin?GOLD:BLOOD)}
  box(e.x,.85*s+e.y+bob,e.z,.95*s,1.35*s,.7*s,-e.face,body,e.state==="windup"?.45:.12);
@@ -1326,7 +1403,7 @@ function render(t){
  if(mode!=="title")drawSaint(t);
  else{const keep={...P};P.x=0;P.z=2;P.face=-Math.PI/2;P.aim=P.face;drawSaint(t);Object.assign(P,keep)}
  for(const o of orbs)draw(OCT,o.x,o.y+Math.sin(t*6+o.x)*.15,o.z,.55,.8,.55,t*4,GOLD);
- for(const s of shots)box(s.x,1.5,s.z,.85,.14,.14,-Math.atan2(s.vz,s.vx),s.friendly?GOLD:"#ff2233");
+ for(const s of shots)box(s.x,1.5,s.z,s.star?.55:.85,s.star?.55:.14,.14,-Math.atan2(s.vz,s.vx),s.friendly?GOLD:"#ff2233",0,s.star?t*18:0);
  for(const p of parts)box(p.x,p.y,p.z,p.size,p.size*.55,p.size,p.rot,p.color,p.rot,p.rot*1.3);
  if(lockTarget&&mode==="play")for(let i=0;i<4;i++){const a=i/4*TAU-t*5;
    box(lockTarget.x+Math.cos(a)*1.6,2.9+lockTarget.y,lockTarget.z+Math.sin(a)*1.6,.55,.16,.2,-a,"#ffdf3d")}
@@ -1395,7 +1472,7 @@ const CORE_FALLBACK={
  room_quota:(k,l,r)=>k===2?0:k===4?1:k===3||k===1?5+l:k===5?8+l:6+l*2+r,
  enemy_hp_x10:(k,room,die)=>[14,16,40,20,70,340,26,34,90][k]+Math.max(0,room)*((k===4||k===5||k===8)?7:1)+(clamp(die,1,5)-1)*2,
  score_value:(k,die)=>[100,100,100,200,300,1500,150,200,300][k]*(100+(clamp(die,1,5)-1)*10)/100,
- essence_halo_x10:(v,r)=>Math.max(0,v*24*Math.max(0,r)/10),
+ essence_halo_x10:(v,r)=>Math.max(0,v*6*Math.max(0,r)/10) /* ROULETTE BALANCE slow fill */,
  pulse_kind:(c,s)=>c<=3?c%5:CORE_FALLBACK.rng_next(s+c*131)%5,
  boss_phase:p=>p>66?1:p>33?2:3,
  spawn_cap:(die,l)=>Math.min(12,4+clamp(die,1,5)+clamp(l,0,4)),
@@ -1406,7 +1483,7 @@ const CORE_FALLBACK={
  room_modifier:(s,l,r)=>r===0?0:CORE_FALLBACK.rng_next(s+l*1009+r*77)%5};
 let CORE={...CORE_FALLBACK},coreName="JS FALLBACK";
 (function loadCore(){try{
- const bin=atob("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"),bytes=new Uint8Array(bin.length);
+ const bin=atob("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"),bytes=new Uint8Array(bin.length);
  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
  WebAssembly.instantiate(bytes,{}).then(r=>{const e=r.instance.exports;
   for(const k of Object.keys(CORE_FALLBACK))if(typeof e[k]==="function")CORE[k]=e[k];
@@ -1437,6 +1514,29 @@ function announce(txt){const a=$("announcer");a.textContent=txt;a.className="on"
 
 /* custom combo moves (God Hand edit-your-chain) */
 /* COMBAT MAX moveset lunge knock poise finisher air slash counter dash lock step */
+
+const WEAPONS=[ /* WEAPONS various weapons attack types switchable movesets */
+ {name:"DECEM KATANA",dmg:1,range:1,arc:1,cd:1,desc:"balanced saint blade"},
+ {name:"THORN CLAWS",dmg:.62,range:.82,arc:1.25,cd:.55,desc:"fast shredding multi-hit"},
+ {name:"HALO STAFF",dmg:1.55,range:1.3,arc:1.45,cd:1.45,desc:"slow wide launcher AoE"}];
+const WEAPON_MOVES=[
+ null,
+ [{id:0,name:"THORN RAKE",short:"RAKE",cd:.09,arc:2.2,range:2.8,launch:false,sweep:false,lunge:3,knock:3,poise:1},
+  {id:1,name:"CLAW CROSS",short:"CROSS",cd:.11,arc:2.6,range:2.9,launch:false,sweep:true,lunge:3.4,knock:4,poise:1},
+  {id:2,name:"PETAL SHRED",short:"SHRED",cd:.1,arc:3,range:3,launch:false,sweep:true,lunge:4,knock:5,poise:2},
+  {id:3,name:"THORN UPPERCUT",short:"UPPER",cd:.14,arc:1.8,range:2.8,launch:true,sweep:false,lunge:3,knock:6,poise:2},
+  {id:4,name:"CROWN MAUL",short:"MAUL",cd:.18,arc:2.8,range:3.2,launch:true,sweep:true,lunge:4.5,knock:9,poise:3}],
+ [{id:0,name:"HALO SWEEP",short:"SWEEP",cd:.3,arc:3.2,range:4.6,launch:false,sweep:true,lunge:2.5,knock:9,poise:2},
+  {id:1,name:"STAFF VAULT",short:"VAULT",cd:.32,arc:2.4,range:4.2,launch:true,sweep:false,lunge:4,knock:8,poise:3},
+  {id:2,name:"ROSE ORBIT",short:"ORBIT",cd:.36,arc:3.6,range:4.8,launch:false,sweep:true,lunge:2,knock:11,poise:3},
+  {id:3,name:"BELL CRACK",short:"CRACK",cd:.34,arc:2.2,range:4.4,launch:false,sweep:false,lunge:3.5,knock:13,poise:4},
+  {id:4,name:"DECEM HALO FALL",short:"FALL",cd:.42,arc:3.4,range:5,launch:true,sweep:true,lunge:3,knock:15,poise:4}]];
+function weaponMoves(){return curWeapon===0?MOVES:WEAPON_MOVES[curWeapon]}
+function switchWeapon(){if(mode!=="play")return;curWeapon=(curWeapon+1)%WEAPONS.length;weaponSwitches++;
+ P.chain=0;P.slashCd=Math.min(P.slashCd,.03);routeHist=[];
+ caption("WEAPON — "+WEAPONS[curWeapon].name+" · "+WEAPONS[curWeapon].desc.toUpperCase(),"gold",1.1);
+ floater(P.x,3.6,P.z,WEAPONS[curWeapon].name,"#ffdf3d");burst(P.x,1.8,P.z,"#d4a017",24,6,.6,.15);
+ sfx.hack();gainKarma(15);updateHUD()} /* switchable movesets R RB */
 const MOVES=[
  {id:0,name:"THORN JAB",short:"JAB",cd:.16,arc:1.8,range:3.4,launch:false,sweep:false,lunge:4.2,knock:5,poise:1},
  {id:1,name:"HALO UPPERCUT",short:"UPPER",cd:.21,arc:1.6,range:3.3,launch:true,sweep:false,lunge:3.4,knock:6,poise:2},
@@ -1448,10 +1548,10 @@ function renderComboEdit(){const box=$("comboEdit");if(!box)return;
  box.innerHTML="<div style='letter-spacing:.25em;font-size:11px;color:#d4a017'>CUSTOM COMBO — HAND REMEMBERS · keys 4–7 / click slot to cycle unlocked moves</div>";
  const row=document.createElement("div");row.className="slots";
  customCombo.forEach((id,i)=>{const b=document.createElement("button");b.className="slot";
-  b.innerHTML="<b>"+(i+1)+"</b> "+MOVES[id].name;b.onclick=()=>cycleSlot(i);row.appendChild(b)});
+  b.innerHTML="<b>"+(i+1)+"</b> "+weaponMoves()[id].name;b.onclick=()=>cycleSlot(i);row.appendChild(b)});
  box.appendChild(row);
  const note=document.createElement("div");note.className="sub";note.style.marginTop="7px";
- note.textContent="Unlocked: "+unlockedMoves.map(id=>MOVES[id].name).join(" · ")+
+ note.textContent="Unlocked: "+unlockedMoves.map(id=>weaponMoves()[id].name).join(" · ")+
   (customCombo.length<4?" · FOURTH COMMANDMENT augment adds slot 4":"");
  box.appendChild(note)}
 function cycleSlot(i){const cur=unlockedMoves.indexOf(customCombo[i]);
@@ -1479,9 +1579,12 @@ function rank(){return score>=20000?"SS — TENTH MIRACLE":score>=10000?"S — S
 function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  P.chain=(P.chainT>0)?(P.chain%customCombo.length)+1:1;P.chainT=.95; /* chain window forgiving dopamine */
  P.vx+=Math.cos(P.aim)*2;P.vz+=Math.sin(P.aim)*2; /* slash lunge hit feel, move lunge after aim */
- const move=MOVES[customCombo[P.chain-1]];lastMove=move;
+ const move=weaponMoves()[customCombo[P.chain-1]];lastMove=move;const WPN=WEAPONS[curWeapon];
+ routeHist.push(move.id);if(routeHist.length>3)routeHist.shift();
+ {const rt=routeHist.join("-");const routes={"0-1-3":"SKY ROUTE","2-0-4":"CROWN ROUTE","3-0-1":"BREAK ROUTE","1-3-4":"HALO ROUTE"};
+  if(routes[rt]){caption("COMBO ROUTE — "+routes[rt],"gold",1);gainKarma(140,routes[rt]);addScore(220,P.x,P.z,routes[rt]);routeHist=[]}} /* combo routes */
  const finisher=P.chain===customCombo.length,airSlash=P.y>.25;
- P.slashCd=move.cd*(P.slashRate||1)*(airSlash?.8:1);P.slashAnim=.22;
+ P.slashCd=move.cd*WPN.cd*(P.slashRate||1)*(airSlash?.8:1);P.slashAnim=.22;
  if(lockTarget&&!lockTarget.dead)P.aim=Math.atan2(lockTarget.z-P.z,lockTarget.x-P.x);
  else{let ba=null,bd=1e9;for(const e of enemies){if(e.dead||e.ally>0)continue;
    const d=Math.hypot(e.x-P.x,e.z-P.z),a=Math.atan2(e.z-P.z,e.x-P.x);
@@ -1497,11 +1600,11 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  if(finisher)floater(P.x,3.4,P.z,move.name+" FINISHER","#ffdf3d");
  if(counter){counterT=0;caption("COUNTER — HAND REMEMBERS","gold",1);announce("SHOWING OFF");
   document.body.classList.remove("tear") /* no screen tear in normal play */;setTimeout(()=>document.body.classList.remove("tear"),110)}
- const dmg=CORE.damage_calc(Math.round(P.dmg*10),move.id,crit?1:0,counter?1:0,die)/10*(finisher?1.35:1)*(airSlash?1.15:1);
+ const dmg=CORE.damage_calc(Math.round(P.dmg*10),move.id,crit?1:0,counter?1:0,die)/10*WPN.dmg*(finisher?1.35:1)*(airSlash?1.15:1)*(P.y>1.2?1.2:1); /* verticality high ground */
  sfx.slash(combo);let hit=0,slammed=0;
  for(const e of[...enemies]){if(e.dead||e.ally>0)continue;
   const d=Math.hypot(e.x-P.x,e.z-P.z),a=Math.atan2(e.z-P.z,e.x-P.x);
-  if(d<P.range*(move.range/3.4)+e.r&&Math.abs(angDiff(a,P.aim))<(P.arc*(move.arc/1.9))/2){
+  if(d<P.range*(move.range/3.4)*WPN.range+e.r&&Math.abs(angDiff(a,P.aim))<(P.arc*(move.arc/1.9)*WPN.arc)/2){
    hit++;
    if(move.sweep&&e.air){ // slam finisher
     e.air=false;e.y=0;e.vy=0;slammed++;shake=Math.max(shake,.4);
@@ -1511,10 +1614,11 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
     for(const o of[...enemies])if(o!==e&&!o.dead&&Math.hypot(o.x-e.x,o.z-e.z)<2.6)
      damageEnemy(o,dmg*.7,false,false);
    }else damageEnemy(e,dmg,move.launch,crit)}}
+ for(const pr of roomProps)if(!pr.used&&Math.hypot(pr.x-P.x,pr.z-P.z)<P.range+1.1&&Math.abs(angDiff(Math.atan2(pr.z-P.z,pr.x-P.x),P.aim))<P.arc/2)hitProp(pr); /* interactive props slash */
  for(let i=0;i<18;i++){const a=P.aim-P.arc/2+P.arc*i/17,r=P.range*.88;
   parts.push({x:P.x+Math.cos(a)*r,y:1.3+(P.y||0),z:P.z+Math.sin(a)*r,vx:Math.cos(a)*3.4,
    vy:rand(-.5,1.6),vz:Math.sin(a)*3.4,t:0,life:.22,color:crit?"#d4a017":chapter==="darling"?"#f2ead9":"#ff2233",size:.14,rot:a})} // DECEM red, DARLING bone
- if(hit){floater(P.x+Math.cos(P.aim)*2.4,3,P.z+Math.sin(P.aim)*2.4,"HIT x"+hit,"#ffdf3d");hitstop=Math.max(hitstop,Math.min(.075,CORE.hitstop_ms(Math.round(dmg*10),0)/1000+hit*.008)); /* hitstop scales hits */
+ if(hit){if(curWeapon===1)gainCombo(hit);floater(P.x+Math.cos(P.aim)*2.4,3,P.z+Math.sin(P.aim)*2.4,"HIT x"+hit,"#ffdf3d");hitstop=Math.max(hitstop,Math.min(.075,CORE.hitstop_ms(Math.round(dmg*10),0)/1000+hit*.008)); /* hitstop scales hits */
   if(combo>0)comboT=Math.max(comboT,1.6);
   shake=Math.max(shake,slammed?.4:.15);
   document.body.classList.remove("chroma") /* no chromatic jump */;setTimeout(()=>document.body.classList.remove("chroma"),60);
@@ -1543,7 +1647,7 @@ function dodge(){if(P.dodgeCd>0)return;
  noise(.12,.05,900);floater(P.x,3.1,P.z,kind.toUpperCase(),"#f2ead9");
  if(perfect){slowmo=P.slowDur;counterT=1.7;perfectDodges++;totalPerfect++;
   if(perfectSrc&&!perfectSrc.dead)lockTarget=perfectSrc; /* weave counter auto lock attacker */
-  roulette=clamp(roulette+15+(P.mirrorEye?10:0),0,100);if(P.hackOnPerfect)hackNearest(); // perfect weave +15 halo
+  roulette=clamp(roulette+8+(P.mirrorEye?5:0),0,100);if(P.hackOnPerfect)hackNearest();
   caption("PRAYED IN TIME — COUNTER OPEN","gold",1.15);announce("ZERO MANNERS");
   cutin("PRAYED IN TIME","HAND REMEMBERS");
   if(totalPerfect%3===0&&P.hp<P.maxHp){P.hp++;caption("PETAL RESTORED — PERFECT x3","gold",1.3)}
@@ -1618,15 +1722,15 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
   caption("ESSENCE SURGE — RUN THE GOLD RING","gold",1.6)}
  else if(kind===3){if(augDraftOpen||pendingFloor!==null){for(let i=0;i<14;i++)spawnOrb(P.x+rand(-6,6),P.z+rand(-6,6),2);caption("PULSE — ESSENCE INSTEAD, DRAFT ALREADY OPEN","gold",1.4)} /* FLOORS FIX pulse never overwrites floor draft */
   else{cutin("PULSE — AUGMENT DROP","BULLET-TIME DRAFT 1-3");openAugDraft()}}
- else if(kind===4){mutation++;roulette=clamp(roulette+35,0,100);
+ else if(kind===4){mutation++;roulette=clamp(roulette+12,0,100);
   cutin("PULSE — ARENA MUTATION","SIGNAL LOST. SAINT FOUND.");
-  caption("HALO CHARGED +35% · ARENA MUTATED x"+mutation,"gold",1.5);
+  caption("HALO CHARGED +12% · ARENA MUTATED x"+mutation,"gold",1.5);
   burst(0,3,0,"#c1121f",80,12,1,.2);drawCollage(mutation*7+pulseCount)}
  else{cutin("PULSE — ELITE","THE HAND REMEMBERS");announce("HALO COMBO");
   if(!doorOpen&&!["loot","shrine","relic","runner","boss"].includes(roomType)){roomQuota+=1;
    const b=spawnEnemy("brute");b.elite=true;b.hp=b.maxHp=14+pulseCount*2;
    caption("ELITE BRUTE — VACUUM THE FOUNTAIN","red",1.6)}
-  else caption("ELITE PULSE — HALO CHARGED","gold",1.2),roulette=clamp(roulette+20,0,100)}
+  else caption("ELITE PULSE — HALO CHARGED","gold",1.2),roulette=clamp(roulette+8,0,100)}
  if(pulseCount%3===0){breatheT=5;bankedScore=score;
   caption("BREATHE — SCORE BANKED "+bankedScore+" · AT-RISK "+(score-bankedScore),"gold",1.8)} /* FLOORS FIX no cash gate at spawn */
  if(pulseCount===30&&!cashGate){cashGate={x:-LV().bx+3.5,z:LV().bz-3.5};
@@ -1723,6 +1827,6 @@ function frame(now){requestAnimationFrame(frame);
  const steps=dt>1/55?2:1;for(let s=0;s<steps;s++)update(dt/steps); // fixed-ish substeps
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  syncFloaters()}
-window.__SAINT={startRun,endRun,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo})};
+window.__SAINT={startRun,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,playerY:P.y})};
 requestAnimationFrame(frame);
 </script></body></html>

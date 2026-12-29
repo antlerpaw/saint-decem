@@ -132,3 +132,12 @@ Seed runs (daily seed Europe/Warsaw, random seed, `?seed=` custom, same-seed ret
 - Longer round: 1200s timer then endless, quotas 9-28/room, elite 13+.
 - Smarter enemies: flank slots, separation, shield bodyguard, mirror back-hunt, sniper range-band/strafe/lead shots, runner/lancer/mirror feints, low-HP retreat, real telegraph budget.
 - Combat max: moveset lunge/knock/poise per move, finisher +35%, air slash, lock-step gap closer, counter dash, weave perfect vs shots + auto-lock attacker, poise stagger, counter interrupts telegraphs.
+
+## Roulette balance + Ninja Gaiden + level interest
+- Halo fills slower (essence 0.6/orb, kill +2, perfect +8, start 15); bar is 140px.
+- Hold slash: essence absorbs into UT, release for Ultimate Technique. Doomed (low HP staggered/air) enemies: slash = Obliteration.
+- F shuriken (homing, cancels recovery), Space jump / wall-run near walls / air dash. Karma + karma rank in HUD.
+- Rooms: platforms/high ground, thorn/static hazards, explosive barrels, essence statues, stun bells, secret alcoves, floor setpieces.
+- Combo routes (SKY/CROWN/BREAK/HALO), cancels, juggle, guard break, counter, enemy states incl. DOOMED; enemies punish UT charging.
+
+- Weapons: R / RB / touch WEAPON cycles DECEM KATANA, THORN CLAWS (fast), HALO STAFF (wide launcher), each with own 5-move moveset.
