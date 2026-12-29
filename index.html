@@ -978,7 +978,7 @@ let level=0,levelResonance=0,levelKills=0,levelLoop=0;
 /* WHOLE ROGUELIKE LEVELS: floor -> rooms/corridors/doors -> branch loot|elite -> elite -> boss -> aug -> next floor */
 let roomMod=0,flowT=0,flowChain=0; /* GAMEPLAY LEVEL PERFECT room geometry variety spawn choreography enemy pacing reinforcement elite enrage boss adds aug balance caps first10s metrics */ /* FLOW INTEGRATION seamless levels dopamine preserved */const ROOM_MODS=["","GOLD RUSH — DOUBLE ESSENCE","THORN STORM — FASTER IMPS","QUIET TAPE — SLOWER, RICHER","HALO RAIN — HALO DRIPS IN"];
 let floorRooms=["combat","combat","branch","combat","elite","boss"],roomIdx=0,roomType="combat",
-roomQuota=6,roomSpawned=0,roomKills=0,doorOpen=false,lootTaken=false,pendingFloor=null,visitedRooms=new Set([0]),spawnQueue=[],roomShape="RING",roomSizeClass="M",roomArea=1300,roomPace="FLOW",bossDown=false;
+roomQuota=6,roomSpawned=0,roomKills=0,doorOpen=false,lootTaken=false,pendingFloor=null,doorLatch="",floorClearLatch="",visitedRooms=new Set([0]),spawnQueue=[],roomShape="RING",roomSizeClass="M",roomArea=1300,roomPace="FLOW",bossDown=false;
 const ROOM_LABEL={combat:"COMBAT ROOM",branch:"BRANCH HALL",loot:"LOOT ROOM",elite:"ELITE ROOM",boss:"BOSS ROOM",runner:"RUNNER CORRIDOR",shrine:"SHRINE ROOM",relic:"RELIC VAULT"};
 function doorClear(x,depth){depth=depth||9;const L=LV(); /* MULTIPLE DOORS CLIP WALLS FIX full approach lane vs obstacles voids walls */
  if(Math.abs(x)>L.bx-2.7)return false;
@@ -1185,7 +1185,7 @@ function hitProp(pr){if(pr.used)return;pr.used=true;
   for(const e of enemies)if(!e.dead&&!(e.ally>0)&&!e.boss){e.state="recover";e.stateT=Math.max(e.stateT,1.3);e.staggerT=1.3}gainKarma(90)}}
 
 function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.add(i);
- roomKills=0;roomSpawned=0;doorOpen=false;lootTaken=false;bossDown=false;roomDamage=false;enemies=enemies.filter(e=>e.ally>0);shots=[];gates=[];
+ roomKills=0;roomSpawned=0;doorOpen=false;doorLatch="";lootTaken=false;bossDown=false;roomDamage=false;enemies=enemies.filter(e=>e.ally>0);shots=[];gates=[];
  chapter=roomType==="runner"?"darling":"decem";roomGeometry();buildRoomFeatures();const L=LV();
  P.x=clamp(P.x*.35,-3,3);P.z=L.bz-2.6;P.vx*=.4;P.vz=Math.min(P.vz,-8);P.face=P.aim=-Math.PI/2; /* seamless transition momentum carry camera glide no snap */
  if(combo>0)comboT=Math.max(comboT,2.6); /* combo carry across rooms */
@@ -1237,8 +1237,8 @@ function checkRoomClear(){if(doorOpen||mode!=="play")return;
   cutin("ROOM CLEAR","DOOR OPEN — "+doorDir());sfx.door();sfx.stamp();
   for(let k=0;k<10;k++)spawnOrb(P.x+(doorX()-P.x)*k/9,P.z-2-k*1.15,1); /* door dopamine essence trail to varied door */
   if(combo>0)comboT=Math.max(comboT,3);flowT=Math.max(flowT,1.2);drawMinimap()}}
-function checkDoors(){if(!doorOpen)return;const L=LV();
- for(const d of roomDoors())if(P.z<-L.bz+1.9&&Math.abs(P.x-d.x)<1.85){ /* DOORS NO CLIP trigger inside gap only */
+function checkDoors(){if(!doorOpen||augDraftOpen||pendingFloor!==null)return;const latchKey=levelLoop+":"+level+":"+roomIdx+":"+floorRooms.length;if(doorLatch===latchKey)return;const L=LV(); /* DOOR FIX ONCE latch no repeat trigger */
+ for(const d of roomDoors())if(P.z<-L.bz+1.9&&Math.abs(P.x-d.x)<1.85){doorLatch=latchKey;doorOpen=false; /* DOORS NO CLIP trigger inside gap only DOOR FIX ONCE consume before rewards */
   flowChain++;const fb=100+combo*10+flowChain*25;addScore(fb,P.x,P.z,"FLOW x"+flowChain); /* door dopamine flow bonus */
   gainHalo(1);if(combo>0)comboT=Math.max(comboT,3);
   burst(P.x,1.8,P.z,"#d4a017",36,8,.8,.17);sfx.perfect();floater(P.x,3.6,P.z,"FLOW x"+flowChain+" — CHAIN CARRIED","#ffdf3d");
@@ -1254,11 +1254,12 @@ function setLevel(i,announceIt){level=((i%5)+5)%5;levelResonance=0;levelKills=0;
  if(announceIt){cutin("FLOOR "+(level+1)+" — "+L.name,L.sub+" · "+floorRooms.length+" ROOMS");
   caption("FLOOR "+(level+1)+"/5","gold",1.4);sfx.door()}
  enterRoom(0,announceIt)}
-function advanceLevel(){const cleared=LV().name;bankedScore=score;breatheT=3;
+function advanceLevel(){const latchKey=levelLoop+":"+level;if(pendingFloor!==null||augDraftOpen||floorClearLatch===latchKey)return;floorClearLatch=latchKey; /* FLOOR CLEAR ONCE latch */
+ const cleared=LV().name;bankedScore=score;breatheT=3;pendingFloor=level+1;doorOpen=false;enemies=enemies.filter(e=>e.ally>0); /* pending first: gainXp cannot open milestone draft */
  addScore(300+level*150,P.x,P.z,"FLOOR CLEAR");gainXp(35,"FLOOR"); /* floor reward trimmed */stamp("level"+(level+1),"Cleared "+cleared);
  if(level===4){levelLoop++;die=CORE.die_next(die,1,0,0);caption("CATHEDRAL FILED — LOOP "+(levelLoop+1)+", DIE RISES","gold",2)}
- pendingFloor=level+1;doorOpen=false;enemies=enemies.filter(e=>e.ally>0);
- caption("FLOOR CLEAR ↑","gold",1.4);openAugDraft()} // level complete -> aug -> next floor
+ levelUpsPending=0; /* UPGRADE SPAM FIX floor draft is the one upgrade, milestone merged */
+ caption("FLOOR CLEAR ↑","gold",1.4);openAugDraft()} // level complete -> one aug -> next floor
 function afterAugDraft(){if(pendingFloor!==null){const n=pendingFloor;pendingFloor=null;setLevel(n,true)}}
 let customCombo=[0,1,0],unlockedMoves=[0,1,3]; // move ids, see MOVES v4
 let store={best:0,bestRoom:0,stamps:{},ashes:0,metaUp:{petal:0,halo:0,xp:0,mastery:0},meta:{runs:0,deaths:0,cashes:0,relics:0,curses:0,synergies:0,dailyBest:{},seedBest:{}}};
@@ -2489,7 +2490,7 @@ function pickAugChoices(){draftCount++; /* seed progression deterministic draft 
   if(!pool.length)pool=avail;
   const pick=pool[Math.floor(seedStream("aug",draftCount*10+slot)*pool.length)];out.push(pick);avail.splice(avail.indexOf(pick),1)}
  return out}
-function openAugDraft(){ /* BULLET-TIME DRAFT floor and milestone only */draftChoices=pickAugChoices();if(!draftChoices.length){caption("MAXED ↑","gold",1.2);afterAugDraft();return} /* FLOORS FIX no empty draft softlock */ augDraftOpen=true;augDraftT=pendingFloor!==null?7:3;
+function openAugDraft(){if(augDraftOpen)return; /* BULLET-TIME DRAFT UPGRADE SPAM FIX draft opens once */ draftChoices=pickAugChoices();if(!draftChoices.length){caption("MAXED ↑","gold",1.2);afterAugDraft();return} /* FLOORS FIX no empty draft softlock */ augDraftOpen=true;augDraftT=pendingFloor!==null?7:3;
  const el=$("augDraft");
  el.innerHTML="<h2>⬆ CHOOSE 1</h2>"+
   draftChoices.map((a,i)=>"<button class='augPick' data-aug='"+i+"'>"+IC(augIcon(a.id))+"<span><b>"+a.name+"</b><small>"+a.desc+"</small></span><span class='cost'>"+a.rare+((P.augs[a.id]||0)?" x"+P.augs[a.id]:"")+"</span></button>").join("");
@@ -2584,6 +2585,6 @@ function frame(now){requestAnimationFrame(frame);
  const steps=dt>1/55?2:1;for(let s=0;s<steps;s++)update(dt/steps); // fixed-ish substeps
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  syncFloaters()}
-window.__SAINT={startRun,enterRoom,setLevel,damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,gainBeat,releaseResonance,resonanceName,nextResonanceName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,roomDoors,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,selectWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,seedStream,seedProgression,pickAugChoices,state:()=>({mode,runSeed,seedMode,seedTier:seedProgression().tier,seedRoute:seedProgression().route,floorSeed:floorSeed(),draftCount,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,resonance,resonanceCount,resonanceStyle:{...resonanceStyle},resonanceLast,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q}))})};
+window.__SAINT={startRun,enterRoom,setLevel,damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,gainBeat,releaseResonance,checkDoors,advanceLevel,pickAugDraft,openAugDraft,resonanceName,nextResonanceName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,roomDoors,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,selectWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,seedStream,seedProgression,pickAugChoices,state:()=>({mode,runSeed,seedMode,seedTier:seedProgression().tier,seedRoute:seedProgression().route,floorSeed:floorSeed(),draftCount,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,resonance,resonanceCount,resonanceStyle:{...resonanceStyle},resonanceLast,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q}))})};
 requestAnimationFrame(frame);
 </script></body></html>

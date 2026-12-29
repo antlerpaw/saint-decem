@@ -50,6 +50,10 @@ WebAssembly.instantiate(b,{}).then(r=>{const e=r.instance.exports;
  console.log('wasm exports OK')}).catch(e=>{console.error(e);process.exit(9)})"""
 r = subprocess.run(["node","-e",node_test,str(wasm)], capture_output=True, text=True)
 chk("wasm instantiate+values "+r.stdout.strip(), r.returncode == 0)
+chk("floor clear once latch", "FLOOR CLEAR ONCE latch" in html and "floorClearLatch" in html)
+chk("door once latch", "DOOR FIX ONCE" in html and "doorLatch=latchKey" in html)
+chk("upgrade spam one floor draft", "UPGRADE SPAM FIX" in html and "levelUpsPending=0" in html and "if(augDraftOpen)return" in html)
+chk("pending before xp", html.index("pendingFloor=level+1") < html.index('gainXp(35,"FLOOR")'))
 # zip root
 zp = root/"saint-decem-v4.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
