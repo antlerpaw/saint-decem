@@ -7,8 +7,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#0d0a0c;color:#f2ead9;
 font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;user-select:none;-webkit-user-select:none;touch-action:none}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
-#collage{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
+#collage{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.42;pointer-events:none}
 .frame{position:fixed;width:34px;height:34px;border:2px solid rgba(242,234,217,.55);pointer-events:none;z-index:5}
 .f1{top:10px;left:10px;border-right:0;border-bottom:0}.f2{top:10px;right:10px;border-left:0;border-bottom:0}
 .f3{bottom:10px;left:10px;border-right:0;border-top:0}.f4{bottom:10px;right:10px;border-left:0;border-top:0}
@@ -212,9 +212,9 @@ function resize(){const w=ps480?852:426,h=w*240/426;cv.width=w;cv.height=h;gl.vi
 let ps480=false;addEventListener("resize",resize);resize();
 const VS="attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;void main(){v=c;gl_Position=m*vec4(p,1.);}";
 const FS="precision mediump float;varying vec3 v;uniform vec3 tint;uniform float fog;void main(){vec3 col=v*tint;col=mix(col,vec3(.05,.04,.05),fog);float d=mod(gl_FragCoord.x+gl_FragCoord.y,2.)*.045+sin(gl_FragCoord.y*.55)*.018; // affine warp bandingcol=floor((col+d)*14.)/14.;gl_FragColor=vec4(col,.94);}";
-function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
 const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));
-gl.linkProgram(prog);gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){document.body.insertAdjacentHTML("beforeend","<div style='position:fixed;inset:auto 16px 16px 16px;z-index:99;background:#c1121f;color:#fff;padding:16px;font:700 16px monospace'>RENDER ERROR — reload the tape. <button onclick='location.reload()'>RETRY</button></div>")}gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
 const aP=gl.getAttribLocation(prog,"p"),aC=gl.getAttribLocation(prog,"c"),
 uM=gl.getUniformLocation(prog,"m"),uT=gl.getUniformLocation(prog,"tint"),uF=gl.getUniformLocation(prog,"fog");
 function mesh(verts){ // verts: [x,y,z,shade,...] -> expand shade to rgb
@@ -553,7 +553,7 @@ function hurtPlayer(src){if(P.invuln>0||mode!=="play")return;
  if(P.hp<=0)endRun(false)}
 
 /* ===== rooms & enemies ===== */
-function spawnEnemy(kind){const a=rand(0,TAU),r=rand(11,13.5);
+function spawnEnemy(kind){const a=rand(0,TAU),r=rand(7.5,10.5);
  const base={x:clamp(Math.cos(a)*r,-13,13),z:clamp(Math.sin(a)*r,-13,13),y:0,vy:0,vx:0,vz:0,
   face:0,state:"chase",stateT:0,flash:0,dead:false,ally:0,air:false,walk:rand(0,9),kind};
  if(kind==="brute")Object.assign(base,{hp:7+room*.7,maxHp:7+room*.7,speed:2.5,r:1.05,brute:true,dmg:1});
@@ -850,7 +850,7 @@ const BONE="#f2ead9",BLOOD="#c1121f",INK="#171116",GOLD="#d4a017",DARK="#241a20"
 function box(x,y,z,sx,sy,sz,ry,c,rx,rz){draw(CUBE,x,y,z,sx,sy,sz,ry||0,c,rx||0,rz||0)}
 function blob(x,z,r){box(x,.03,z,r*2,.05,r*2,0,"#000000")}
 function drawArena(t){
- box(0,-.55,0,34,1,34,0,"#1c1419");                       // floor slab
+ box(0,-.55,0,34,1,34,0,"#2e1d27");                       // floor slab
  for(let i=-3;i<=3;i++){box(i*4,.02,0,.09,.05,28,0,i===0?BLOOD:"#33222b");
   box(0,.02,i*4,28,.05,.09,0,i===0?BLOOD:"#33222b")}      // dossier grid
  // petal-clock ring: ten petals
@@ -881,15 +881,15 @@ function drawSaint(t){const bob=Math.abs(Math.sin(P.walk))*.14+(P.y||0),
  blob(P.x,P.z,.75);
  for(let i=0;i<8;i++){const a=i/8*TAU+t*4;box(P.x+Math.cos(a)*1.05,.22,P.z+Math.sin(a)*1.05,.4,.14,.4,-a,GOLD)}
  box(P.x,4.6+bob,P.z,.16,2.6,.16,0,GOLD);box(P.x,6+bob,P.z,.55,.55,.55,t*3,BONE); // outline beacon
- box(P.x,1.55+bob,P.z,1.25,1.5,.18,-P.face,"#ffffff") // white outline plate behind torso
+ box(P.x,1.7+bob,P.z,1.6,1.9,.18,-P.face,"#ffffff") // white outline plate behind torso
  const lean=clamp(Math.hypot(P.vx,P.vz)/26,0,.5);
  // legs
  box(P.x-Math.sin(P.face)*.24,.5+bob,P.z+Math.cos(P.face)*.24,.34,1,.34,-P.face,INK,Math.sin(P.walk)*.7);
  box(P.x+Math.sin(P.face)*.24,.5+bob,P.z-Math.cos(P.face)*.24,.34,1,.34,-P.face,INK,-Math.sin(P.walk)*.7);
- box(P.x,1.55+bob,P.z,.95,1.25,.6,-P.face,body,lean);            // torso prism
+ box(P.x,1.7+bob,P.z,1.2,1.55,.75,-P.face,body,lean);            // torso prism
  box(P.x,1.15+bob,P.z,1.05,.5,.7,-P.face,BLOOD);                  // sash
- box(P.x,2.55+bob,P.z,.62,.66,.62,-P.face,"#e8c39a");             // head
- box(P.x,2.98+bob,P.z,.78,.3,.78,-P.face,BLOOD);                  // teased red hair
+ box(P.x,2.85+bob,P.z,.8,.85,.8,-P.face,"#e8c39a");             // head
+ box(P.x,3.38+bob,P.z,1,.4,1,-P.face,BLOOD);                  // teased red hair
  box(P.x-Math.cos(P.face)*.3,3.3+bob,P.z-Math.sin(P.face)*.3,.3,.75,.3,-P.face,BLOOD,0,.4);
  // broken halo
  for(let i=0;i<7;i++){if(i===3)continue;const a=i/7*TAU+t*1.4;
@@ -914,12 +914,12 @@ function drawSaint(t){const bob=Math.abs(Math.sin(P.walk))*.14+(P.y||0),
  if(P.charging){const r=.8+P.charge*2.2;
   for(let i=0;i<10;i++){const a=i/10*TAU-t*6;
    box(P.x+Math.cos(a)*r,.25,P.z+Math.sin(a)*r,.4,.18,.4,-a,GOLD)}}}
-function drawEnemy(e,t){t=Math.floor(t*12)/12;const s=e.boss?2.1:e.brute?1.55:e.runner?.85:1; // 12fps enemies, player smooth
+function drawEnemy(e,t){t=Math.floor(t*12)/12;const s=(e.boss?2.1:e.brute?1.55:e.runner?.9:1.12)*1.28; // 12fps enemies, player smooth
  const bob=Math.abs(Math.sin(e.walk))*.12*s,flash=e.flash>0;
- const body=flash?"#ffffff":e.ally>0?GOLD:e.boss?"#5c0a13":e.brute?"#6d0e1a":e.shield?"#4a3040":"#8f1220";
+ const body=flash?"#ffffff":e.ally>0?GOLD:e.boss?"#8f1220":e.brute?"#a31624":e.shield?"#6d4a63":"#c1121f";
  blob(e.x,e.z,.7*s);
  box(e.x,.85*s+e.y+bob,e.z,.95*s,1.35*s,.7*s,-e.face,body,e.state==="windup"?.45:.12);
- box(e.x,1.85*s+e.y+bob,e.z,.66*s,.62*s,.66*s,-e.face,flash?"#fff":"#2a1a20");
+ box(e.x,1.85*s+e.y+bob,e.z,.66*s,.62*s,.66*s,-e.face,flash?"#fff":"#f2ead9");
  // thorn horns
  box(e.x-Math.sin(e.face)*.4*s,2.45*s+e.y+bob,e.z+Math.cos(e.face)*.4*s,.22*s,.85*s,.22*s,-e.face,BONE,0,.5);
  box(e.x+Math.sin(e.face)*.4*s,2.45*s+e.y+bob,e.z-Math.cos(e.face)*.4*s,.22*s,.85*s,.22*s,-e.face,BONE,0,-.5);
@@ -950,13 +950,13 @@ function drawEnemy(e,t){t=Math.floor(t*12)/12;const s=e.boss?2.1:e.brute?1.55:e.
   box(e.x,3.05*s+e.y,e.z,w,.16,.1,0,"#000000");
   box(e.x-(w-w*f)/2,3.06*s+e.y,e.z,w*f,.13,.11,0,e.ally>0?GOLD:BLOOD)}}
 function render(t){
- gl.clearColor(slowmo>0?.09:.05,slowmo>0?.07:.035,.06,.90); // collage shows through
+ gl.clearColor(slowmo>0?.10:.06,slowmo>0?.07:.04,.07,.82); // collage shows through, GL above it
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const tx=mode==="title"?0:P.x*.42,tz=mode==="title"?0:P.z*.42;
  const orbit=mode==="title"?Math.sin(t*.16)*7:0;
  shake=Math.max(0,shake-.03);
  const sx=(Math.random()-.5)*shake,sy=(Math.random()-.5)*shake*.7;
- camPos=[tx+orbit+sx,17.5+sy,tz+15.5];
+ camPos=[tx+orbit+sx,14.2+sy,tz+12.8];
  VP=mul(persp(1.02,cv.width/cv.height,.1,140),look(camPos,[tx,1,tz-1.5]));
  drawArena(t);
  for(const tr of turrets){blob(tr.x,tr.z,.8);
