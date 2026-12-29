@@ -390,6 +390,7 @@ let P,enemies=[],orbs=[],parts=[],shots=[],floaters=[];
 let room=1,timer=10,score=0,essence=0,combo=0,comboT=0,maxCombo=0,kills=0,runKills=0;
 let die=1,roulette=0,spawnT=0,shake=0,hitstop=0,slowmo=0,timeScale=1;
 let captionT=0,roomDamage=false,perfectDodges=0,totalPerfect=0;
+let firstKillT=-1,rouletteCount=0; // IDEAL PLAN metrics first-kill perfect roulette
 let draftChoices=[],elapsed=0,lastInput="keyboard";
 let essenceCollected=0,essenceSinceHeal=0,essenceSeen=false,mouseMovedAt=-9,aimMode="move";
 let lockTarget=null,counterT=0,wheelOpen=false,announcerT=0,cutinT=0,seed=2077;
@@ -639,7 +640,7 @@ function hackNearest(){
  caption("LOCK BELIEVES YOU — HACKED","gold",1.1);addScore(120,best.x,best.z,"HACK");
  burst(best.x,1.6,best.z,"#d4a017",26,5,.7,.15);gainCombo(2)}
 function rouletteSpin(){if(roulette<100){caption("HALO NOT FULL — "+Math.floor(roulette)+"%","red",.8);return}
- roulette=0;sfx.roulette();shake=.45;hitstop=.07;
+ roulette=0;rouletteCount++;sfx.roulette();shake=.45;hitstop=.07;
  const roll=Math.random();
  if(roll<.4){caption("SAINT ROULETTE — ROSE STORM","gold",1.4);
   burst(P.x,2,P.z,"#c1121f",110,11,1.1,.2);
@@ -661,7 +662,7 @@ function damageEnemy(e,dmg,launcher,crit){if(e.dead)return;
  burst(e.x,1.2,e.z,crit?"#d4a017":"#c1121f",crit?22:13,5,.6,.16);
  floater(e.x,2.3,e.z,crit?"CRIT "+Math.round(dmg*10):""+Math.round(dmg*10),crit?"#d4a017":"#f2ead9");
  if(e.hp<=0)killEnemy(e);else sfx.slash(combo)}
-function killEnemy(e){e.dead=true;kills++;runKills++;levelKills++;roomKills++;gainCombo(1);soulEssence++;
+function killEnemy(e){e.dead=true;if(firstKillT<0){firstKillT=runT;caption("FIRST KILL "+runT.toFixed(1)+"s — IDEAL PLAN","gold",1)}kills++;runKills++;levelKills++;roomKills++;gainCombo(1);soulEssence++;
  if(chapter==="darling"){speedBoost=Math.min(4,speedBoost+.5);ghostGap=Math.min(20,ghostGap+.8)}
  if(e.boss){score+=3000*die;stamp("herald","HERALD FILED");cutin("HERALD FILED","SEAL ON CASE FILE");slowmo=Math.max(slowmo,1);for(let i=0;i<20;i++)spawnOrb(e.x,e.z,2)}
  roulette=clamp(roulette+(e.boss?45:e.brute?12:6)*P.rouletteRate,0,100);
@@ -737,7 +738,7 @@ function startRoom(){timer=300;level=0;levelPulse=0;levelKills=0;levelLoop=0;pul
  setLevel(0,true);updateHUD()}
 let lastStartAt=-1000;function startRun(){const now=performance.now();if(now-lastStartAt<600)return;lastStartAt=now;
  try{audio()}catch(e){} if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();P=newPlayer();room=1;score=0;essence=0;combo=0;maxCombo=0;
- kills=0;runKills=0;die=1;roulette=35;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;
+ kills=0;runKills=0;die=1;roulette=35;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;firstKillT=-1;rouletteCount=0;
  orbs=[];parts=[];floaters=[];lockTarget=null;counterT=0;wheelOpen=false;customCombo=[0,1,0];unlockedMoves=[0,1,3];startRoom();
  caption("SLASH → GOLD ESSENCE → HALO → AUGMENT","gold",2)}
 function roomCleared(){mode="draft";
@@ -791,6 +792,7 @@ function endRun(cashed){mode="end";hitstop=Math.max(hitstop,cashed?.15:.55);shak
   "<div>PULSES <b>"+pulseCount+"</b></div><div>LEVEL DIE <b>"+die+" "+DIE_NAMES[die]+"</b></div>"+
   "<div>CHAPTER <b>"+(chapter==="darling"?"SOUL":"BODY")+"</b></div><div>COMBO <b>"+customCombo.map(id=>MOVES[id].short).join(" > ")+"</b></div>"+
   "<div>SOUL ESSENCE <b>"+soulEssence+"</b></div><div>ARCHIVE <b>"+(Object.values(store.stamps).join(" · ")||"no stamps yet")+"</b></div>"+
+  "<div>IDEAL PLAN METRICS <b>FIRST KILL "+(firstKillT<0?"—":firstKillT.toFixed(1)+"s")+" · PERFECT "+totalPerfect+" · ROULETTE "+rouletteCount+"</b></div>"+
   "<div>CORE <b>"+coreName+"</b></div><div>RETRY <b>AGAIN. LOUDER. — same arena, instant</b></div>";
  $("endScr").classList.remove("hidden");sfx.stamp()}
 function pauseGame(on){if(on&&mode==="play"){mode="pause";$("pauseScr").classList.remove("hidden")}
