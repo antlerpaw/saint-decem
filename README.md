@@ -11,7 +11,7 @@ guard, counter, launch and juggle thorn imps, edit your own combo between
 cases. DECEM RESONANCE: kills, perfect weaves, counters and essence petals earn beats; at ten, your dominant style releases (BLADE shockwave / GRACE borrowed beat / GREED golden return). No center-top counter, no clock.
 through COMBAT, HACK or GHOST, no menu stop) / augment draft in 3s
 bullet-time (keys 1-3 while moving) / arena mutation + halo charge / boss
-phase. Cash-out gates appear periodically; survive 180s or die for rank.
+phase. No exit doors: branch doors only, death ends the run for rank.
 
 Inspiration only (original code, art, names and audio; no copied assets):
 God Hand-style lock-on / directional weave / guard-break / counter / juggle /
@@ -30,7 +30,7 @@ exit door (or clear the kill quota) to open the way.
   Keyboard-only complete: J/Z slash (tap light, short-hold heavy,
   long-hold UT), K/X/Shift weave, G guard, Tab lock, F star,
   R weapon, Space jump/wall, Q roulette list (W/S choose, Enter cast, 1-4 direct), T taunt/unleash, Esc pause (Q quits
-  from pause), draft 1-3 + 4-7 combo slots + C cash out, title
+  from pause), draft 1-3 pick / 0 skip + 4-7 combo slots, title
   D daily / N random / M mute / X FX / P PS1 / A archive / 1-4 meta,
   end R retry / T same seed / M menu, Tab focus in menus.
   Objects between camera and saint fade transparent (not darkened).
@@ -99,7 +99,7 @@ hand-drawn saint sprite strokes), FMV cut-ins, grain/scanlines with NOISE FX
 toggle + reduced-motion respect. Every 60s the chapter switches: SAINT
 DECEM arena (God Hand combat, boss on return) <-> DIE AGAIN DARLING
 ghost corridor runner (lanes, stream ghosts). Essence/combo/DIE/augs/case
-file shared. Every 3rd resonance banks score; cash gate at 18 resonances, death
+file shared. Every 3rd resonance banks score; no exit door at any resonance, death
 loses only half the at-risk score. Perfect weave x3 restores a petal.
 
 Bridge: Decem dies every ten seconds, Darling ghost collects. Arena=body,
@@ -162,12 +162,12 @@ Lena verdict: Godot port is not the same game; WebGL + Rust/WASM is flagship.
 
 ## Roguelike max slice
 
-Seed runs (daily seed Europe/Warsaw, random seed, `?seed=` custom, same-seed retry), seeded floor plans and branch door pairs (loot/elite/shrine/relic), 8 relics, shrine blessing+curse pairs, 8 aug synergies with draft hints, meta stamps + ashes (death/cash loop, starting halo bonus), daily/seed bests in archive. Gameplay first, graphics unchanged.
+Seed runs (daily seed Europe/Warsaw, random seed, `?seed=` custom, same-seed retry), seeded floor plans and branch door pairs (loot/elite/shrine/relic), 8 relics, shrine blessing+curse pairs, 8 aug synergies with draft hints, meta stamps + ashes (death loop, starting halo bonus), daily/seed bests in archive. Gameplay first, graphics unchanged.
 
 
 ## Floors fix + combat max (2026-12-29)
 
-- Floors: 10 rooms/floor (+branch inserts), runner north door reachable, ghost never skips floor, Herald escape opens door, resonance never overwrites floor draft, empty-draft and queue-exhausted failsafes, wider door trigger, cash gate moved to south-west corner at 5 min.
+- Floors: 10 rooms/floor (+branch inserts), runner north door reachable, ghost never skips floor, Herald escape opens door, resonance never overwrites floor draft, empty-draft and queue-exhausted failsafes, wider door trigger, exit doors removed entirely (accidental quit).
 - Bigger levels: rooms 17-19u half-extents, obstacle spread, camera follow .8.
 - Longer round: 1200s timer then endless, quotas 9-28/room, elite 13+.
 - Smarter enemies: flank slots, separation, shield bodyguard, mirror back-hunt, sniper range-band/strafe/lead shots, runner/lancer/mirror feints, low-HP retreat, real telegraph budget.
@@ -285,3 +285,13 @@ cooldown, and weaving cancels slash recovery. Short portrait phones
 (max-height 740px) get a tighter announcer/combo/caption/pause layout
 with no collisions; score popups (ghost/gate/near-miss) are filtered
 like attack popups — captions and bursts carry the feedback.
+
+## Amazing-game slice (2026-12-29 night)
+Trauma-squared tiered shake (fxoff reduces), draft-of-3 skip with teeth
+(+18 essence/+6 halo, key 0, gamepad 4th slot) in both drafts, synergy
+preview in the bullet-time aug draft, end screen near-miss next-rank goal,
+2D-fallback banner under HUD/screens, and NO exit/cash-out doors or buttons
+anywhere — branch doors only. Research: saint-decem-swarm/amazing-game.md.
+Roguelike floor graph: branch doors offer loot/elite/shrine/relic/rest/shop with risk labels, minimap shows route-ahead node glyphs, rest heals, shop trades 40 essence for a draft, floors escalate by loop/die.
+Endless acts: 4 floors + boss floor per act (5 total), then next cycle with district rotation (all 5 districts), seed variation, die/quota/elite/boss scaling, +30 essence/heal act reward, run ends only by death. HUD case line shows act/floor/boss distance.
+Boss roster: 6 named bosses (Herald/Thorn Mother/Bell Widow/Mirror Saint/Gold Tithe/Train Conductor), seed/cycle pick, no immediate repeat, distinct adds/nova/speed/HP/color/heal.
