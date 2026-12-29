@@ -73,7 +73,7 @@ body.touch #touch{display:block}
 #grain{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1.4px);background-size:5px 5px}
 @media(max-height:700px){.card h1{font-size:34px}#caption{bottom:calc(150px + var(--sab))}#touch{height:160px}#stick{width:100px;height:100px}}
 @media(prefers-reduced-motion:reduce){#grain{display:none}}
-</style></head><body>
+#debilToast{position:absolute;left:50%;bottom:calc(18px + var(--sab));transform:translateX(-50%);z-index:40;background:rgba(10,9,8,.92);border:1.5px solid var(--bone);color:var(--bone);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;padding:6px 10px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}</style></head><body>
 <div id="wrap"><div id="stage">
 <canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB7 FEEL</div><canvas id="minimap" width="220" height="34"></canvas>
 <div id="vignette"></div><div id="grain"></div>
@@ -1435,6 +1435,13 @@ function boot(){
  window.__DECEM__={get game(){return G},snapshot:()=>snapshot(G),start:s=>{startRun(G);return snapshot(G)},
   step:(dt,inp)=>{step(G,dt,inp);return snapshot(G)}};
  requestAnimationFrame(frame)}
+function debilToast(msg){if(typeof document==='undefined')return;let el=document.getElementById('debilToast');
+ if(!el){el=document.createElement('div');el.id='debilToast';document.getElementById('stage').appendChild(el)}
+ el.textContent=msg;el.style.opacity='1';clearTimeout(debilToast.t);debilToast.t=setTimeout(()=>el.style.opacity='0',2200)}
+function debilScreenshot(){if(!cv)return;try{const a=document.createElement('a');
+ a.download='saint-decem-'+(G?G.seed:'run')+'-c'+(G?G.cycle:1)+'f'+(G?G.floor:1)+'.png';
+ a.href=cv.toDataURL('image/png');a.click();debilToast('CASE PHOTO SAVED · F2')}catch(e){debilToast('PHOTO FAILED')}}
+if(typeof document!=='undefined')addEventListener('keydown',e=>{if(e.key==='F2'){e.preventDefault();debilScreenshot()}});
 if(typeof document!=='undefined')boot();
 if(typeof module!=='undefined')module.exports={createGame,startRun,startRoom,step,snapshot,spawnBoss,bossPattern,
  openRoulette,roulettePick,rouletteCostNow,tutorialHint,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,SHAPE_DIMS,roomDims,CAM,camFollow,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
