@@ -16,6 +16,11 @@ Ultimate Technique; Synthetik heat + active reload roguelike drafting; Deus Ex
 approach doors and augmentations; Silver Case dossier / surveillance-tape
 presentation; harsh-noise collage cut-ins and announcer.
 
+Runner rooms are the Darling Train corridor: run the whole
+corridor north on the rails, thread four full-width thorn gates,
+fight ambushes ahead, outrun the ghost behind you, and reach the
+exit door (or clear the kill quota) to open the way.
+
 ## Controls
 - WASD/arrows move, mouse aim. Gamepad: LS move, RS aim.
 - LMB / J / RT slash; hold to absorb essence, release for Ultimate
@@ -29,7 +34,16 @@ presentation; harsh-noise collage cut-ins and announcer.
   4 Petal Verdict. Q again, Esc or CLOSE walks away with no spend.
 - Augment draft is bullet-time 1-3 while moving; combo slots editable on
   the draft screen. Esc/Start pause. Touch: stick + SLASH (hold = UT),
-  WEAVE, HALO, WEAPON, JUMP, STAR, auto-aim. Portrait-first mobile:
+  WEAVE, HALO, WEAPON, JUMP, STAR, auto-aim.
+- Attacks: tap SLASH = light chain; short-hold release = HEAVY
+  overhead (guard break); WEAVE/guard + SLASH = LOW sweep (trip);
+  jump + SLASH = HIGH cut (launch); long-hold absorbs essence,
+  release with 3+ = UT dash-slash through your aim (8+ = Lv2
+  shockwave), 2.5s cooldown, charging slows you.
+- PULSE every 10s is a predictable room beat previewed under the
+  timer: FLOW (door open), TRAIN (runner), PRESSURE (boss/elite),
+  GOLD / SURGE / HALO rotating in combat. It never extends the
+  kill quota; surge only pulls from the existing spawn queue. Portrait-first mobile:
   safe-area/dvh layout, big SLASH + WEAVE thumb zones, tap-to-pick
   roulette and augment draft, pause button, aspect-matched PS1
   framebuffer, wider portrait camera/FOV, adaptive quality scaling

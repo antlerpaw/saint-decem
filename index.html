@@ -552,7 +552,7 @@ let room=1,timer=10,score=0,essence=0,combo=0,comboT=0,maxCombo=0,kills=0,runKil
 let die=1,roulette=0,spawnT=0,shake=0,hitstop=0,slowmo=0,timeScale=1;
 let captionT=0,roomDamage=false,perfectDodges=0,totalPerfect=0;
 let firstKillT=-1,rouletteCount=0,roomsCleared=0,damageTaken=0,eliteKills=0,teachStage=0,firstRoomClearT=-1; // IDEAL PLAN metrics first-kill perfect roulette
-let curWeapon=0,weaponSwitches=0; /* WEAPONS switchable movesets katana claws staff */ let karma=0,utAbsorbed=0,utCount=0,obliterations=0,shurikenCd=0,wallT=0,routeHist=[],roomProps=[],hazards=[],platforms=[],secret=null,setpieceT=16,setpieceName=""; /* NINJA GAIDEN essence UT obliteration wall run shuriken karma rank enemy aggression */ /* LEVEL INTEREST hazards platforms secrets setpieces verticality interactive props */ /* COMBAT DEPTH combo routes cancels juggle guard break counter UT enemy states */
+let curWeapon=0,weaponSwitches=0; /* WEAPONS switchable movesets katana claws staff */ let karma=0,utAbsorbed=0,utCount=0,utCd=0,lastAttack="LIGHT",obliterations=0,shurikenCd=0,wallT=0,routeHist=[],roomProps=[],hazards=[],platforms=[],secret=null,setpieceT=16,setpieceName=""; /* NINJA GAIDEN essence UT obliteration wall run shuriken karma rank enemy aggression */ /* LEVEL INTEREST hazards platforms secrets setpieces verticality interactive props */ /* COMBAT DEPTH combo routes cancels juggle guard break counter UT enemy states */
 let draftChoices=[],elapsed=0,lastInput="keyboard";
 let essenceCollected=0,essenceSinceHeal=0,essenceSeen=false,mouseMovedAt=-9,aimMode="move";
 let lockTarget=null,counterT=0,wheelOpen=false,announcerT=0,cutinT=0,seed=2077;
@@ -597,7 +597,7 @@ function drawMinimap(){const c=$("minimapCv");if(!c)return;const g=c.getContext(
   g.fillStyle="#f2ead9";g.font="bold 9px monospace";g.textAlign="center";
   g.fillText({combat:"C",branch:"?",loot:"L",elite:"E",boss:"B",runner:"R",shrine:"S",relic:"V"}[floorRooms[i]]||"C",x,y+3)}
  const o=$("objective");if(o)o.textContent=doorOpen?(roomType==="branch"?("CHOOSE: "+branchPair()[0].label+" ← · "+branchPair()[1].label+" →"):"DOOR OPEN — GO NORTH ↑"):
-  roomType==="loot"?"TAKE THE GOLD CHEST":roomType==="shrine"?"TAKE BLESSING AND CURSE":roomType==="relic"?"TAKE THE RELIC":("CLEAR ROOM "+roomKills+"/"+roomQuota)}
+  roomType==="runner"?("RUN NORTH ↑ · GATES "+gates.filter(g=>g.passed).length+"/"+gates.length+" · KILLS "+roomKills+"/"+roomQuota):roomType==="loot"?"TAKE THE GOLD CHEST":roomType==="shrine"?"TAKE BLESSING AND CURSE":roomType==="relic"?"TAKE THE RELIC":("CLEAR ROOM "+roomKills+"/"+roomQuota)}
 /* LEVELS VARIOUS SHAPES SIZES BIGGER LEVELS district arenas footprint variety wide tall compact huge pacing variety */
 const ROOM_SHAPES=["RING","PILLARS","WALLGAP","FUNNEL","LANES","CROSS","COURTYARD","DIAMOND","OCTAGON","L-SHAPE","T-SHAPE","DONUT","BRIDGE","CANYON","SPIRAL","BOWTIE","KEYHOLE","ZIGZAG"];
 const SHAPE_DIMS={RING:[19,17],PILLARS:[27,16],WALLGAP:[16,27],FUNNEL:[24,19],LANES:[17,26],CROSS:[24,24],COURTYARD:[28,18],DIAMOND:[23,23],OCTAGON:[22,19],"L-SHAPE":[25,21],"T-SHAPE":[26,22],DONUT:[25,21],BRIDGE:[15,28],CANYON:[29,15],SPIRAL:[22,22],BOWTIE:[27,18],KEYHOLE:[20,26],ZIGZAG:[18,28],ALTAR:[20,20],CATHEDRAL:[22,22],VAULT:[15,15],CORRIDOR:[12,26]};
@@ -668,7 +668,9 @@ function choreoSpawn(kind,idx){const e=spawnEnemy(kind),L=LV(),pat=(roomIdx+leve
  else if(kind==="sniper"||kind==="bell"){e.x=(idx%2?-1:1)*(L.bx-3.5);e.z=-L.bz+3.5+(idx%3)*1.6;e.anchorX=e.x;e.anchorZ=e.z}
  else if(kind==="shield"){e.x=clamp(P.x+(idx%2?-3:3),-L.bx+2,L.bx-2);e.z=clamp(P.z-7,-L.bz+2,L.bz-2)}
  else if(kind==="mirror"){e.x=clamp(P.x+(idx%2?-5:5),-L.bx+2,L.bx-2);e.z=clamp(P.z+5.5,-L.bz+2,L.bz-2)}
- else if(kind==="runner"||kind==="lancer"){e.x=(idx%2?-1:1)*(L.bx-2.4);e.z=clamp(P.z-2-(idx%4)*2.6,-L.bz+2,L.bz-2)}
+ else if(kind==="runner"||kind==="lancer"){
+  if(roomType==="runner"){e.x=[-L.bx*.42,0,L.bx*.42][idx%3];e.z=clamp(P.z-10-(idx%3)*3.2,-L.bz+3,L.bz-2)} /* TRAIN CORRIDOR ambush ahead north */
+  else{e.x=(idx%2?-1:1)*(L.bx-2.4);e.z=clamp(P.z-2-(idx%4)*2.6,-L.bz+2,L.bz-2)}}
  else if(pat===0){e.x=clamp((idx%7-3)*2.8,-L.bx+2,L.bx-2);e.z=P.z-7-(idx%2)*2}
  else if(pat===1){e.x=(idx%2?-1:1)*(L.bx-2.4);e.z=clamp(P.z-4-(idx%4)*2.6,-L.bz+2,L.bz-2)}
  else if(pat===2){e.x=clamp(((idx*37)%11-5)*2.1,-L.bx+2,L.bx-2);e.z=-L.bz+3+(idx%3)*1.8}
@@ -689,7 +691,12 @@ function buildRoomFeatures(){const L=LV(),h=(k)=>hash01(level*7+roomIdx,k*13+5);
  let sec=safePoint(0,-L.bz+3,1.6);
  for(const c of corners){const cx=c[0]*(L.bx-2.4),cz=c[1]*(L.bz-2.6);if(pointInRoom(cx,cz,1.4)){sec=[cx,cz];break}}
  secret={x:sec[0],z:sec[1],found:false}; /* secrets corner alcove */
- setpieceName=["FALLING ROSE GATE","BELL TOLL AMBUSH","STATIC CHOIR","THORN WAVE","DARLING MIRROR"][level];setpieceT=15+h(12)*8; /* setpieces per floor */}
+ setpieceName=["FALLING ROSE GATE","BELL TOLL AMBUSH","STATIC CHOIR","THORN WAVE","DARLING MIRROR"][level];setpieceT=15+h(12)*8; /* setpieces per floor */
+ if(roomType==="runner"){ /* TRAIN CORRIDOR lane stays readable side features only */
+  platforms=[{x:-L.bx*.68,z:-L.bz*.35,w:5,d:7,h:1.2},{x:L.bx*.68,z:L.bz*.05,w:5,d:7,h:1.6}];
+  hazards=[{x:0,z:-L.bz*.02,r:2.2,ph:1,kind:"thorn"}];
+  roomProps=[{x:-L.bx*.82,z:-L.bz*.55,kind:"barrel",hp:1,used:false},{x:L.bx*.82,z:-L.bz*.18,kind:"barrel",hp:1,used:false},
+   {x:-L.bx*.82,z:L.bz*.32,kind:"statue",hp:1,used:false}]}}
 function groundYAt(x,z){let g=0;for(const pf of platforms)if(Math.abs(x-pf.x)<pf.w/2&&Math.abs(z-pf.z)<pf.d/2)g=Math.max(g,pf.h);return g}
 function karmaRank(){return karma>=9000?"MASTER NINJA":karma>=5500?"GREATER SAINT":karma>=3200?"HEAD SAINT":karma>=1700?"SAINT":karma>=800?"ACOLYTE":"DUST"} /* karma rank */
 function gainKarma(n,label){karma+=Math.round(n);if(label&&n>=120)floater(P.x,3.8,P.z,"KARMA +"+Math.round(n)+" "+label,"#ffdf3d")}
@@ -703,14 +710,37 @@ function jumpSaint(){if(mode!=="play")return;const L=LV(),nearWall=Math.abs(P.x)
   if(along)P.vz=along*17;else P.vx=Math.sign(P.vx||1)*17;
   caption("WALL RUN — SAINT ON THE TAPE","gold",.9);gainKarma(40);burst(P.x,1.6,P.z,"#d4a017",18,5,.5,.14);return} /* wall run jump */
  P.vy=10.5;P.y=groundYAt(P.x,P.z)+.05;P.slashCd=Math.min(P.slashCd,.05);noise(.1,.04,700)} /* jump cancels recovery */
+function heavyStrike(){ /* ATTACKS heavy short hold overhead guard break */
+ lastAttack="HEAVY";P.slashCd=Math.max(P.slashCd,.5);P.slashAnim=.34;P.face=P.aim;
+ P.vx+=Math.cos(P.aim)*7;P.vz+=Math.sin(P.aim)*7;hitstop=Math.max(hitstop,.07);shake=Math.max(shake,.3);
+ floater(P.x,3.5,P.z,"HEAVY — CROWN FALLS","#ffdf3d");sfx.slash(combo+6);let hit=0;
+ for(const e of[...enemies]){if(e.dead||e.ally>0)continue;
+  const d=Math.hypot(e.x-P.x,e.z-P.z),a=Math.atan2(e.z-P.z,e.x-P.x);
+  if(d<P.range+1.2+e.r&&Math.abs(angDiff(a,P.aim))<1.15){hit++;e.guardHits=(e.guardHits||0)+2;
+   damageEnemy(e,P.dmg*2.3,true,counterT>0);e.staggerT=Math.max(e.staggerT||0,.7)}}
+ burst(P.x+Math.cos(P.aim)*2.4,1.4,P.z+Math.sin(P.aim)*2.4,"#ffdf3d",34,8,.6,.18);
+ if(hit)gainKarma(60*hit);return hit}
 function releaseUT(){if(!P.charging)return;const held=P.charge;P.charging=false;P.charge=0;
- if(mode!=="play"||held<.45){utAbsorbed=0;return}
- const lvl=utAbsorbed>=8?2:utAbsorbed>=3?1:0,r=(3.6+lvl*2.2)*(curWeapon===2?1.35:curWeapon===1?.85:1),dmg=1.6+lvl*2.6;utCount++;
- cutin(lvl===2?"ULTIMATE TECHNIQUE — DECEM":"ULTIMATE TECHNIQUE","ESSENCE "+utAbsorbed+" ABSORBED");
- caption("ESSENCE UT Lv"+lvl+" — "+utAbsorbed+" ORBS","gold",1.4);hitstop=Math.max(hitstop,.12);shake=Math.max(shake,.45);
- burst(P.x,1.6,P.z,"#d4a017",70+lvl*40,11,1,.2);sfx.roulette();gainKarma(150+lvl*220,"UT");
- for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-P.x,e.z-P.z)<r+e.r)damageEnemy(e,dmg,true,true);
- utAbsorbed=0} /* essence UT charge release */
+ if(mode!=="play"){utAbsorbed=0;return}
+ if(held>=.24&&held<.5&&utAbsorbed<3){heavyStrike();utAbsorbed=0;return} /* ATTACKS heavy window */
+ if(held<.5||utAbsorbed<3){if(held>=.5)floater(P.x,3.4,P.z,"UT NEEDS 3 ESSENCE — "+utAbsorbed+"/3","#ffdf3d");
+  utAbsorbed=0;return} /* UT RETHINK earned essence no free ult */
+ const lvl=utAbsorbed>=8?2:1,dist=(lvl===2?13:8.5)*(curWeapon===2?1.2:curWeapon===1?.85:1),
+  dmg=(lvl===2?6.5:3.6)*P.dmg,ax=P.aim,sx=P.x,sz=P.z;
+ const ex=clamp(sx+Math.cos(ax)*dist,-LV().bx+1,LV().bx-1),ez=clamp(sz+Math.sin(ax)*dist,-LV().bz+1,LV().bz-1);
+ utCount++;utCd=2.5;lastAttack="UT";P.invuln=Math.max(P.invuln,.35);P.slashCd=Math.max(P.slashCd,.45);
+ if(lvl===2)cutin("ULTIMATE TECHNIQUE — DECEM","ESSENCE "+utAbsorbed+" · DASH THROUGH");
+ caption("ESSENCE UT Lv"+lvl+" — DASH SLASH · "+utAbsorbed+" ESSENCE","gold",1.4);
+ hitstop=Math.max(hitstop,.1);shake=Math.max(shake,.45);sfx.roulette();gainKarma(150+lvl*220,"UT");
+ for(let i=0;i<=14;i++){const f=i/14;burst(sx+(ex-sx)*f,1.5,sz+(ez-sz)*f,"#d4a017",5,4,.5,.16)}
+ let hit=0;for(const e of[...enemies]){if(e.dead||e.ally>0)continue;
+  const vx=ex-sx,vz=ez-sz,tt=clamp(((e.x-sx)*vx+(e.z-sz)*vz)/Math.max(1,vx*vx+vz*vz),0,1);
+  const d=Math.hypot(e.x-(sx+vx*tt),e.z-(sz+vz*tt));
+  if(d<1.9+e.r){hit++;damageEnemy(e,dmg,true,true)}} /* UT RETHINK directional dash line */
+ if(lvl===2)for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-ex,e.z-ez)<4.2+e.r)
+  damageEnemy(e,dmg*.6,true,true); /* UT RETHINK lv2 end shockwave */
+ P.x=ex;P.z=ez;collide(P,.55);P.vx=Math.cos(ax)*10;P.vz=Math.sin(ax)*10;P.face=ax;
+ floater(P.x,3.6,P.z,"UT HIT x"+hit,"#ffdf3d");utAbsorbed=0} /* essence UT charge release */
 function hitProp(pr){if(pr.used)return;pr.used=true;
  if(pr.kind==="barrel"){burst(pr.x,1.2,pr.z,"#ff7a1a",60,10,.9,.2);shake=Math.max(shake,.4);sfx.noiseBurst(.35,.16,500);
   caption("BARREL — TAPE EXPLODES","gold",.9);gainKarma(60);
@@ -731,15 +761,16 @@ function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.a
  roomQuota=CORE.room_quota({combat:0,branch:1,loot:2,elite:3,boss:4,runner:5,shrine:2,relic:2}[roomType],level,roomIdx);
  if(roomType==="combat")roomQuota=13+level*3+roomIdx+levelLoop*4; /* district quotas trimmed no grind */
  if(roomType==="branch")roomQuota=11+level*2+roomIdx;
- if(roomType==="runner")roomQuota=16+level*2+levelLoop*3;
+ if(roomType==="runner")roomQuota=10+level*2+levelLoop*3; /* TRAIN CORRIDOR reach exit or clear quota */
  if(roomType==="elite")roomQuota=13+level*3+levelLoop*4;if(roomType==="boss")roomQuota=6;
  if(roomType==="combat"||roomType==="branch"||roomType==="elite")roomQuota=Math.max(9,roomQuota+(roomSizeClass==="XL"?2:roomSizeClass==="L"?1:roomSizeClass==="S"?-2:0)); /* area scaled quota clear time pacing */
  buildSpawnQueue();
+ if(roomType==="runner"){gates=[.42,.08,-.28,-.62].map((f,i)=>({z:L.bz*f,gap:[-.38,.34,-.3,.28][i]*L.bx,passed:false}));ghostGap=TUNE.ghostStartGap} /* TRAIN CORRIDOR fixed gates full width */
  if(roomMod)caption("ROOM MODIFIER — "+ROOM_MODS[roomMod],"gold",1.8);
  $("caseName").textContent="FLOOR "+(level+1)+"/5 · "+L.name+" · ROOM "+(roomIdx+1)+"/"+floorRooms.length+" "+ROOM_LABEL[roomType]+" · "+roomShape+" "+roomSizeClass+" "+roomPace;
  typeCase(L.sub+" · "+(roomType==="loot"?"LOOT: GOLD = SCORE+COMBO+HALO+PETAL":roomType==="boss"?"BOSS: FILE IT, DOOR OPENS":"CLEAR ROOM → DOOR OPENS NORTH"));
  if(announceIt!==false){if(roomType==="elite"||roomType==="boss")cutin("ROOM "+(roomIdx+1)+" — "+ROOM_LABEL[roomType],"FLOOR "+(level+1)+" · "+L.name); /* no cutin flow kill normal rooms */
-  caption(roomType==="loot"?"LOOT ROOM — TAKE CHEST, THEN NORTH":roomType==="shrine"?"SHRINE — BLESSING AND CURSE AT CENTER":roomType==="relic"?"RELIC VAULT — TAKE IT, THEN NORTH":roomType==="branch"?"BRANCH HALL — CLEAR, THEN CHOOSE YOUR POISON":"CLEAR THE ROOM — DOOR OPENS NORTH","gold",1.8);sfx.door()}
+  caption(roomType==="runner"?"DARLING TRAIN — RUN NORTH · THREAD THE GATES":roomType==="loot"?"LOOT ROOM — TAKE CHEST, THEN NORTH":roomType==="shrine"?"SHRINE — BLESSING AND CURSE AT CENTER":roomType==="relic"?"RELIC VAULT — TAKE IT, THEN NORTH":roomType==="branch"?"BRANCH HALL — CLEAR, THEN CHOOSE YOUR POISON":"CLEAR THE ROOM — DOOR OPENS NORTH","gold",1.8);sfx.door()}
  if(roomType==="loot"||roomType==="shrine"||roomType==="relic"){for(let k=0;k<16;k++)spawnOrb(rand(-1.5,1.5),rand(-2.5,-.5),2);
   floater(0,3,-1.5,roomType==="shrine"?"SHRINE":roomType==="relic"?"RELIC":"GOLD CHEST","#d4a017")}
  else if(roomType==="boss"){const b=spawnEnemy(level===4?"boss":"brute");b.x=0;b.z=-11;b.elite=true;b.floorBoss=level<4;
@@ -761,7 +792,7 @@ function checkRoomClear(){if(doorOpen||mode!=="play")return;
    caption("LOOT TAKEN — +HALO +PETAL · DOOR OPEN NORTH","gold",1.8);sfx.stamp()}
    for(let k=0;k<12;k++)spawnOrb(P.x,P.z,2);for(let k=0;k<8;k++)spawnOrb((k%3-1)*.9,P.z-2-k*1.15,1);flowT=Math.max(flowT,1.2);drawMinimap()}return}
  /* FLOORS FIX clear failsafe boss down opens door adds optional queue exhausted never softlocks */
- if(roomQuota>0&&((roomType==="boss"&&bossDown)||(alive===0&&(roomSpawned>=roomQuota||roomKills>=roomQuota||spawnQueue.length===0)))){doorOpen=true;bankedScore=score;roomsCleared++;if(firstRoomClearT<0)firstRoomClearT=runT;
+ if(roomQuota>0&&((roomType==="boss"&&bossDown)||(roomType==="runner"&&roomKills>=roomQuota)||(alive===0&&(roomSpawned>=roomQuota||roomKills>=roomQuota||spawnQueue.length===0)))){doorOpen=true;bankedScore=score;roomsCleared++;if(firstRoomClearT<0)firstRoomClearT=runT;
   addScore(CORE.clear_bonus(level,roomIdx,roomDamage?0:1),P.x,P.z,"ROOM CLEAR");gainXp(roomDamage?12:18,"ROOM");stamp("room"+level+"-"+roomIdx,"Room clear floor "+(level+1));
   caption(roomType==="branch"?("ROOM CLEAR — CHOOSE: "+branchPair()[0].label+" ← · "+branchPair()[1].label+" →"):"ROOM CLEAR — DOOR OPEN, GO NORTH ↑","gold",2.2);
   cutin("ROOM CLEAR","DOOR OPEN — NORTH");sfx.door();sfx.stamp();
@@ -1171,14 +1202,7 @@ function update(dt){elapsed+=dt;
   ghostGap+=(runnerSpeed-ghostSpeed)*dt;
   if(ghostGap<=0){ghostGap=TUNE.ghostStartGap;caption("DARLING CAUGHT YOU — RUN, SAINT","red",1.6);
    announce("DARLING IS CLOSE");hurtPlayer({x:P.x,z:P.z+3})} /* FLOORS FIX ghost never skips floor */
-  else if(ghostGap<6&&Math.random()<dt*.5)announce("DARLING IS CLOSE");
-  if(gateT<=0){gateT=3.6;gates.push({z:-15,gap:rand(-6,6),passed:false})}
-  for(const gt of gates){gt.z+=dt*(7.5+die*1.1);
-   if(!gt.passed&&gt.z>=P.z){gt.passed=true;
-    if(Math.abs(P.x-gt.gap)<1.5){addScore(200,P.x,P.z,"PERFECT GATE");gainCombo(3);levelKills+=2;roomKills=Math.min(roomQuota,roomKills+1);
-     caption("PERFECT GATE — +ROULETTE FOR ARENA","gold",1);sfx.perfect();gainHalo(3);for(let i=0;i<4;i++)spawnOrb(P.x,P.z-2-i,1);speedBoost=Math.min(4,speedBoost+1);ghostGap=Math.min(20,ghostGap+1.5)}
-    else if(P.invuln<=0){hurtPlayer({x:gt.gap,z:P.z+2});caption("THORN GATE — DARLING BLEEDS","red",1)}}}
-  gates=gates.filter(gt=>gt.z<14)}
+  else if(ghostGap<6&&Math.random()<dt*.5)announce("DARLING IS CLOSE")}
  if(cashGate&&Math.hypot(P.x-cashGate.x,P.z-cashGate.z)<1.7){cashGate=null;endRun(true);return}
  // spawn pacing: teach -> pressure -> climax, nothing after 8.5s elapsed
  spawnT-=dt;const el=pulseT;
@@ -1199,7 +1223,7 @@ function update(dt){elapsed+=dt;
  shurikenCd-=dt;if(wallT>0){wallT-=dt;P.y=Math.max(P.y,1.5);P.vy=0;if(Math.random()<dt*30)burst(P.x,P.y,P.z,"#d4a017",2,2,.3,.12)}
  {const gy=groundYAt(P.x,P.z);if(P.y>gy||P.vy>0){P.y+=P.vy*dt;P.vy-=26*dt;if(P.y<gy){P.y=gy;P.vy=0}}else P.y=gy} /* platforms verticality ground */
  if(lockTarget&&(lockTarget.dead||!enemies.includes(lockTarget)||dist2(P.x,P.z,lockTarget.x,lockTarget.z)>324)){lockTarget=null;const n=enemies.filter(e=>!e.dead&&!e.ally).sort((a,b)=>dist2(P.x,P.z,a.x,a.z)-dist2(P.x,P.z,b.x,b.z))[0];if(n&&dist2(P.x,P.z,n.x,n.z)<144)lockTarget=n} // break 12u, retarget
- if(P.charging)P.charge+=dt;
+ if(utCd>0)utCd-=dt;if(P.charging&&utCd>0){P.charging=false;P.charge=0;utAbsorbed=0}if(P.charging)P.charge=Math.min(1.4,P.charge+dt); /* UT RETHINK cooldown charge cap */
  if(flowT>0)flowT-=dt;
  if(comboT>0&&!doorOpen&&!augDraftOpen){comboT-=dt;if(comboT<=0){combo=0;flowChain=0}} /* combo preserved door walk draft */
  // input buffer 120ms
@@ -1208,18 +1232,27 @@ function update(dt){elapsed+=dt;
   if(ready){buffer.t=0;({slash,dodge,dash,roulette:rouletteSpin,weapon:switchWeapon,jump:jumpSaint,shuriken:throwShuriken})[a]()} }
  if(keys.KeyJ&&P.slashCd<=0&&!P.charging)slash(); // hold J = repeat chain fallback
  // movement
+ const prevPz=P.z; /* TRAIN CORRIDOR gate crossing */
  const mv=padMove||{x:0,z:0};
  let mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+mv.x+touchMove.x;
  let mz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+mv.z+touchMove.z;
  const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
  const accel=P.dodgeT>0?2.2:(mx||mz?30:38); // accel <=80ms, hard stop <=60ms
  const analog=Math.min(1,ml); // analog magnitude: tilt = walk, full = run
- const spd=P.speed*(doorOpen?1.38:flowT>0?1.18:1); /* door sprint flow speed */
+ const spd=P.speed*(P.charging&&P.charge>.2?.42:doorOpen?1.38:roomType==="runner"?1.14:flowT>0?1.18:1); /* UT RETHINK charge slows saint */ /* door sprint flow speed */
  P.vx=lerp(P.vx,mx*spd,clamp(accel*dt,0,1));
  P.vz=lerp(P.vz,mz*spd,clamp(accel*dt,0,1));
  if((doorOpen||flowT>0)&&Math.hypot(P.vx,P.vz)>7&&Math.random()<dt*22)parts.push({x:P.x,y:.7,z:P.z,vx:rand(-1,1),vy:rand(.5,2),vz:rand(-1,1),t:0,life:.4,color:"#d4a017",size:.15,rot:rand(0,3)}); /* gold flow trail */
  P.x=clamp(P.x+P.vx*dt,-LV().bx,LV().bx);P.z=clamp(P.z+P.vz*dt,-LV().bz,LV().bz);collide(P,.55);
- if(chapter==="darling"){P.z=doorOpen?clamp(P.z,-LV().bz,LV().bz-2):clamp(P.z,-2,LV().bz-3);scrollZ+=dt*(9+die)} /* FLOORS FIX runner north door reachable */
+ if(chapter==="darling")scrollZ+=Math.max(0,-P.vz)*dt; /* TRAIN CORRIDOR no invisible wall run whole corridor runner north door reachable */
+ if(chapter==="darling"){
+  for(const gt of gates){if(!gt.passed&&prevPz>gt.z&&P.z<=gt.z){gt.passed=true; /* TRAIN CORRIDOR gate crossing south to north */
+    if(Math.abs(P.x-gt.gap)<1.7){addScore(200,P.x,P.z,"PERFECT GATE");gainCombo(3);
+     caption("PERFECT GATE — THREAD THE TRAIN","gold",1);sfx.perfect();gainHalo(3);for(let i=0;i<4;i++)spawnOrb(P.x,P.z-2-i,1);speedBoost=Math.min(4,speedBoost+1);ghostGap=Math.min(20,ghostGap+1.5)}
+    else if(P.invuln<=0){hurtPlayer({x:gt.gap,z:P.z+2});caption("THORN GATE — DARLING BLEEDS","red",1)}}}
+  if(roomType==="runner"&&!doorOpen&&P.z<-LV().bz+4.5){roomKills=Math.max(roomKills,roomQuota);
+   caption("END OF THE TRAIN — DOOR OPEN","gold",1.6)} /* TRAIN CORRIDOR reach exit clears */
+ }
  P.walk+=Math.hypot(P.vx,P.vz)*dt*1.6;
  // TURN: lock-on > gamepad RS > mouse (from saint screen pos) > move dir > nearest (touch)
  aimMode="move";
@@ -1337,11 +1370,11 @@ function update(dt){elapsed+=dt;
  shots=shots.filter(s=>s.t<1.6&&Math.abs(s.x)<24&&Math.abs(s.z)<24);
  // essence vacuum
  for(const o of orbs){o.t+=dt;const dx=P.x-o.x,dz=P.z-o.z,d=Math.hypot(dx,dz)||1;
-  const absorbing=P.charging&&P.charge>.35;
+  const absorbing=P.charging&&P.charge>.5;
   if(absorbing&&d<10){o.vx=dx/d*26;o.vz=dz/d*26} /* essence UT charge absorb orbs */
   else if(o.t>.16&&d<(P.magnet||6)){o.vx=dx/d*19;o.vz=dz/d*19} /* essence vacuum fast dopamine */
   o.x+=o.vx*dt;o.z+=o.vz*dt;o.vx*=.9;o.vz*=.9;o.y=lerp(o.y,1.35,.14);
-  if(d<1){o.got=true;if(P.charging&&P.charge>.35){utAbsorbed+=o.val;burst(P.x,2,P.z,"#d4a017",6,3,.3,.13);
+  if(d<1){o.got=true;if(P.charging&&P.charge>.5){utAbsorbed+=o.val;burst(P.x,2,P.z,"#d4a017",6,3,.3,.13);
    floater(P.x,3.4,P.z,"UT ESSENCE "+utAbsorbed,"#ffdf3d");continue}
   const v=Math.round(CORE.essence_value(o.val,Math.round(P.essenceMul*10),P.augs.ghost?1:0)*(titheT>0?1.5+(P.titheLv||0)*.25:1)); /* gold tithe taxed */
    essence+=v;essenceCollected+=v;essenceSinceHeal+=v;
@@ -1373,12 +1406,12 @@ function update(dt){elapsed+=dt;
 let padMove=null;
 let hudT=0;const rouletteFill=document.querySelector("#rouletteBar i");
 function updateHUD(force){const nowMs=performance.now();if(!force&&nowMs-hudT<90)return;hudT=nowMs; /* MOBILE PERF hud 11hz minimap throttle */
- $("prompt").style.opacity=runT>25?.35:1;$("timerNum").textContent=(10-pulseT).toFixed(1);
+ $("prompt").style.opacity=runT>25?.35:1;$("timerNum").textContent=(10-pulseT).toFixed(1);$("timerLab").textContent="TO PULSE · "+nextPulseName();
  $("timerNum").className=(10-pulseT)<2?"low":"";
  $("comboNum").textContent=combo>=3?combo:"";
  $("comboLab").textContent=combo>=3?("CHAIN x"+comboMul()+(combo>=25?" CROWNFIRE":"")+" · "+comboT.toFixed(1)+"s"):"";
  $("hp").innerHTML="PETALS "+"♥".repeat(Math.max(0,P.hp))+"♡".repeat(Math.max(0,P.maxHp-P.hp));
- $("scoreLine").textContent="SCORE "+score+" · KARMA "+karma+" "+karmaRank()+" · RANK "+rank().split(" ")[0]+(P.charging&&P.charge>.35?" · UT "+utAbsorbed:"");
+ $("scoreLine").textContent="SCORE "+score+" · KARMA "+karma+" "+karmaRank()+" · RANK "+rank().split(" ")[0]+(P.charging?(P.charge<.5?" · HEAVY…":" · UT "+utAbsorbed+"/8"):utCd>0?" · UT CD "+utCd.toFixed(1):"");
  $("essenceLine").textContent="◆ ESSENCE "+essence+" · SAINT LV"+saintLv+" XP "+saintXp+"/"+xpNext()+" · PETAL "+essenceSinceHeal+"/18"+(roomMod?" · "+ROOM_MODS[roomMod].split(" —")[0]:"")+(doorOpen?" · FLOW SPRINT ↑":flowChain?" · FLOW x"+flowChain:"")+" · "+seedLabel()+(runRelics.length?" · RELICS "+runRelics.length:"")+(runCurses.length?" · CURSED "+runCurses.length:"");
   $("moves").textContent=WEAPONS[curWeapon].name+" MASTERY "+masteryRank(curWeapon)+" ("+weaponMastery[curWeapon]+") [R] · "+customCombo.map(id=>weaponMoves()[id].short).join(" > ")+
   " · GUARD "+Math.round(P.guardMeter)+"%"+(counterT>0?" · COUNTER!":"");
@@ -1451,10 +1484,14 @@ function drawArena(t){const L=LV();
  for(let i=0;i<26;i++){const a=i/26*TAU,h=5+((i*37)%11);
   box(Math.cos(a)*30,h/2-1,Math.sin(a)*30,4.5,h,4.5,-a,i%3?"#120d11":"#1e141b");
   if(i%4===0)box(Math.cos(a)*29.6,h*.62,Math.sin(a)*29.6,.5,.7,.5,-a,GOLD)} // lit windows
- if(chapter==="darling"){for(let i=0;i<10;i++){const zz=((i*4+scrollZ)%40)-20;
-   box(-11.5,4.6,zz,2.6,1.1,2.2,0,BONE);box(11.5,5.2,zz+2,2.8,1.2,2.4,0,"#cfd8ff"); // cloud corridor
-   box(-9.5,2.6,zz,.7,5.2,.7,0,i%2?BLOOD:MID);box(9.5,2.6,zz,.7,5.2,.7,0,i%2?MID:BLOOD);
-   box(0,.06,zz,19,.08,.5,0,"#33222b")}}
+ if(chapter==="darling"){const L=LV(); /* TRAIN CORRIDOR rails ties carriage posts scaled to room */
+  box(-2.3,.09,0,.32,.14,L.bz*2,0,GOLD);box(2.3,.09,0,.32,.14,L.bz*2,0,GOLD);
+  box(-2.3,.16,0,.14,.08,L.bz*2,0,BONE);box(2.3,.16,0,.14,.08,L.bz*2,0,BONE);
+  for(let zz=-L.bz+2;zz<L.bz-1;zz+=3.4)box(0,.05,zz,6.4,.07,.55,0,"#33222b");
+  for(let i=0;i<12;i++){const zz=-L.bz+3+i*(L.bz*2-6)/11;
+   box(-L.bx-.9,4.4,zz,2.2,1.4,2.4,0,BONE);box(L.bx+.9,4.8,zz,2.2,1.4,2.4,0,"#cfd8ff");
+   box(-L.bx+.45,2.4,zz,.55,4.8,.55,0,i%2?BLOOD:MID);box(L.bx-.45,2.4,zz,.55,4.8,.55,0,i%2?MID:BLOOD);
+   box(0,5.15,zz,L.bx*2,.32,.4,0,i%2?BLOOD:GOLD)}}
  // rose arch behind arena
  for(let i=0;i<=12;i++){const a=Math.PI*i/12;
   box(Math.cos(a)*12,Math.sin(a)*8.5,-14.5,1.15,1.15,.8,0,i%2?BLOOD:"#8f0f1d",0,a)}
@@ -1589,12 +1626,13 @@ function render(t){
  if(lockTarget&&mode==="play")for(let i=0;i<4;i++){const a=i/4*TAU-t*5;
    box(lockTarget.x+Math.cos(a)*1.6,2.9+lockTarget.y,lockTarget.z+Math.sin(a)*1.6,.55,.16,.2,-a,"#ffdf3d")}
  // posters removed: one clean 3D view, readability first
- for(const gt of gates){box((gt.gap-1.6-9.5)/2+0,1.6,gt.z,Math.max(.1,(gt.gap-1.6)+9.5),3.2,.35,0,BLOOD);
-  box((gt.gap+1.6+9.5)/2,1.6,gt.z,Math.max(.1,9.5-(gt.gap+1.6)),3.2,.35,0,BLOOD);
+ for(const gt of gates){const hw=LV().bx+1; /* TRAIN CORRIDOR gate spans full width no walk around */
+  box((gt.gap-1.7-hw)/2,1.6,gt.z,Math.max(.1,(gt.gap-1.7)+hw),3.2,.35,0,gt.passed?"#5c0a13":BLOOD);
+  box((gt.gap+1.7+hw)/2,1.6,gt.z,Math.max(.1,hw-(gt.gap+1.7)),3.2,.35,0,gt.passed?"#5c0a13":BLOOD);
   box(gt.gap,3.5,gt.z,3.2,.4,.4,0,GOLD)}
  if(cashGate){box(cashGate.x-1.1,2.2,cashGate.z,.35,4.4,.35,0,GOLD);
   box(cashGate.x+1.1,2.2,cashGate.z,.35,4.4,.35,0,GOLD);box(cashGate.x,4.5,cashGate.z,2.6,.45,.4,0,GOLD)}
- if(chapter==="darling"){const gz=P.z+Math.min(14,ghostGap),gs=clamp(1.6-ghostGap*.05,.7,1.5);
+ if(chapter==="darling"){const gz=Math.min(LV().bz-1.2,P.z+Math.min(11,ghostGap)),gs=clamp(1.6-ghostGap*.05,.7,1.5);
   box(P.x,1.5*gs,gz,.9*gs,2.4*gs,.18,0,BONE);box(P.x,3*gs,gz,.6*gs,.6*gs,.18,0,BONE);
   box(P.x,2.5*gs,gz-.1,1.3*gs,.35*gs,.2,0,BLOOD)} // darling ghost silhouette, timer made visible
  // aim wedge: facing is unmistakable on the ground
@@ -1765,6 +1803,8 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  {const rt=routeHist.join("-");const routes={"0-1-3":"SKY ROUTE","2-0-4":"CROWN ROUTE","3-0-1":"BREAK ROUTE","1-3-4":"HALO ROUTE"};
   if(routes[rt]){caption("COMBO ROUTE — "+routes[rt],"gold",1);gainKarma(140,routes[rt]);addScore(220,P.x,P.z,routes[rt]);routeHist=[]}} /* combo routes */
  const finisher=P.chain===customCombo.length,airSlash=P.y>.25;
+ const atkKind=airSlash?"HIGH":(P.guarding||P.dodgeT>0)?"LOW":"LIGHT";lastAttack=atkKind; /* ATTACKS low high light */
+ if(atkKind!=="LIGHT")floater(P.x,3.4,P.z,atkKind==="LOW"?"LOW SWEEP — TRIP":"HIGH CUT — LAUNCH","#ffdf3d");
  P.slashCd=move.cd*WPN.cd*(P.slashRate||1)*(airSlash?.8:1);P.slashAnim=.22;
  if(lockTarget&&!lockTarget.dead)P.aim=Math.atan2(lockTarget.z-P.z,lockTarget.x-P.x);
  else{let ba=null,bd=1e9;for(const e of enemies){if(e.dead||e.ally>0)continue;
@@ -1781,7 +1821,7 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  if(finisher)floater(P.x,3.4,P.z,move.name+" FINISHER","#ffdf3d");
  if(counter){counterT=0;caption("COUNTER — HAND REMEMBERS","gold",1);announce("SHOWING OFF");
   document.body.classList.remove("tear") /* no screen tear in normal play */;setTimeout(()=>document.body.classList.remove("tear"),110)}
- const dmg=CORE.damage_calc(Math.round(P.dmg*10),move.id,crit?1:0,counter?1:0,die)/10*WPN.dmg*(finisher?1.35:1)*(airSlash?1.15:1)*(P.y>1.2?1.2:1)*(1+masteryRank(curWeapon)*.05); /* verticality high ground mastery */
+ const dmg=CORE.damage_calc(Math.round(P.dmg*10),move.id,crit?1:0,counter?1:0,die)/10*WPN.dmg*(finisher?1.35:1)*(atkKind==="LOW"?.85:atkKind==="HIGH"?1.2:1)*(P.y>1.2?1.2:1)*(1+masteryRank(curWeapon)*.05); /* verticality high ground mastery */
  sfx.slash(combo);let hit=0,slammed=0;
  for(const e of[...enemies]){if(e.dead||e.ally>0)continue;
   const d=Math.hypot(e.x-P.x,e.z-P.z),a=Math.atan2(e.z-P.z,e.x-P.x);
@@ -1794,7 +1834,7 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
     damageEnemy(e,dmg*1.6,false,crit);
     for(const o of[...enemies])if(o!==e&&!o.dead&&Math.hypot(o.x-e.x,o.z-e.z)<2.6)
      damageEnemy(o,dmg*.7,false,false);
-   }else damageEnemy(e,dmg,move.launch,crit)}}
+   }else{damageEnemy(e,dmg,move.launch||atkKind==="HIGH",crit);if(atkKind==="LOW"&&!e.boss&&!e.brute){e.staggerT=Math.max(e.staggerT||0,.9);e.state="recover";e.stateT=Math.max(e.stateT,.7);floater(e.x,2.6,e.z,"TRIPPED","#cfd8ff")}}}} /* ATTACKS low trip high launch */
  for(const pr of roomProps)if(!pr.used&&Math.hypot(pr.x-P.x,pr.z-P.z)<P.range+1.1&&Math.abs(angDiff(Math.atan2(pr.z-P.z,pr.x-P.x),P.aim))<P.arc/2)hitProp(pr); /* interactive props slash */
  for(let i=0;i<18;i++){const a=P.aim-P.arc/2+P.arc*i/17,r=P.range*.88;
   parts.push({x:P.x+Math.cos(a)*r,y:1.3+(P.y||0),z:P.z+Math.sin(a)*r,vx:Math.cos(a)*3.4,
@@ -1892,46 +1932,41 @@ addEventListener("keydown",e=>{
 function typeCase(note){const el=$("caseNote");let i=0;el.textContent="";
  const iv=setInterval(()=>{el.textContent=note.slice(0,++i);
   if(i>=note.length)clearInterval(iv)},18)}
-function pulseEvent(){pulseCount++;room=pulseCount+1;
- tone(58,.22,"sine",.16,42);setTimeout(()=>tone(52,.26,"sine",.14,38),180); // pulse heartbeat
- announce("PULSE "+pulseCount);
- if(chapter==="darling"){const lx=rand(-6,6);for(let i=0;i<5;i++)spawnOrb(lx,-8-i*2,1)} // essence racing line
- if(pulseCount===1)caption("TEACH: KILL IMPS LMB/Z · WEAVE RMB · GUARD G · NO DAMAGE TIL 0:12","gold",2.4);
- if(pulseCount===2)caption("KILL → VACUUM GOLD → CHARGE HALO [Q]","gold",2);
- if(pulseCount===3)caption("ONBOARDING — DRAFT 1-3, KEEP MOVING","gold",2);
+function nextPulseName(){ /* PULSE REWORK predictable room beat preview */
+ if(doorOpen)return"FLOW";if(roomType==="runner")return"TRAIN";
+ if(roomType==="boss"||roomType==="elite")return"PRESSURE";
+ if(roomType==="loot"||roomType==="shrine"||roomType==="relic")return"GOLD";
+ return["SURGE","GOLD","HALO"][pulseCount%3]}
+function pulseEvent(){pulseCount++; /* PULSE REWORK sense room state no quota extend, pulse draft cut, no cash gate at spawn */
+ tone(58,.22,"sine",.16,42);setTimeout(()=>tone(52,.26,"sine",.14,38),180);
+ const kind=nextPulseName();announce("PULSE — "+kind);
  seed=CORE.rng_next(seed+pulseCount*977);levelPulse++;
- $("caseName").textContent="FLOOR "+(level+1)+"/5 · "+LV().name+" · ROOM "+(roomIdx+1)+"/"+floorRooms.length;
- typeCase(CASES[pulseCount%CASES.length]);
- sfx.door();sfx.noiseBurst(.18,.06,700);/* pulse: no shake, no tear */
- document.body.classList.remove("tear") /* no screen tear in normal play */;setTimeout(()=>document.body.classList.remove("tear"),140);
- if(!roomDamage&&pulseCount%2===0){die=CORE.die_next(die,1,0,0)}
- roomDamage=false;
- if(levelPulse>=6){levelPulse=0;caption("PULSE — "+(doorOpen?"DOOR OPEN NORTH":"CLEAR ROOM "+roomKills+"/"+roomQuota),"gold",1.4)}
- const kind=CORE.pulse_kind(pulseCount,seed);
- if(kind===1){cutin("PULSE — WAVE SURGE","TEN SECONDS VIOLENCE");announce("CROWD SCARED");
-  const n=doorOpen||["loot","shrine","relic","runner","boss"].includes(roomType)||roomQuota-roomKills<=3?0:Math.min(4,2+level); /* pulse no quota extend near clear */
-  roomQuota+=n;for(let i=0;i<n;i++)spawnEnemy(["imp","runner","lancer","shield","mirror","sniper","bell"][ (pulseCount+i+level)%7 ])}
- else if(kind===2){cutin("PULSE — ESSENCE SURGE","VACUUM GOLD: SCORE + COMBO + HALO + PETAL");
-  for(let i=0;i<18;i++){const a=i/18*TAU;spawnOrb(Math.cos(a)*7,Math.sin(a)*7,2)}
-  caption("ESSENCE SURGE — RUN THE GOLD RING","gold",1.6)}
- else if(kind===3){if(augDraftOpen||pendingFloor!==null){for(let i=0;i<14;i++)spawnOrb(P.x+rand(-6,6),P.z+rand(-6,6),2);caption("PULSE — ESSENCE INSTEAD, DRAFT ALREADY OPEN","gold",1.4)} /* FLOORS FIX pulse never overwrites floor draft */
-  else{cutin("PULSE — SAINT LESSON","XP, NO FREE UPGRADE");gainXp(12,"PULSE");essence+=10;caption("PULSE LESSON — +12 XP +10 ESSENCE","gold",1.4)}} /* pulse draft cut upgrade pacing */
- else if(kind===4){mutation++;gainHalo(5);
-  cutin("PULSE — ARENA MUTATION","SIGNAL LOST. SAINT FOUND.");
-  caption("HALO CHARGED +5 · ARENA MUTATED x"+mutation,"gold",1.5);
-  burst(0,3,0,"#c1121f",80,12,1,.2);drawCollage(mutation*7+pulseCount)}
- else{cutin("PULSE — ELITE","THE HAND REMEMBERS");announce("HALO COMBO");
-  if(!doorOpen&&!["loot","shrine","relic","runner","boss"].includes(roomType)){roomQuota+=1;
-   const b=spawnEnemy("brute");b.elite=true;b.hp=b.maxHp=14+pulseCount*2;
-   caption("ELITE BRUTE — VACUUM THE FOUNTAIN","red",1.6)}
-  else caption("ELITE PULSE — HALO CHARGED","gold",1.2),gainHalo(3)}
- if(pulseCount%3===0){breatheT=5;bankedScore=score;
-  caption("BREATHE — SCORE BANKED "+bankedScore+" · AT-RISK "+(score-bankedScore),"gold",1.8)} /* FLOORS FIX no cash gate at spawn */
+ sfx.door();sfx.noiseBurst(.18,.06,700);
+ const goldRing=(n,r)=>{for(let i=0;i<n;i++){const a=i/n*TAU;
+  spawnOrb(clamp(P.x+Math.cos(a)*r,-LV().bx+1.5,LV().bx-1.5),clamp(P.z+Math.sin(a)*r,-LV().bz+1.5,LV().bz-1.5),2)}};
+ if(kind==="FLOW"){for(let i=0;i<8;i++)spawnOrb(P.x+(i%3-1)*.9,P.z-2-i*1.15,1);
+  flowT=Math.max(flowT,1.4);if(combo>0)comboT=Math.max(comboT,3);
+  caption("PULSE FLOW — ESSENCE TRAIL NORTH · COMBO HELD","gold",1.5)}
+ else if(kind==="TRAIN"){for(let i=0;i<6;i++)spawnOrb(P.x,P.z-3-i*1.6,1);
+  ghostGap=Math.min(20,ghostGap+2);speedBoost=Math.min(4,speedBoost+1);
+  caption("PULSE TRAIN — ESSENCE AHEAD · GHOST FALLS BACK","gold",1.5)}
+ else if(kind==="PRESSURE"){const alive=enemies.filter(e=>!e.dead&&!(e.ally>0)).length;
+  if(alive<10){choreoSpawn("runner",pulseCount);choreoSpawn("lancer",pulseCount+1);
+   caption("PULSE PRESSURE — ESCORT ENTERS · NO QUOTA CHANGE","red",1.5)}
+  else{goldRing(10,5);caption("PULSE PRESSURE — ARENA FULL · GOLD INSTEAD","gold",1.5)}}
+ else if(kind==="GOLD"){goldRing(16,5.2);caption("PULSE ESSENCE SURGE — GOLD RING AROUND YOU · VACUUM GOLD","gold",1.5)}
+ else if(kind==="SURGE"){let n=0;while(n<3&&spawnQueue.length){choreoSpawn(spawnQueue.shift(),roomSpawned);n++}
+  if(n)caption("PULSE WAVE SURGE — "+n+" FROM THE QUEUE · QUOTA UNCHANGED","red",1.5);
+  else{goldRing(12,5);caption("PULSE WAVE SURGE — QUEUE EMPTY · GOLD INSTEAD","gold",1.5)}}
+ else{if(combo>=10){gainHalo(4);comboT=Math.max(comboT,3);
+   caption("PULSE HALO — COMBO "+combo+" PAYS +4 HALO","gold",1.5)}
+  else{goldRing(10,4.6);caption("PULSE HALO — BUILD COMBO 10 TO EARN HALO · GOLD NOW","gold",1.5)}}
+ if(pulseCount%3===0){bankedScore=score;floater(P.x,3.8,P.z,"BREATHE — BANKED "+bankedScore,"#d4a017")}
  if(pulseCount===30&&!cashGate){cashGate={x:-LV().bx+3.5,z:LV().bz-3.5};
   caption("CASH-OUT GATE OPEN — SOUTH-WEST CORNER · 5 MINUTES IN","gold",1.8)}
  if(pulseCount===2&&!unlockedMoves.includes(2))unlockedMoves.push(2);
  if(pulseCount===3&&!unlockedMoves.includes(4))unlockedMoves.push(4);
- updateHUD()}
+ updateHUD(true)}
 const AUG_MAX={halo:3,mouse:3,over:3,ghost:2,buffer:3,firm:3,hotkey:3,velvet:3,blood:1,lock:1,magnet:2,echo:1,step:2,vein:2,combo:1,"thorn-halo":3,"second-hand":3,"gold-tithe":3,"petal-verdict":3,"halo-debt":2,"saint-patience":2};
 const AUG_UNLOCK={"thorn-halo":2,"second-hand":4,"gold-tithe":5,"petal-verdict":8,"halo-debt":6,"saint-patience":3}; /* roulette upgrades unlock by saint level */
 function pickAugChoices(){const avail=AUGS.filter(a=>(P.augs[a.id]||0)<(AUG_MAX[a.id]||3)&&saintLv>=(AUG_UNLOCK[a.id]||1)),out=[];
@@ -2036,6 +2071,6 @@ function frame(now){requestAnimationFrame(frame);
  const steps=dt>1/55?2:1;for(let s=0;s<steps;s++)update(dt/steps); // fixed-ish substeps
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  syncFloaters()}
-window.__SAINT={startRun,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove}})};
+window.__SAINT={startRun,enterRoom,pulseEvent,nextPulseName,slash,heavyStrike,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,pulseCount,orbs:orbs.length,spawnQueue:spawnQueue.length})};
 requestAnimationFrame(frame);
 </script></body></html>
