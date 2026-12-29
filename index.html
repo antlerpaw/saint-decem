@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="build" content="3D-PARITY-2026-12-30-CB2">
+<meta name="build" content="3D-PARITY-2026-12-30-CB3-BIG-LEVELS">
 <style>
 :root{--ink:#0a0908;--bone:#ece3d0;--paper:#d8cbb0;--blood:#c8102e;--blood2:#ff2a3c;--gold:#c9a227;--sick:#9aa04a;--silver:#b9bcc4;--teal:#1f6f6b;--mag:#a4135c;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -68,7 +68,7 @@ body.touch #touch{display:block}
 @media(prefers-reduced-motion:reduce){#grain{display:none}}
 </style></head><body>
 <div id="wrap"><div id="stage">
-<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB2</div><canvas id="minimap" width="220" height="34"></canvas>
+<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB3 BIG LEVELS</div><canvas id="minimap" width="220" height="34"></canvas>
 <div id="vignette"></div><div id="grain"></div>
 <div class="hud"><div class="stamp"><b id="floorLbl">FILE 001 · F1</b><small id="seedLbl">SEED —</small><div id="hpbar"><div id="hpfill"></div></div><div id="resbar"><div id="resfill"></div></div><small id="resLbl">RESONANCE — slash to feed it</small></div>
 <div id="clock"><i id="clockN">10</i></div>
@@ -103,7 +103,16 @@ function makeRng(seed){let a=hashSeed(seed)||1;return{next(){a|=0;a=a+0x6D2B79F5
  range(a,b){return a+this.next()*(b-a)},int(a,b){return a+Math.floor(this.next()*(b-a+1))},
  pick(arr){return arr[Math.floor(this.next()*arr.length)]},
  shuffle(arr){const r=arr.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(this.next()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}}}
-const W=540,H=960,ARENA={x:46,y:150,w:448,h:610}; /* portrait play field, thumbs below */
+const W=540,H=960,ARENA={x:46,y:150,w:448,h:610}; /* mutable per-room: old-archive sized levels, bigger than screen, camera scrolls */
+const SHAPE_DIMS={RING:[19,17],PILLARS:[27,16],WALLGAP:[16,27],FUNNEL:[24,19],LANES:[17,26],CROSS:[24,24],COURTYARD:[28,18],DIAMOND:[23,23],OCTAGON:[22,19],'L-SHAPE':[25,21],'T-SHAPE':[26,22],DONUT:[25,21],BRIDGE:[15,28],CANYON:[29,15],SPIRAL:[22,22],BOWTIE:[27,18],KEYHOLE:[20,26],ZIGZAG:[18,28],CIRCLE:[22,22],TRIANGLE:[24,26],CATHEDRAL:[24,24],CORRIDOR:[13,28],ALTAR:[20,22],VAULT:[17,19]};
+function roomDims(type,shape){let d=SHAPE_DIMS[shape]||[22,22];
+ if(type==='boss')d=[24,24];else if(type==='runner')d=[13,28];else if(type==='elite')d=[20,22];
+ else if(type==='shop'||type==='shrine'||type==='rest')d=[17,19];
+ else if(type==='treasure'||type==='relic')d=[19,21];
+ const w=Math.round(d[0]*34),h=Math.round(d[1]*46); /* old bx/bz half-extents -> px: 442..986 x 690..1288, was fixed 448x610 */
+ return{w,h,bx:d[0],bz:d[1],area:Math.round(w*h/1000),size:w*h<520000?'S':w*h<700000?'M':w*h<900000?'L':'XL',
+  pace:w*h<520000?'INTENSE':w*h<700000?'FLOW':w*h<900000?'SWEEP':'EPIC'}}
+const CAM={x:270,y:455}; /* scrolling camera center in sim px, follows saint like old build */
 const WEAPONS=[
  {id:'katana',name:'KATANA',dmg:16,rate:.24,arc:2.15,reach:96,speed:1,desc:'Fast arcs. Weave cancels.'},
  {id:'claws',name:'THORN CLAWS',dmg:11,rate:.20,arc:1.55,reach:78,speed:1.14,desc:'Shred. Essence on every third hit.'},
@@ -194,7 +203,7 @@ const META=[
  {id:'hands',name:'OLD HANDS',cost:40,desc:'+8% damage forever'},
  {id:'memory',name:'ASH MEMORY',cost:35,desc:'Start with ◆60 essence'}];
 const MOVES=['THORN JAB','HALO UPPERCUT','DECEM RUSH','PETAL BREAKER','CROWN KICK'];
-const BUILD='3D-PARITY-2026-12-30-CB2';
+const BUILD='3D-PARITY-2026-12-30-CB3-BIG-LEVELS';
 /* ===== CORE SIM ===== */
 function newPlayer(){return{x:W/2,y:640,vx:0,vy:0,r:19,face:-Math.PI/2,hp:120,maxHp:120,essence:0,
  weapon:0,power:0,dmgMul:1,speedMul:1,essMul:1,dodgeCdMul:1,resDecayMul:1,stars:1,starMul:1,utMul:1,
@@ -206,7 +215,7 @@ function createGame(seed){
   player:newPlayer(),enemies:[],projs:[],orbs:[],parts:[],zones:[],floaters:[],queue:[],
   doors:[],cleared:false,hitstop:0,shake:0,clock:10,pulse:0,kills:0,runEss:0,boss:null,bossIdx:-1,
   lastBoss:-1,rouletteCost:40,roulette:null,menu:null,caption:'',captionT:0,rank:'—',dead:false,
-  stats:{rooms:0,bosses:0,perfect:0,damageTaken:0},floorUpgraded:false,attacker:null,events:[],shape:'RING',district:0,modifier:MODIFIERS[0],obstacles:[],platforms:[],hazards:[],props:[],secret:null,route:[],ashes:0,metaUp:{},stamps:{},ghostGap:999,gates:[]};
+  stats:{rooms:0,bosses:0,perfect:0,damageTaken:0},floorUpgraded:false,attacker:null,events:[],shape:'RING',district:0,modifier:MODIFIERS[0],obstacles:[],platforms:[],hazards:[],props:[],alcoves:[],secret:null,route:[],ashes:0,metaUp:{},stamps:{},ghostGap:999,gates:[],quota:0,spawned:0,queueKinds:[],roomKills:0,lastKillT:0,dims:roomDims('combat','RING')};
  return g}
 function scale(g){return{hp:1+(g.cycle-1)*.55+(g.floor-1)*.14,dmg:1+(g.cycle-1)*.30+(g.floor-1)*.07,
  ess:1+(g.cycle-1)*.30+(g.floor-1)*.08}}
@@ -219,8 +228,8 @@ function roomTypeChoices(g){
  return[a,b]}
 function makeDoors(g){
  const types=g.pendingDoors||roomTypeChoices(g);g.pendingDoors=null;
- g.doors=[{side:'left',x:ARENA.x+4,y:ARENA.y+ARENA.h*.38,type:types[0],open:false},
-          {side:'right',x:ARENA.x+ARENA.w-4,y:ARENA.y+ARENA.h*.38,type:types[1],open:false}];
+ g.doors=[{side:'left',x:ARENA.x+4,y:ARENA.y+ARENA.h*.42,type:types[0],open:false},
+          {side:'right',x:ARENA.x+ARENA.w-4,y:ARENA.y+ARENA.h*.42,type:types[1],open:false}];
  return g.doors}
 function safePoint(g,x,y){ /* guaranteed: not in obstacle, inside arena */
  let px=clamp(x,ARENA.x+36,ARENA.x+ARENA.w-36),py=clamp(y,ARENA.y+52,ARENA.y+ARENA.h-60);
@@ -229,8 +238,15 @@ function safePoint(g,x,y){ /* guaranteed: not in obstacle, inside arena */
   py=clamp(py+((k%3)-1)*44,ARENA.y+52,ARENA.y+ARENA.h-60)}
  return{x:px,y:py}}
 function spawnPos(g,i,n){
- const a=(i/Math.max(1,n))*Math.PI*2+g.rng.range(-.3,.3),rad=g.rng.range(150,215);
- return safePoint(g,W/2+Math.cos(a)*rad,430+Math.sin(a)*rad*.82)}
+ const a=(i/Math.max(1,n))*Math.PI*2+g.rng.range(-.3,.3);
+ const cx=ARENA.x+ARENA.w/2,cy=ARENA.y+ARENA.h*.42;
+ return safePoint(g,cx+Math.cos(a)*ARENA.w*.34,cy+Math.sin(a)*ARENA.h*.30)}
+function gatePos(g,i){ /* reinforcements enter at far gates, old choreoSpawn feel */
+ const pts=[[ARENA.x+70,ARENA.y+80],[ARENA.x+ARENA.w-70,ARENA.y+80],[ARENA.x+70,ARENA.y+ARENA.h*.45],
+  [ARENA.x+ARENA.w-70,ARENA.y+ARENA.h*.45],[ARENA.x+ARENA.w/2,ARENA.y+70],[ARENA.x+80,ARENA.y+ARENA.h-90],
+  [ARENA.x+ARENA.w-80,ARENA.y+ARENA.h-90]];
+ const far=pts.slice().sort((a,b)=>Math.hypot(b[0]-g.player.x,b[1]-g.player.y)-Math.hypot(a[0]-g.player.x,a[1]-g.player.y));
+ const q=far[i%Math.min(4,far.length)];return safePoint(g,q[0]+g.rng.range(-30,30),q[1]+g.rng.range(-30,30))}
 function spawnEnemy(g,kind,pos,elite){
  const d=ENEMIES[kind],s=scale(g),hp=d.hp*s.hp*(elite?2.1:1);
  const e={kind,name:d.name,x:pos.x,y:pos.y,vx:0,vy:0,r:d.r*(elite?1.25:1),h:d.h*(elite?1.2:1),
@@ -240,7 +256,7 @@ function spawnEnemy(g,kind,pos,elite){
  g.enemies.push(e);return e}
 function spawnBoss(g,idx){
  const b=BOSSES[idx],s=scale(g);
- const e={kind:'boss',bossId:b.id,name:b.name,pattern:b.pattern,x:W/2,y:300,vx:0,vy:0,r:42,h:168,
+ const e={kind:'boss',bossId:b.id,name:b.name,pattern:b.pattern,x:ARENA.x+ARENA.w/2,y:ARENA.y+230,vx:0,vy:0,r:42,h:168,
   hp:b.hp*(1+(g.cycle-1)*.55),maxHp:b.hp*(1+(g.cycle-1)*.55),dmg:22*s.dmg,sp:58,ess:Math.round(120*s.ess),
   col:b.col,accent:b.accent,sym:b.sym,role:'boss',elite:true,state:'chase',t:0,wind:0,cool:1.4,stagger:0,
   flash:0,shieldHp:0,shieldMax:0,face:Math.PI/2,seed:g.rng.next()*10,phase:1,patternT:2.2,air:0,vair:0,doomed:false,adds:b.adds||null};
@@ -251,16 +267,41 @@ function startRoom(g,type){
  g.shape=type==='boss'?'CATHEDRAL':type==='runner'?'CORRIDOR':SHAPES[(hashSeed(g.seed+g.cycle+'-'+g.floor+'-'+g.room)%SHAPES.length)];
  g.modifier=(type==='combat'||type==='elite')?g.rng.pick(MODIFIERS):MODIFIERS[0];
  g.route.push(type);if(g.route.length>24)g.route.shift();
- g.obstacles=[];g.platforms=[];g.hazards=[];g.props=[];g.gates=[];g.ghostGap=type==='runner'?420:999;
- const nObs=type==='runner'?0:g.rng.int(2,5);
- for(let i=0;i<nObs;i++)g.obstacles.push({x:g.rng.range(ARENA.x+70,ARENA.x+ARENA.w-70),y:g.rng.range(ARENA.y+90,ARENA.y+ARENA.h-150),r:g.rng.range(22,38),h:g.rng.range(60,150),kind:g.rng.pick(['pillar','crate','reel','altar'])});
- for(let i=0;i<2;i++)g.platforms.push({x:g.rng.range(ARENA.x+80,ARENA.x+ARENA.w-80),y:g.rng.range(ARENA.y+120,ARENA.y+ARENA.h-180),r:52,h:26});
- for(let i=0;i<2;i++)g.hazards.push({x:g.rng.range(ARENA.x+70,ARENA.x+ARENA.w-70),y:g.rng.range(ARENA.y+110,ARENA.y+ARENA.h-140),r:34,kind:g.rng.pick(['thorn','static'])});
- g.props=[{x:ARENA.x+56,y:ARENA.y+70,kind:'statue',used:false},{x:ARENA.x+ARENA.w-56,y:ARENA.y+70,kind:'bell',used:false},
-  {x:W/2,y:ARENA.y+54,kind:'barrel',used:false}];
- g.secret=g.rng.next()<.5?{x:g.rng.pick([ARENA.x+40,ARENA.x+ARENA.w-40]),y:ARENA.y+ARENA.h-70,found:false}:null;
- if(type==='runner')for(let i=0;i<4;i++)g.gates.push({y:ARENA.y+110+i*120,passed:false});
- const p=g.player;p.x=W/2;p.y=660;p.vx=p.vy=0;p.ifr=Math.max(p.ifr,1.4);burst(g,p.x,p.y-50,'#ece3d0',22,240)
+ g.dims=roomDims(type,g.shape);ARENA.w=g.dims.w;ARENA.h=g.dims.h;
+ ARENA.x=Math.round(270-ARENA.w/2);ARENA.y=Math.round(455-ARENA.h/2);
+ g.quota=0;g.spawned=0;g.queueKinds=[];g.roomKills=0;g.lastKillT=g.time;
+ g.obstacles=[];g.platforms=[];g.hazards=[];g.props=[];g.alcoves=[];g.gates=[];g.ghostGap=type==='runner'?520:999;
+ const fx=f=>ARENA.x+ARENA.w*f,fy=f=>ARENA.y+ARENA.h*f;
+ const OB=(xf,yf,r,h,kind)=>g.obstacles.push({x:fx(xf),y:fy(yf),r:r||30,h:h||110,kind:kind||'pillar'});
+ /* shape-specific layouts, old roomGeometry fractions — shape is geometry now, not a label */
+ if(type==='runner'){for(const q of[[.14,.18],[.86,.18],[.14,.45],[.86,.45],[.14,.72],[.86,.72]])OB(q[0],q[1],26,120,'crate')}
+ else if(g.shape==='PILLARS'){for(const xf of[.18,.39,.61,.82])for(const yf of[.22,.5,.78])OB(xf,yf,27,150)}
+ else if(g.shape==='RING'||g.shape==='CIRCLE'||g.shape==='OCTAGON'||g.shape==='DIAMOND'){
+  for(const q of[[.2,.18],[.8,.18],[.2,.82],[.8,.82],[.5,.16],[.16,.5],[.84,.5]])OB(q[0],q[1],30,120);
+  OB(.5,.42,42,90,'altar')}
+ else if(g.shape==='WALLGAP'||g.shape==='ZIGZAG'||g.shape==='SPIRAL'){
+  for(let r2=0;r2<4;r2++)for(let k=0;k<4;k++)OB((r2%2?.34:.14)+k*.17,.18+r2*.2,25,105,'crate')}
+ else if(g.shape==='LANES'||g.shape==='BRIDGE'||g.shape==='CANYON'){
+  for(const xf of[.28,.5,.72])for(const yf of[.18,.42,.66,.86])if(!(xf===.5&&yf===.66))OB(xf,yf,24,115)}
+ else if(g.shape==='CROSS'||g.shape==='DONUT'||g.shape==='BOWTIE'||g.shape==='KEYHOLE'||g.shape==='L-SHAPE'||g.shape==='T-SHAPE'){
+  for(const q of[[.18,.16],[.82,.16],[.18,.84],[.82,.84],[.5,.3],[.3,.55],[.7,.55],[.5,.78]])OB(q[0],q[1],32,120);
+  OB(.5,.5,46,80,'altar')}
+ else if(g.shape==='FUNNEL'||g.shape==='TRIANGLE'){
+  for(const q of[[.14,.2],[.86,.2],[.24,.45],[.76,.45],[.34,.68],[.66,.68],[.5,.24]])OB(q[0],q[1],30,115)}
+ else{for(const q of[[.22,.2],[.78,.2],[.22,.55],[.78,.55],[.5,.36],[.36,.8],[.64,.8],[.5,.66]])OB(q[0],q[1],30,125)}
+ const spawnPt={x:270,y:ARENA.y+ARENA.h-110};
+ g.obstacles=g.obstacles.filter(o=>Math.hypot(o.x-spawnPt.x,o.y-spawnPt.y)>150&&
+  Math.abs(o.x-ARENA.x)>95&&Math.abs(o.x-(ARENA.x+ARENA.w))>95);
+ for(let i=0;i<4;i++)g.platforms.push({x:g.rng.range(ARENA.x+90,ARENA.x+ARENA.w-90),y:g.rng.range(ARENA.y+130,ARENA.y+ARENA.h-190),r:56,h:26});
+ for(let i=0;i<4;i++)g.hazards.push({x:g.rng.range(ARENA.x+80,ARENA.x+ARENA.w-80),y:g.rng.range(ARENA.y+120,ARENA.y+ARENA.h-170),r:38,kind:g.rng.pick(['thorn','static'])});
+ g.props=[{x:fx(.1),y:fy(.12),kind:'statue',used:false},{x:fx(.9),y:fy(.12),kind:'bell',used:false},
+  {x:fx(.5),y:fy(.08),kind:'barrel',used:false},{x:fx(.12),y:fy(.62),kind:'barrel',used:false},
+  {x:fx(.88),y:fy(.62),kind:'statue',used:false},{x:fx(.5),y:fy(.86),kind:'bell',used:false}];
+ g.alcoves=[{x:fx(.09),y:fy(.34),kind:'ALCOVE ◆'},{x:fx(.91),y:fy(.7),kind:'ALCOVE ◆'}];
+ g.secret=g.rng.next()<.6?{x:g.rng.pick([ARENA.x+52,ARENA.x+ARENA.w-52]),y:ARENA.y+ARENA.h-80,found:false}:null;
+ if(type==='runner')for(let i=0;i<5;i++)g.gates.push({y:ARENA.y+130+i*(ARENA.h-260)/4,passed:false});
+ const p=g.player;p.x=270;p.y=ARENA.y+ARENA.h-110;p.vx=p.vy=0;p.ifr=Math.max(p.ifr,1.4);
+ CAM.x=p.x;CAM.y=p.y-160;burst(g,p.x,p.y-50,'#ece3d0',22,240)
  makeDoors(g); /* doors exist at entry, locked until clear. No cash-out doors, ever. */
  const f=g.floor,c=g.cycle;
  if(type==='boss'){let idx;do{idx=g.rng.int(0,BOSSES.length-1)}while(idx===g.lastBoss&&BOSSES.length>1);
@@ -268,15 +309,22 @@ function startRoom(g,type){
  if(type==='shop'||type==='shrine'||type==='rest'){g.cleared=true;openDoors(g);
   g.menu={kind:type,sel:0};say(g,NODE[type].label);return}
  let comp=[];
- if(type==='relic')comp=['shield','mirror','sniper'];
- else if(type==='runner')comp=['runner','dog','lancer','husk'];
- if(type==='treasure')comp=['husk','dog','dog'];
- else if(type==='elite')comp=[g.rng.pick(['brute','shield','mirror','bell']),'runner','sniper'];
- else{const n=Math.min(4+Math.floor((f+c)/2),8);
-  const kinds=['husk','husk','runner','dog','sniper','shield','mirror','priest','brute','lancer','bell'];
-  for(let i=0;i<n;i++)comp.push(kinds[Math.min(kinds.length-1,g.rng.int(0,2+f+c))])}
- comp.forEach((k,i)=>spawnEnemy(g,k,spawnPos(g,i,comp.length),type==='elite'&&i===0));
- say(g,(type==='elite'?'ELITE':type==='runner'?'RUN THE TRAIN':type==='relic'?'RELIC VAULT':('FLOOR '+f+' · ROOM '+(g.room+1)))+' · '+g.shape+(g.modifier.id!=='none'?' · '+g.modifier.name:''))}
+ const kinds=['husk','husk','runner','dog','sniper','shield','mirror','priest','brute','lancer','bell'];
+ const pickKind=()=>kinds[Math.min(kinds.length-1,g.rng.int(0,2+f+c))];
+ if(type==='relic')comp=['shield','mirror','sniper','runner','husk','dog'];
+ else if(type==='runner')comp=['runner','dog','lancer','husk','runner','lancer','dog','runner','husk','lancer'];
+ else if(type==='treasure')comp=['husk','dog','dog','runner','husk'];
+ else if(type==='elite'){comp=[g.rng.pick(['brute','shield','mirror','bell']),'runner','sniper'];
+  for(let i=0;i<6+f;i++)comp.push(pickKind())}
+ else{/* old quota: 12-20+ per combat room, area-scaled, waves not one small pack */
+  const sizeBonus=g.dims.size==='XL'?3:g.dims.size==='L'?1:g.dims.size==='S'?-2:0;
+  const n=clamp(11+f*2+(c-1)*2+sizeBonus,10,22);
+  for(let i=0;i<n;i++)comp.push(pickKind())}
+ g.quota=comp.length;
+ const initial=Math.min(comp.length,type==='elite'?5:clamp(Math.round(g.dims.area/95),6,9));
+ comp.slice(0,initial).forEach((k,i)=>{spawnEnemy(g,k,spawnPos(g,i,initial),type==='elite'&&i===0);g.spawned++});
+ g.queueKinds=comp.slice(initial);
+ say(g,(type==='elite'?'ELITE':type==='runner'?'RUN THE TRAIN':type==='relic'?'RELIC VAULT':('FLOOR '+f+' · ROOM '+(g.room+1)))+' · '+g.shape+' '+g.dims.size+' '+g.dims.pace+' · '+g.quota+' SOULS'+(g.modifier.id!=='none'?' · '+g.modifier.name:''))}
 function openDoors(g){g.doors.forEach(d=>d.open=true)}
 function startRun(g){g.cycle=1;g.floor=1;g.room=0;g.player=newPlayer();g.kills=0;g.runEss=0;g.route=[];
  if(g.metaUp.vessel){g.player.maxHp+=20;g.player.hp+=20}
@@ -312,7 +360,7 @@ function damageEnemy(g,e,dmg,dir,opts){
  g.player.ut=clamp(g.player.ut+dealt*.055*g.player.utMul,0,100);
  if(e.hp<=0)killEnemy(g,e);return dealt}
 function killEnemy(g,e){
- e.hp=0;g.kills++;dropOrbs(g,e);
+ e.hp=0;g.kills++;g.roomKills++;g.lastKillT=g.time;dropOrbs(g,e);
  const pp=g.player;pp.karma+=e.kind==='boss'?500:e.elite?120:25;pp.saintXp+=e.kind==='boss'?60:8;
  pp.mastery[pp.weapon]++;pp.tension=clamp(pp.tension+6,0,100);
  if(pp.killEss)gainEssence(g,pp.killEss);
@@ -328,7 +376,7 @@ function killEnemy(g,e){
   g.menu={kind:'bossreward',sel:0,choices:g.rng.shuffle(AUGS).slice(0,3)}}
  checkClear(g)}
 function checkClear(g){
- if(g.cleared||g.enemies.some(e=>e.hp>0))return;
+ if(g.cleared||g.enemies.some(e=>e.hp>0)||(g.queueKinds&&g.queueKinds.length))return;
  g.cleared=true;g.stats.rooms++;openDoors(g);
  if(g.roomType==='relic'&&!g.menu)g.menu={kind:'relic',sel:0,choices:g.rng.shuffle(RELICS).slice(0,3)};
  else if(g.roomType==='elite'&&!g.menu)g.menu={kind:'aug',sel:0,choices:g.rng.shuffle(AUGS).slice(0,3)};
@@ -566,7 +614,15 @@ function step(g,dt,input){
   g.attacker=c.length?c[Math.floor(g.time*1.3)%c.length]:null}
  for(const e of g.enemies.slice())stepEnemy(g,e,dt);
  g.enemies=g.enemies.filter(e=>e.hp>0||e.flash>0);
- if(!g.cleared&&g.roomType&&!g.enemies.some(e=>e.hp>0))checkClear(g); /* failsafe: no softlock */
+ if(!g.cleared&&g.queueKinds&&g.queueKinds.length&&g.enemies.filter(e=>e.hp>0).length<=3){
+  const wave=g.queueKinds.splice(0,Math.min(4,g.queueKinds.length));
+  wave.forEach((k,i)=>{const e=spawnEnemy(g,k,gatePos(g,i),false);g.spawned++;
+   burst(g,e.x,e.y-40,'#c8102e',16,240)});say(g,'REINFORCEMENTS — '+(g.quota-g.roomKills)+' LEFT')}
+ if(!g.cleared&&g.enemies.some(e=>e.hp>0)&&g.time-g.lastKillT>14){g.lastKillT=g.time;
+  for(const e of g.enemies)if(e.hp>0&&e.kind!=='boss'&&Math.hypot(e.x-p.x,e.y-p.y)>520){
+   const q=safePoint(g,p.x+g.rng.range(-260,260),p.y+g.rng.range(-300,120));e.x=q.x;e.y=q.y}
+  say(g,'LAST ONES COME TO YOU')} /* old stuck-last-enemy failsafe, big rooms */
+ if(!g.cleared&&g.roomType&&!g.enemies.some(e=>e.hp>0)&&!(g.queueKinds&&g.queueKinds.length))checkClear(g);
  /* projectiles */
  for(const pr of g.projs){pr.t+=dt;
   if(pr.seek&&pr.seek.hp>0){const a=Math.atan2(pr.seek.y-pr.y,pr.seek.x-pr.x);
@@ -575,7 +631,7 @@ function step(g,dt,input){
   if(pr.friendly){for(const e of g.enemies.slice())if(e.hp>0&&Math.hypot(e.x-pr.x,e.y-e.h*.5-pr.y)<e.r+pr.r){
     damageEnemy(g,e,pr.dmg,Math.atan2(pr.vy,pr.vx),{kb:120});pr.t=99;break}}
   else if(Math.hypot(p.x-pr.x,p.y-42-pr.y)<p.r+pr.r){hurtPlayer(g,pr.dmg,pr.src);pr.t=99}}
- g.projs=g.projs.filter(pr=>pr.t<2.4&&pr.x>-30&&pr.x<W+30&&pr.y>-30&&pr.y<H+30);
+ g.projs=g.projs.filter(pr=>pr.t<2.4&&pr.x>ARENA.x-60&&pr.x<ARENA.x+ARENA.w+60&&pr.y>ARENA.y-60&&pr.y<ARENA.y+ARENA.h+60);
  for(const z of g.zones){z.t+=dt;
   if(z.dmg&&z.t>0&&!z.hit&&Math.hypot(p.x-z.x,p.y-z.y)<z.r){z.hit=true;hurtPlayer(g,z.dmg,z.src)}}
  g.zones=g.zones.filter(z=>z.t<z.life);
@@ -593,7 +649,7 @@ function step(g,dt,input){
 function snapshot(g){return{mode:g.mode,cycle:g.cycle,floor:g.floor,room:g.room,roomType:g.roomType,
  hp:Math.round(g.player.hp),essence:g.player.essence,kills:g.kills,enemies:g.enemies.filter(e=>e.hp>0).length,
  doors:g.doors.map(d=>({side:d.side,type:d.type,open:d.open})),cleared:g.cleared,boss:g.boss?g.boss.name:null,
- rank:g.rank,rouletteCost:g.rouletteCost,shape:g.shape,district:DISTRICTS[g.district].name,modifier:g.modifier.name,bosses:BOSSES.length,karma:g.player.karma,saintLv:g.player.saintLv,tension:Math.round(g.player.tension),build:BUILD}}
+ rank:g.rank,rouletteCost:g.rouletteCost,shape:g.shape,arena:{w:ARENA.w,h:ARENA.h},dims:g.dims,quota:g.quota,roomKills:g.roomKills,queue:g.queueKinds?g.queueKinds.length:0,district:DISTRICTS[g.district].name,modifier:g.modifier.name,bosses:BOSSES.length,karma:g.player.karma,saintLv:g.player.saintLv,tension:Math.round(g.player.tension),build:BUILD}}
 /* ===== RENDER — Silver Case dossier prayer, PS1 blood halftone, bone saint ===== */
 const cv=typeof document!=='undefined'?document.getElementById('cv'):null;
 const ctx=cv?cv.getContext('2d'):null;
@@ -668,9 +724,10 @@ function render2D(g){
  c.fillStyle='#000';c.fillRect(0,0,W,54);c.fillRect(0,H-54,W,54);
  c.fillStyle='rgba(236,227,208,.75)';c.font='700 10px Courier New';c.textAlign='center';
  c.fillText('SAINT DECEM · CASE '+(g.cycle*100+g.floor*10+g.room)+' · '+g.seed,W/2,34);
+ camFollow(g);c.translate(270-CAM.x,455-CAM.y);
  /* floor: torn paper arena, halftone, rose glass cracks */
  c.save();c.beginPath();c.rect(ARENA.x,ARENA.y,ARENA.w,ARENA.h);c.clip();
- const fl=c.createRadialGradient(W/2,430,60,W/2,430,520);
+ const fl=c.createRadialGradient(ARENA.x+ARENA.w/2,ARENA.y+ARENA.h/2,60,ARENA.x+ARENA.w/2,ARENA.y+ARENA.h/2,ARENA.h*.62);
  fl.addColorStop(0,'#2b2118');fl.addColorStop(.6,'#1b1510');fl.addColorStop(1,'#0d0a08');
  c.fillStyle=fl;c.fillRect(ARENA.x,ARENA.y,ARENA.w,ARENA.h);
  c.strokeStyle='rgba(236,227,208,.07)';c.lineWidth=1;
@@ -680,7 +737,7 @@ function render2D(g){
  for(let i=0;i<70;i++){const x=ARENA.x+((i*97)%ARENA.w),y=ARENA.y+((i*61)%ARENA.h);
   c.beginPath();c.arc(x,y,1+(i%3),0,7);c.fill()}
  /* giant thorn clock watermark */
- c.strokeStyle='rgba(201,162,39,.20)';c.lineWidth=3;c.beginPath();c.arc(W/2,455,168,0,7);c.stroke();
+ c.strokeStyle='rgba(201,162,39,.20)';c.lineWidth=3;c.beginPath();c.arc(ARENA.x+ARENA.w/2,ARENA.y+ARENA.h/2,210,0,7);c.stroke();
  c.lineWidth=1.5;for(let i=0;i<12;i++){const a=i/12*6.283;
   c.beginPath();c.moveTo(W/2+Math.cos(a)*150,455+Math.sin(a)*150);
   c.lineTo(W/2+Math.cos(a)*168,455+Math.sin(a)*168);c.stroke()}
@@ -750,10 +807,13 @@ function matLook(e,c){let zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2];const zl=Math.h
  const yx=zy*xz,yy=zz*xx-zx*xz,yz=-zy*xx;
  return[xx,yx,zx,0,0,yy,zy,0,xz,yz,zz,0,-(xx*e[0]+xz*e[2]),-(yx*e[0]+yy*e[1]+yz*e[2]),-(zx*e[0]+zy*e[1]+zz*e[2]),1]}
 function viewProj(shakeX,shakeY){
- const cam=[shakeX,10.4+shakeY,9.8],tgt=[0,0,-0.75]; /* old-archive feel: higher, farther, whole arena readable */
- return matMul(matPersp(1.02,540/960,.1,60),matLook(cam,tgt))}
+ const cam=[shakeX,9.4+shakeY,8.6],tgt=[0,0,-0.9]; /* old camera: saint stays big, level extends past screen, camera scrolls */
+ return matMul(matPersp(1.0,540/960,.1,80),matLook(cam,tgt))}
+function camFollow(g){const p=g.player;
+ const tx=clamp(p.x,ARENA.x+190,ARENA.x+ARENA.w-190),ty=clamp(p.y-170,ARENA.y+300,ARENA.y+ARENA.h-330);
+ CAM.x+=(tx-CAM.x)*.12;CAM.y+=(ty-CAM.y)*.12;return CAM}
 function project3D(sx,sy,h){ /* sim -> screen px, pure/testable */
- const wx=(sx-270)/92,wz=(sy-455)/92,wy=(h||0)/92;
+ const wx=(sx-CAM.x)/92,wz=(sy-CAM.y)/92,wy=(h||0)/92;
  const m=viewProj(0,0),v=[wx,wy,wz,1],o=[0,0,0,0];
  for(let r=0;r<4;r++)o[r]=m[r]*v[0]+m[4+r]*v[1]+m[8+r]*v[2]+m[12+r]*v[3];
  if(o[3]<=0)return null;
@@ -800,7 +860,7 @@ Geo.prototype.ring=function(x,y,z,r,tube,col,tilt,spin){
 Geo.prototype.disc=function(x,y,z,r,col,shade){
  const seg=20;for(let i=0;i<seg;i++){const a0=i/seg*6.283,a1=(i+1)/seg*6.283;
   this.tri([x,y,z],[x+Math.cos(a0)*r,y,z+Math.sin(a0)*r],[x+Math.cos(a1)*r,y,z+Math.sin(a1)*r],col,shade||1)}};
-const W3=(sx,sy)=>[(sx-270)/92,(sy-455)/92];
+const W3=(sx,sy)=>[(sx-CAM.x)/92,(sy-CAM.y)/92];
 function figure3D(geo,sx,sy,heightPx,col,accent,face,flash,seed,boss,airY){
  const[x,z]=W3(sx,sy),h=heightPx/92,y0=(airY||0)/92;
  const sway=Math.sin(seed*7+performance.now()/420)*.03;
@@ -842,27 +902,29 @@ function render3D(g){
  if(glCv.width!==qw){glCv.width=qw;glCv.height=qh}
  gl.viewport(0,0,glCv.width,glCv.height);
  gl.clearColor(.03,.025,.03,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- const geo=new Geo(),t=performance.now()/1000,dist=DISTRICTS[g.district];
+ camFollow(g);const geo=new Geo(),t=performance.now()/1000,dist=DISTRICTS[g.district];
  const[x0,z0]=W3(ARENA.x,ARENA.y),[x1,z1]=W3(ARENA.x+ARENA.w,ARENA.y+ARENA.h);
  /* floor checker tiles, district palette */
- const tiles=10;
- for(let i=0;i<tiles;i++)for(let j=0;j<14;j++){
-  const tx=x0+(x1-x0)*i/tiles,tz=z0+(z1-z0)*j/14,tw=(x1-x0)/tiles,td=(z1-z0)/14;
+ const tiles=Math.max(10,Math.round(ARENA.w/64)),rows=Math.max(14,Math.round(ARENA.h/64));
+ for(let i=0;i<tiles;i++)for(let j=0;j<rows;j++){
+  const tx=x0+(x1-x0)*i/tiles,tz=z0+(z1-z0)*j/rows,tw=(x1-x0)/tiles,td=(z1-z0)/rows;
   geo.quad([tx,0,tz],[tx+tw,0,tz],[tx+tw,0,tz+td],[tx,0,tz+td],
    (i+j)%2?dist.floor:'#171310',(i+j)%2?1.12:.92)}
- geo.ring(0,.03,(z0+z1)/2,1.85,.045,'#c9a227',0,0); /* thorn clock floor ring */
+ geo.ring((x0+x1)/2,.03,(z0+z1)/2,2.3,.05,'#c9a227',0,0); /* thorn clock floor ring, arena center */
  const ca=-Math.PI/2+(10-g.clock)/10*6.283;
- geo.box(Math.cos(ca)*.9,.05,(z0+z1)/2+Math.sin(ca)*.9,1.8,.04,.07,'#c8102e',-ca);
+ geo.box((x0+x1)/2+Math.cos(ca)*1.1,.05,(z0+z1)/2+Math.sin(ca)*1.1,2.2,.04,.08,'#c8102e',-ca);
  /* walls: back + sides, wet stone with bone trim */
- geo.box(0,1.5,z0-.18,x1-x0+.7,3,.36,'#241c14',0);
- geo.box(0,3.02,z0-.18,x1-x0+.7,.12,.44,'#ece3d0',0);
+ geo.box((x0+x1)/2,1.7,z0-.18,x1-x0+.7,3.4,.36,'#241c14',0);
+ geo.box((x0+x1)/2,3.42,z0-.18,x1-x0+.7,.12,.44,'#ece3d0',0);
  geo.box(x0-.18,1.5,(z0+z1)/2,.36,3,z1-z0,'#1e1712',0);
  geo.box(x1+.18,1.5,(z0+z1)/2,.36,3,z1-z0,'#1e1712',0);
  geo.box(x0-.18,3.02,(z0+z1)/2,.44,.12,z1-z0,dist.accent,0);
  geo.box(x1+.18,3.02,(z0+z1)/2,.44,.12,z1-z0,dist.accent,0);
  /* rose window on back wall */
- geo.ring(0,2.15,z0+.02,.72,.07,'#c8102e',1,0);
- geo.ring(0,2.15,z0+.04,.44,.05,'#c9a227',1,t*.2);
+ geo.ring((x0+x1)/2,2.3,z0+.02,.85,.08,'#c8102e',1,0);
+ geo.ring((x0+x1)/2,2.3,z0+.04,.52,.05,'#c9a227',1,t*.2);
+ for(const al of g.alcoves){const[x,z]=W3(al.x,al.y);
+  geo.box(x,.05,z,1.5,.1,1.5,'#1c1f27',0);geo.ring(x,.12,z,.62,.05,'#c9a227',0,0)}
  /* obstacles / platforms / hazards / props / secret */
  for(const o of g.obstacles){const[x,z]=W3(o.x,o.y);
   const occl=o.y>g.player.y-10&&Math.abs(o.x-g.player.x)<86; /* camera occluder: shrink, never hide saint */
@@ -944,6 +1006,14 @@ function renderOverlay(g){
    c.fillStyle='#0a0908';c.fillRect(pr.x-34,pr.y,68,6);
    c.fillStyle='#c8102e';c.fillRect(pr.x-33,pr.y+1,66*clamp(e.hp/e.maxHp,0,1),4)}}}
  label(g.player.x,g.player.y,165,'✕','#ffffff',24); /* saint brightest, never lost */
+ for(const d of g.doors){const pr=project3D(d.x,d.y,150);
+  if(pr&&(pr.x<24||pr.x>516||pr.y<90||pr.y>800)){ /* offscreen door arrow, big level navigation */
+   const ex=clamp(pr.x,30,510),ey=clamp(pr.y,104,786);
+   c.fillStyle=d.open?'#c9a227':'rgba(236,227,208,.55)';c.font='900 24px Georgia';c.textAlign='center';
+   c.shadowColor='#000';c.shadowBlur=6;
+   c.fillText((d.side==='left'?'◀ ':'▶ ')+NODE[d.type].sym,ex,ey);c.shadowBlur=0}}
+ if(g.quota>1){c.fillStyle='rgba(236,227,208,.92)';c.font='700 11px Courier New';c.textAlign='center';
+  c.fillText(g.dims.size+' '+g.dims.pace+' · '+g.shape+' · SOULS '+g.roomKills+'/'+g.quota,270,72)}
  drawMinimap(g)}
 function drawMinimap(g){
  const mm=typeof document!=='undefined'?document.getElementById('minimap'):null;
@@ -956,7 +1026,7 @@ function drawMinimap(g){
  nodes.forEach((n,i)=>{c.fillStyle=i===g.room?'#c9a227':'#ece3d0';
   c.fillText(n,24+i*28,16)});
  c.fillStyle='#d8cbb0';c.font='700 8px Courier New';
- c.fillText('F'+g.floor+'→'+(g.floor===5?'BOSS':'F'+(g.floor+1))+' · '+g.shape+' · '+(g.cleared?'DOOR OPEN':'CLEAR ROOM'),110,29)}
+ c.fillText('F'+g.floor+'→'+(g.floor===5?'BOSS':'F'+(g.floor+1))+' · '+g.shape+' '+g.dims.size+' · '+(g.cleared?'DOOR OPEN':'SOULS '+g.roomKills+'/'+g.quota),110,29)}
 
 function render(g){if(gl&&render3D(g))return;if(glCv)glCv.style.display='none';render2D(g);drawMinimap(g)} /* 2D fallback hidden unless WebGL unavailable */
 /* ===== INPUT + BOOT ===== */
@@ -1120,5 +1190,5 @@ function boot(){
  requestAnimationFrame(frame)}
 if(typeof document!=='undefined')boot();
 if(typeof module!=='undefined')module.exports={createGame,startRun,startRoom,step,snapshot,spawnBoss,
- openRoulette,roulettePick,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
+ openRoulette,roulettePick,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,SHAPE_DIMS,roomDims,CAM,camFollow,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
 </script></body></html>

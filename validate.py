@@ -12,7 +12,7 @@ for token in ["TEN SECONDS. SLASH.", "ANTLER &amp; PAW", "ROULETTE", "CLOSE — 
               "ROSE EXECUTIONER", "MORROW SAINT", "DARLING HERALD", "THORN MOTHER",
               "BELL WIDOW", "MIRROR SAINT", "TRAIN CONDUCTOR", "viewport-fit=cover", "safe-area-inset",
               "getContext('webgl'", "matPersp", "figure3D", "saint3D", "render3D", "project3D",
-              "3D-PARITY-2026-12-30", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
+              "3D-PARITY-2026-12-30-CB3-BIG-LEVELS","SHAPE_DIMS","roomDims","REINFORCEMENTS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
               "SWAP STRIKE", "OBLITERATION", "ASHES META SHOP", "CASE ARCHIVE", "RUNNER",
               "GOLD RUSH", "minimap", "navigator.vibrate", "PERFECT WEAVE — COUNTER"]:
     ck(f"token {token}", token in html)
@@ -44,14 +44,14 @@ for(let s=0;s<40;s++){const g=D.createGame('SIM-'+s);D.startRun(g);
   if(type==='boss'){bossFights++;assert('boss present',!!g.boss)}
   // auto-combat: teleport-free bot slashes nearest, dodges windups
   g.player.hp=g.player.maxHp=100000;let t=0;
-  while(g.enemies.some(e=>e.hp>0)&&t<240){t+=1/30;
+  while((g.enemies.some(e=>e.hp>0)||g.queueKinds.length)&&t<360){t+=1/30;
     const e=g.enemies.find(e=>e.hp>0);
-    const mx=Math.sign(e.x-g.player.x),my=Math.sign(e.y-g.player.y);
+    const wig=Math.sin(t*2.7)>.5?1:0;const mx=Math.sign(e.x-g.player.x)+wig*.7,my=Math.sign(e.y-g.player.y)-wig*.4;
     const near=Math.hypot(e.x-g.player.x,e.y-g.player.y)<95;
     D.step(g,1/30,{mx:near?0:mx,my:near?0:my,slash:near,heavy:t%2<.04,dodge:e.state==='wind'&&e.wind<.15,star:t%1<.04,power:g.player.ut>=35,ut:g.player.ut>=100});
     if(g.menu)D.menuPick(g,0);
   }
-  assert('room completable '+type+' c'+cycle+'f'+floor,!g.enemies.some(e=>e.hp>0));
+  assert('room completable '+type+' c'+cycle+'f'+floor,!g.enemies.some(e=>e.hp>0)&&!g.queueKinds.length);
   assert('doors open after clear',g.cleared&&g.doors.every(d=>d.open));
   if(g.menu)D.menuPick(g,0);
  }
@@ -66,8 +66,8 @@ for(let s=0;s<40;s++){const g=D.createGame('SIM-'+s);D.startRun(g);
  const b=D.spawnBoss(g,i);seen.add(b.pattern);
  let t=0;g.player.hp=1e9;while(b.hp>0&&t<300){t+=1/30;
   const near=Math.hypot(b.x-g.player.x,b.y-g.player.y)<100;
-  D.step(g,1/30,{mx:near?0:Math.sign(b.x-g.player.x),my:near?0:Math.sign(b.y-g.player.y),
-   slash:near,dodge:b.state==='wind'&&b.wind<.15,power:g.player.ut>=35,ut:g.player.ut>=100});
+  const wig=Math.sin(t*2.3)>.55?1:0;D.step(g,1/30,{mx:near?0:Math.sign(b.x-g.player.x)+wig,my:near?0:Math.sign(b.y-g.player.y)-wig*.4,
+   slash:near,heavy:t%2<.04,dodge:b.state==='wind'&&b.wind<.15,power:g.player.ut>=35,ut:g.player.ut>=100});
   if(g.menu)D.menuPick(g,0)}
  assert('boss killable '+b.name,b.hp<=0)}
  assert('6 distinct boss patterns',seen.size===6)}
@@ -103,7 +103,7 @@ for(let s=0;s<40;s++){const g=D.createGame('SIM-'+s);D.startRun(g);
  D.step(g,1/30,{lock:true});assert('lock target',!!g.player.lock);
  const hp0=g.player.hp;g.player.guarding=true;
  D.step(g,1/30,{guard:true});assert('guard flag',g.player.guarding===true);
- D.startRoom(g,'runner');assert('runner gates',g.gates.length===4&&g.shape==='CORRIDOR');
+ D.startRoom(g,'runner');assert('runner gates',g.gates.length===5&&g.shape==='CORRIDOR');
  D.startRoom(g,'relic');g.enemies.forEach(e=>e.hp=0);
  for(let i=0;i<5;i++)D.step(g,1/30,{slash:true});
  assert('relic menu or cleared',g.cleared===true);
@@ -114,7 +114,7 @@ for(let s=0;s<40;s++){const g=D.createGame('SIM-'+s);D.startRun(g);
 {let swept=0;for(const shape of D.SHAPES){const g=D.createGame('SH-'+shape);D.startRun(g);
   D.startRoom(g,'combat');g.shape=shape;swept++;
   assert('shape doors '+shape,g.doors.length===2&&g.doors.every(d=>d.type!=='cash'));
-  assert('safe spawns '+shape,g.enemies.every(e=>e.x>40&&e.x<500&&e.y>140&&e.y<770))}
+  assert('safe spawns '+shape,g.enemies.every(e=>e.x>D.ARENA.x&&e.x<D.ARENA.x+D.ARENA.w&&e.y>D.ARENA.y&&e.y<D.ARENA.y+D.ARENA.h))}
  assert('20 shapes swept',swept===20);
  for(let i=0;i<D.BOSSES.length;i++){const g=D.createGame('BOSS'+i);D.startRun(g);
   g.floor=5;D.startRoom(g,'boss');const b=D.spawnBoss(g,i);g.player.hp=1e9;let tt=0;
@@ -124,6 +124,23 @@ for(let s=0;s<40;s++){const g=D.createGame('SIM-'+s);D.startRun(g);
     slash:near,heavy:tt%2<.04,dodge:b.state==='wind'&&b.wind<.15,power:g.player.ut>=35,ut:g.player.ut>=100});
    if(g.menu)D.menuPick(g,0)}
   assert('boss killable '+b.name,b.hp<=0)}}
+{const dims=D.SHAPES.map(sh=>D.roomDims('combat',sh));
+ assert('old dims table 20 shapes',Object.keys(D.SHAPE_DIMS).length>=20);
+ assert('big levels max w>=900',Math.max(...dims.map(d=>d.w))>=900);
+ assert('big levels max h>=1200',Math.max(...dims.map(d=>d.h))>=1200);
+ assert('bigger than CB2 448x610 avg',dims.reduce((a,d)=>a+d.w*d.h,0)/dims.length>448*610*1.9);
+ const g=D.createGame('BIG');D.startRun(g);
+ assert('combat quota old-size >=12',g.quota>=12);
+ assert('arena bigger than screen',D.ARENA.w>540||D.ARENA.h>960);
+ assert('waves queued',g.queueKinds.length>0&&g.spawned>=6);
+ assert('shape geometry obstacles>=6',g.obstacles.length>=6);
+ assert('alcoves+props',g.alcoves.length===2&&g.props.length>=6);
+ const cam0={...D.CAM};g.player.x=D.ARENA.x+80;g.player.y=D.ARENA.y+120;
+ for(let i=0;i<30;i++)D.camFollow(g);
+ assert('camera scrolls to player',Math.abs(D.CAM.x-cam0.x)>40||Math.abs(D.CAM.y-cam0.y)>40);
+ D.CAM.x=270;D.CAM.y=455;
+ console.log('BIGLEVELS',JSON.stringify({maxW:Math.max(...dims.map(d=>d.w)),maxH:Math.max(...dims.map(d=>d.h)),
+  avgArea:Math.round(dims.reduce((a,d)=>a+d.w*d.h,0)/dims.length),cb2:448*610,quota:g.quota,arena:[D.ARENA.w,D.ARENA.h]}))}
 console.log(JSON.stringify({rooms,bossFights,cycles,fails}));
 process.exit(fails?1:0);
 """

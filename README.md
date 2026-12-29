@@ -4,9 +4,9 @@
 
 Official Antler & Paw Labs product. Endless portrait roguelike slasher, rebuilt from scratch 2026-12-30 — clean architecture, no legacy debt.
 
-Play (cache-busted, never grade stale fallback): https://antlerpaw.github.io/saint-decem/?v=1814cdcb
+Play (cache-busted, never grade stale fallback): https://antlerpaw.github.io/saint-decem/?v=cb3biglevels
 
-Build stamp on title/HUD must read `3D · BUILD 2026-12-30 · PARITY · CB2`. If it does not, you are on a stale cache — hard-refresh / use the versioned link above.
+Build stamp on title/HUD must read `3D · BUILD 2026-12-30 · PARITY · CB3 BIG LEVELS`. If it does not, you are on a stale cache — hard-refresh / use the versioned link above.
 
 ## The loop
 Slash → essence → resonance → roulette augs → door choice → boss → next cycle.
@@ -53,3 +53,18 @@ roulette wheel, attack popups, archive duplicate-function debt.
 
 ## Cache-bust + closer to old (CB2)
 No-store meta, service-worker/cache kill on boot, versioned play link, 2D fallback hidden unless WebGL unavailable, huge TEN SECONDS. SLASH. hook. Feel pulled back toward the archive: higher/farther camera, Impact title/caption, dark-glass HUD stamps, archive red, katana rate .24, faster move/weave. New law kept: 4 floors + boss, endless, no cash-out, list roulette, no attack popups.
+
+## Big levels (CB3)
+Lena: "I don't see any difference, bring back the level feel and size of the old one."
+Measured: old archive rooms were shape-sized (SHAPE_DIMS half-extents 15-29 x 15-28,
+quota 12-20+ in waves, shape-specific obstacle geometry, camera following the saint
+through a level bigger than the screen). CB2 was one fixed 448x610 arena for every
+shape, ~6 enemies total, shape was only a name.
+CB3 restores it: per-shape arenas 442-986 x 690-1288 px (avg area 2.8x CB2),
+shape-specific obstacle layouts (pillars/wallgap/lanes/ring/funnel...), alcoves,
+6 props, quota 10-22 souls in reinforcement waves from far gates, scrolling
+follow-camera with the saint kept big and the floor extending past the screen
+edges, offscreen door arrows, souls quota on HUD/minimap, stuck-last-enemy
+failsafe ("LAST ONES COME TO YOU"). New law kept: 4 floors + boss, endless,
+no cash-out, list roulette, resonance/pulse, pack hunt, no attack popups.
+Stamp: `3D · BUILD 2026-12-30 · PARITY · CB3 BIG LEVELS`.
