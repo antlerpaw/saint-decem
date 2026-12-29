@@ -1482,6 +1482,10 @@ function debilSeedCopy(){const seed=G?G.seed:'DECEM';
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(seed).then(done,()=>debilToast('SEED · '+seed));
  else debilToast('SEED · '+seed)}
 if(typeof document!=='undefined')addEventListener('keydown',e=>{if(e.key==='F7'){e.preventDefault();debilSeedCopy()}});
+function debilFullscreen(){const st=document.getElementById('stage');if(!st)return;
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ else if(st.requestFullscreen)st.requestFullscreen().catch(()=>debilToast('FULLSCREEN REFUSED'))}
+if(typeof document!=='undefined')addEventListener('keydown',e=>{if(e.key==='F8'){e.preventDefault();debilFullscreen()}});
 if(typeof document!=='undefined')boot();
 if(typeof module!=='undefined')module.exports={createGame,startRun,startRoom,step,snapshot,spawnBoss,bossPattern,
  openRoulette,roulettePick,rouletteCostNow,tutorialHint,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,SHAPE_DIMS,roomDims,CAM,camFollow,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
