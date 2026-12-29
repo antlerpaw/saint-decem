@@ -214,3 +214,7 @@ redirects to the root so old links keep working. The previous layout
 the tag `archive-pre-root-2026-12-29` (commit c6071235). Source layout:
 `index.html` game, `rust/` WASM core, `paw/` PawLang mirror,
 `validate.py` gate, `saint-decem.zip` offline build.
+
+## UI text cut + icon assets
+
+HUD/menus are icons + numbers first (hand-authored SVG sprite embedded in `index.html`, source sheet in `assets/ui-icons.svg`, emblem `assets/rose-halo.svg`). Visible static text roughly halved; captions shortened and deduped; portrait HUD compacts to case/timer/map/petals/halo. Words remain only where they teach (names, short descs, aria labels).
