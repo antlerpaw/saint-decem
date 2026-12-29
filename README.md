@@ -25,7 +25,7 @@ exit door (or clear the kill quota) to open the way.
 - WASD/arrows move, mouse aim. Gamepad: LS move, RS aim.
   Keyboard-only complete: J/Z slash (tap light, short-hold heavy,
   long-hold UT), K/X/Shift weave, G guard, Tab lock, F star,
-  R weapon, Space jump/wall, Q roulette (WASD/mouse aim, Enter cast, 1-4 direct), T taunt/unleash, Esc pause (Q quits
+  R weapon, Space jump/wall, Q roulette list (W/S choose, Enter cast, 1-4 direct), T taunt/unleash, Esc pause (Q quits
   from pause), draft 1-3 + 4-7 combo slots + C cash out, title
   D daily / N random / M mute / X FX / P PS1 / A archive / 1-4 meta,
   end R retry / T same seed / M menu, Tab focus in menus.
@@ -37,11 +37,11 @@ exit door (or clear the kill quota) to open the way.
   backflip). Perfect weave opens the COUNTER window and earns halo.
 - Space / A jump; near a wall while moving = wall run; Space in air =
   air dash. Tab / LB lock-on. G / D-pad up guard (meter breaks).
-- Q / Y God Hand Halo Roulette: radial wheel in bullet-time.
-  Aim with WASD/arrows, mouse direction, gamepad D-pad or touch;
-  Enter/Space/A casts the highlighted slot, 1-4/tap casts direct.
-  Slots: up Thorn Halo, right Second Hand, down Gold Tithe,
-  left Petal Verdict. Q again, Esc or CLOSE walks away, no spend.
+- Q / Y Halo Roulette: old numbered list panel in bullet-time (no circle wheel).
+  W/S or arrows cycle, hover/tap selects, Enter/Space/A casts the
+  highlighted row, 1-4/tap casts direct.
+  Rows: 1 Thorn Halo, 2 Second Hand, 3 Gold Tithe, 4 Petal Verdict.
+  Q again, Esc or CLOSE walks away, no spend.
 - T / D-pad left taunt: +18 Tension, enemies nearby get angry.
   Hits, kills and perfect weaves also build Tension (small damage
   bonus as it rises). At 100, T = Saint Unleash for 6s: +35%
@@ -184,7 +184,7 @@ source, idle halo leaks when combo drops, start halo 0, 10s cooldown after
 spending. Powers no longer clear rooms or print essence: 1 THORN HALO [70]
 orbiting thorns, 2 SECOND HAND [55] 1.3s borrowed time, 3 GOLD TITHE [35]
 essence +50% with halo gain halved, 4 PETAL VERDICT [65] launch blast and
-heal only after 3 marked kills. Q / Esc / CLOSE button closes the wheel
+heal only after 3 marked kills. Q / Esc / CLOSE button closes the list
 with no spend. Roulette upgrade augments unlock by Saint level
 (THORN HALO+, SECOND HAND+, GOLD TITHE+, PETAL VERDICT+, HALO DEBT,
 SAINT PATIENCE) with tradeoffs.
@@ -235,7 +235,7 @@ Shield/mirror carry integrity pips (3/2): frontal light hits clang and crack 1 p
 
 ## Door placement
 
-Doors never clip walls/voids: placement scans for a slot whose corridor rectangle is clear of obstacles and inside the side walls, branch doors stay strictly left/right, the north-wall gap is flush with corridor walls, and the exit trigger only fires inside the gap.
+Doors never clip walls/voids: placement scans for a slot whose corridor rectangle is clear of obstacles and inside the side walls, branch doors stay strictly left/right, the north-wall gap is flush with corridor walls, and the exit trigger only fires inside the gap. All doors (both branch doors included) exist from the moment you enter the room, frozen in place with red locked bars; clearing the room only removes the bars and lights them gold — no door ever spawns in or shifts the wall on clear.
 
 ## Phone UI
 
