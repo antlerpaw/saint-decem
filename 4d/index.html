@@ -417,7 +417,7 @@ const LEVELS=[
   gates:[[-10,-10],[10,-10],[-10,8],[10,8]]}];
 let level=0,levelPulse=0,levelKills=0,levelLoop=0;
 /* WHOLE ROGUELIKE LEVELS: floor -> rooms/corridors/doors -> branch loot|elite -> elite -> boss -> aug -> next floor */
-let roomMod=0;const ROOM_MODS=["","GOLD RUSH — DOUBLE ESSENCE","THORN STORM — FASTER IMPS","QUIET TAPE — SLOWER, RICHER","HALO RAIN — HALO DRIPS IN"];
+let roomMod=0,flowT=0,flowChain=0; /* FLOW INTEGRATION seamless levels dopamine preserved */const ROOM_MODS=["","GOLD RUSH — DOUBLE ESSENCE","THORN STORM — FASTER IMPS","QUIET TAPE — SLOWER, RICHER","HALO RAIN — HALO DRIPS IN"];
 let floorRooms=["combat","combat","branch","combat","elite","boss"],roomIdx=0,roomType="combat",
 roomQuota=6,roomSpawned=0,roomKills=0,doorOpen=false,lootTaken=false,pendingFloor=null,visitedRooms=new Set([0]);
 const ROOM_LABEL={combat:"COMBAT ROOM",branch:"BRANCH HALL",loot:"LOOT ROOM",elite:"ELITE ROOM",boss:"BOSS ROOM",runner:"RUNNER CORRIDOR"};
@@ -446,13 +446,16 @@ function roomGeometry(){const L=LV(),seedN=level*10+roomIdx;
 function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.add(i);
  roomKills=0;roomSpawned=0;doorOpen=false;lootTaken=false;enemies=enemies.filter(e=>e.ally>0);shots=[];gates=[];
  chapter=roomType==="runner"?"darling":"decem";roomGeometry();const L=LV();
- P.x=0;P.z=L.bz-2.6;P.vx=P.vz=0;P.face=P.aim=-Math.PI/2;camTX=P.x*.66;camTZ=P.z*.66-1.4; // snap camera on room change only, CAMERA FAR
+ P.x=clamp(P.x*.35,-3,3);P.z=L.bz-2.6;P.vx*=.4;P.vz=Math.min(P.vz,-8);P.face=P.aim=-Math.PI/2; /* seamless transition momentum carry camera glide no snap */
+ if(combo>0)comboT=Math.max(comboT,2.6); /* combo carry across rooms */
+ for(const o of orbs){o.x=P.x+rand(-2.5,2.5);o.z=P.z+rand(-3,1);o.t=Math.min(o.t,.25)} /* essence carry vacuum continues */
+ flowT=Math.max(flowT,.9);burst(P.x,1.4,P.z,"#d4a017",22,6,.6,.15)
  roomMod=typeof CORE!=="undefined"?CORE.room_modifier(seed,level,roomIdx):0;
  roomQuota=CORE.room_quota({combat:0,branch:1,loot:2,elite:3,boss:4,runner:5}[roomType],level,roomIdx);
  if(roomMod)caption("ROOM MODIFIER — "+ROOM_MODS[roomMod],"gold",1.8);
  $("caseName").textContent="FLOOR "+(level+1)+"/5 · "+L.name+" · ROOM "+(roomIdx+1)+"/"+floorRooms.length+" "+ROOM_LABEL[roomType];
  typeCase(L.sub+" · "+(roomType==="loot"?"LOOT: GOLD = SCORE+COMBO+HALO+PETAL":roomType==="boss"?"BOSS: FILE IT, DOOR OPENS":"CLEAR ROOM → DOOR OPENS NORTH"));
- if(announceIt!==false){cutin("ROOM "+(roomIdx+1)+" — "+ROOM_LABEL[roomType],"FLOOR "+(level+1)+" · "+L.name);
+ if(announceIt!==false){if(roomType==="elite"||roomType==="boss")cutin("ROOM "+(roomIdx+1)+" — "+ROOM_LABEL[roomType],"FLOOR "+(level+1)+" · "+L.name); /* no cutin flow kill normal rooms */
   caption(roomType==="loot"?"LOOT ROOM — TAKE CHEST, THEN NORTH":roomType==="branch"?"BRANCH HALL — CLEAR, THEN CHOOSE LOOT OR ELITE":"CLEAR THE ROOM — DOOR OPENS NORTH","gold",1.8);sfx.door()}
  if(roomType==="loot"){for(let k=0;k<16;k++)spawnOrb(rand(-1.5,1.5),rand(-2.5,-.5),2);
   floater(0,3,-1.5,"GOLD CHEST","#d4a017")}
@@ -462,21 +465,25 @@ function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.a
   for(let k=0;k<3;k++)spawnEnemy(k%2?"runner":"imp");roomQuota+=3}
  else if(roomType==="elite"){const b=spawnEnemy("brute");b.x=0;b.z=-7;b.hp=b.maxHp=12+level*4;
   for(let k=0;k<3;k++)spawnEnemy(k%2?"shield":"runner")}
- else{const n=Math.min(4,roomQuota);for(let k=0;k<n;k++){const e=spawnEnemy(roomType==="runner"&&k%2?"runner":"imp");e.x=(k-(n-1)/2)*3.4;e.z=P.z-6.5-(k%2)*2}} // spawn in view arc
+ else{const n=Math.min(6,roomQuota);for(let k=0;k<n;k++){const e=spawnEnemy(roomType==="runner"&&k%2?"runner":k===5?"lancer":"imp");e.x=(k-(n-1)/2)*2.6;e.z=P.z-5.5-(k%2)*1.8}} // spawn in view arc instant action
  drawMinimap();updateHUD()}
 function checkRoomClear(){if(doorOpen||mode!=="play")return;
  const alive=enemies.filter(e=>!e.dead&&!(e.ally>0)).length;
  if(roomType==="loot"){if(!lootTaken&&Math.hypot(P.x,P.z+1.5)<2.2){lootTaken=true;doorOpen=true;
    roulette=clamp(roulette+35,0,100);if(P.hp<P.maxHp)P.hp++;
    caption("LOOT TAKEN — +HALO +PETAL · DOOR OPEN NORTH","gold",1.8);sfx.stamp();
-   for(let k=0;k<12;k++)spawnOrb(P.x,P.z,2);drawMinimap()}return}
+   for(let k=0;k<12;k++)spawnOrb(P.x,P.z,2);for(let k=0;k<8;k++)spawnOrb((k%3-1)*.9,P.z-2-k*1.15,1);flowT=Math.max(flowT,1.2);drawMinimap()}return}
  if(roomSpawned>=roomQuota&&alive===0&&roomQuota>0){doorOpen=true;bankedScore=score;
   addScore(CORE.clear_bonus(level,roomIdx,roomDamage?0:1),P.x,P.z,"ROOM CLEAR");stamp("room"+level+"-"+roomIdx,"Room clear floor "+(level+1));
   caption(roomType==="branch"?"ROOM CLEAR — CHOOSE DOOR: LOOT ← WEST · ELITE → EAST":"ROOM CLEAR — DOOR OPEN, GO NORTH ↑","gold",2.2);
   cutin("ROOM CLEAR","DOOR OPEN — NORTH");sfx.door();sfx.stamp();
-  for(let k=0;k<8;k++)spawnOrb(0,-LV().bz+3,1);drawMinimap()}}
+  for(let k=0;k<10;k++)spawnOrb((k%3-1)*.9,P.z-2-k*1.15,1); /* door dopamine essence trail north */
+  if(combo>0)comboT=Math.max(comboT,3);flowT=Math.max(flowT,1.2);drawMinimap()}}
 function checkDoors(){if(!doorOpen)return;const L=LV();
  for(const d of roomDoors())if(P.z<-L.bz+1.5&&Math.abs(P.x-d.x)<2){
+  flowChain++;const fb=100+combo*10+flowChain*25;addScore(fb,P.x,P.z,"FLOW x"+flowChain); /* door dopamine flow bonus */
+  roulette=clamp(roulette+8,0,100);if(combo>0)comboT=Math.max(comboT,3);
+  burst(P.x,1.8,P.z,"#d4a017",36,8,.8,.17);sfx.perfect();floater(P.x,3.6,P.z,"FLOW x"+flowChain+" — CHAIN CARRIED","#ffdf3d");
   if(d.choice){floorRooms.splice(roomIdx+1,0,d.choice);caption("BRANCH CHOSEN — "+d.label,"gold",1.4)}
   if(roomIdx>=floorRooms.length-1){advanceLevel();return}
   enterRoom(roomIdx+1);return}}
@@ -672,7 +679,7 @@ function killEnemy(e){e.dead=true;if(firstKillT<0){firstKillT=runT;caption("FIRS
   for(let i=0;i<extra;i++)spawnOrb(e.x,e.z,1);
   if(P.thornEcho&&kills%5===0){caption("THORN ECHO NOVA","gold",.9);burst(e.x,1.6,e.z,"#d4a017",40,9,.8,.18);
    for(const o of[...enemies])if(o!==e&&!o.dead&&!o.ally&&Math.hypot(o.x-e.x,o.z-e.z)<5)damageEnemy(o,2,false,true)}}
- sfx.kill(combo);if(combo>0&&combo%10===0)sfx.chord(combo);sfx.noiseBurst(e.brute?.4:.16,e.brute?.18:.08,e.brute?600:1600);shake=Math.max(shake,e.brute?.3:.12);hitstop=Math.max(hitstop,CORE.hitstop_ms(e.brute?65:30,1)/1000);
+ if(combo>0)comboT=Math.max(comboT,2);sfx.kill(combo); /* kill refreshes chain */if(combo>0&&combo%10===0)sfx.chord(combo);sfx.noiseBurst(e.brute?.4:.16,e.brute?.18:.08,e.brute?600:1600);shake=Math.max(shake,e.brute?.3:.12);hitstop=Math.max(hitstop,CORE.hitstop_ms(e.brute?65:30,1)/1000);
  document.body.classList.remove("chroma") /* no chromatic jump */;setTimeout(()=>document.body.classList.remove("chroma"),90);
  if(e.brute||e.boss)cutin(e.boss?"SAINT DECEM":"TEN SECONDS VIOLENCE",e.boss?"THE HAND REMEMBERS":"PRAY FASTER");
  for(let i=0;i<(e.brute||e.boss?14:4);i++)spawnOrb(e.x,e.z,2); // essence explosion fountain, every kill pays
@@ -738,7 +745,7 @@ function startRoom(){timer=300;level=0;levelPulse=0;levelKills=0;levelLoop=0;pul
  setLevel(0,true);updateHUD()}
 let lastStartAt=-1000;function startRun(){const now=performance.now();if(now-lastStartAt<600)return;lastStartAt=now;
  try{audio()}catch(e){} if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();P=newPlayer();room=1;score=0;essence=0;combo=0;maxCombo=0;
- kills=0;runKills=0;die=1;roulette=35;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;firstKillT=-1;rouletteCount=0;
+ kills=0;runKills=0;die=1;roulette=35;flowChain=0;flowT=0;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;firstKillT=-1;rouletteCount=0;
  orbs=[];parts=[];floaters=[];lockTarget=null;counterT=0;wheelOpen=false;customCombo=[0,1,0];unlockedMoves=[0,1,3];startRoom();
  caption("SLASH → GOLD ESSENCE → HALO → AUGMENT","gold",2)}
 function roomCleared(){mode="draft";
@@ -835,10 +842,10 @@ function update(dt){elapsed+=dt;
  if(cashGate&&Math.hypot(P.x-cashGate.x,P.z-cashGate.z)<1.7){cashGate=null;endRun(true);return}
  // spawn pacing: teach -> pressure -> climax, nothing after 8.5s elapsed
  spawnT-=dt;const el=pulseT;
- const cap=runT<30?4:Math.min(11,6+die+Math.min(4,pulseCount>>1)); // teach clearable, density capped
+ const cap=runT<30?6:Math.min(13,8+die+Math.min(4,pulseCount>>1)); // teach clearable, density capped
  const alive=enemies.filter(e=>!e.dead).length;
  if(breatheT>0)breatheT-=dt;
- if(spawnT<=0&&alive<cap&&breatheT<=0&&!doorOpen&&roomSpawned<roomQuota&&roomType!=="loot"){spawnT=runT<30?1.6:clamp(1.2-room*.05-die*.06-pulseCount*.025,.48,1.2); // fair DIE scaling
+ if(spawnT<=0&&alive<cap&&breatheT<=0&&!doorOpen&&roomSpawned<roomQuota&&roomType!=="loot"){spawnT=alive<=2?.12:runT<30?.95:clamp(.78-room*.04-die*.05-pulseCount*.02,.34,.78); /* enemy pacing reinforcement no empty room */
   const roll=Math.random();
   if(chapter==="darling"){const e=spawnEnemy(roll<.25?"runner":"imp");
    e.x=rand(-8,8);e.z=-14;e.stream=true}
@@ -854,7 +861,8 @@ function update(dt){elapsed+=dt;
  if(P.y>0||P.vy>0){P.y+=P.vy*dt;P.vy-=26*dt;if(P.y<0){P.y=0;P.vy=0}}
  if(lockTarget&&(lockTarget.dead||!enemies.includes(lockTarget)||dist2(P.x,P.z,lockTarget.x,lockTarget.z)>144)){lockTarget=null;const n=enemies.filter(e=>!e.dead&&!e.ally).sort((a,b)=>dist2(P.x,P.z,a.x,a.z)-dist2(P.x,P.z,b.x,b.z))[0];if(n&&dist2(P.x,P.z,n.x,n.z)<81)lockTarget=n} // break 12u, retarget
  if(P.charging)P.charge+=dt;
- if(comboT>0){comboT-=dt;if(comboT<=0)combo=0}
+ if(flowT>0)flowT-=dt;
+ if(comboT>0&&!doorOpen&&!augDraftOpen){comboT-=dt;if(comboT<=0){combo=0;flowChain=0}} /* combo preserved door walk draft */
  // input buffer 120ms
  if(buffer.t>0){buffer.t-=dt;
   const a=buffer.action,ready={slash:P.slashCd<=0,dodge:P.dodgeCd<=0,dash:P.dashCd<=0,roulette:true}[a];
@@ -867,8 +875,10 @@ function update(dt){elapsed+=dt;
  const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
  const accel=P.dodgeT>0?2.2:(mx||mz?30:38); // accel <=80ms, hard stop <=60ms
  const analog=Math.min(1,ml); // analog magnitude: tilt = walk, full = run
- P.vx=lerp(P.vx,mx*P.speed,clamp(accel*dt,0,1));
- P.vz=lerp(P.vz,mz*P.speed,clamp(accel*dt,0,1));
+ const spd=P.speed*(doorOpen?1.38:flowT>0?1.18:1); /* door sprint flow speed */
+ P.vx=lerp(P.vx,mx*spd,clamp(accel*dt,0,1));
+ P.vz=lerp(P.vz,mz*spd,clamp(accel*dt,0,1));
+ if((doorOpen||flowT>0)&&Math.hypot(P.vx,P.vz)>7&&Math.random()<dt*22)parts.push({x:P.x,y:.7,z:P.z,vx:rand(-1,1),vy:rand(.5,2),vz:rand(-1,1),t:0,life:.4,color:"#d4a017",size:.15,rot:rand(0,3)}); /* gold flow trail */
  P.x=clamp(P.x+P.vx*dt,-LV().bx,LV().bx);P.z=clamp(P.z+P.vz*dt,-LV().bz,LV().bz);collide(P,.55);
  if(chapter==="darling"){P.z=clamp(P.z,0,11);scrollZ+=dt*(9+die)}
  P.walk+=Math.hypot(P.vx,P.vz)*dt*1.6;
@@ -961,12 +971,12 @@ function update(dt){elapsed+=dt;
  shots=shots.filter(s=>s.t<1.6&&Math.abs(s.x)<16&&Math.abs(s.z)<16);
  // essence vacuum
  for(const o of orbs){o.t+=dt;const dx=P.x-o.x,dz=P.z-o.z,d=Math.hypot(dx,dz)||1;
-  if(o.t>.3&&d<(P.magnet||4.5)){o.vx=dx/d*14;o.vz=dz/d*14} // scatter 300ms, vacuum 4.5u, magnet 14u/s
+  if(o.t>.16&&d<(P.magnet||6)){o.vx=dx/d*19;o.vz=dz/d*19} /* essence vacuum fast dopamine */
   o.x+=o.vx*dt;o.z+=o.vz*dt;o.vx*=.9;o.vz*=.9;o.y=lerp(o.y,1.35,.14);
   if(d<1){o.got=true;const v=CORE.essence_value(o.val,Math.round(P.essenceMul*10),P.augs.ghost?1:0)*(essenceRainT>0?3:1);
    essence+=v;essenceCollected+=v;essenceSinceHeal+=v;
    addScore(v*10,P.x,P.z,"ESSENCE"); // loot = score
-   if(combo>0)comboT=Math.min(P.decay,comboT+.4); // loot = combo timer refresh
+   if(combo>0)comboT=Math.min(Math.max(P.decay,2.6),comboT+.5); /* loot combo refresh generous */
    roulette=clamp(roulette+CORE.essence_halo_x10(v,Math.round(P.rouletteRate*10))/10,0,100); // loot = roulette charge, Rust core
    if(!essenceSeen){essenceSeen=true;caption("GOLD ESSENCE = SCORE + COMBO TIME + ROULETTE · 12 = +1 PETAL","gold",2.2)}
    if(essenceSinceHeal>=12){essenceSinceHeal-=12;
@@ -985,7 +995,7 @@ function updateHUD(){$("prompt").style.opacity=runT>25?.35:1;$("timerNum").textC
  $("comboLab").textContent=combo>=3?("CHAIN x"+comboMul()+(combo>=25?" CROWNFIRE":"")+" · "+comboT.toFixed(1)+"s"):"";
  $("hp").innerHTML="PETALS "+"♥".repeat(Math.max(0,P.hp))+"♡".repeat(Math.max(0,P.maxHp-P.hp));
  $("scoreLine").textContent="SCORE "+score+" · RANK "+rank().split(" ")[0]+" · BANKED "+bankedScore+" · AT-RISK "+Math.max(0,score-bankedScore);
- $("essenceLine").textContent="◆ ESSENCE "+essence+" → SCORE·COMBO·HALO · PETAL "+essenceSinceHeal+"/12"+(roomMod?" · "+ROOM_MODS[roomMod].split(" —")[0]:"");
+ $("essenceLine").textContent="◆ ESSENCE "+essence+" → SCORE·COMBO·HALO · PETAL "+essenceSinceHeal+"/12"+(roomMod?" · "+ROOM_MODS[roomMod].split(" —")[0]:"")+(doorOpen?" · FLOW SPRINT ↑":flowChain?" · FLOW x"+flowChain:"");
   $("moves").textContent="CHAIN "+customCombo.map(id=>MOVES[id].short).join(" > ")+
   " · GUARD "+Math.round(P.guardMeter)+"%"+(counterT>0?" · COUNTER!":"");
  $("lockLab").textContent=lockTarget?"◎ LOCKED — "+lockTarget.kind.toUpperCase():chapter==="darling"?"DARLING GAP "+ghostGap.toFixed(1)+"m · SPEED "+runnerSpeed.toFixed(1):"";
@@ -1286,11 +1296,11 @@ function announce(txt){const a=$("announcer");a.textContent=txt;a.className="on"
 
 /* custom combo moves (God Hand edit-your-chain) */
 const MOVES=[
- {id:0,name:"THORN JAB",short:"JAB",cd:.20,arc:1.7,range:3.2,launch:false,sweep:false},
- {id:1,name:"HALO UPPERCUT",short:"UPPER",cd:.26,arc:1.5,range:3.1,launch:true,sweep:false},
- {id:2,name:"DECEM RUSH",short:"RUSH",cd:.22,arc:2.0,range:3.9,launch:false,sweep:false},
- {id:3,name:"PETAL BREAKER",short:"BREAK",cd:.30,arc:2.6,range:3.3,launch:false,sweep:true},
- {id:4,name:"CROWN KICK",short:"CROWN",cd:.36,arc:2.2,range:3.6,launch:true,sweep:false}];
+ {id:0,name:"THORN JAB",short:"JAB",cd:.17,arc:1.7,range:3.2,launch:false,sweep:false},
+ {id:1,name:"HALO UPPERCUT",short:"UPPER",cd:.22,arc:1.5,range:3.1,launch:true,sweep:false},
+ {id:2,name:"DECEM RUSH",short:"RUSH",cd:.19,arc:2.0,range:3.9,launch:false,sweep:false},
+ {id:3,name:"PETAL BREAKER",short:"BREAK",cd:.26,arc:2.6,range:3.3,launch:false,sweep:true},
+ {id:4,name:"CROWN KICK",short:"CROWN",cd:.31,arc:2.2,range:3.6,launch:true,sweep:false}];
 function renderComboEdit(){const box=$("comboEdit");if(!box)return;
  box.innerHTML="<div style='letter-spacing:.25em;font-size:11px;color:#d4a017'>CUSTOM COMBO — HAND REMEMBERS · keys 4–7 / click slot to cycle unlocked moves</div>";
  const row=document.createElement("div");row.className="slots";
@@ -1324,7 +1334,8 @@ function rank(){return score>=20000?"SS — TENTH MIRACLE":score>=10000?"S — S
 
 /* slash: custom combo move, counter, juggle slam, hitstop tiers */
 function slash(){if(P.slashCd>0||P.guardBroken>0)return;
- P.chain=(P.chainT>0)?(P.chain%customCombo.length)+1:1;P.chainT=.6; // chain window 600ms
+ P.chain=(P.chainT>0)?(P.chain%customCombo.length)+1:1;P.chainT=.95; /* chain window forgiving dopamine */
+ P.vx+=Math.cos(P.aim)*3.2;P.vz+=Math.sin(P.aim)*3.2; /* slash lunge hit feel */
  const move=MOVES[customCombo[P.chain-1]];
  P.slashCd=move.cd*(P.slashRate||1);P.slashAnim=.22;
  if(lockTarget&&!lockTarget.dead)P.aim=Math.atan2(lockTarget.z-P.z,lockTarget.x-P.x);
@@ -1353,7 +1364,8 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  for(let i=0;i<18;i++){const a=P.aim-P.arc/2+P.arc*i/17,r=P.range*.88;
   parts.push({x:P.x+Math.cos(a)*r,y:1.3+(P.y||0),z:P.z+Math.sin(a)*r,vx:Math.cos(a)*3.4,
    vy:rand(-.5,1.6),vz:Math.sin(a)*3.4,t:0,life:.22,color:crit?"#d4a017":chapter==="darling"?"#f2ead9":"#ff2233",size:.14,rot:a})} // DECEM red, DARLING bone
- if(hit){floater(P.x+Math.cos(P.aim)*2.4,3,P.z+Math.sin(P.aim)*2.4,"HIT x"+hit,"#ffdf3d");hitstop=Math.max(hitstop,CORE.hitstop_ms(Math.round(dmg*10),0)/1000);
+ if(hit){floater(P.x+Math.cos(P.aim)*2.4,3,P.z+Math.sin(P.aim)*2.4,"HIT x"+hit,"#ffdf3d");hitstop=Math.max(hitstop,Math.min(.075,CORE.hitstop_ms(Math.round(dmg*10),0)/1000+hit*.008)); /* hitstop scales hits */
+  if(combo>0)comboT=Math.max(comboT,1.6);
   shake=Math.max(shake,slammed?.4:.15);
   document.body.classList.remove("chroma") /* no chromatic jump */;setTimeout(()=>document.body.classList.remove("chroma"),60);
   if(navigator.vibrate)navigator.vibrate(counter?30:12)}
@@ -1447,7 +1459,7 @@ function pulseEvent(){pulseCount++;room=pulseCount+1;
  if(levelPulse>=6){levelPulse=0;caption("PULSE — "+(doorOpen?"DOOR OPEN NORTH":"CLEAR ROOM "+roomKills+"/"+roomQuota),"gold",1.4)}
  const kind=CORE.pulse_kind(pulseCount,seed);
  if(kind===1){cutin("PULSE — WAVE SURGE","TEN SECONDS VIOLENCE");announce("CROWD SCARED");
-  const n=doorOpen||roomType==="loot"?0:Math.min(4,2+level);
+  const n=doorOpen||roomType==="loot"||roomQuota-roomKills<=3?0:Math.min(4,2+level); /* pulse no quota extend near clear */
   roomQuota+=n;for(let i=0;i<n;i++)spawnEnemy(["imp","runner","lancer","shield","mirror","sniper","bell"][ (pulseCount+i+level)%7 ])}
  else if(kind===2){cutin("PULSE — ESSENCE SURGE","VACUUM GOLD: SCORE + COMBO + HALO + PETAL");
   for(let i=0;i<18;i++){const a=i/18*TAU;spawnOrb(Math.cos(a)*7,Math.sin(a)*7,2)}
