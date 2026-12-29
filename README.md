@@ -218,3 +218,7 @@ the tag `archive-pre-root-2026-12-29` (commit c6071235). Source layout:
 ## UI text cut + icon assets
 
 HUD/menus are icons + numbers first (hand-authored SVG sprite embedded in `index.html`, source sheet in `assets/ui-icons.svg`, emblem `assets/rose-halo.svg`). Visible static text roughly halved; captions shortened and deduped; portrait HUD compacts to case/timer/map/petals/halo. Words remain only where they teach (names, short descs, aria labels).
+
+## Shielded enemies
+
+Shield/mirror carry integrity pips (3/2): frontal light hits clang and crack 1 pip, heavy/low/high/crit chip 2 (crit also deals partial damage), shield facing turns at limited rate so flanking and backstabs (x1.6) work, perfect weave exposes them, and breaking the shield staggers + pays karma/essence before a faster enraged phase. Pips regen after 6s untouched, so keep pressure. Shield bash is a long-telegraph knockback lunge.

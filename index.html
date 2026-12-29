@@ -1124,8 +1124,23 @@ function damageEnemy(e,dmg,launcher,crit){if(e.dead)return;
  if(e.doomed&&!e.boss&&!e.ally){e.hp=0;obliterations++;gainKarma(260,"OBLITERATION");
   cutin("OBLITERATION","THE HAND REMEMBERS");caption("OBLITERATION — DOOMED ENEMY ERASED","gold",1.2);
   burst(e.x,1.6,e.z,"#ff2233",70,11,1,.22);hitstop=Math.max(hitstop,.14);killEnemy(e);return} /* obliteration doomed finisher */
- if(e.shield&&!e.ally){const a=Math.atan2(P.z-e.z,P.x-e.x);
-  if(Math.abs(angDiff(a,e.face))<1.2&&!crit){floater(e.x,2.4,e.z,"CLANG","#f2ead9");noise(.08,.07,2400);return}}
+ if(e.shield&&!e.ally&&e.shieldHp>0){const a=Math.atan2(P.z-e.z,P.x-e.x),fd=Math.abs(angDiff(a,e.face));
+  /* SHIELDED FUN NOT EASY: pips crack, flank/backstab, heavy low high chip 2, crit chips+partial, break stagger, regen pressure */
+  if(fd>2.2&&e.state!=="recover"){dmg*=1.6;floater(e.x,3,e.z,"BACKSTAB","#ffdf3d");gainKarma(70,"BACKSTAB")}
+  else if(fd<.95&&e.staggerT<=0&&e.state!=="recover"){
+   const chip=(crit||lastAttack==="HEAVY"||lastAttack==="LOW"||lastAttack==="HIGH"||(lastMove&&lastMove.poise>=3))?2:1;
+   e.shieldHp-=chip;e.shieldChipT=elapsed;e.flash=.1;
+   burst(e.x+Math.cos(e.face)*1.1,1.5,e.z+Math.sin(e.face)*1.1,"#ffdf3d",16,6,.45,.15);
+   noise(.09,.08,2400);hitstop=Math.max(hitstop,.035);
+   e.vx+=Math.cos(a)*-3.5;e.vz+=Math.sin(a)*-3.5;
+   if(e.shieldHp>0){floater(e.x,2.7,e.z,"CLANG "+"◆".repeat(e.shieldHp)+"◇".repeat(e.shieldMax-e.shieldHp),"#f2ead9");
+    if(crit){e.hp-=dmg*.4;if(e.hp<=0)killEnemy(e)}return}
+   e.shield=false;e.shieldBroken=true;e.staggerT=1.4;e.state="recover";e.stateT=1.4;e.speed*=1.18;
+   floater(e.x,3.4,e.z,"SHIELD BREAK","#ffdf3d");caption("SHIELD BREAK — PUNISH","gold",1.2);
+   gainKarma(180,"SHIELD BREAK");addScore(200,e.x,e.z,"SHIELD BREAK");
+   for(let i=0;i<5;i++)spawnOrb(e.x,e.z,1);
+   burst(e.x,1.6,e.z,"#d4a017",42,9,.8,.18);shake=Math.max(shake,.35);hitstop=Math.max(hitstop,.09);
+   dmg*=1.25}}
  if(e.blockT>0&&!crit&&!launcher){e.blockHits=(e.blockHits||0)+1;floater(e.x,2.6,e.z,"BLOCKED","#f2ead9");
   sfx.guard();if(e.blockHits>=CORE.guard_break_hits(die)){e.blockT=0;e.blockHits=0;e.state="recover";e.stateT=1.1;
    floater(e.x,3,e.z,"GUARD BREAK","#d4a017");announce("HALO COMBO");sfx.noiseBurst(.25,.14,900)}
@@ -1199,17 +1214,18 @@ function hurtPlayer(src){if(P.invuln>0||mode!=="play")return;
  if(P.hp<=0)endRun(false)}
 
 /* ===== rooms & enemies ===== */
-function spawnEnemy(kind){const g=LV().gates[Math.floor(Math.random()*LV().gates.length)];
+let shieldTaught=false;
+function spawnEnemy(kind){if(kind==="shield"&&!shieldTaught&&mode==="play"){shieldTaught=true;caption("🛡 HEAVY · LOW · FLANK","gold",1.5)}const g=LV().gates[Math.floor(Math.random()*LV().gates.length)];
  const base={x:clamp(g[0]+rand(-1,1),-LV().bx+1,LV().bx-1),z:clamp(g[1]+rand(-1,1),-LV().bz+1,LV().bz-1),y:0,vy:0,vx:0,vz:0,hitT:0,
   face:0,state:"chase",stateT:0,flash:0,dead:false,ally:0,air:false,walk:rand(0,9),kind,
   flank:(Math.random()<.5?-1:1)*rand(.55,1.15),slot:rand(0,TAU),poise:0,staggerT:0,retreatT:0,strafeDir:Math.random()<.5?-1:1}; /* smarter enemies flank slot poise stagger */
  if(kind==="brute")Object.assign(base,{hp:7+room*.7,maxHp:7+room*.7,speed:2.5,r:1.05,brute:true,dmg:1});
  else if(kind==="runner")Object.assign(base,{hp:1.6,maxHp:1.6,speed:6.4,r:.55,runner:true});
- else if(kind==="shield")Object.assign(base,{hp:4,maxHp:4,speed:3.4,r:.7,shield:true});
+ else if(kind==="shield")Object.assign(base,{hp:4,maxHp:4,speed:3.4,r:.7,shield:true,shieldHp:3,shieldMax:3,shieldChipT:-9}); /* SHIELDED FUN integrity pips */
  else if(kind==="sniper")Object.assign(base,{hp:2,maxHp:2,speed:2.8,r:.6,sniper:true,shootT:rand(1,2)});
  else if(kind==="boss")Object.assign(base,{hp:34+room*3,maxHp:34+room*3,speed:3.1,r:1.5,boss:true,brute:true});
  else if(kind==="lancer")Object.assign(base,{hp:2.6,maxHp:2.6,speed:5.2,r:.6,runner:true,lancer:true});
- else if(kind==="mirror")Object.assign(base,{hp:3.4,maxHp:3.4,speed:4.6,r:.65,shield:true,runner:true,mirror:true});
+ else if(kind==="mirror")Object.assign(base,{hp:3.4,maxHp:3.4,speed:4.6,r:.65,shield:true,shieldHp:2,shieldMax:2,shieldChipT:-9,runner:true,mirror:true});
  else if(kind==="bell")Object.assign(base,{hp:9,maxHp:9,speed:2.4,r:1.0,brute:true,sniper:true,bell:true,shootT:rand(1.4,2.2)});
  else Object.assign(base,{hp:1.4,maxHp:1.4,speed:4.1,r:.6});
  {const ki={imp:0,runner:1,shield:2,sniper:3,brute:4,boss:5,lancer:6,mirror:7,bell:8}[kind]||0;
@@ -1411,7 +1427,11 @@ function update(dt){elapsed+=dt;
   if(e.ally>0){let bd=1e9;for(const o of enemies)if(o!==e&&!o.dead&&!(o.ally>0)){
     const d=dist2(e.x,e.z,o.x,o.z);if(d<bd){bd=d;tx=o.x;tz=o.z}}}
   const dx=tx-e.x,dz=tz-e.z,d=Math.hypot(dx,dz)||1;
-   e.face=Math.atan2(dz,dx);if(e.hitT>0)e.hitT-=dt; /* hitstun reaction */
+   {const wantFace=Math.atan2(dz,dx); /* SHIELDED FUN turn rate flankable backstab window */
+    if(e.shield&&!(e.ally>0)&&e.staggerT<=0)e.face+=clamp(angDiff(wantFace,e.face),-2.3*dt,2.3*dt);
+    else e.face=wantFace}
+   if(e.shield&&e.shieldHp>0&&e.shieldHp<e.shieldMax&&elapsed-e.shieldChipT>6){e.shieldHp++;e.shieldChipT=elapsed-3;floater(e.x,2.7,e.z,"SHIELD ◆","#9a6a8c")} /* shield regen pressure keep hitting */
+   if(e.hitT>0)e.hitT-=dt; /* hitstun reaction */
   e.x+=e.vx*dt;e.z+=e.vz*dt;e.vx*=Math.pow(.001,dt);e.vz*=Math.pow(.001,dt);
   e.x=clamp(e.x,-LV().bx-.2,LV().bx+.2);e.z=clamp(e.z,-LV().bz-.2,LV().bz+.2);
   if(!e.stream&&!e.air)collide(e,e.r*.8);
@@ -1471,19 +1491,19 @@ function update(dt){elapsed+=dt;
    e.z+=(mz2/ml2*e.speed*aggro+Math.cos(e.face)*orbit*e.speed*.35)*dt;
    if(die>=3&&!e.ally&&Math.random()<dt*.35&&d<4.5)e.blockT=.7;
    if(e.blockT>0)e.blockT-=dt;
-   if(e.retreatT<=0&&d<e.r+1.25&&telegraphs<3){e.state="windup";
+   if(e.retreatT<=0&&d<e.r+1.25&&telegraphs<3){e.state="windup";e.bash=!!e.shield; /* SHIELDED FUN shield bash telegraph */
     e.feint=(die>=4&&Math.random()<.3)||((e.runner||e.lancer||e.mirror)&&Math.random()<.38); /* feint roles */
-    e.stateT=runT<30?.55:Math.max(.30,.36-(die-1)*.015);
+    e.stateT=e.bash?.52:runT<30?.55:Math.max(.30,.36-(die-1)*.015);
     telegraphs++}}
   else if(e.state==="windup"){e.stateT-=dt;
    if(e.feint&&e.stateT<.14){e.feint=false;e.state="chase";e.vx+=Math.sin(e.face)*e.strafeDir*13;e.vz-=Math.cos(e.face)*e.strafeDir*13;e.flank*=-1; /* feint sidestep flank swap */
     floater(e.x,2.6,e.z,"FEINT","#ff3345")} 
-   if(e.stateT<=0){e.state="lunge";e.stateT=.22;
-    e.vx=dx/d*(e.brute?11:15);e.vz=dz/d*(e.brute?11:15)}}
+   if(e.stateT<=0){e.state="lunge";e.stateT=e.bash?.3:.22;
+    e.vx=dx/d*(e.bash?19:e.brute?11:15);e.vz=dz/d*(e.bash?19:e.brute?11:15);if(e.bash)floater(e.x,3,e.z,"BASH","#ff3345")}}
   else if(e.state==="lunge"){e.stateT-=dt;
    if(e.ally>0){for(const o of enemies)if(o!==e&&!o.dead&&!(o.ally>0)&&
      Math.hypot(o.x-e.x,o.z-e.z)<e.r+o.r+.4){damageEnemy(o,2.2,false,false);e.state="recover";e.stateT=.6;break}}
-   else if(Math.hypot(P.x-e.x,P.z-e.z)<e.r+.75){hurtPlayer(e);e.state="recover";e.stateT=.7}
+   else if(Math.hypot(P.x-e.x,P.z-e.z)<e.r+.75){hurtPlayer(e);if(e.bash){P.vx+=Math.cos(e.face)*16;P.vz+=Math.sin(e.face)*16;e.bash=false}e.state="recover";e.stateT=e.shieldBroken?.45:.7}
    if(e.stateT<=0){e.state="recover";e.stateT=e.brute?.8:.5}}
   else if(e.state==="recover"){e.stateT-=dt;if(e.stateT<=0)e.state="chase"}}
  enemies=enemies.filter(e=>!e.dead);
@@ -1720,8 +1740,11 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
    e.z+Math.cos(e.face)*side*.78*s,.62*s,.62*s,.62*s,-e.face,"#5c0a13"); // brute shoulders
  if(e.boss)for(let i=-2;i<=2;i++)box(e.x-Math.sin(e.face)*i*.34,2.75*s+e.y+bob,
    e.z+Math.cos(e.face)*i*.34,.24,.85,.24,-e.face,GOLD,0,i*.18); // herald crown
- if(e.shield)box(e.x+Math.cos(e.face)*.95*s,1.25*s+e.y,e.z+Math.sin(e.face)*.95*s,
-  .18,2.1*s,1.7*s,-e.face,"#8a7a68");
+ if(e.shield){const sf=(e.shieldHp||1)/(e.shieldMax||3); /* SHIELDED FUN cracked shield visual pips */
+  box(e.x+Math.cos(e.face)*.95*s,1.25*s+e.y,e.z+Math.sin(e.face)*.95*s,
+   .18,(1.2+sf)*s,(.9+sf*.8)*s,-e.face,sf>.66?"#c9b18a":sf>.33?"#8a7a68":"#7a3a3a");
+  for(let i=0;i<(e.shieldMax||3);i++)box(e.x-Math.sin(e.face)*(i-1)*.45*s,2.85*s+e.y,e.z+Math.cos(e.face)*(i-1)*.45*s,
+   .3,.3,.3,t*2,i<(e.shieldHp||0)?GOLD:"#3a2a30")}
  if(e.sniper)box(e.x+Math.cos(e.face)*1.1*s,1.7*s+e.y,e.z+Math.sin(e.face)*1.1*s,
   1.7*s,.16,.16,-e.face,GOLD);
  if(e.brute&&e.hp<e.maxHp*.5)for(let i=0;i<3;i++)box(e.x+Math.cos(e.face)*.62*s,1.2*s+e.y+i*.5*s,
@@ -2005,7 +2028,9 @@ function dodge(){if(P.dodgeCd>0)return;
  burst(P.x,.8,P.z,kind==="duck"?"#d4a017":"#f2ead9",14,3.4,.4,.13);
  noise(.12,.05,900);floater(P.x,3.1,P.z,kind.toUpperCase(),"#f2ead9");
  if(perfect){slowmo=P.slowDur;counterT=1.7;perfectDodges++;totalPerfect++;
-  if(perfectSrc&&!perfectSrc.dead)lockTarget=perfectSrc; /* weave counter auto lock attacker */
+  if(perfectSrc&&!perfectSrc.dead){lockTarget=perfectSrc;
+   if(perfectSrc.shield){perfectSrc.staggerT=Math.max(perfectSrc.staggerT||0,.9);perfectSrc.state="recover";perfectSrc.stateT=.9;
+    floater(perfectSrc.x,3.2,perfectSrc.z,"EXPOSED","#ffdf3d")}} /* weave counter auto lock attacker, shield exposed */
   gainHalo(6+(P.mirrorEye?2:0)+(P.patience||0)*2);gainXp(5);P.dodgeCd=0; /* perfect weave halo skill source */if(P.hackOnPerfect)hackNearest();
   caption("COUNTER OPEN","gold",1);announce("ZERO MANNERS");
   cutin("PRAYED IN TIME","HAND REMEMBERS");
@@ -2206,6 +2231,6 @@ function frame(now){requestAnimationFrame(frame);
  const steps=dt>1/55?2:1;for(let s=0;s<steps;s++)update(dt/steps); // fixed-ish substeps
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  syncFloaters()}
-window.__SAINT={startRun,enterRoom,pulseEvent,nextPulseName,slash,heavyStrike,doorX,doorDir,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,pulseCount,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q}))})};
+window.__SAINT={startRun,enterRoom,damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,pulseEvent,nextPulseName,slash,heavyStrike,doorX,doorDir,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,pulseCount,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q}))})};
 requestAnimationFrame(frame);
 </script></body></html>
