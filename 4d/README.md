@@ -61,3 +61,9 @@ DECEM arena (God Hand combat, boss + doors on return) <-> DIE AGAIN DARLING
 ghost corridor runner (lanes, stream ghosts). Essence/combo/DIE/augs/case
 file shared. Breathe every 3 pulses: 5s, score banked, cash gate, death
 loses only half the at-risk score. Perfect weave x3 restores a petal.
+
+Bridge: Decem dies every ten seconds, Darling ghost collects. Arena=body,
+runner=soul, boss=memory (fed by soul essence). Chapters cycle Tape /
+Halftone / Collage / Harsh Noise / Darling. Jitter on enemies/environment,
+never player/HUD; enemies animate 12fps, player smooth; PS1 240p/480p
+toggle. Runner thorn gates with perfect-gate bonus, cloud corridor.
