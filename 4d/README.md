@@ -1,0 +1,52 @@
+# SAINT DECEM v4 — 10-Second Arena Slasher
+
+Ten seconds. One saint. No mercy. SIGNAL LOST. SAINT FOUND.
+
+One continuous 180-second contract: something big happens every ten seconds (PULSE). Lock on, weave with direction,
+guard, counter, launch and juggle thorn imps, edit your own combo between
+cases. PULSE every 10.0s: wave surge / doors appear in the arena (walk
+through COMBAT, HACK or GHOST, no menu stop) / augment draft in 3s
+bullet-time (keys 1-3 while moving) / arena mutation + halo charge / boss
+phase. Cash-out gates appear periodically; survive 180s or die for rank.
+
+Inspiration only (original code, art, names and audio; no copied assets):
+God Hand-style lock-on / directional weave / guard-break / counter / juggle /
+custom combo / roulette wheel / taunt-vs-DIE risk; Ninja Gaiden essence and
+Ultimate Technique; Synthetik heat + active reload roguelike drafting; Deus Ex
+approach doors and augmentations; Silver Case dossier / surveillance-tape
+presentation; harsh-noise collage cut-ins and announcer.
+
+## Controls
+- WASD/arrows move, mouse aim. Gamepad: LS move, RS aim.
+- LMB / J / RT slash (hold = Ultimate Technique). Custom combo chain.
+- RMB / Shift / K / LT weave: direction matters — forward/none duck,
+  sideways sidestep, back backflip. Perfect weave opens COUNTER window.
+  Dodge cancels slash recovery.
+- Tab / LB lock-on (press again to cycle). G / D-pad up guard (meter breaks).
+- Space / A dash. F / RB gun-blade, R / B active reload in the gold zone.
+- Q / Y Saint Roulette wheel: time slows, pick 1-4 (Rose Storm, Time Stops
+  Praying, Essence Rain, Petal Bomb), Q again lets the halo decide.
+- E / X hack. T / stick-click taunt: roulette faster, LEVEL DIE may rise.
+- Augment draft is bullet-time 1-3 while moving; combo slots editable on the
+  draft screen (keys 4-7 / click, moves unlock by pulse). Esc/Start pause, Back cash out.
+- Touch fallback: virtual stick + buttons, auto-aim.
+
+Moves: Thorn Jab, Halo Uppercut (launcher), Decem Rush, Petal Breaker
+(sweep; slams airborne enemies), Crown Kick. Airborne enemies can be juggled
+for bonus score. Enemies at higher DIE surround, feint, block (guard-break
+them) and attack faster.
+
+## Rust/WASM core + PawLang mirror
+`rust/src/lib.rs` — pure integer core logic (combo multiplier, damage, DIE
+transitions, roulette RNG pick, essence, guard-break, juggle bonus, rank,
+hitstop tiers), compiled `wasm32-unknown-unknown` (689 B), embedded base64 in
+`index.html`, instantiated at load. HUD honestly shows `CORE: RUST/WASM` or
+`CORE: JS FALLBACK`; the JS fallback mirrors every export identically.
+`paw/core-check.paw` mirrors `rng_next` + `combo_mul` in PawLang (source
+mirror; pawc compile unverified in the build VM — not on PATH there).
+
+Single-file `index.html`, custom WebGL, zero libraries/CDN/external assets,
+works offline in the zip. Hand-authored code geometry, zero AI graphics,
+original synth audio (harsh-noise bursts included, kept under hit feedback).
+
+Antler & Paw Labs. Hand remembers. Pray faster.

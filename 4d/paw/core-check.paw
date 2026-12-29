@@ -1,0 +1,24 @@
+// SAINT DECEM core mirror in PawLang (antlerpaw/pawlang, self-hosted compiler).
+// Mirrors rust/src/lib.rs rng_next + combo_mul exactly (integer math).
+// Build: pawc paw/core-check.paw -o core-check.s && cc -O2 -o core-check core-check.s runtime/runtime.c
+// Status: source mirror; pawc not on PATH in this VM, compile unverified here.
+fn rng_next(seed: int) -> int {
+    let x: int = seed % 1000003;
+    if (x < 0) { x = x + 1000003; }
+    let y: int = (x * 1103515245 + 12345) % 2147483647;
+    if (y < 0) { y = 0 - y; }
+    return y;
+}
+fn combo_mul(chain: int) -> int {
+    if (chain >= 50) { return 4; }
+    if (chain >= 25) { return 3; }
+    if (chain >= 10) { return 2; }
+    return 1;
+}
+fn main() -> int {
+    say("saint decem core check, PawLang");
+    print(rng_next(2077));
+    print(combo_mul(25));
+    say("expect rng 636124861 combo_mul 3, same as Rust/WASM core");
+    return 0;
+}
