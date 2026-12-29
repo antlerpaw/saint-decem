@@ -237,3 +237,5 @@ Portrait is one-screen: no title scroll, no silhouette/iconrow overlap, compact 
 - Case pill shows only floor/room (no truncation); desktop and portrait mobile share one unified glass HUD (corners only, center clear, empty combo hidden, no duplicated floor/room text).
 
 - Playtester coherence: touch secondary buttons are icon-only with bigger gaps; palette semantics are red = danger, gold = interactive/reward, bone = structure, plum = floor (no random red/gold slabs); results stats are labelled, stamp toast/archive are readable cards; onboarding is plain numbered verbs and the objective is always clear room -> door / boss.
+- Graphics: PS1 look ditched — crisp HD framebuffer at device pixels (capped, adaptive), antialiasing, smooth shading, no pixelation/jitter/dither/letterbox. Avant-garde poster UI and palette semantics stay.
+- Essence/texts: nearby essence orbs merge into fewer bigger gold orbs with a bone core, captions/floaters are deduped and capped, HUD essence icons are spaced on one row.
