@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="build" content="3D-PARITY-2026-12-30-CB1">
+<meta name="build" content="3D-PARITY-2026-12-30-CB2">
 <style>
 :root{--ink:#0a0908;--bone:#ece3d0;--paper:#d8cbb0;--blood:#c8102e;--blood2:#ff2a3c;--gold:#c9a227;--sick:#9aa04a;--silver:#b9bcc4;--teal:#1f6f6b;--mag:#a4135c;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -68,7 +68,7 @@ body.touch #touch{display:block}
 @media(prefers-reduced-motion:reduce){#grain{display:none}}
 </style></head><body>
 <div id="wrap"><div id="stage">
-<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB1</div><canvas id="minimap" width="220" height="34"></canvas>
+<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB2</div><canvas id="minimap" width="220" height="34"></canvas>
 <div id="vignette"></div><div id="grain"></div>
 <div class="hud"><div class="stamp"><b id="floorLbl">FILE 001 · F1</b><small id="seedLbl">SEED —</small><div id="hpbar"><div id="hpfill"></div></div><div id="resbar"><div id="resfill"></div></div><small id="resLbl">RESONANCE — slash to feed it</small></div>
 <div id="clock"><i id="clockN">10</i></div>
@@ -194,7 +194,7 @@ const META=[
  {id:'hands',name:'OLD HANDS',cost:40,desc:'+8% damage forever'},
  {id:'memory',name:'ASH MEMORY',cost:35,desc:'Start with ◆60 essence'}];
 const MOVES=['THORN JAB','HALO UPPERCUT','DECEM RUSH','PETAL BREAKER','CROWN KICK'];
-const BUILD='3D-PARITY-2026-12-30-CB1';
+const BUILD='3D-PARITY-2026-12-30-CB2';
 /* ===== CORE SIM ===== */
 function newPlayer(){return{x:W/2,y:640,vx:0,vy:0,r:19,face:-Math.PI/2,hp:120,maxHp:120,essence:0,
  weapon:0,power:0,dmgMul:1,speedMul:1,essMul:1,dodgeCdMul:1,resDecayMul:1,stars:1,starMul:1,utMul:1,
@@ -938,12 +938,12 @@ function renderOverlay(g){
   d.open?'#ece3d0':'#b9bcc4',15);
  for(const e of g.enemies){if(e.hp<=0)continue;
   label(e.x,e.y,e.h*1.28,e.sym,e.accent,e.kind==='boss'?30:19);
-  if(e.state==='wind')label(e.x,e.y,e.h*1.55,'!','#ff2a3c',26);
+  if(e.state==='wind')label(e.x,e.y,e.h*1.62,'!','#ff2a3c',36); /* cwel/Osaka telegraph first */
   if(e.doomed)label(e.x,e.y,e.h*1.5,'✕','#ff2a3c',24);
   if(e.elite||e.kind==='boss'){const pr=project3D(e.x,e.y,-8);if(pr){
    c.fillStyle='#0a0908';c.fillRect(pr.x-34,pr.y,68,6);
    c.fillStyle='#c8102e';c.fillRect(pr.x-33,pr.y+1,66*clamp(e.hp/e.maxHp,0,1),4)}}}
- label(g.player.x,g.player.y,150,'✕','#ece3d0',17);
+ label(g.player.x,g.player.y,165,'✕','#ffffff',24); /* saint brightest, never lost */
  drawMinimap(g)}
 function drawMinimap(g){
  const mm=typeof document!=='undefined'?document.getElementById('minimap'):null;
@@ -1007,13 +1007,13 @@ function syncMenus(){
 function syncHud(){
  if(!G)return;const p=G.player;
  $('floorLbl').textContent='CYCLE '+G.cycle+' · '+(G.floor===5?'BOSS FLOOR':'FLOOR '+G.floor)+' · R'+(G.room+1);
- $('seedLbl').textContent=BUILD+' · HP '+Math.ceil(p.hp)+'/'+p.maxHp+' · '+DISTRICTS[G.district].name+' '+G.shape;
+ $('seedLbl').textContent='HP '+Math.ceil(p.hp)+'/'+p.maxHp+' · '+DISTRICTS[G.district].name; /* Osaka: cut dense HUD, stamp carries build */
  $('hpfill').style.width=clamp(p.hp/p.maxHp*100,0,100)+'%';
  $('resfill').style.width=p.res+'%';
  $('essLbl').textContent='◆ '+p.essence;
  $('wepLbl').textContent=WEAPONS[p.weapon].name;
- $('rankLbl').textContent='RANK '+G.rank+' · LV'+p.saintLv+' · KARMA '+p.karma+' · TENSION '+Math.floor(p.tension);
- $('resLbl').textContent='RESONANCE '+Math.floor(p.res)+'% · '+p.route+' · E ROULETTE ◆'+G.rouletteCost;
+ $('rankLbl').textContent='RANK '+G.rank+' · LV'+p.saintLv;
+ $('resLbl').textContent='RESONANCE '+Math.floor(p.res)+'% · E ◆'+G.rouletteCost;
  $('clockN').textContent=Math.ceil(G.clock);
  $('clock').style.setProperty('--ma',((10-G.clock)/10*360)+'deg');
  $('clock').style.setProperty('--ha',(G.cycle*30+G.floor*36)+'deg');
