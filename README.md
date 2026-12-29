@@ -1,5 +1,7 @@
 # SAINT DECEM × DIE AGAIN DARLING v4 — 10-Second Arena Slasher
 
+**Official Antler & Paw Labs product.** Play: https://antlerpaw.github.io/saint-decem/
+
 Ten seconds. One saint. No mercy. SIGNAL LOST. SAINT FOUND.
 
 One continuous 180-second contract: ten action beats build DECEM RESONANCE. Lock on, weave with direction,
@@ -218,7 +220,7 @@ huge rooms breathe with bigger waves. HUD labels shape + size + pace
 (S INTENSE / M FLOW / L SWEEP / XL EPIC).
 
 ## Root is the game (2026-12-29)
-SAINT DECEM lives at the site root: https://eryksiu.github.io/saint-decem/
+SAINT DECEM lives at the site root: https://antlerpaw.github.io/saint-decem/
 The old subpages are removed. `/4d/`, `/3d/` and `/godot/` are tiny
 redirects to the root so old links keep working. The previous layout
 (mobile root, 3D, 4D and Godot builds) is preserved in git history under
