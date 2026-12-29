@@ -25,7 +25,7 @@ exit door (or clear the kill quota) to open the way.
 - WASD/arrows move, mouse aim. Gamepad: LS move, RS aim.
   Keyboard-only complete: J/Z slash (tap light, short-hold heavy,
   long-hold UT), K/X/Shift weave, G guard, Tab lock, F star,
-  R weapon, Space jump/wall, Q roulette + 1-4, Esc pause (Q quits
+  R weapon, Space jump/wall, Q roulette (WASD/mouse aim, Enter cast, 1-4 direct), T taunt/unleash, Esc pause (Q quits
   from pause), draft 1-3 + 4-7 combo slots + C cash out, title
   D daily / N random / M mute / X FX / P PS1 / A archive / 1-4 meta,
   end R retry / T same seed / M menu, Tab focus in menus.
@@ -37,8 +37,18 @@ exit door (or clear the kill quota) to open the way.
   backflip). Perfect weave opens the COUNTER window and earns halo.
 - Space / A jump; near a wall while moving = wall run; Space in air =
   air dash. Tab / LB lock-on. G / D-pad up guard (meter breaks).
-- Q / Y Saint Roulette: 1 Thorn Halo, 2 Second Hand, 3 Gold Tithe,
-  4 Petal Verdict. Q again, Esc or CLOSE walks away with no spend.
+- Q / Y God Hand Halo Roulette: radial wheel in bullet-time.
+  Aim with WASD/arrows, mouse direction, gamepad D-pad or touch;
+  Enter/Space/A casts the highlighted slot, 1-4/tap casts direct.
+  Slots: up Thorn Halo, right Second Hand, down Gold Tithe,
+  left Petal Verdict. Q again, Esc or CLOSE walks away, no spend.
+- T / D-pad left taunt: +18 Tension, enemies nearby get angry.
+  Hits, kills and perfect weaves also build Tension (small damage
+  bonus as it rises). At 100, T = Saint Unleash for 6s: +35%
+  damage, +16% speed, halo does not leak. Switching weapon mid-chain
+  fires a Swap Strike arc with the new weapon. Each weapon has its
+  own model: katana (blade/tsuba), thorn claws (twin triple blades),
+  halo staff (pole, rotating halo ring, bell).
 - Augment draft is bullet-time 1-3 while moving; combo slots editable on
   the draft screen. Esc/Start pause. Touch: stick + SLASH (hold = UT),
   WEAVE, HALO, WEAPON, JUMP, STAR, auto-aim.

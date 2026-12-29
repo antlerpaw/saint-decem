@@ -564,6 +564,43 @@ button{border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
  #announcer{top:76px}
  #caption{bottom:24%;font-size:13px}
 }
+
+/* GOD HAND ROULETTE radial wheel direction aim confirm close free tension taunt unleash swap strike weapon models separate katana claws staff UI graphics segmented halo */
+#wheel{width:min(94vw,480px);padding:14px 16px 12px;border-radius:22px;transform:translate(-50%,-50%)}
+#wheel h2{font-size:30px;margin:0 0 4px;letter-spacing:.14em}
+.godWheel{position:relative;height:min(62vw,340px);min-height:280px;border-radius:50%;margin:2px auto 4px;
+ background:conic-gradient(from -45deg,rgba(193,18,31,.34) 0 25%,rgba(212,160,23,.26) 25% 50%,rgba(242,234,217,.13) 50% 75%,rgba(120,40,90,.34) 75% 100%);
+ border:3px solid rgba(212,160,23,.85);box-shadow:inset 0 0 0 10px rgba(10,7,9,.72),inset 0 0 46px #000,0 14px 38px rgba(0,0,0,.55)}
+.godWheel:before,.godWheel:after{content:"";position:absolute;left:50%;top:6%;width:2px;height:88%;background:rgba(242,234,217,.35);transform:translateX(-50%) rotate(45deg)}
+.godWheel:after{transform:translateX(-50%) rotate(-45deg)}
+.wheelPick{position:absolute;z-index:2;width:138px;min-height:78px;margin:0;padding:8px 9px;transform:translate(-50%,-50%);
+ flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;border:2px solid rgba(242,234,217,.55);
+ border-left:2px solid rgba(242,234,217,.55);border-radius:16px;background:rgba(10,7,9,.88);font-size:13px}
+.wheelPick .ic{width:24px;height:24px}
+.wheelPick small{font-size:11px}
+.wheelPick .cost{margin:0;color:#ffdf3d}
+.wheelPick.sel{background:rgba(193,18,31,.94);border-color:#ffdf3d;box-shadow:0 0 0 3px rgba(255,223,61,.35),0 10px 24px rgba(0,0,0,.5);transform:translate(-50%,-50%) scale(1.09)}
+.wheelPick:disabled{opacity:.38}
+.wheelCenter{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;padding:8px;
+ background:radial-gradient(circle,#2a141c 0,#0d0a0c 72%);border:2px solid #d4a017;color:#f2ead9;pointer-events:none}
+.wheelCenter b{color:#ffdf3d;font-size:13px;letter-spacing:.06em}
+.wheelCenter span{font-size:11px;opacity:.85}
+.wheelCenter .big{font-family:Impact,sans-serif;font-size:25px;color:#fff}
+#rouletteBar{background:repeating-linear-gradient(90deg,rgba(242,234,217,.28) 0 1px,transparent 1px 10%),rgba(242,234,217,.08);overflow:hidden;border-radius:999px}
+#rouletteBar i{background:linear-gradient(90deg,#c1121f,#d4a017,#ffdf3d)}
+#tensionBar{flex:1;height:9px;border:1px solid rgba(242,234,217,.55);border-radius:999px;overflow:hidden;background:rgba(242,234,217,.08)}
+#tensionBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7a1030,#ff2233,#ffdf3d);transition:width .15s}
+.tensionRow{display:flex;align-items:center;gap:7px;color:#ff8a96;font-weight:900;font-size:10px;letter-spacing:.14em}
+.tensionRow.full{color:#ffdf3d;text-shadow:0 0 10px rgba(255,223,61,.8)}
+@media(orientation:portrait) and (max-width:700px){
+ #wheel{width:calc(100vw - 16px);max-height:88dvh;padding:10px 10px calc(var(--sab) + 10px)}
+ #wheel h2{font-size:24px}
+ .godWheel{height:min(88vw,330px);min-height:272px}
+ .wheelPick{width:118px;min-height:72px;font-size:12px;padding:7px 6px}
+ .wheelCenter{width:96px;height:96px}
+ #wheelClose{min-height:48px}
+}
 </style></head><body><svg width='0' height='0' style='position:absolute' aria-hidden='true'><defs><symbol id='i-petal' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3C21 9 21 16 16 22 11 16 11 9 16 3Z'/><path d='M16 22v7M10 26c4-3 8-3 12 0'/></symbol><symbol id='i-orb' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='8'/><path d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M25 7l-3 3'/></symbol><symbol id='i-halo' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='16' cy='13' rx='12' ry='6'/><ellipse cx='16' cy='13' rx='6' ry='2.6'/></symbol><symbol id='i-thorn' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 27C12 18 20 10 27 5M12 21l-5 1 3-5M18 15l-5 1 3-5M23 10l-4 1 2-4'/></symbol><symbol id='i-hand' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M10 28V13M15 28V8M20 28V10M25 28V15M10 20c-4-1-5-6-2-8 2 2 2 5 2 8ZM8 28h19'/></symbol><symbol id='i-tithe' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='11'/><path d='M16 9v14M20 12c-1-2-7-2-7 1 0 4 8 2 8 5 0 3-7 3-8 0'/></symbol><symbol id='i-verdict' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c5 6 5 13 0 19-5-6-5-13 0-19Z'/><path d='M6 27h20M10 23l6 4 6-4'/></symbol><symbol id='i-katana' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 27L23 9M23 9l4-5-1 6M9 19l4 4M5 27l-2 2'/></symbol><symbol id='i-claw' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4c3 8 3 16-2 24M16 3c3 9 3 17-2 25M25 4c3 8 3 16-2 24'/></symbol><symbol id='i-staff' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 12v17M16 12a6 6 0 1 1 6-6M22 6l4-3'/></symbol><symbol id='i-star' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l3 8 9-3-6 7 6 7-9-3-3 8-3-8-9 3 6-7-6-7 9 3Z'/></symbol><symbol id='i-jump' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V8M8 15l8-8 8 8M7 28h18'/></symbol><symbol id='i-weave' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 22c6-13 16-15 23-6M28 16l-7-1 3-6M6 27c7-4 14-4 20 0'/></symbol><symbol id='i-door' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M9 28V6h14v22M9 28h14M19 17h.1M16 3v3'/></symbol><symbol id='i-skull' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 20a8 8 0 1 1 16 0v6H8Z'/><circle cx='12' cy='16' r='2'/><circle cx='20' cy='16' r='2'/><path d='M13 26v3M19 26v3'/></symbol><symbol id='i-pulse' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 16h7l3-8 5 16 3-8h8'/></symbol><symbol id='i-karma' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c4 6 8 9 8 15a8 8 0 1 1-16 0c0-6 4-9 8-15Z'/><path d='M16 14c2 3 4 4 4 7a4 4 0 1 1-8 0c0-3 2-4 4-7Z'/></symbol><symbol id='i-shield' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l10 4v9c0 7-4 10-10 13C10 26 6 23 6 16V7Z'/><path d='M11 16l4 4 7-8'/></symbol><symbol id='i-die' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='22' height='22' rx='4'/><circle cx='11' cy='11' r='1.8'/><circle cx='21' cy='11' r='1.8'/><circle cx='16' cy='16' r='1.8'/><circle cx='11' cy='21' r='1.8'/><circle cx='21' cy='21' r='1.8'/></symbol><symbol id='i-lock' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='10'/><circle cx='16' cy='16' r='3'/><path d='M16 2v6M16 24v6M2 16h6M24 16h6'/></symbol><symbol id='i-ash' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 27c2-8 6-13 9-20 3 7 7 12 9 20M11 27h10M13 20h6'/></symbol><symbol id='i-seed' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V15M16 15C16 9 12 6 6 6c0 6 4 9 10 9ZM16 12c0-6 4-9 10-9 0 6-4 9-10 9Z'/></symbol><symbol id='i-archive' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 10h22v17H5zM3 10l3-5h20l3 5M12 16h8'/></symbol><symbol id='i-sound' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13v6h5l8 7V6l-8 7Z'/><path d='M22 11c3 3 3 7 0 10M25 8c5 5 5 11 0 16'/></symbol><symbol id='i-up' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V6M8 13l8-8 8 8'/></symbol><symbol id='i-rose' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='13' r='7'/><path d='M16 8a5 5 0 1 1-5 5 3.5 3.5 0 1 0 3.5-3.5M16 20v9M16 25c-4 0-6-2-7-5 4 0 6 2 7 5Z'/></symbol></defs></svg>
 <canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
@@ -573,7 +610,7 @@ button{border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 <div id="announcer"></div>
 <div id="stampToast" role="status"></div> <!-- ERYKSIU INTEGRATION stamp never silent -->
 <div id="augDraft" class="panel"></div>
-<div id="wheel" class="panel"><h2><svg class="ic"><use href="#i-halo"/></svg> HALO</h2><div id="wheelBody"></div><button id="wheelClose" class="ghost" style="display:block;margin:8px auto 0" title="SAINT ROULETTE close, no spend">✕ CLOSE</button></div> <!-- roulette close Q Esc button no spend refund none -->
+<div id="wheel" class="panel"><h2><svg class="ic"><use href="#i-halo"/></svg> HALO ROULETTE</h2><div id="wheelBody"></div><button id="wheelClose" class="ghost" style="display:block;margin:8px auto 0" title="SAINT ROULETTE close, no spend">✕ CLOSE</button></div> <!-- roulette close Q Esc button no spend refund none -->
 
 <div id="hud">
  <div id="casebar" class="panel"><svg class="ic"><use href="#i-archive"/></svg> <span id="caseName">F1 · R1</span><div id="caseNote"></div></div>
@@ -582,11 +619,11 @@ button{border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
  <div id="left" class="panel">
   <div id="hp"></div><div id="scoreLine"></div><div id="essenceLine" style="color:#d4a017"></div>
   <div class="haloRow"><svg class="ic"><use href="#i-halo"/></svg><div class="bar" id="rouletteBar"><i style="width:0%"></i></div><span id="haloNum">0</span></div>
-  <div id="moves" style="opacity:.85"></div><div id="lockLab"></div><div id="coreLine"></div>
+  <div class="tensionRow" id="tensionRow"><span>TENSION</span><div id="tensionBar"><i></i></div><span id="tensionNum">0</span></div><div id="moves" style="opacity:.85"></div><div id="lockLab"></div><div id="coreLine"></div>
  </div>
  <div id="die" class="panel"></div><div id="minimap" class="panel" aria-label="MINIMAP route strip legible"><div id="mapHead"><span id="mapShape">RING</span><span id="objective"></span></div><canvas id="minimapCv" width="288" height="96"></canvas><div id="mapNext"></div></div>
  <div id="caption" aria-live="polite"></div>
- <div id="prompt" class="panel">WASD · LMB slash · RMB weave · Q halo</div>
+ <div id="prompt" class="panel">WASD · LMB slash · RMB weave · Q halo · T taunt</div>
 </div>
 
 <div id="touch"><button id="pauseTouch" aria-label="Pause">II</button><div id="stick"><div id="nub"></div></div>
@@ -882,7 +919,7 @@ let firstKillT=-1,rouletteCount=0,roomsCleared=0,damageTaken=0,eliteKills=0,teac
 let curWeapon=0,weaponSwitches=0; /* WEAPONS switchable movesets katana claws staff */ let subRooms=[],karma=0,utAbsorbed=0,utCount=0,utCd=0,lastAttack="LIGHT",obliterations=0,shurikenCd=0,wallT=0,routeHist=[],roomProps=[],hazards=[],platforms=[],secret=null,setpieceT=16,setpieceName=""; /* NINJA GAIDEN essence UT obliteration wall run shuriken karma rank enemy aggression */ /* LEVEL INTEREST hazards platforms secrets setpieces verticality interactive props */ /* COMBAT DEPTH combo routes cancels juggle guard break counter UT enemy states */
 let draftChoices=[],elapsed=0,lastInput="keyboard";
 let essenceCollected=0,essenceSinceHeal=0,essenceSeen=false,mouseMovedAt=-9,aimMode="move";
-let lockTarget=null,counterT=0,wheelOpen=false,announcerT=0,cutinT=0,seed=2077;
+let lockTarget=null,counterT=0,wheelOpen=false,wheelSel=2,wheelLast=2,tension=0,unleashT=0,tauntCd=0,swapStrikeCd=0, /* GOD HAND ROULETTE tension taunt unleash swap strike */announcerT=0,cutinT=0,seed=2077;
 let pulseT=0,pulseCount=0,runT=0,cashGate=null,augDraftOpen=false,augDraftT=0,endless=false,
 chapter="decem",breatheT=0,bankedScore=0,scrollZ=0,soulEssence=0,gates=[],gateT=0,
 ghostGap=12,runnerSpeed=9,speedBoost=0,pulseWarned=false,bossT=0;
@@ -1223,9 +1260,9 @@ addEventListener("keydown",e=>{if(e.repeat)return;keys[e.code]=true;pressed[e.co
  else if(mode==="play"){
   if(e.code==="Escape"){if(wheelOpen)closeWheel();else pauseGame(true)} /* roulette close Esc no spend */
   if(e.code==="KeyJ"){queue("slash");P.charging=true;P.charge=0;utAbsorbed=0} if(e.code==="KeyF")throwShuriken(); if(e.code==="KeyR")switchWeapon(); if(e.code==="KeyK"||e.code==="ShiftLeft"||e.code==="ShiftRight")queue("dodge");
-  if(e.code==="KeyL")queue("roulette"); if(e.code==="Space")jumpSaint();
+  if(e.code==="KeyL")queue("roulette"); if(e.code==="Space"&&!wheelOpen)jumpSaint();
   if(e.code==="KeyZ"){queue("slash");P.charging=true;P.charge=0;utAbsorbed=0} if(e.code==="KeyX")queue("dodge");
-  if(e.code==="KeyC")toggleWheel();
+  if(e.code==="KeyC")toggleWheel(); if(e.code==="KeyT")saintTaunt(); /* tension taunt unleash key */
  }else if(mode==="pause"){if(e.code==="Escape"||e.code==="Enter")pauseGame(false);
   else if(e.code==="KeyQ"){pauseGame(false);cashOut()}} /* KEYBOARD ONLY PERFECT pause quit */
  else if(mode==="draft"){if(["Digit1","Digit2","Digit3"].includes(e.code))pickChoice(+e.code.slice(-1)-1);
@@ -1236,7 +1273,9 @@ addEventListener("keydown",e=>{if(e.repeat)return;keys[e.code]=true;pressed[e.co
   else if(e.code==="KeyM")$("menuBtn").click()}
  updatePrompt()});
 addEventListener("keyup",e=>{keys[e.code]=false;if(e.code==="KeyJ"||e.code==="KeyZ")releaseUT()});
-addEventListener("mousemove" /* MOUSE PERFECT window listener canvas pointer none */,e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouseMovedAt=elapsed;lastInput="keyboard"});
+addEventListener("mousemove" /* MOUSE PERFECT window listener canvas pointer none */,e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouseMovedAt=elapsed;lastInput="keyboard";
+ if(wheelOpen&&mode==="play"){const dx=e.clientX-innerWidth/2,dy=e.clientY-innerHeight/2;
+  if(Math.hypot(dx,dy)>42)selectWheel(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0))}}); /* GOD HAND ROULETTE mouse direction aim */
 addEventListener("mousedown",e=>{if(mode!=="play")return;audio();lastInput="keyboard"; /* MOUSE PERFECT */
  if(e.button===0){mouse.down=true;P.charging=true;P.charge=0;queue("slash")}
  if(e.button===2){mouse.rdown=true;queue("dodge")}});
@@ -1260,13 +1299,13 @@ function pollPad(dt){const g=pad();if(!g)return null;
  if(b(7)){lastInput="gamepad";if(mode==="play"){P.charging=true;P.charge=0;queue("slash")}}
  if(g.buttons[7]&&!g.buttons[7].pressed&&P.charging)releaseUT()
  if(b(6))queue("dodge");                  // LT weave
- if(b(0)){if(mode==="play")jumpSaint();else if(mode==="draft")pickChoice(padSel);
+ if(b(0)){if(mode==="play"&&!wheelOpen)jumpSaint();else if(mode==="draft")pickChoice(padSel);
   else if(mode==="title"||mode==="end")startRun()}
  if(b(3))toggleWheel();                   // Y roulette wheel
  if(b(4))cycleLock();                     // LB lock-on
  padGuard=!!(g.buttons[12]&&g.buttons[12].pressed); // D-pad up guard hold
- if(wheelOpen){if(b(12))pickRoulette(0);if(b(13))pickRoulette(2);if(b(14))pickRoulette(3);if(b(15))pickRoulette(1)}
- if(b(2))queue("slash"); if(b(15)&&!wheelOpen)throwShuriken(); // X slash, D-right shuriken
+ if(wheelOpen){if(b(12))selectWheel(0);if(b(13))selectWheel(2);if(b(14))selectWheel(3);if(b(15))selectWheel(1);if(b(0))confirmWheel()} /* GOD HAND ROULETTE gamepad direction confirm */
+ if(b(2))queue("slash"); if(b(15)&&!wheelOpen)throwShuriken(); if(b(14)&&!wheelOpen)saintTaunt(); // X slash, D-right shuriken
  if(b(1))queue("dodge"); if(b(5))switchWeapon(); // B weave RB weapon
  if(b(9)){if(mode==="play")pauseGame(true);else if(mode==="pause")pauseGame(false)} // Start
  if(b(8)&&mode==="play")cashOut();        // Back
@@ -1358,6 +1397,14 @@ function hackNearest(){
  caption("LOCK BELIEVES YOU — HACKED","gold",1.1);addScore(120,best.x,best.z,"HACK");
  burst(best.x,1.6,best.z,"#d4a017",26,5,.7,.15);gainCombo(2)}
 function rouletteSpin(){toggleWheel()} /* roulette rethink no room clear */
+function gainTension(n){if(unleashT>0)return;tension=clamp(tension+n,0,100);if(tension>=100)caption("TENSION FULL — T UNLEASH","gold",1.1)} /* GOD HAND tension builds on hits perfect taunt */
+function saintTaunt(){if(mode!=="play"||wheelOpen)return;
+ if(tension>=100&&unleashT<=0){unleashT=6;cutin("SAINT UNLEASH","TENSION SPENT LOUD");caption("UNLEASH — DAMAGE SPEED HALO HELD","gold",1.4);
+  burst(P.x,2,P.z,"#ffdf3d",64,10,.9,.2);shake=Math.max(shake,.45);sfx.roulette();gainKarma(120,"UNLEASH");updateHUD(true);return}
+ if(tauntCd>0||P.dodgeT>0)return;tauntCd=4;P.tauntAnim=.75;gainTension(18);gainKarma(25,"TAUNT");
+ floater(P.x,3.7,P.z,"COME ON, DARLING","#ffdf3d");caption("TAUNT +TENSION — ENEMIES ANGRY","gold",1);
+ for(const e of enemies)if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-P.x,e.z-P.z)<11){if(e.state==="chase"||e.state==="idle")e.state="chase";e.speed=Math.min(e.speed*1.08,7)}
+ sfx.taunt();burst(P.x,2.4,P.z,"#c1121f",26,6,.6,.15);updateHUD(true)} /* taunt risk reward tension */
 function damageEnemy(e,dmg,launcher,crit){if(e.dead)return;
  if(e.doomed&&!e.boss&&!e.ally){e.hp=0;obliterations++;gainKarma(260,"OBLITERATION");
   cutin("OBLITERATION","THE HAND REMEMBERS");caption("OBLITERATION — DOOMED ENEMY ERASED","gold",1.2);
@@ -1407,7 +1454,7 @@ function damageEnemy(e,dmg,launcher,crit){if(e.dead)return;
 function killEnemy(e){e.dead=true;if(e.elite)eliteKills++;if(roomType==="boss"&&(e.boss||e.floorBoss))bossDown=true;if(firstKillT<0){firstKillT=runT;caption("FIRST KILL "+runT.toFixed(1)+"s — IDEAL PLAN","gold",1)}kills++;runKills++;levelKills++;roomKills++;gainCombo(1);soulEssence++;gainKarma(30+combo*4+(e.brute?120:0)+(e.boss?900:0));
  if(chapter==="darling"){speedBoost=Math.min(4,speedBoost+.5);ghostGap=Math.min(20,ghostGap+.8)}
  if(e.boss){score+=3000*die;stamp("herald","HERALD FILED");cutin("HERALD FILED","SEAL ON CASE FILE");slowmo=Math.max(slowmo,1);for(let i=0;i<20;i++)spawnOrb(e.x,e.z,2)}
- gainHalo(e.boss?8:e.brute?2:.5);gainXp(e.boss?50:e.elite?16:e.brute?8:3);weaponMastery[curWeapon]++;if(masteryRank(curWeapon)>masteryRank(curWeapon)){} if([15,40,90].includes(weaponMastery[curWeapon]))caption("WEAPON MASTERY — "+WEAPONS[curWeapon].name+" RANK "+masteryRank(curWeapon),"gold",1.6);if(verdictT>0&&!verdictHealed){verdictKills++;if(verdictKills>=(P.verdictLv>0?2:3)){verdictHealed=true;if(P.hp<P.maxHp)P.hp++;caption("PETAL VERDICT PAID — +1 PETAL","gold",1.4)}} /* progression kill xp mastery verdict */
+ gainTension(e.boss?30:e.brute?10:4);gainHalo(e.boss?8:e.brute?2:.5);gainXp(e.boss?50:e.elite?16:e.brute?8:3);weaponMastery[curWeapon]++;if(masteryRank(curWeapon)>masteryRank(curWeapon)){} if([15,40,90].includes(weaponMastery[curWeapon]))caption("WEAPON MASTERY — "+WEAPONS[curWeapon].name+" RANK "+masteryRank(curWeapon),"gold",1.6);if(verdictT>0&&!verdictHealed){verdictKills++;if(verdictKills>=(P.verdictLv>0?2:3)){verdictHealed=true;if(P.hp<P.maxHp)P.hp++;caption("PETAL VERDICT PAID — +1 PETAL","gold",1.4)}} /* progression kill xp mastery verdict */
  {const ki=e.boss?5:e.bell?8:e.mirror?7:e.lancer?6:e.brute?4:e.sniper?3:e.shield?2:e.runner?1:0;
   addScore(CORE.score_value(ki,die),e.x,e.z,e.boss?"HERALD DOWN":e.bell?"BELL FILED":e.mirror?"MIRROR CRACKED":"");
   const extra=CORE.loot_orbs(ki)-7+(P.goldVein||0)+(roomMod===1?4:0);
@@ -1493,7 +1540,7 @@ let lastStartAt=-1000;function startRun(forceSeed){const now=performance.now();i
  seed=runSeed;srandInit(runSeed);branchCount=0;ashesEarned=0;runRelics=[];runCurses=[];runBlessings=[];runSynergies=[];
  store.meta.runs++;if(seedMode==="daily"&&!urlSeed)stamp("daily-run","Daily seed run");save();
  P=newPlayer();room=1;score=0;essence=0;combo=0;maxCombo=0;
- kills=0;runKills=0;die=1;saintLv=1;saintXp=0;levelUpsPending=0;weaponMastery=[0,0,0].map(()=>store.metaUp.mastery*10);rouletteCd=0;thornT=0;titheT=0;verdictT=0;P.maxHp+=store.metaUp.petal;P.hp=P.maxHp;roulette=store.metaUp.halo*5; /* meta progression start */flowChain=0;flowT=0;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;firstKillT=-1;rouletteCount=0;roomsCleared=0;damageTaken=0;eliteKills=0;teachStage=0;firstRoomClearT=-1;
+ kills=0;runKills=0;die=1;saintLv=1;saintXp=0;levelUpsPending=0;weaponMastery=[0,0,0].map(()=>store.metaUp.mastery*10);rouletteCd=0;thornT=0;titheT=0;verdictT=0;tension=0;unleashT=0;tauntCd=0;swapStrikeCd=0;P.maxHp+=store.metaUp.petal;P.hp=P.maxHp;roulette=store.metaUp.halo*5; /* meta progression start */flowChain=0;flowT=0;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;firstKillT=-1;rouletteCount=0;roomsCleared=0;damageTaken=0;eliteKills=0;teachStage=0;firstRoomClearT=-1;
  orbs=[];parts=[];floaters=[];lockTarget=null;counterT=0;karma=0;utAbsorbed=0;utCount=0;obliterations=0;routeHist=[];wheelOpen=false;customCombo=[0,1,0];unlockedMoves=[0,1,3];startRoom();
  caption(seedLabel(),"gold",1.2)}
 function roomCleared(){mode="draft";
@@ -1574,8 +1621,8 @@ function update(dt){elapsed+=dt;
   while(teachStage<stages.length&&runT>=stages[teachStage][0]){caption(stages[teachStage][1],"gold",1.6);teachStage++}}
  if(pulseT>=9&&!pulseWarned){pulseWarned=true;announce("PULSE 1s");tone(58,.2,"sine",.15,42)}
  if(pulseT>=TUNE.pulseSeconds){pulseT-=TUNE.pulseSeconds;pulseWarned=false;pulseEvent()}
- if(titheT>0)titheT-=dt;if(verdictT>0)verdictT-=dt;if(rouletteCd>0)rouletteCd-=dt;
- if(combo<=0&&roulette>0&&!wheelOpen)roulette=Math.max(0,roulette-dt*.45*(1+(P.haloDebt||0)*.6)*Math.pow(.5,P.patience||0)); /* halo leak idle decay */
+ if(titheT>0)titheT-=dt;if(verdictT>0)verdictT-=dt;if(rouletteCd>0)rouletteCd-=dt;if(tauntCd>0)tauntCd-=dt;if(swapStrikeCd>0)swapStrikeCd-=dt;if(unleashT>0){unleashT-=dt;tension=Math.max(0,unleashT/6*100)}else if(combo<=0&&tension>0)tension=Math.max(0,tension-dt*2.2); /* tension decay unleash timer */
+ if(combo<=0&&roulette>0&&!wheelOpen)roulette=unleashT>0?roulette:Math.max(0,roulette-dt*.45*(1+(P.haloDebt||0)*.6)*Math.pow(.5,P.patience||0)); /* halo leak idle decay */
  if(thornT>0){thornT-=dt;thornTick-=dt;const tr=3.2+(P.thornLv||0)*.4;
   if(Math.random()<dt*40){const a=elapsed*7;burst(P.x+Math.cos(a)*tr,1.4,P.z+Math.sin(a)*tr,"#c1121f",3,2,.3,.14)}
   if(thornTick<=0){thornTick=.45;for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-P.x,e.z-P.z)<tr+e.r&&elapsed-(e.thornHitAt||-9)>.8){e.thornHitAt=elapsed;damageEnemy(e,.7+(P.thornLv||0)*.35,false,false)}}} /* thorn halo orbit */
@@ -1626,7 +1673,7 @@ function update(dt){elapsed+=dt;
  const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
  const accel=P.dodgeT>0?2.2:(mx||mz?30:38); // accel <=80ms, hard stop <=60ms
  const analog=Math.min(1,ml); // analog magnitude: tilt = walk, full = run
- const spd=P.speed*(P.charging&&P.charge>.2?.42:doorOpen?1.38:roomType==="runner"?1.14:flowT>0?1.18:1); /* UT RETHINK charge slows saint */ /* door sprint flow speed */
+ const spd=P.speed*(unleashT>0?1.16:1)*(P.charging&&P.charge>.2?.42:doorOpen?1.38:roomType==="runner"?1.14:flowT>0?1.18:1); /* UT RETHINK charge slows saint */ /* door sprint flow speed */
  P.vx=lerp(P.vx,mx*spd,clamp(accel*dt,0,1));
  P.vz=lerp(P.vz,mz*spd,clamp(accel*dt,0,1));
  if((doorOpen||flowT>0)&&Math.hypot(P.vx,P.vz)>7&&Math.random()<dt*22)parts.push({x:P.x,y:.7,z:P.z,vx:rand(-1,1),vy:rand(.5,2),vz:rand(-1,1),t:0,life:.4,color:"#d4a017",size:.15,rot:rand(0,3)}); /* gold flow trail */
@@ -1808,7 +1855,7 @@ function updateHUD(force){const nowMs=performance.now();if(!force&&nowMs-hudT<90
   $("moves").innerHTML=IC(["katana","claw","staff"][curWeapon])+" "+"●".repeat(masteryRank(curWeapon))+"○".repeat(3-masteryRank(curWeapon))+" "+customCombo.map(id=>weaponMoves()[id].short).join(">")+(counterT>0?" · COUNTER!":"");
  $("lockLab").innerHTML=lockTarget?IC("lock")+" "+lockTarget.kind.toUpperCase()+(lockTarget.doomed?" ✕":""):chapter==="darling"?IC("skull")+" "+ghostGap.toFixed(1)+"m":"";
  if(rouletteFill)rouletteFill.style.width=roulette+"%";
- const hn=$("haloNum");if(hn)hn.textContent=Math.floor(roulette)+(rouletteCd>0?" ❚"+rouletteCd.toFixed(0):"");
+ const tf=document.querySelector("#tensionBar i");if(tf)tf.style.width=tension+"%";const tn=$("tensionNum");if(tn)tn.textContent=unleashT>0?"UNLEASH "+unleashT.toFixed(0):Math.floor(tension);const tr=$("tensionRow");if(tr)tr.className="tensionRow"+(tension>=100||unleashT>0?" full":"");const hn=$("haloNum");if(hn)hn.textContent=Math.floor(roulette)+(rouletteCd>0?" ❚"+rouletteCd.toFixed(0):"");
  $("die").innerHTML=IC("die")+" <b>"+die+"</b> "+DIE_NAMES[die];drawMinimap()}
 
 /* ===== render ===== */
@@ -1896,6 +1943,30 @@ function drawArena(t){const L=LV();
    py=9-((t*.55+i*.83)%9),pz=((i*31)%24)-13;
   box(px,py,pz,.22,.05,.15,t+i,i%3?BLOOD:BONE,t*.8,i)}
 }
+function drawWeaponModel(t,bob,swing,hx,hz,ba){ /* WEAPON MODELS katana long blade tsuba claws twin triple staff pole halo ring bell */
+ const glow=slowmo>0||unleashT>0?GOLD:"#ffffff";
+ if(curWeapon===0){ /* katana model */
+  box(hx+Math.cos(ba)*1.35,1.98+bob,hz+Math.sin(ba)*1.35,2.7,.08,.2,-ba,glow,0,swing*.25);
+  box(hx+Math.cos(ba)*2.62,2.02+bob,hz+Math.sin(ba)*2.62,.34,.06,.13,-ba,BONE,0,swing*.25);
+  box(hx+Math.cos(ba)*.18,1.92+bob,hz+Math.sin(ba)*.18,.16,.5,.5,-ba,GOLD);
+  box(hx-Math.cos(ba)*.28,1.9+bob,hz-Math.sin(ba)*.28,.62,.13,.13,-ba,BLOOD)}
+ else if(curWeapon===1){ /* thorn claws model twin hands triple blades */
+  for(const side of[-1,1]){const px=P.x-Math.sin(P.face)*side*.78+Math.cos(P.face)*.55,
+   pz=P.z+Math.cos(P.face)*side*.78+Math.sin(P.face)*.55,ca=ba+side*(.55-Math.abs(swing)*.35);
+   box(px,1.85+bob,pz,.34,.34,.34,-P.face,INK);
+   for(let i=-1;i<=1;i++){const a2=ca+i*.24;
+    box(px+Math.cos(a2)*.72,1.9+bob+i*.07,pz+Math.sin(a2)*.72,1.45,.07,.13,-a2,glow,0,i*.18);
+    box(px+Math.cos(a2)*1.42,1.94+bob+i*.07,pz+Math.sin(a2)*1.42,.3,.05,.09,-a2,BLOOD,0,i*.18)}}}
+ else{ /* halo staff model pole ring bell */
+  const sa=ba+.5;
+  box(hx+Math.cos(sa)*.7,2.05+bob,hz+Math.sin(sa)*.7,3.4,.13,.13,-sa,"#5a3428",0,.55);
+  const tx=hx+Math.cos(sa)*2.15,tz=hz+Math.sin(sa)*2.15;
+  for(let i=0;i<8;i++){const a=i/8*TAU+t*3;
+   box(tx+Math.cos(a)*.52,2.95+bob+Math.sin(a)*.52,tz+Math.sin(a)*.2,.3,.12,.12,-a,GOLD,0,a)}
+  box(tx,2.42+bob,tz,.34,.42,.34,t*2,GOLD);box(tx,2.95+bob,tz,.22,.22,.22,t*3,glow);
+  box(hx-Math.cos(sa)*.75,1.55+bob,hz-Math.sin(sa)*.75,.3,.3,.3,-sa,BLOOD)}
+ if(unleashT>0)for(let i=0;i<10;i++){const a=i/10*TAU-t*8;
+  box(P.x+Math.cos(a)*1.55,1.6+bob+Math.sin(t*9+i)*.35,P.z+Math.sin(a)*1.55,.36,.16,.36,-a,GOLD)}}
 function drawSaint(t){window.__ms=[P.x,P.z,1.32];const bob=Math.abs(Math.sin(P.walk))*.14+(P.y||0),
  inv=P.invuln>0&&Math.floor(t*18)%2===0,body=inv?GOLD:chapter==="darling"?"#cfd8ff":BONE;
  blob(P.x,P.z,.75);
@@ -1935,9 +2006,7 @@ function drawSaint(t){window.__ms=[P.x,P.z,1.32];const bob=Math.abs(Math.sin(P.w
  const hx=P.x+Math.cos(P.face)*.75,hz=P.z+Math.sin(P.face)*.75;
  box(hx,1.85+bob,hz,.3,.85,.3,-P.face,body,swing*.5);
  const ba=P.face+swing;
- box(hx+Math.cos(ba)*1.25,1.95+bob,hz+Math.sin(ba)*1.25,2.5,.09,.22,-ba,
-  slowmo>0?GOLD:"#ffffff",0,swing*.25);
- box(hx+Math.cos(ba)*.25,1.9+bob,hz+Math.sin(ba)*.25,.55,.14,.14,-ba,GOLD);
+ drawWeaponModel(t,bob,swing,hx,hz,ba); /* weapon models separate katana claws staff */
  if(P.guarding)for(let i=0;i<7;i++){const a=P.face-1+i/3;
    box(P.x+Math.cos(a)*1.35,1.7+bob,P.z+Math.sin(a)*1.35,.5,1.9,.14,-a,i%2?BONE:GOLD)}
  if(counterT>0)for(let i=0;i<8;i++){const a=i/8*TAU+t*9;
@@ -2154,6 +2223,9 @@ function weaponMoves(){return curWeapon===0?MOVES:WEAPON_MOVES[curWeapon]}
 function switchWeapon(){if(mode!=="play")return;curWeapon=(curWeapon+1)%WEAPONS.length;weaponSwitches++;
  P.slashCd=Math.min(P.slashCd,.03); /* weapon switch cancel keeps chain */
  caption("WEAPON — "+WEAPONS[curWeapon].name+" · "+WEAPONS[curWeapon].desc.toUpperCase(),"gold",1.1);
+ if((P.slashAnim>0||P.chain>0)&&swapStrikeCd<=0){swapStrikeCd=1.2;P.slashAnim=.24;let sh=0;
+  for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-P.x,e.z-P.z)<3.4+e.r){sh++;damageEnemy(e,1.25*WEAPONS[curWeapon].dmg,curWeapon===2,false)}
+  if(sh){floater(P.x,3.8,P.z,"SWAP STRIKE x"+sh,"#ffdf3d");gainTension(6);hitstop=Math.max(hitstop,.05);shake=Math.max(shake,.25)}} /* swap strike weapon switch attack cancel */
  floater(P.x,3.6,P.z,WEAPONS[curWeapon].name,"#ffdf3d");burst(P.x,1.8,P.z,"#d4a017",24,6,.6,.15);
  sfx.hack();gainKarma(15);updateHUD()} /* switchable movesets R RB */
 const MOVES=[
@@ -2222,7 +2294,7 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  if(finisher)floater(P.x,3.4,P.z,move.name+" FINISHER","#ffdf3d");
  if(counter){counterT=0;caption("COUNTER — HAND REMEMBERS","gold",1);announce("SHOWING OFF");
   document.body.classList.remove("tear") /* no screen tear in normal play */;setTimeout(()=>document.body.classList.remove("tear"),110)}
- const dmg=CORE.damage_calc(Math.round(P.dmg*10),move.id,crit?1:0,counter?1:0,die)/10*WPN.dmg*(finisher?1.35:1)*(atkKind==="LOW"?.85:atkKind==="HIGH"?1.2:1)*(P.y>1.2?1.2:1)*(1+masteryRank(curWeapon)*.05); /* verticality high ground mastery */
+ const dmg=CORE.damage_calc(Math.round(P.dmg*10),move.id,crit?1:0,counter?1:0,die)/10*WPN.dmg*(finisher?1.35:1)*(atkKind==="LOW"?.85:atkKind==="HIGH"?1.2:1)*(P.y>1.2?1.2:1)*(1+masteryRank(curWeapon)*.05)*(unleashT>0?1.35:1+tension/500); /* tension damage unleash */ /* verticality high ground mastery */
  sfx.slash(combo);let hit=0,slammed=0;
  for(const e of[...enemies]){if(e.dead||e.ally>0)continue;
   const d=Math.hypot(e.x-P.x,e.z-P.z),a=Math.atan2(e.z-P.z,e.x-P.x);
@@ -2237,10 +2309,11 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
      damageEnemy(o,dmg*.7,false,false);
    }else{damageEnemy(e,dmg,move.launch||atkKind==="HIGH",crit);if(atkKind==="LOW"&&!e.boss&&!e.brute){e.staggerT=Math.max(e.staggerT||0,.9);e.state="recover";e.stateT=Math.max(e.stateT,.7);floater(e.x,2.6,e.z,"TRIPPED","#cfd8ff")}}}} /* ATTACKS low trip high launch */
  for(const pr of roomProps)if(!pr.used&&Math.hypot(pr.x-P.x,pr.z-P.z)<P.range+1.1&&Math.abs(angDiff(Math.atan2(pr.z-P.z,pr.x-P.x),P.aim))<P.arc/2)hitProp(pr); /* interactive props slash */
- for(let i=0;i<18;i++){const a=P.aim-P.arc/2+P.arc*i/17,r=P.range*.88;
+ const arcN=curWeapon===1?26:curWeapon===2?22:18,arcR=curWeapon===2?P.range*1.08:P.range*.88; /* weapon arc graphics claws double staff ring katana clean */
+ for(let i=0;i<arcN;i++){const a=P.aim-P.arc/2+P.arc*i/(arcN-1)+(curWeapon===1?(i%2?.16:-.16):0),r=arcR*(curWeapon===1?.78+(i%3)*.14:1);
   parts.push({x:P.x+Math.cos(a)*r,y:1.3+(P.y||0),z:P.z+Math.sin(a)*r,vx:Math.cos(a)*3.4,
-   vy:rand(-.5,1.6),vz:Math.sin(a)*3.4,t:0,life:.22,color:crit?"#d4a017":chapter==="darling"?"#f2ead9":"#ff2233",size:.14,rot:a})} // DECEM red, DARLING bone
- if(hit){if(curWeapon===1)gainCombo(hit);floater(P.x+Math.cos(P.aim)*2.4,3,P.z+Math.sin(P.aim)*2.4,"HIT x"+hit,"#ffdf3d");
+   vy:rand(-.5,1.6),vz:Math.sin(a)*3.4,t:0,life:.22,color:crit?"#d4a017":curWeapon===1?"#ff7a5c":curWeapon===2?"#ffdf3d":chapter==="darling"?"#f2ead9":"#ff2233",size:curWeapon===2?.2:.14,rot:a})} // DECEM red, DARLING bone
+ if(hit){gainTension(2+hit*2);if(curWeapon===1)gainCombo(hit);floater(P.x+Math.cos(P.aim)*2.4,3,P.z+Math.sin(P.aim)*2.4,"HIT x"+hit,"#ffdf3d");
    P.slashCd*=.68; /* hit-confirm cancel recovery whiff keeps full recovery */
    hitstop=Math.max(hitstop,counter?.09:finisher?.075:slammed?.08:.038+Math.min(.02,hit*.005)); /* hitstop tiers light heavy counter slam */
   if(combo>0)comboT=Math.max(comboT,1.6);
@@ -2273,7 +2346,7 @@ function dodge(){if(P.dodgeCd>0)return;
   if(perfectSrc&&!perfectSrc.dead){lockTarget=perfectSrc;
    if(perfectSrc.shield){perfectSrc.staggerT=Math.max(perfectSrc.staggerT||0,.9);perfectSrc.state="recover";perfectSrc.stateT=.9;
     floater(perfectSrc.x,3.2,perfectSrc.z,"EXPOSED","#ffdf3d")}} /* weave counter auto lock attacker, shield exposed */
-  gainHalo(6+(P.mirrorEye?2:0)+(P.patience||0)*2);gainXp(5);P.dodgeCd=0; /* perfect weave halo skill source */if(P.hackOnPerfect)hackNearest();
+  gainTension(12);gainHalo(6+(P.mirrorEye?2:0)+(P.patience||0)*2);gainXp(5);P.dodgeCd=0; /* perfect weave halo skill source */if(P.hackOnPerfect)hackNearest();
   caption("COUNTER OPEN","gold",1);announce("ZERO MANNERS");
   cutin("PRAYED IN TIME","HAND REMEMBERS");
   if(totalPerfect%3===0&&P.hp<P.maxHp){P.hp++;caption("PETAL RESTORED — PERFECT x3","gold",1.3)}
@@ -2284,13 +2357,18 @@ function dodge(){if(P.dodgeCd>0)return;
 /* roulette wheel UI rethink: weaker skill powers, cooldown, close free */
 function renderWheel(){const c=rouletteCosts(),el=$("wheelBody");if(!el)return;
  const rows=[["THORN HALO","orbit "+(6+(P.thornLv||0)*2)+"s"],
- ["SECOND HAND",(1.3+(P.secondLv||0)*.5).toFixed(1)+"s + counter"],
- ["GOLD TITHE","◆+"+Math.round(50+(P.titheLv||0)*25)+"% 10s"],
- ["PETAL VERDICT","blast · ✕"+(P.verdictLv>0?2:3)+" = ♥"]];
- const wIcons=["thorn","hand","tithe","verdict"];
- el.innerHTML=rows.map((r,i)=>"<button class='wheelPick' data-wheel='"+i+"'"+(roulette<c[i]?" disabled":"")+">"+IC(wIcons[i])+"<span><b>"+r[0]+"</b><small>"+r[1]+"</small></span><span class='cost'>"+c[i]+"</span></button>").join("");
- el.querySelectorAll("[data-wheel]").forEach(b=>b.addEventListener("pointerdown",e=>{
-  e.preventDefault();e.stopPropagation();lastInput="touch";pickRoulette(+b.dataset.wheel)}))} /* MOBILE PORTRAIT roulette tap picks */
+ [ "SECOND HAND",(1.3+(P.secondLv||0)*.5).toFixed(1)+"s + counter"],
+ [ "GOLD TITHE","◆+"+Math.round(50+(P.titheLv||0)*25)+"% 10s"],
+ [ "PETAL VERDICT","blast · ✕"+(P.verdictLv>0?2:3)+" = ♥"]];
+ const wIcons=["thorn","hand","tithe","verdict"],pos=[[50,15],[85,50],[50,85],[15,50]];
+ const sel=rows[wheelSel];
+ el.innerHTML="<div class='godWheel' aria-label='GOD HAND ROULETTE radial wheel direction aim'>"+
+  rows.map((r,i)=>"<button class='wheelPick"+(i===wheelSel?" sel":"")+"' data-wheel='"+i+"' style='left:"+pos[i][0]+"%;top:"+pos[i][1]+"%'"+(roulette<c[i]?" disabled":"")+">"+IC(wIcons[i])+"<span><b>"+r[0]+"</b><small>"+r[1]+"</small></span><span class='cost'>"+c[i]+" HALO</span></button>").join("")+
+  "<div class='wheelCenter'><span>HALO</span><span class='big'>"+Math.floor(roulette)+"</span><b>"+sel[0]+"</b><span>"+c[wheelSel]+" · ENTER cast</span><span>WASD aim · Q close</span></div></div>";
+ el.querySelectorAll("[data-wheel]").forEach(b=>{b.addEventListener("pointerenter",()=>selectWheel(+b.dataset.wheel));
+  b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();lastInput="touch";pickRoulette(+b.dataset.wheel)})})} /* GOD HAND ROULETTE radial roulette tap picks direction aim */
+function selectWheel(i){if(!wheelOpen||i===wheelSel)return;wheelSel=i;sfx.hack();renderWheel()} /* wheel direction select */
+function confirmWheel(){if(wheelOpen)pickRoulette(wheelSel)} /* wheel confirm cast */
 function closeWheel(){if(!wheelOpen)return;wheelOpen=false;$("wheel").className="panel";
  caption("◎ ✕","gold",.6)} /* roulette close Q Esc button no spend refund none */
 function toggleWheel(){if(mode!=="play")return;
@@ -2298,11 +2376,11 @@ function toggleWheel(){if(mode!=="play")return;
  if(rouletteCd>0){caption("ROULETTE COOLDOWN "+rouletteCd.toFixed(0)+"s","red",.8);return}
  const cheap=Math.min(...rouletteCosts());
  if(roulette<cheap){caption("HALO "+Math.floor(roulette)+"% — CHEAPEST SPEND "+cheap,"red",.8);return}
- wheelOpen=true;renderWheel();$("wheel").className="panel on";sfx.roulette();
+ wheelSel=roulette>=rouletteCosts()[wheelLast]?wheelLast:rouletteCosts().indexOf(Math.min(...rouletteCosts()));wheelOpen=true;renderWheel();$("wheel").className="panel on";sfx.roulette();
  document.body.classList.remove("tear");setTimeout(()=>document.body.classList.remove("tear"),160)}
 function pickRoulette(i){if(!wheelOpen)return;const cost=rouletteCosts()[i];
  if(roulette<cost){caption("NEED "+cost+" HALO — HAVE "+Math.floor(roulette),"red",.9);return}
- wheelOpen=false;$("wheel").className="panel";roulette-=cost;rouletteCd=10;rouletteCount++;updateHUD();
+ wheelOpen=false;wheelLast=i;$("wheel").className="panel";roulette-=cost;rouletteCd=10;rouletteCount++;updateHUD();
  seed=CORE.rng_next(seed+room*131+kills);shake=.35;hitstop=Math.max(hitstop,.05);
  sfx.roulette();sfx.noiseBurst(.3,.1,650);
  if(i===0){cutin("THORN HALO","ORBIT, DO NOT CLEAR");thornT=6+(P.thornLv||0)*2;thornTick=0;
@@ -2326,6 +2404,11 @@ addEventListener("keydown",e=>{
   pickAugDraft(+e.code.slice(-1)-1);
  else if(mode==="play"&&wheelOpen&&["Digit1","Digit2","Digit3","Digit4"].includes(e.code))
   pickRoulette(+e.code.slice(-1)-1);
+ else if(mode==="play"&&wheelOpen&&["KeyW","ArrowUp"].includes(e.code))selectWheel(0);
+ else if(mode==="play"&&wheelOpen&&["KeyD","ArrowRight"].includes(e.code))selectWheel(1);
+ else if(mode==="play"&&wheelOpen&&["KeyS","ArrowDown"].includes(e.code))selectWheel(2);
+ else if(mode==="play"&&wheelOpen&&["KeyA","ArrowLeft"].includes(e.code))selectWheel(3);
+ else if(mode==="play"&&wheelOpen&&["Enter","Space"].includes(e.code)){e.preventDefault();confirmWheel()}
  else if((mode==="draft")&&["Digit4","Digit5","Digit6","Digit7"].includes(e.code)){
   const i=+e.code.slice(-1)-4;if(i<customCombo.length)cycleSlot(i)}
 });
@@ -2465,7 +2548,7 @@ function frame(now){requestAnimationFrame(frame);
  padMove=pollPad(dt);
  if(hitstop>0){hitstop=Math.min(hitstop,.09)-dt;dt*=.16} // hitstop freeze tiers combat feel
  if(slowmo>0){slowmo-=dt;dt*=.25}
- if(wheelOpen&&mode==="play")dt*=.35; // roulette wheel time 0.35x
+ if(wheelOpen&&mode==="play")dt*=.18; /* GOD HAND ROULETTE bullet time direction aim */
  if(augDraftOpen&&mode==="play")dt*=.2; // draft bullet-time 0.2x, saint keeps moving
  if(announcerT>0){announcerT-=dt;if(announcerT<=0)$("announcer").className=""}
  if(cutinT>0){cutinT-=dt;if(cutinT<=0)$("cutin").className=""}
@@ -2473,6 +2556,6 @@ function frame(now){requestAnimationFrame(frame);
  const steps=dt>1/55?2:1;for(let s=0;s<steps;s++)update(dt/steps); // fixed-ish substeps
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  syncFloaters()}
-window.__SAINT={startRun,enterRoom,setLevel,damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,pulseEvent,nextPulseName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,pulseCount,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q}))})};
+window.__SAINT={startRun,enterRoom,setLevel,damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,pulseEvent,nextPulseName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,selectWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,state:()=>({mode,runSeed,seedMode,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,pulseCount,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q}))})};
 requestAnimationFrame(frame);
 </script></body></html>
