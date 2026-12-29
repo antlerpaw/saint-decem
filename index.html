@@ -652,6 +652,20 @@ html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;user-
  #caption{bottom:calc(var(--sab) + 178px)}
  .rouletteHead{font-size:11px}
 }
+/* NIGHT PERFECTION short portrait HUD no announcer combo caption collision */
+@media(orientation:portrait) and (max-width:700px) and (max-height:740px){
+ #announcer{top:calc(var(--sat) + 50px);font-size:12px;padding:3px 10px;max-width:82vw}
+ #combo{top:calc(var(--sat) + 88px);padding:2px 8px}
+ #comboNum{font-size:30px}
+ #caption{bottom:calc(var(--sab) + 166px);font-size:13px}
+ #left{bottom:calc(var(--sab) + 168px);width:min(132px,40vw)}
+ #pauseTouch{top:calc(var(--sat) + 50px);width:42px;height:42px}
+ .wheelPick{min-height:54px;padding:6px 9px}
+ #titleScr .card{max-height:calc(100dvh - var(--sat) - var(--sab) - 16px);overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+ #cutin,#announcer,#stampToast{transition:none}
+}
 </style></head><body><svg width='0' height='0' style='position:absolute' aria-hidden='true'><defs><symbol id='i-petal' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3C21 9 21 16 16 22 11 16 11 9 16 3Z'/><path d='M16 22v7M10 26c4-3 8-3 12 0'/></symbol><symbol id='i-orb' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='8'/><path d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M25 7l-3 3'/></symbol><symbol id='i-halo' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='16' cy='13' rx='12' ry='6'/><ellipse cx='16' cy='13' rx='6' ry='2.6'/></symbol><symbol id='i-thorn' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 27C12 18 20 10 27 5M12 21l-5 1 3-5M18 15l-5 1 3-5M23 10l-4 1 2-4'/></symbol><symbol id='i-hand' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M10 28V13M15 28V8M20 28V10M25 28V15M10 20c-4-1-5-6-2-8 2 2 2 5 2 8ZM8 28h19'/></symbol><symbol id='i-tithe' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='11'/><path d='M16 9v14M20 12c-1-2-7-2-7 1 0 4 8 2 8 5 0 3-7 3-8 0'/></symbol><symbol id='i-verdict' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c5 6 5 13 0 19-5-6-5-13 0-19Z'/><path d='M6 27h20M10 23l6 4 6-4'/></symbol><symbol id='i-katana' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 27L23 9M23 9l4-5-1 6M9 19l4 4M5 27l-2 2'/></symbol><symbol id='i-claw' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4c3 8 3 16-2 24M16 3c3 9 3 17-2 25M25 4c3 8 3 16-2 24'/></symbol><symbol id='i-staff' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 12v17M16 12a6 6 0 1 1 6-6M22 6l4-3'/></symbol><symbol id='i-star' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l3 8 9-3-6 7 6 7-9-3-3 8-3-8-9 3 6-7-6-7 9 3Z'/></symbol><symbol id='i-jump' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V8M8 15l8-8 8 8M7 28h18'/></symbol><symbol id='i-weave' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 22c6-13 16-15 23-6M28 16l-7-1 3-6M6 27c7-4 14-4 20 0'/></symbol><symbol id='i-door' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M9 28V6h14v22M9 28h14M19 17h.1M16 3v3'/></symbol><symbol id='i-skull' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 20a8 8 0 1 1 16 0v6H8Z'/><circle cx='12' cy='16' r='2'/><circle cx='20' cy='16' r='2'/><path d='M13 26v3M19 26v3'/></symbol><symbol id='i-pulse' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 16h7l3-8 5 16 3-8h8'/></symbol><symbol id='i-karma' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c4 6 8 9 8 15a8 8 0 1 1-16 0c0-6 4-9 8-15Z'/><path d='M16 14c2 3 4 4 4 7a4 4 0 1 1-8 0c0-3 2-4 4-7Z'/></symbol><symbol id='i-shield' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l10 4v9c0 7-4 10-10 13C10 26 6 23 6 16V7Z'/><path d='M11 16l4 4 7-8'/></symbol><symbol id='i-die' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='22' height='22' rx='4'/><circle cx='11' cy='11' r='1.8'/><circle cx='21' cy='11' r='1.8'/><circle cx='16' cy='16' r='1.8'/><circle cx='11' cy='21' r='1.8'/><circle cx='21' cy='21' r='1.8'/></symbol><symbol id='i-lock' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='10'/><circle cx='16' cy='16' r='3'/><path d='M16 2v6M16 24v6M2 16h6M24 16h6'/></symbol><symbol id='i-ash' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 27c2-8 6-13 9-20 3 7 7 12 9 20M11 27h10M13 20h6'/></symbol><symbol id='i-seed' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V15M16 15C16 9 12 6 6 6c0 6 4 9 10 9ZM16 12c0-6 4-9 10-9 0 6-4 9-10 9Z'/></symbol><symbol id='i-archive' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 10h22v17H5zM3 10l3-5h20l3 5M12 16h8'/></symbol><symbol id='i-sound' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13v6h5l8 7V6l-8 7Z'/><path d='M22 11c3 3 3 7 0 10M25 8c5 5 5 11 0 16'/></symbol><symbol id='i-up' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V6M8 13l8-8 8 8'/></symbol><symbol id='i-rose' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='13' r='7'/><path d='M16 8a5 5 0 1 1-5 5 3.5 3.5 0 1 0 3.5-3.5M16 20v9M16 25c-4 0-6-2-7-5 4 0 6 2 7 5Z'/></symbol></defs></svg>
 <canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
@@ -1316,7 +1330,7 @@ function burst(x,y,z,color,n,spd,life,size){for(let i=0;i<n;i++){const a=rand(0,
  parts.push({x,y,z,vx:Math.cos(a)*s,vy:rand(1,5),vz:Math.sin(a)*s,t:0,life:rand(.4,1)*(life||.7),
  color,size:(size||.16)*rand(.6,1.5),rot:rand(0,TAU)})}
  const partCap=Math.round(260*qualityScale);if(parts.length>partCap)parts.splice(0,parts.length-partCap)} // readability cap, player never lost
-function floater(x,y,z,txt,color){txt=String(txt);if(/^(\d+|CRIT |HIT x|CLANG|BLOCKED|FEINT|BASH|LEAP|RETREAT|TRIPPED|LAUNCHED|SLAMMED|STAGGERED|INTERRUPTED|WALL SPLAT|BACKSTAB|COUNTER DASH|SWAP STRIKE|UT ESSENCE|UT HIT|SHURIKEN|WHIFF|EXPOSED|HIGH GROUND|GUARDED|FLOW x|DOOMED|KILL —|SHIELD ◆|DECEM KATANA|THORN CLAWS|HALO STAFF|KARMA \+|HEAVY|LOW SWEEP|HIGH CUT|THORN JAB|HALO UPPERCUT|DECEM RUSH|PETAL BREAKER|CROWN KICK|SHIELD BREAK|GUARD BREAK)/.test(txt)||/ FINISHER$/.test(txt))return; /* NO ATTACK POPUP FLOATERS visual burst hitstop only */ txt=txt.replace("DOOMED — SLASH TO OBLITERATE","✕").replace("KILL — ESSENCE FOUNTAIN","+ESSENCE").replace("DOOMED — SLASH TO OBLITERATE","DOOMED ✕").replace("UT NEEDS 3 ESSENCE — ","UT ").replace(/ FINISHER$/," ✦").replace(" — CHAIN CARRIED","").replace("HEAVY — CROWN FALLS","HEAVY").replace("LOW SWEEP — TRIP","LOW SWEEP").replace("HIGH CUT — LAUNCH","HIGH CUT");if(txt.length>24)txt=txt.slice(0,23)+"…";const dup=floaters.find(f=>f.txt===txt&&f.t<.6);if(dup){dup.t=0;dup.x=x;dup.y=y;dup.z=z;return}const num=txt.match(/^\+(\d+)(.*)$/);if(num){const agg=floaters.find(f=>f.agg===num[2]&&f.t<.7);if(agg){agg.val+=+num[1];agg.txt="+"+agg.val+agg.agg;agg.t=0;agg.x=x;agg.z=z;return}}if(floaters.length>=4)floaters.shift(); /* LOWER TEXT SCREEN floater cap 4 */const lane=floaters.length;floaters.push({x,y:y+lane*.55,z,txt,color:color||"#f2ead9",t:0,lane,agg:num?num[2]:null,val:num?+num[1]:0})} /* UI OVERFLOW FIX floater lanes clamp aggregate shorten dedupe floater cap dedupe */
+function floater(x,y,z,txt,color){txt=String(txt);if(/^(\d+|CRIT |HIT x|CLANG|BLOCKED|FEINT|BASH|LEAP|RETREAT|TRIPPED|LAUNCHED|SLAMMED|STAGGERED|INTERRUPTED|WALL SPLAT|BACKSTAB|COUNTER DASH|SWAP STRIKE|UT ESSENCE|UT HIT|SHURIKEN|WHIFF|EXPOSED|HIGH GROUND|GUARDED|FLOW x|DOOMED|GHOST PASSED|PERFECT GATE|NEAR MISS|KILL —|SHIELD ◆|DECEM KATANA|THORN CLAWS|HALO STAFF|KARMA \+|HEAVY|LOW SWEEP|HIGH CUT|THORN JAB|HALO UPPERCUT|DECEM RUSH|PETAL BREAKER|CROWN KICK|SHIELD BREAK|GUARD BREAK)/.test(txt)||/ FINISHER$/.test(txt))return; /* NO ATTACK POPUP FLOATERS visual burst hitstop only */ txt=txt.replace("DOOMED — SLASH TO OBLITERATE","✕").replace("KILL — ESSENCE FOUNTAIN","+ESSENCE").replace("DOOMED — SLASH TO OBLITERATE","DOOMED ✕").replace("UT NEEDS 3 ESSENCE — ","UT ").replace(/ FINISHER$/," ✦").replace(" — CHAIN CARRIED","").replace("HEAVY — CROWN FALLS","HEAVY").replace("LOW SWEEP — TRIP","LOW SWEEP").replace("HIGH CUT — LAUNCH","HIGH CUT");if(txt.length>24)txt=txt.slice(0,23)+"…";const dup=floaters.find(f=>f.txt===txt&&f.t<.6);if(dup){dup.t=0;dup.x=x;dup.y=y;dup.z=z;return}const num=txt.match(/^\+(\d+)(.*)$/);if(num){const agg=floaters.find(f=>f.agg===num[2]&&f.t<.7);if(agg){agg.val+=+num[1];agg.txt="+"+agg.val+agg.agg;agg.t=0;agg.x=x;agg.z=z;return}}if(floaters.length>=4)floaters.shift(); /* LOWER TEXT SCREEN floater cap 4 */const lane=floaters.length;floaters.push({x,y:y+lane*.55,z,txt,color:color||"#f2ead9",t:0,lane,agg:num?num[2]:null,val:num?+num[1]:0})} /* UI OVERFLOW FIX floater lanes clamp aggregate shorten dedupe floater cap dedupe */
 
 /* ===== input: keyboard / mouse / gamepad / touch ===== */
 const keys={},pressed={};let mouse={x:innerWidth/2,y:innerHeight/3,down:false,rdown:false};
@@ -1775,8 +1789,10 @@ function update(dt){elapsed+=dt;
  if(comboT>0&&!doorOpen&&!augDraftOpen){comboT-=dt;if(comboT<=0){combo=0;flowChain=0}} /* combo preserved door walk draft */
  // MOBILE COMBAT ABSOLUTE queued inputs expire individually dodge jumps slash
  for(const b of buffer)b.t-=dt;buffer=buffer.filter(b=>b.t>0);
- if(buffer.length){const a=buffer[0].action,ready={slash:P.slashCd<=0,dodge:P.dodgeCd<=0,dash:P.dashCd<=0,roulette:true,weapon:true,jump:true,shuriken:true}[a];
-  if(ready){buffer.shift();({slash,dodge,dash,roulette:rouletteSpin,weapon:switchWeapon,jump:jumpSaint,shuriken:throwShuriken})[a]()} }
+ if(buffer.length){const readyOf=a=>({slash:P.slashCd<=0,dodge:P.dodgeCd<=0,dash:P.dashCd<=0,roulette:true,weapon:true,jump:true,shuriken:true}[a]);
+  let bi=buffer.findIndex(b=>(b.action==="dodge"||b.action==="dash")&&readyOf(b.action)); /* dodge priority execution never head-blocked by slash cooldown */
+  if(bi<0&&readyOf(buffer[0].action))bi=0;
+  if(bi>=0){const a=buffer.splice(bi,1)[0].action;({slash,dodge,dash,roulette:rouletteSpin,weapon:switchWeapon,jump:jumpSaint,shuriken:throwShuriken})[a]()} }
  if(keys.KeyJ&&P.slashCd<=0&&!P.charging)slash(); // hold J = repeat chain fallback
  // movement
  const prevPz=P.z; /* TRAIN CORRIDOR gate crossing */
@@ -1857,7 +1873,8 @@ function update(dt){elapsed+=dt;
      caption("PRAYER COMPLETE — HERALD HEALS","red",1.4)}}
    if(bossT>TUNE.bossWindowSeconds){e.dead=true;bossDown=true;bossT=0; /* FLOORS FIX herald escape opens door */
     caption("THE HERALD KEEPS THE REST","red",1.8);cutin("HERALD ESCAPES","NO SEAL. RUN CONTINUES.")}}
-  if(e.sniper&&!(e.ally>0)){e.shootT-=dt; /* sniper role range band strafe lead shots */
+  if(e.sniper&&!(e.ally>0)){if(e.staggerT>0||e.hitT>0){e.staggerT=Math.max(0,e.staggerT-dt);e.state="recover";e.stateT=Math.max(e.stateT,.15);continue} /* sniper stagger hitstun respected no free shots */
+   e.shootT-=dt; /* sniper role range band strafe lead shots */
    const want=e.bell?11.5:10.5,radial=d<want-1.5?-1.35:d>want+1.5?1:0; /* sniper keeps crossfire range */
    e.x+=(dx/d*radial-Math.sin(e.face)*e.strafeDir*.55)*e.speed*dt;
    e.z+=(dz/d*radial+Math.cos(e.face)*e.strafeDir*.55)*e.speed*dt;
@@ -1870,7 +1887,7 @@ function update(dt){elapsed+=dt;
   if(e.stream&&chapter==="darling"){e.z+=dt*(7.5+die*1.1);e.x+=clamp(P.x-e.x,-1,1)*dt*1.4;
    if(e.z>12.5){e.dead=true;if(Math.abs(e.x-P.x)<1.3)hurtPlayer(e);
     else{floater(e.x,2.4,e.z,"GHOST PASSED","#f2ead9");
-    if(Math.abs(e.x-P.x)<2.2){addScore(25,e.x,e.z,"NEAR MISS");speedBoost=Math.min(4,speedBoost+.4)}}}}
+    if(Math.abs(e.x-P.x)<2.2){addScore(25,e.x,e.z,"NEAR MISS");speedBoost=Math.min(4,speedBoost+.4)}}}continue} /* stream enemy single move no chase double-step */
   if(e.staggerT>0){e.staggerT-=dt;e.state="recover";e.stateT=Math.max(e.stateT,.12)} /* enemy reactions stagger */
   else if(e.state==="chase"&&!(e.hitT>0)){ /* smarter enemies flank feint retreat roles separation */
     if(P.y>1.2&&(e.runner||e.lancer)&&!e.air&&d<6&&Math.random()<dt*.8){e.air=true;e.vy=8.5;e.vx=dx/d*9;e.vz=dz/d*9;floater(e.x,2.8,e.z,"LEAP","#cfd8ff")} /* enemy AI leap platform */
@@ -1883,13 +1900,14 @@ function update(dt){elapsed+=dt;
    else if(!(e.ally>0)&&d>3.2){const baseA=Math.atan2(e.z-tz,e.x-tx),wantA=baseA+e.flank*(d>7?.45:1);
     gx=tx+Math.cos(wantA+Math.sin(e.slot)*.38)*3.4;gz=tz+Math.sin(wantA+Math.sin(e.slot)*.38)*3.4} /* flank slot around saint unique slots no stacking */
    if(e.mirror&&!(e.ally>0)){gx=tx-Math.cos(P.aim)*3.2-Math.sin(P.aim)*e.strafeDir*2.6;gz=tz-Math.sin(P.aim)*3.2+Math.cos(P.aim)*e.strafeDir*2.6} /* mirror hunts your back */
+   if(telegraphs>0&&!(e.ally>0)&&!e.brute&&!e.boss&&e.retreatT<=0&&d<3.4){const ra=Math.atan2(e.z-tz,e.x-tx);gx=tx+Math.cos(ra)*4.3;gz=tz+Math.sin(ra)*4.3} /* PACK HUNT ring fairness no dogpile during telegraph pincer support */
    let mx2=gx-e.x,mz2=gz-e.z;const md=Math.hypot(mx2,mz2)||1;mx2/=md;mz2/=md;
    if(e.retreatT>0){mx2=-dx/d;mz2=-dz/d}
    for(const o of enemies)if(o!==e&&!o.dead){const sx=e.x-o.x,sz=e.z-o.z,sd=Math.hypot(sx,sz);
     if(sd>0&&sd<1.7){mx2+=sx/sd*(1.7-sd)*1.4;mz2+=sz/sd*(1.7-sd)*1.4}} /* separation no stacking */
    const orbit=(e.runner?Math.sin(elapsed*3+e.walk)*.7:0)+(die>=3?Math.sin(e.walk*1.7)*.55:0);
    const ml2=Math.hypot(mx2,mz2)||1;
-   const aggro=(P.charging&&P.charge>.3&&!(e.ally>0))?1.3:1; /* enemy aggression punish UT charge */
+   const aggro=((P.charging&&P.charge>.3&&!(e.ally>0))?1.3:1)*((telegraphs>0&&(e.runner||e.mirror)&&!(e.ally>0))?1.18:1); /* enemy aggression punish UT charge PACK HUNT pincer runner mirror support windup ally */
    e.x+=(mx2/ml2*e.speed*aggro-Math.sin(e.face)*orbit*e.speed*.35)*dt;
    e.z+=(mz2/ml2*e.speed*aggro+Math.cos(e.face)*orbit*e.speed*.35)*dt;
    if(die>=3&&!e.ally&&Math.random()<dt*.35&&d<4.5)e.blockT=.7;
@@ -2470,7 +2488,7 @@ function dodge(){if(P.dodgeCd>0)return;
   if(totalPerfect%3===0&&P.hp<P.maxHp){P.hp++;caption("PETAL RESTORED — PERFECT x3","gold",1.3)}
   sfx.perfect();sfx.noiseBurst(.18,.09,2400);addScore(150,P.x,P.z,"PERFECT");
   if(perfectDodges>=5)stamp("dodge5","Golden Rose — 5 Perfect Dodges")}
- P.slashCd=Math.min(P.slashCd,.04)} // dodge-cancel, always
+ P.slashCd=Math.min(P.slashCd,.04)} /* weave cancel slash recovery combat depth */
 
 /* OLD ROULETTE LIST UI non wheel: weaker skill powers, cooldown, close free */
 function renderWheel(){const c=rouletteCosts(),el=$("wheelBody");if(!el)return;

@@ -273,3 +273,15 @@ boss placements go through safePoint), safePoint has a guaranteed grid
 fallback, player spawn is safe-pointed, and a stuck last-enemy failsafe
 relocates far remaining enemies to the saint after 12s without a kill
 (queue empty) so no room can softlock on an unreachable enemy.
+
+## Night perfection slice (2026-12-29 late)
+Pack-hunt enemy coordination: while an ally telegraphs a windup, other
+non-brute enemies hold a 4.3u ring instead of dogpiling (fair, readable
+pressure), while runners/mirrors pincer faster to support the attacker.
+Snipers now respect stagger/hitstun (no free shots while staggered),
+stream enemies no longer double-step through chase movement, queued
+dodge/dash executes with priority instead of waiting behind a slash
+cooldown, and weaving cancels slash recovery. Short portrait phones
+(max-height 740px) get a tighter announcer/combo/caption/pause layout
+with no collisions; score popups (ghost/gate/near-miss) are filtered
+like attack popups — captions and bursts carry the feedback.

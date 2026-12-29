@@ -62,6 +62,10 @@ chk("room completable failsafes", "clearWatchAt" in html and "elapsed-clearWatch
 chk("perfection portrait polish", "PERFECTION PORTRAIT POLISH" in html and "touch grid fits 320" in html and "announcer below pills" in html and "roulette rows shrink" in html)
 chk("no attack popups extended", "UT HIT|SHURIKEN|WHIFF|EXPOSED" in html)
 chk("resonance grace pace", "resonanceIdleSeconds:7.5" in html and "perfectWindow:.17" in html)
+chk("night perfection pack hunt", "PACK HUNT ring fairness" in html and "pincer runner mirror" in html and "sniper stagger hitstun respected" in html and "stream enemy single move" in html)
+chk("dodge priority execution", "dodge priority execution never head-blocked" in html and "weave cancel slash recovery" in html)
+chk("short portrait hud", "NIGHT PERFECTION short portrait HUD" in html and "max-height:740px" in html)
+chk("no score popups", "GHOST PASSED|PERFECT GATE|NEAR MISS" in html)
 chk("old roulette no circle wheel", "godWheel" not in html and "wheelCenter" not in html and "rouletteList" in html)
 # zip root
 zp = root/"saint-decem-v4.zip"
