@@ -1477,6 +1477,11 @@ function debilClockInit(){if(typeof document==='undefined')return;const el=docum
   el.textContent=mm+':'+ss+' · '+G.kills+' KILLS · '+pace+'/MIN';
   el.style.display=(G.mode==='play'||G.mode==='pause')?'block':'none'},250)}
 debilClockInit();
+function debilSeedCopy(){const seed=G?G.seed:'DECEM';
+ const done=()=>debilToast('SEED COPIED · '+seed);
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(seed).then(done,()=>debilToast('SEED · '+seed));
+ else debilToast('SEED · '+seed)}
+if(typeof document!=='undefined')addEventListener('keydown',e=>{if(e.key==='F7'){e.preventDefault();debilSeedCopy()}});
 if(typeof document!=='undefined')boot();
 if(typeof module!=='undefined')module.exports={createGame,startRun,startRoom,step,snapshot,spawnBoss,bossPattern,
  openRoulette,roulettePick,rouletteCostNow,tutorialHint,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,SHAPE_DIMS,roomDims,CAM,camFollow,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
