@@ -1492,6 +1492,10 @@ function debilPadInit(){if(typeof document==='undefined')return;const el=documen
   debilToast('PAD CONNECTED · '+(e.gamepad.id||'').slice(0,28))});
  addEventListener('gamepaddisconnected',()=>{el.classList.remove('on');debilToast('PAD GONE')})}
 debilPadInit();
+function debilAutoPauseInit(){if(typeof document==='undefined')return;
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.mode==='play'&&!G.menu){
+  const b=document.getElementById('pauseBtn');if(b)b.click()}})}
+debilAutoPauseInit();
 if(typeof document!=='undefined')boot();
 if(typeof module!=='undefined')module.exports={createGame,startRun,startRoom,step,snapshot,spawnBoss,bossPattern,
  openRoulette,roulettePick,rouletteCostNow,tutorialHint,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,SHAPE_DIMS,roomDims,CAM,camFollow,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
