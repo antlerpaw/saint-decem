@@ -214,8 +214,8 @@ try{
  const cn=document.getElementById('caseNote').textContent;
  if(/☠/.test(cn))fails++; // kills not duplicated in caseNote
  const caseName=document.getElementById('caseName').textContent;
- if(!/FLOOR \d+\/5 · ROOM \d+\/\d+/.test(caseName))fails++; // progression plain
- if(!/BOSS/.test(caseName))fails++;
+ if(!/F\d+\/5 · R\d+\/\d+/.test(caseName))fails++; // progression plain
+ if(!/☠/.test(caseName))fails++;
  const boxF={id:'archiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(boxF,false);
  if(!/CLOSE ARCHIVE/.test(boxF.innerHTML)||!/LIFETIME/.test(boxF.innerHTML))fails++;
