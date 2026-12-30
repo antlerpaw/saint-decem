@@ -452,6 +452,16 @@ for _n,_t in [("queue guard stamp","TYPEWRITER GUARD \u00b7 QUEUE GUARD"),
  ("queue guard death clear","QUEUE GUARD death drops the buffered verb"),
  ("queue guard build id","TYPEWRITER-GUARD-QUEUE-GUARD")]:
     chk(_n,_t in html)
+for _n,_t in [("overlay guard stamp","QUEUE GUARD \u00b7 OVERLAY GUARD"),
+ ("overlay guard one overlay","OVERLAY GUARD one bullet-time overlay at a time"),
+ ("overlay guard draft closes roulette","OVERLAY GUARD level-up draft closes the roulette unspent"),
+ ("overlay guard no spend","OVERLAY GUARD no halo spend while the draft owns the screen"),
+ ("overlay guard lock gate","OVERLAY GUARD lock-on only exists in play"),
+ ("overlay guard build id","QUEUE-GUARD-OVERLAY-GUARD")]:
+    chk(_n,_t in html)
+chk("overlay guard lock site",'function cycleLock(){if(mode!=="play")return;' in html)
+chk("overlay guard pick site",'function pickRoulette(i){if(!wheelOpen||augDraftOpen)return;' in html)
+chk("overlay guard exposed","pickRoulette,cycleLock," in html and "augDraftOpen,lockKind:" in html)
 chk("queue guard gate site",'function queue(a){if(mode!=="play")return;' in html)
 # zip root
 zp = root/"saint-decem.zip"

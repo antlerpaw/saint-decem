@@ -2,9 +2,20 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat25
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat26
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD`
 
+
+OVERLAY GUARD (own overlay audit, no new DAO crack): the halo roulette
+and the level-up aug draft are both bullet-time overlays, but nothing
+stopped both opening at once — dt slowed twice (0.18 x 0.2), the Digit
+keys answered the draft while the roulette list sat under it, and halo
+could be spent mid-choice (proven in the sim harness: wheelOpen stayed
+true after openAugDraft). Now one overlay owns the screen: opening the
+draft closes the roulette unspent, the roulette refuses while a draft is
+open, and no roulette pick spends during a draft. Same family: pad LB
+cycleLock had no mode gate, so it locked stale enemies and captioned
+over pause/draft/title/end; lock-on now only exists in play.
 
 QUEUE GUARD (own input audit, no new DAO crack): the two-deep input buffer
 only decays in play, but queue() accepted verbs on any screen — pad LT/X/B
