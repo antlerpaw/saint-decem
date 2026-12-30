@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="build" content="3D-PARITY-2026-12-30-CB8-ROUTES">
+<meta name="build" content="3D-PARITY-2026-12-30-CB9-SAFE">
 <style>
 :root{--ink:#0a0908;--bone:#ece3d0;--paper:#d8cbb0;--blood:#c8102e;--blood2:#ff2a3c;--gold:#c9a227;--sick:#9aa04a;--silver:#b9bcc4;--teal:#1f6f6b;--mag:#a4135c;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -73,9 +73,14 @@ body.touch #touch{display:block}
 #grain{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1.4px);background-size:5px 5px}
 @media(max-height:700px){.card h1{font-size:34px}#caption{bottom:calc(150px + var(--sab))}#touch{height:160px}#stick{width:100px;height:100px}}
 @media(prefers-reduced-motion:reduce){#grain{display:none}}
-#debilToast{position:absolute;left:50%;bottom:calc(18px + var(--sab));transform:translateX(-50%);z-index:40;background:rgba(10,9,8,.92);border:1.5px solid var(--bone);color:var(--bone);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;padding:6px 10px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#debilFps{position:absolute;right:calc(10px + var(--sar));bottom:calc(10px + var(--sab));z-index:40;background:rgba(10,9,8,.85);border:1px solid var(--gold);color:var(--gold);font-family:'Courier New',monospace;font-size:11px;padding:4px 7px;display:none;pointer-events:none}body.debilContrast canvas{filter:contrast(1.35) saturate(1.25) brightness(1.08)}body.debilCalm *,body.debilCalm *::before,body.debilCalm *::after{animation-duration:.001s!important;transition-duration:.001s!important}#debilClock{position:absolute;left:50%;top:calc(8px + var(--sat));transform:translateX(-50%);z-index:6;background:rgba(10,9,8,.78);border:1px solid rgba(236,227,208,.5);color:var(--paper);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;padding:3px 8px;pointer-events:none}#debilPad{position:absolute;left:calc(10px + var(--sal));bottom:calc(10px + var(--sab));z-index:40;width:10px;height:10px;border-radius:50%;background:#3a2f22;border:1px solid var(--bone);display:none;pointer-events:none}#debilPad.on{background:var(--gold)}#debilHelp{position:absolute;inset:12% 8%;z-index:50;background:rgba(10,9,8,.96);border:2px solid var(--bone);color:var(--bone);font-family:'Courier New',monospace;font-size:13px;line-height:1.9;padding:18px 20px;display:none;white-space:pre-wrap}</style></head><body>
+#debilToast{position:absolute;left:50%;bottom:calc(18px + var(--sab));transform:translateX(-50%);z-index:40;background:rgba(10,9,8,.92);border:1.5px solid var(--bone);color:var(--bone);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.14em;padding:6px 10px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#debilFps{position:absolute;right:calc(10px + var(--sar));bottom:calc(10px + var(--sab));z-index:40;background:rgba(10,9,8,.85);border:1px solid var(--gold);color:var(--gold);font-family:'Courier New',monospace;font-size:11px;padding:4px 7px;display:none;pointer-events:none}body.debilContrast canvas{filter:contrast(1.35) saturate(1.25) brightness(1.08)}body.debilCalm *,body.debilCalm *::before,body.debilCalm *::after{animation-duration:.001s!important;transition-duration:.001s!important}#debilClock{position:absolute;left:50%;top:calc(8px + var(--sat));transform:translateX(-50%);z-index:6;background:rgba(10,9,8,.78);border:1px solid rgba(236,227,208,.5);color:var(--paper);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.12em;padding:3px 8px;pointer-events:none}#debilPad{position:absolute;left:calc(10px + var(--sal));bottom:calc(10px + var(--sab));z-index:40;width:10px;height:10px;border-radius:50%;background:#3a2f22;border:1px solid var(--bone);display:none;pointer-events:none}#debilPad.on{background:var(--gold)}body:not(.playing) .hud,body:not(.playing) #minimap,body:not(.playing) #pauseBtn,body:not(.playing) #touch,body:not(.playing) #bossbar,body:not(.playing) #caption,body:not(.playing) #hint,body:not(.playing) #debilClock{display:none!important} /* CB9 safe HUD teardown: no ghost HUD on title */
+.stamp{max-width:46vw;overflow:hidden}.stamp small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+#comboLbl{max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#caption{max-width:96vw;margin:0 auto;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gl{background:#100d0b}
+#debilHelp{position:absolute;inset:12% 8%;z-index:50;background:rgba(10,9,8,.96);border:2px solid var(--bone);color:var(--bone);font-family:'Courier New',monospace;font-size:13px;line-height:1.9;padding:18px 20px;display:none;white-space:pre-wrap}</style></head><body>
 <div id="wrap"><div id="stage">
-<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB8 ROUTES</div><canvas id="minimap" width="220" height="34"></canvas>
+<canvas id="gl" width="540" height="960"></canvas><canvas id="cv" width="540" height="960"></canvas><div id="buildStamp">3D · BUILD 2026-12-30 · PARITY · CB9 SAFE</div><canvas id="minimap" width="220" height="34"></canvas>
 <div id="vignette"></div><div id="grain"></div>
 <div class="hud"><div class="stamp"><b id="floorLbl">FILE 001 · F1</b><small id="seedLbl">SEED —</small><div id="hpbar"><div id="hpfill"></div></div><div id="resbar"><div id="resfill"></div></div><div id="utbar"><div id="utfill"></div></div><small id="resLbl">RESONANCE — slash to feed it</small></div>
 <div id="clock"><i id="clockN">10</i></div>
@@ -93,6 +98,7 @@ body.touch #touch{display:block}
 <button class="btn" id="howBtn">HOW TO BLEED<small>Inside the case file</small></button>
 <button class="btn" id="metaBtn">ASHES META SHOP<small>Permanent upgrades between runs</small></button>
 <button class="btn" id="archBtn">CASE ARCHIVE<small>Recent runs and boss stamps</small></button>
+<button class="btn" id="soundBtn">SOUND: ON<small>M toggles anywhere</small></button>
 <p class="kbd" id="bestLbl"></p></div></div>
 <div class="panel" id="menuP"><div class="card" id="menuCard"></div></div>
 </div></div>
@@ -231,19 +237,20 @@ const META=[
 /* CB8 ROUTES: hit-confirmed 3-move strings, God Hand route grammar. L light H heavy W low/sweep A air. Whiff or hurt breaks the string. */
 const ROUTES={'L L H':{name:'PETAL BREAKER',dmg:26,stagger:.85,launch:300},'L W H':{name:'ROOT CUTTER',dmg:22,stagger:.95,pierce:true},'W L H':{name:'GRAVE SWEEP',dmg:24,stagger:.8},'H L L':{name:'CROWN DRILL',dmg:20,stagger:.6,res:14},'L A L':{name:'HALO JUGGLE',dmg:18,stagger:.5,launch:380},'C L H':{name:'WEAVE VERDICT',dmg:34,stagger:1,pierce:true}};
 const MOVES=['THORN JAB','HALO UPPERCUT','DECEM RUSH','PETAL BREAKER','CROWN KICK'];
-const BUILD='3D-PARITY-2026-12-30-CB8-ROUTES';
+const BUILD='3D-PARITY-2026-12-30-CB9-SAFE';
 /* ===== CORE SIM ===== */
 function newPlayer(){return{x:W/2,y:640,vx:0,vy:0,r:19,face:-Math.PI/2,hp:120,maxHp:120,essence:0,
  weapon:0,power:0,dmgMul:1,speedMul:1,essMul:1,dodgeCdMul:1,resDecayMul:1,stars:1,starMul:1,utMul:1,
  thorns:0,vamp:0,crit:.08,magnet:170,slashCd:0,heavyCd:0,dodgeCd:0,starCd:0,powerCd:0,combo:0,comboT:0,
  res:0,resIdle:0,ut:0,ifr:0,dodgeT:0,slashAnim:0,slashDir:0,charge:0,hurtT:0,augs:[],air:0,vair:0,guard:100,guarding:false,tension:0,unleashT:0,tauntCd:0,lock:null,counterT:0,karma:0,saintLv:1,saintXp:0,mastery:[0,0,0],relics:[],blessings:[],curses:[],fatalGuard:false,comboWindow:1.1,route:'',lastMove:'',routeSeq:[],routeName:'',cancelT:0,chain:0,chainT:0,moveX:0,moveY:0,bufSlash:0,bufHeavy:0,bufDodge:0,hurtDir:0,walkT:0}}
+function freshStats(){return{rooms:0,bosses:0,perfect:0,damageTaken:0,hits:0,whiffs:0,routes:0,clangs:0,fastClears:0,obliterations:0}} /* CB9 stats: one shape, never NaN */
 function createGame(seed){
  const rng=makeRng(seed);
  const g={seed:String(seed),rng,mode:'title',time:0,cycle:1,floor:1,room:0,roomsPerFloor:6,
   player:newPlayer(),enemies:[],projs:[],orbs:[],parts:[],zones:[],floaters:[],queue:[],
   doors:[],cleared:false,hitstop:0,shake:0,clock:10,pulse:0,kills:0,runEss:0,boss:null,bossIdx:-1,
   lastBoss:-1,rouletteCost:40,roulette:null,menu:null,caption:'',captionT:0,rank:'—',dead:false,
-  stats:{rooms:0,bosses:0,perfect:0,damageTaken:0,hits:0,whiffs:0,routes:0,clangs:0,fastClears:0},floorUpgraded:false,attacker:null,events:[],shakeX:0,shakeY:0,slowT:0,captionPri:0,clockWarn:0,feel:{firstKillT:0,roomT:0},shape:'RING',district:0,modifier:MODIFIERS[0],obstacles:[],platforms:[],hazards:[],props:[],alcoves:[],secret:null,route:[],ashes:0,metaUp:{},stamps:{},ghostGap:999,gates:[],quota:0,spawned:0,queueKinds:[],roomKills:0,lastKillT:0,dims:roomDims('combat','RING')};
+  stats:freshStats(),floorUpgraded:false,attacker:null,events:[],shakeX:0,shakeY:0,slowT:0,captionPri:0,clockWarn:0,feel:{firstKillT:0,roomT:0},shape:'RING',district:0,modifier:MODIFIERS[0],obstacles:[],platforms:[],hazards:[],props:[],alcoves:[],secret:null,route:[],ashes:0,metaUp:{},stamps:{},ghostGap:999,gates:[],quota:0,spawned:0,queueKinds:[],roomKills:0,lastKillT:0,dims:roomDims('combat','RING')};
  return g}
 function scale(g){return{hp:1+(g.cycle-1)*.58+(g.floor-1)*.17,dmg:1+(g.cycle-1)*.32+(g.floor-1)*.08,
  ess:1+(g.cycle-1)*.30+(g.floor-1)*.08}}
@@ -365,7 +372,7 @@ function startRun(g){g.cycle=1;g.floor=1;g.room=0;g.player=newPlayer();g.kills=0
  if(g.metaUp.hands)g.player.dmgMul*=1.08;
  if(g.metaUp.memory)g.player.essence+=60;
  g.rouletteCost=55;g.floorUpgraded=false;g.dead=false;g.mode='play';g.clock=10;
- g.stats={rooms:0,bosses:0,perfect:0,damageTaken:0};startRoom(g,'combat');say(g,'TEN SECONDS. SLASH.',3)}
+ g.stats=freshStats();g.recorded=false;if(typeof document!=='undefined')document.body.classList.add('playing');startRoom(g,'combat');say(g,'TEN SECONDS. SLASH.',3)}
 function advance(g,door){
  let type=door.type;
  if(g.floor===5){g.cycle++;g.floor=1;g.room=0;g.floorUpgraded=false;type='combat';say(g,'CYCLE '+g.cycle)}
@@ -834,7 +841,7 @@ function tutorialHint(g){
 function snapshot(g){return{mode:g.mode,cycle:g.cycle,floor:g.floor,room:g.room,roomType:g.roomType,
  hp:Math.round(g.player.hp),essence:g.player.essence,kills:g.kills,enemies:g.enemies.filter(e=>e.hp>0).length,
  doors:g.doors.map(d=>({side:d.side,type:d.type,open:d.open})),cleared:g.cleared,boss:g.boss?g.boss.name:null,
- rank:g.rank,rouletteCost:rouletteCostNow(g),hint:tutorialHint(g),ghostGap:Math.round(g.ghostGap),shape:g.shape,arena:{w:ARENA.w,h:ARENA.h},dims:g.dims,quota:g.quota,roomKills:g.roomKills,queue:g.queueKinds?g.queueKinds.length:0,district:DISTRICTS[g.district].name,modifier:g.modifier.name,bosses:BOSSES.length,karma:g.player.karma,saintLv:g.player.saintLv,tension:Math.round(g.player.tension),chain:g.player.chain,combo:g.player.combo,routeSeq:g.player.routeSeq.join(' '),routes:g.stats.routes||0,clangs:g.stats.clangs||0,fastClears:g.stats.fastClears||0,firstKillT:Math.round(g.feel.firstKillT*100)/100,attackers:g.enemies.filter(e=>e.hp>0&&e.state==='wind').length,build:BUILD}}
+ rank:g.rank,rouletteCost:rouletteCostNow(g),hint:tutorialHint(g),ghostGap:Math.round(g.ghostGap),shape:g.shape,arena:{w:ARENA.w,h:ARENA.h},dims:g.dims,quota:g.quota,roomKills:g.roomKills,queue:g.queueKinds?g.queueKinds.length:0,district:DISTRICTS[g.district].name,modifier:g.modifier.name,bosses:BOSSES.length,karma:g.player.karma,saintLv:g.player.saintLv,tension:Math.round(g.player.tension),chain:g.player.chain,combo:g.player.combo,routeSeq:g.player.routeSeq.join(' '),routes:g.stats.routes||0,clangs:g.stats.clangs||0,fastClears:g.stats.fastClears||0,stats:{...g.stats},firstKillT:Math.round(g.feel.firstKillT*100)/100,attackers:g.enemies.filter(e=>e.hp>0&&e.state==='wind').length,build:BUILD}}
 /* ===== RENDER — Silver Case dossier prayer, PS1 blood halftone, bone saint ===== */
 const cv=typeof document!=='undefined'?document.getElementById('cv'):null;
 const ctx=cv?cv.getContext('2d'):null;
@@ -1003,9 +1010,11 @@ function project3D(sx,sy,h){ /* sim -> screen px, pure/testable */
  for(let r=0;r<4;r++)o[r]=m[r]*v[0]+m[4+r]*v[1]+m[8+r]*v[2]+m[12+r]*v[3];
  if(o[3]<=0)return null;
  return{x:(o[0]/o[3]*.5+.5)*540,y:(1-(o[1]/o[3]*.5+.5))*960,scale:1/o[3]}}
-let glProg=null,glBuf=null,glLoc=null;
+let glProg=null,glBuf=null,glLoc=null,glBroken=false,pendingPause=false; /* CB9 rendering fallback state */
+if(glCv){glCv.addEventListener('webglcontextlost',e=>{e.preventDefault();glBroken=true;glProg=null;pendingPause=true; /* CB9 context lost: fallback + auto-pause, no blind kills */});
+ glCv.addEventListener('webglcontextrestored',()=>{glBroken=false;glProg=null})}
 function glInit(){
- if(!gl||glProg)return !!gl;
+ if(!gl||glBroken)return false;if(glProg)return true;
  const vs='attribute vec3 p;attribute vec3 c;attribute float s;uniform mat4 m;varying vec3 v;varying float d;varying vec3 wp;'+
   'void main(){v=c*s;wp=p;vec4 w=m*vec4(p,1.);d=w.w;gl_Position=w;}';
  const fs='precision mediump float;varying vec3 v;varying float d;varying vec3 wp;'+
@@ -1018,12 +1027,17 @@ function glInit(){
   'float lum=dot(col,vec3(.299,.587,.114));'+
   'float dith=step(lum*0.85,hash(floor(gl_FragCoord.xy/2.)))*0.05;'+ /* halftone dither, cwel/pedal */
   'col+=dith*(1.-fog);gl_FragColor=vec4(col,1.);}';
- const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
+ const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null}; /* CB9 checked compile */
+ const vsh=sh(gl.VERTEX_SHADER,vs),fsh=sh(gl.FRAGMENT_SHADER,fs);
+ if(!vsh||!fsh){glBroken=true;return false}
  glProg=gl.createProgram();
- gl.attachShader(glProg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(glProg,sh(gl.FRAGMENT_SHADER,fs));
- gl.linkProgram(glProg);gl.useProgram(glProg);gl.enable(gl.DEPTH_TEST);
+ gl.attachShader(glProg,vsh);gl.attachShader(glProg,fsh);
+ gl.linkProgram(glProg);
+ if(!gl.getProgramParameter(glProg,gl.LINK_STATUS)){glBroken=true;glProg=null;return false} /* CB9 checked link: black arena falls back to 2D */
+ gl.useProgram(glProg);gl.enable(gl.DEPTH_TEST);
  glLoc={p:gl.getAttribLocation(glProg,'p'),c:gl.getAttribLocation(glProg,'c'),
   s:gl.getAttribLocation(glProg,'s'),m:gl.getUniformLocation(glProg,'m')};
+ if(glLoc.p<0||glLoc.c<0||glLoc.s<0||!glLoc.m){glBroken=true;glProg=null;return false}
  glBuf=gl.createBuffer();return true}
 /* geometry builder: verts [x,y,z, r,g,b, shade] */
 function Geo(){this.v=[]}
@@ -1208,8 +1222,9 @@ function renderOverlay(g){
  c.fillStyle='#000';c.fillRect(0,0,W,54);c.fillRect(0,H-54,W,54);
  /* film bars only — no top text line (Osaka declutter) */
  const label=(sx,sy,h,txt,col,size)=>{const pr=project3D(sx,sy,h);if(!pr)return;
+  const lx=clamp(pr.x,44,496),ly=clamp(pr.y,84,884); /* CB9 labels clamped, never clipped/ghost offscreen */
   c.fillStyle=col;c.font='900 '+(size||20)+'px Georgia';c.textAlign='center';
-  c.shadowColor='#000';c.shadowBlur=5;c.fillText(txt,pr.x,pr.y);c.shadowBlur=0};
+  c.shadowColor='#000';c.shadowBlur=5;c.fillText(txt,lx,ly);c.shadowBlur=0};
  for(const d of g.doors)if(d.open||tutorialHint(g))label(d.x,d.y,150,NODE[d.type].sym+' '+(d.open?NODE[d.type].label:'LOCKED'),
   d.open?'#ece3d0':'#b9bcc4',15);
  for(const e of g.enemies){if(e.hp<=0)continue;
@@ -1233,7 +1248,10 @@ function renderOverlay(g){
   if(e.elite||e.kind==='boss'){const pr=project3D(e.x,e.y,-8);if(pr){
    c.fillStyle='#0a0908';c.fillRect(pr.x-34,pr.y,68,6);
    c.fillStyle='#c8102e';c.fillRect(pr.x-33,pr.y+1,66*clamp(e.hp/e.maxHp,0,1),4)}}}
- label(g.player.x,g.player.y,165,'✕','#ffffff',24); /* saint brightest, never lost */
+ {const pr=project3D(g.player.x,g.player.y,60);const sx2=pr?clamp(pr.x,36,504):270,sy2=pr?clamp(pr.y,96,864):480;
+  c.strokeStyle='#ffffff';c.lineWidth=3;c.shadowColor='#c8102e';c.shadowBlur=8;
+  c.beginPath();c.arc(sx2,sy2,30+3*Math.sin(t*6),0,7);c.stroke();c.shadowBlur=0;
+  c.fillStyle='#ffffff';c.font='900 24px Georgia';c.textAlign='center';c.fillText('✕',sx2,sy2-38)} /* CB9 saint visible: clamped ring+mark always on screen */
  if(g.player.hurtT>0){const pr=project3D(g.player.x,g.player.y,80);
   if(pr){c.strokeStyle='#ff2a3c';c.lineWidth=6;c.beginPath();
    c.arc(pr.x,pr.y,54,g.player.hurtDir-.6,g.player.hurtDir+.6);c.stroke()}} /* hurt direction */
@@ -1258,7 +1276,9 @@ function drawMinimap(g){
  c.fillStyle='#d8cbb0';c.font='700 8px Courier New';
 }
 
-function render(g){if(gl&&render3D(g))return;if(glCv)glCv.style.display='none';render2D(g);drawMinimap(g)} /* 2D fallback hidden unless WebGL unavailable */
+function render(g){ /* CB9 rendering fallback: any GL failure -> full 2D saint-visible arena, never black */
+ try{if(gl&&!glBroken&&render3D(g)){if(glCv)glCv.style.display='';return}}catch(e){glBroken=true;pendingPause=true}
+ if(glCv)glCv.style.display='none';render2D(g);drawMinimap(g)}
 /* ===== INPUT + BOOT ===== */
 const $=id=>typeof document!=='undefined'?document.getElementById(id):null;
 let G=null,keys={},touchVec={x:0,y:0},queued={},inputQueue=[],lastTs=0,menuSel=0,audio=null,muted=false;
@@ -1295,6 +1315,16 @@ function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
 function chord(base){[0,4,7,12].forEach((n,i)=>setTimeout(()=>beep(base*Math.pow(2,n/12),.16,'triangle',.045),i*45))}
 function showMenu(html){$('menuCard').innerHTML=html;$('menuP').classList.add('on')}
 function hideMenu(){$('menuP').classList.remove('on')}
+function clearInput(){keys={};queued={};inputQueue=[];touchVec={x:0,y:0}; /* CB9 quit movement: no stuck keys/stick */
+ const nub=$('nub');if(nub)nub.style.transform='translate(-50%,-50%)';
+ if(G){G.player.vx=0;G.player.vy=0}}
+function quitToTitle(record){ /* CB9 safe HUD teardown + stats archive on quit */
+ if(!G)return;clearInput();
+ if(record&&!G.recorded&&(G.kills>0||G.stats.rooms>0)){updateBest(G);recordRun(G);G.recorded=true;refreshBestLabel()}
+ G.menu=null;G.roulette=null;G.mode='title';G.caption='';G.captionT=0;syncMenus.open=null;hideMenu();
+ document.body.classList.remove('playing','lowhp','clockwarn');
+ $('bossbar').style.display='none';$('caption').style.opacity=0;$('hint').style.display='none';
+ $('titleP').classList.add('on')}
 function listMenu(title,sub,items,onPick,extra){
  menuSel=0;
  const draw=()=>{showMenu('<h2>'+sub+'</h2><h1 style="font-size:32px">'+title+'</h1><div class="rule"></div>'+
@@ -1319,7 +1349,7 @@ function readRunHistory(){
   .slice(0,HISTORY_LIMIT)}
 function recordRun(g){
  const entry={seed:g.seed,cycle:g.cycle,floor:g.floor,kills:g.kills,
-  bosses:g.stats.bosses,rank:g.rank,date:new Date().toISOString()};
+  bosses:g.stats.bosses,rank:g.rank,date:new Date().toISOString(),stats:{...g.stats}}; /* CB9 archive keeps stats */
  return writeStoredJSON(HISTORY_KEY,[entry,...readRunHistory()].slice(0,HISTORY_LIMIT))}
 function clearRunHistory(){return writeStoredJSON(HISTORY_KEY,[])}
 function updateBest(g){
@@ -1330,7 +1360,7 @@ function refreshBestLabel(){
  const best=readStoredJSON('decem-best',null);
  $('bestLbl').textContent=best&&Number.isFinite(best.cycle)&&Number.isFinite(best.kills)?
   'BEST: CYCLE '+best.cycle+' · KILLS '+best.kills+' · 3D BUILD '+BUILD:'SLASH · WEAVE'}
-function showArchive(message){
+function showArchive(message,backFn){
  const runs=readRunHistory();
  showMenu('<h2>CASE FILE · LAST 10 RUNS</h2><h1 style="font-size:32px">CASE ARCHIVE</h1>'+
   '<div class="rule"></div><div id="historyList"></div><p class="kbd" id="historyNote"></p>'+
@@ -1342,22 +1372,22 @@ function showArchive(message){
  runs.forEach((run,i)=>{
   const row=document.createElement('div');row.className='archiveRow';
   const head=document.createElement('strong');head.textContent=String(i+1).padStart(2,'0')+' · RANK '+run.rank+' · CYCLE '+run.cycle+' / FLOOR '+run.floor;
-  const detail=document.createElement('div');detail.textContent='KILLS '+run.kills+' · BOSSES '+run.bosses+' · '+new Date(run.date).toLocaleString();
+  const detail=document.createElement('div');detail.textContent='KILLS '+run.kills+' · BOSSES '+run.bosses+(run.stats?' · HITS '+(run.stats.hits||0)+' · ROUTES '+(run.stats.routes||0)+' · PERFECT '+(run.stats.perfect||0):'')+' · '+new Date(run.date).toLocaleString();
   const seed=document.createElement('div');seed.className='archiveSeed';seed.textContent='SEED '+run.seed;
   row.append(head,detail,seed);list.appendChild(row)});
  $('historyNote').textContent=message||'';
  $('clearHistoryBtn').disabled=!runs.length;
- $('clearHistoryBtn').onclick=()=>showArchive(clearRunHistory()?'RUN HISTORY CLEARED.':'COULD NOT CLEAR HISTORY · STORAGE UNAVAILABLE.');
- $('archiveBack').onclick=()=>hideMenu();
- $('stampsBtn').onclick=()=>showBossStamps()}
-function showBossStamps(){
+ $('clearHistoryBtn').onclick=()=>showArchive(clearRunHistory()?'RUN HISTORY CLEARED.':'COULD NOT CLEAR HISTORY · STORAGE UNAVAILABLE.',backFn);
+ $('archiveBack').onclick=()=>{if(backFn)backFn();else hideMenu()}; /* CB9 archive returns to where you came from */
+ $('stampsBtn').onclick=()=>showBossStamps(backFn)}
+function showBossStamps(backFn){
  showMenu('<h2>CASE FILE · BOSS STAMPS</h2><h1 style="font-size:32px">THE ROSTER</h1>'+
   '<div class="rule"></div><div id="stampList"></div><button class="btn" id="stampsBack">BACK TO ARCHIVE</button>');
  const list=$('stampList');
  BOSSES.forEach(b=>{const row=document.createElement('div');row.className='archiveRow';
   const name=document.createElement('strong');name.textContent=(G.stamps[b.id]?'✓ ':'· ')+b.name;
   const desc=document.createElement('div');desc.textContent=b.desc;row.append(name,desc);list.appendChild(row)});
- $('stampsBack').onclick=()=>showArchive()}
+ $('stampsBack').onclick=()=>showArchive(null,backFn)}
 let redrawMenu=null;
 function syncMenus(){
  if(!G)return;
@@ -1376,13 +1406,13 @@ function syncMenus(){
    i=>{if(menuPick(G,i)){syncMenus.open=null;hideMenu();beep(520,.1,'triangle',.06)}});return}
  if(!G.menu&&G.mode!=='roulette'&&syncMenus.open&&G.mode==='play'){syncMenus.open=null;hideMenu()}
  if(G.mode==='dead'&&syncMenus.open!=='dead'){syncMenus.open='dead';
-  updateBest(G);const saved=recordRun(G);refreshBestLabel();
+  updateBest(G);const saved=recordRun(G);G.recorded=true;refreshBestLabel();
   listMenu('THE TAPE ENDS','RANK '+G.rank+' · CYCLE '+G.cycle+' FLOOR '+G.floor,
-   [{label:'REWIND — NEW RUN',desc:'Kills '+G.kills+' · bosses '+G.stats.bosses+' · essence '+G.runEss},
+   [{label:'REWIND — NEW RUN',desc:'Kills '+G.kills+' · bosses '+G.stats.bosses+' · hits '+G.stats.hits+' · routes '+G.stats.routes+' · perfect '+G.stats.perfect+' · essence '+G.runEss},
     {label:'TITLE',desc:saved?'Back to the case file. Run recorded.':'Back to the case file. Storage unavailable.'}],
-   i=>{syncMenus.open=null;hideMenu();if(i===0)startRun(G);else{G.mode='title';$('titleP').classList.add('on')}})}}
+   i=>{syncMenus.open=null;hideMenu();if(i===0){clearInput();startRun(G)}else quitToTitle(false)})}}
 function syncHud(){
- if(!G)return;const p=G.player;
+ if(!G)return;document.body.classList.toggle('playing',G.mode!=='title');if(G.mode==='title')return;const p=G.player;
  $('floorLbl').textContent='CYCLE '+G.cycle+' · '+(G.floor===5?'BOSS FLOOR':'FLOOR '+G.floor)+' · R'+(G.room+1);
  $('seedLbl').textContent='HP '+Math.ceil(p.hp)+'/'+p.maxHp+' · SOULS '+G.roomKills+'/'+G.quota+' · '+WEAPONS[p.weapon].name;
  $('hpfill').style.width=clamp(p.hp/p.maxHp*100,0,100)+'%';
@@ -1418,6 +1448,7 @@ function pollInput(){
 function frame(ts){
  requestAnimationFrame(frame);if(!G)return;
  const dt=clamp((ts-lastTs)/1000||.016,.001,.05);lastTs=ts;
+ if(pendingPause){pendingPause=false;if(G.mode==='play'&&!G.menu)$('pauseBtn').click()} /* CB9 no blind kills while renderer down */
  if(G.mode==='play'&&!G.menu){const before=G.events.length;step(G,dt,pollInput());
   musicTick();
   for(const ev of G.events.slice(before)){
@@ -1449,16 +1480,22 @@ function boot(){
  const saveMeta=()=>{try{localStorage.setItem('decem-meta',JSON.stringify(
   {ashes:G.ashes,metaUp:G.metaUp,stamps:G.stamps,augDiscovery:G.augDiscovery||{},muted}))}catch(e){}};
  G.saveMeta=saveMeta;setInterval(saveMeta,4000);
+ const syncSoundBtn=()=>{const b=$('soundBtn');if(b)b.innerHTML='SOUND: '+(muted?'OFF':'ON')+'<small>M toggles anywhere</small>'};
+ const toggleMute=()=>{muted=!muted;saveMeta();syncSoundBtn(); /* CB9 mute works title/pause/archive */
+  try{if(muted&&audio)audio.suspend();else if(!muted){audioInit();if(audio)audio.resume()}}catch(e){}
+  debilToast('SOUND '+(muted?'OFF':'ON'));if(G.mode==='pause')showPause()};
+ window.__DECEM_MUTE__=toggleMute;syncSoundBtn();
  startRoom(G,'combat');G.mode='title';
  $('metaLbl').textContent='ASHES '+G.ashes+' · STAMPS '+Object.keys(G.stamps).length+'/'+BOSSES.length+' · '+BUILD;
  $('titleSeed').textContent=seed;
  refreshBestLabel();
- $('playBtn').onclick=e=>{e.currentTarget.blur();$('titleP').classList.remove('on');startRun(G);beep(196,.2,'triangle',.07)};
+ $('playBtn').onclick=e=>{e.currentTarget.blur();clearInput();$('titleP').classList.remove('on');startRun(G);beep(196,.2,'triangle',.07)};
  $('metaBtn').onclick=()=>{listMenu('ASHES META SHOP','ASHES '+G.ashes,
   META.map(m=>({label:m.name+' — '+m.cost+' ASHES'+(G.metaUp[m.id]?' ✓':''),desc:m.desc,disabled:!!G.metaUp[m.id]||G.ashes<m.cost})),
   i=>{const m=META[i];if(m&&!G.metaUp[m.id]&&G.ashes>=m.cost){G.ashes-=m.cost;G.metaUp[m.id]=true;G.saveMeta();
    $('metaLbl').textContent='ASHES '+G.ashes+' · '+m.name+' OWNED'}hideMenu()})};
- $('archBtn').onclick=()=>showArchive();
+ $('archBtn').onclick=()=>showArchive(null,()=>hideMenu());
+ $('soundBtn').onclick=e=>{e.currentTarget.blur();toggleMute()};
  $('howBtn').onclick=()=>{listMenu('HOW TO BLEED','READ THE FILE',[
    {label:'SLASH / WEAVE',desc:'J slash · H heavy · K weave through red ! · SPACE jump. Touch buttons say the same.'},
    {label:'TEN SECONDS',desc:'Every 10s the DECEM PULSE staggers nearby enemies and feeds resonance.'},
@@ -1480,13 +1517,16 @@ function boot(){
   $('ownedBack').onclick=()=>showPause()};
  const showPause=()=>{if(G.mode!=='play'&&G.mode!=='pause')return;G.mode='pause';
    listMenu('PAUSED','CASE HELD · ESC/P resume · M mute',[{label:'RESUME',desc:'Back to the tape.'},
-    {label:'RESTART RUN',desc:'Same seed, fresh saint.'},{label:'OWNED AUGS',desc:'Stacks and active synergies.'},{label:'SOUND: '+(muted?'OFF':'ON'),desc:'Tap to turn sound '+(muted?'on':'off')+'. Stays paused.'}],
-    i=>{if(i===0){hideMenu();G.mode='play'}else if(i===1){hideMenu();startRun(G)}
-     else if(i===2)showOwned();else{muted=!muted;if(G.saveMeta)G.saveMeta();showPause()}})};
+    {label:'RESTART RUN',desc:'Same seed, fresh saint.'},{label:'OWNED AUGS',desc:'Stacks and active synergies.'},
+    {label:'CASE ARCHIVE',desc:'Stats, runs, boss stamps.'},{label:'QUIT TO TITLE',desc:'Records this run. HUD torn down.'},
+    {label:'SOUND: '+(muted?'OFF':'ON'),desc:'Tap to turn sound '+(muted?'on':'off')+'. Stays paused.'}],
+    i=>{if(i===0){hideMenu();G.mode='play'}else if(i===1){hideMenu();clearInput();startRun(G)}
+     else if(i===2)showOwned();else if(i===3)showArchive(null,()=>showPause());
+     else if(i===4)quitToTitle(true);else toggleMute()})};
  $('pauseBtn').onclick=e=>{e.currentTarget.blur();if(G.mode==='pause'){hideMenu();G.mode='play'}else showPause()};
  addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;
+  if(k==='m'){toggleMute();return} /* CB9 mute anywhere, incl. title/archive */
   if(G.mode==='title'&&$('menuP').classList.contains('on')){if(k==='escape')hideMenu();return}
-  if(k==='m'){muted=!muted;if(G.saveMeta)G.saveMeta();if(G.mode==='pause')showPause();return}
   if((k==='escape'||k==='p')&&G.mode==='play'&&!G.menu){showPause();return}
   if((k==='escape'||k==='p')&&G.mode==='pause'){hideMenu();G.mode='play';return}
   if([' ','arrowup','arrowdown','enter'].includes(k)&&G.mode!=='title')e.preventDefault(); /* focused button must not steal SPACE jump */
@@ -1504,6 +1544,7 @@ function boot(){
   if(k==='e')openRoulette(G);
   if(k==='enter'&&G.mode==='title')$('playBtn').click()});
  addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===0)resetGamepadButtons()});
+ addEventListener('blur',()=>clearInput()); /* CB9 stuck-movement guard */
  addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;
   if((e.key.toLowerCase()==='j')&&G.player.ut>=100)queued.ut=true}); /* hold slash release = UT */
  addEventListener('keydown',e=>{if(e.key.toLowerCase()==='g')keys.guard=true});
@@ -1612,6 +1653,6 @@ function debilHelpInit(){if(typeof document==='undefined')return;const el=docume
   else if(e.key==='Escape'&&el.style.display==='block')el.style.display='none'})}
 debilHelpInit();
 if(typeof document!=='undefined')boot();
-if(typeof module!=='undefined')module.exports={createGame,startRun,startRoom,step,snapshot,spawnBoss,bossPattern,
+if(typeof module!=='undefined')module.exports={createGame,startRun,freshStats,startRoom,step,snapshot,spawnBoss,bossPattern,
  openRoulette,roulettePick,rouletteCostNow,augCount,augAvailable,augPool,acquireAug,hasSynergy,tutorialHint,menuChoices,menuPick,advance,doJump,doTaunt,doSwap,doLock,doSlash,doDodge,doStar,damageEnemy,enemyAttack,ROUTES,BOSSES,ENEMIES,AUGS,WEAPONS,NODE,ARENA,SHAPES,SHAPE_DIMS,roomDims,CAM,camFollow,DISTRICTS,RELICS,META,BUILD,project3D,viewProj};
 </script></body></html>

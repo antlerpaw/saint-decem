@@ -4,9 +4,9 @@
 
 Official Antler & Paw Labs product. Endless portrait roguelike slasher, rebuilt from scratch 2026-12-30 — clean architecture, no legacy debt.
 
-Play (cache-busted, never grade stale fallback): https://antlerpaw.github.io/saint-decem/?v=cb8
+Play (cache-busted, never grade stale fallback): https://antlerpaw.github.io/saint-decem/?v=cb9
 
-Build stamp on title/HUD must read `3D · BUILD 2026-12-30 · PARITY · CB8 ROUTES`. If it does not, you are on a stale cache — hard-refresh / use the versioned link above.
+Build stamp on title/HUD must read `3D · BUILD 2026-12-30 · PARITY · CB9 SAFE`. If it does not, you are on a stale cache — hard-refresh / use the versioned link above.
 
 ## The loop
 Slash → essence → resonance → roulette augs → door choice → boss → next cycle.
@@ -80,7 +80,7 @@ HUD decluttered: no per-enemy spawn labels (boss/elite/windup `!` only), no top
 text line, no duplicate quota line, stamps carry HP/resonance/essence only.
 First room teaches itself: hint bar counts souls to door-unlock, then names both
 doors; roulette shortfall is explicit (`NEED ◆X`, press E while short explains
-instead of opening a disabled list). Stamp: `CB4 OSAKA`, link `?v=cb8`.
+instead of opening a disabled list). Stamp: `CB4 OSAKA`, link `?v=cb9`.
 
 ## Boss patterns (CB5)
 All 12 bosses now own a distinct pattern (was 6 shared): petals, static,
@@ -89,7 +89,7 @@ roots (Thorn Mother cross), toll (Bell Widow ring + bolt), reflection
 (Mirror Saint mirrored fan), tithe (Gold Tithe coin rain), rails (Train
 Conductor lanes + charge). Validator proves 12 distinct patterns, each
 firing telegraphed threats in phase 1 and 2, every boss killable.
-Stamp: `CB5 BOSSES`, link `?v=cb8`.
+Stamp: `CB5 BOSSES`, link `?v=cb9`.
 
 ## CB6 — case-only hook + windup color/sound
 Title is case-only: TEN SECONDS. SLASH. WEAVE. — no controls shopping list
@@ -98,7 +98,7 @@ silver-blue (#bfefff, was near-black) with a glass-chime cue and a locked
 mirror-point preview; Train Conductor rails windup is gold (#ffd23d) lanes
 previewed at the locked player lane with a train-horn cue. Windup target is
 snapshotted at windup start, so the preview is exactly what fires.
-Stamp: `CB6`, link `?v=cb8`.
+Stamp: `CB6`, link `?v=cb9`.
 
 ## CB7 FEEL — major gameplay overhaul (Lena + DAO steer)
 First-10-seconds loop first (pedał): opening pack spawns in frame ahead of the
@@ -119,7 +119,10 @@ hurt-direction arc, caption priority. Bosses +45% HP — a fight, not a bump.
 Bot metrics vs CB6: first room clear 8.57s -> 6.45s, damage taken 5 -> 1.8,
 essence 59.8 -> 67; floor4 clear 16.8s -> 11.5s. Validator 116/116,
 sim 600 rooms / 120 boss fights / 40 cycles / 0 fails.
-Stamp: `CB8 ROUTES`, link `?v=cb8`.
+Stamp: `CB9 SAFE`, link `?v=cb9`.
 
-## CB8 ROUTES — combo routes + role counterplay (2026-12-30)
-Hit-confirmed 3-move route strings (L light · H heavy · W low · A air · C counter): L·L·H PETAL BREAKER, L·W·H ROOT CUTTER, W·L·H GRAVE SWEEP, H·L·L CROWN DRILL, L·A·L HALO JUGGLE, C·L·H WEAVE VERDICT. Whiff or hurt breaks the string; landing a hit opens a cancel window (next verb early, star/swap cancel); heavy continues the string instead of resetting it. Shield frontal light CLANGS — heavy, low, counter, route or flank breaks it. Priest mends wounded only (max 3, in range), sniper/bell reposition after firing, runner/lancer pincer your blind side, backline flees a close saint, ranged telegraphs count toward the attacker budget. Fast clears pay momentum essence and vacuum orbs; door magnet keeps flow. Route string shows on HUD. Stamp `CB8 ROUTES`, link `?v=cb8`.
+## CB9 SAFE — combo routes + role counterplay (2026-12-30)
+Hit-confirmed 3-move route strings (L light · H heavy · W low · A air · C counter): L·L·H PETAL BREAKER, L·W·H ROOT CUTTER, W·L·H GRAVE SWEEP, H·L·L CROWN DRILL, L·A·L HALO JUGGLE, C·L·H WEAVE VERDICT. Whiff or hurt breaks the string; landing a hit opens a cancel window (next verb early, star/swap cancel); heavy continues the string instead of resetting it. Shield frontal light CLANGS — heavy, low, counter, route or flank breaks it. Priest mends wounded only (max 3, in range), sniper/bell reposition after firing, runner/lancer pincer your blind side, backline flees a close saint, ranged telegraphs count toward the attacker budget. Fast clears pay momentum essence and vacuum orbs; door magnet keeps flow. Route string shows on HUD. Stamp `CB9 SAFE`, link `?v=cb9`.
+
+## CB9 SAFE (Osaka critical fix)
+WebGL compile/link/context-loss checked: any GL failure falls back to full 2D saint-visible arena and auto-pauses (no black arena, no blind kills). Saint ring/mark and all labels clamped on-screen. HUD torn down on title/quit (no ghost HUD/clip). Stats one shape (never NaN), archived with runs. Mute works title/pause/archive. Pause gains CASE ARCHIVE + QUIT TO TITLE (records run, clears stuck input).

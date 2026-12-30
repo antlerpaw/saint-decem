@@ -12,7 +12,7 @@ for token in ["TEN SECONDS. SLASH.", "ANTLER &amp; PAW", "ROULETTE", "CLOSE — 
               "ROSE EXECUTIONER", "MORROW SAINT", "DARLING HERALD", "THORN MOTHER",
               "BELL WIDOW", "MIRROR SAINT", "TRAIN CONDUCTOR", "viewport-fit=cover", "safe-area-inset",
               "getContext('webgl'", "matPersp", "figure3D", "saint3D", "render3D", "project3D",
-              "3D-PARITY-2026-12-30-CB8-ROUTES","SHAPE_DIMS","roomDims","MORE SOULS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
+              "3D-PARITY-2026-12-30-CB9-SAFE","SHAPE_DIMS","roomDims","MORE SOULS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
               "SWAP STRIKE", "OBLITERATION", "ASHES META SHOP", "CASE ARCHIVE", "RUNNER",
               "GOLD RUSH", "minimap", "navigator.vibrate", "PERFECT WEAVE — COUNTER","envelopes","roots","toll","reflection","tithe","rails"]:
     ck(f"token {token}", token in html)
@@ -31,6 +31,14 @@ for token in ["CB8 ROUTES","ROUTES=","PETAL BREAKER","ROOT CUTTER","GRAVE SWEEP"
               "CLANG","priest mends wounded only","sniper/bell reposition","pincer: runner/lancer","backline flees",
               "clear momentum","FAST CLEAR","door magnet","route string on HUD","swap-cancel","star-cancel"]:
     ck(f"cb8 token {token}", token in html)
+
+# CB9 SAFE: Osaka critical — fallback, saint visible, HUD teardown, stats/mute/archive/quit
+for token in ["CB9 SAFE","webglcontextlost","webglcontextrestored","checked compile","checked link",
+              "rendering fallback","saint visible: clamped","labels clamped","safe HUD teardown",
+              "no ghost HUD","freshStats","archive keeps stats","archive returns to where you came from",
+              "mute works title/pause/archive","mute anywhere","QUIT TO TITLE","clearInput",
+              "quit movement","no blind kills","soundBtn","body:not(.playing)"]:
+    ck(f"cb9 token {token}", token in html)
 ck("single script", html.count("<script>") == 1)
 # CB7 FEEL overhaul tokens
 for token in ["CB7","shakeImpulse","caption priority","step-in magnetism","input buffer",
@@ -258,6 +266,14 @@ console.log('BIGLEVELS',JSON.stringify({maxW:Math.max(...dims.map(d=>d.w)),maxH:
  const g4=D.createGame('CB8F');D.startRun(g4);g4.feel.roomT=1;g4.enemies.forEach(x=>x.hp=0);g4.queueKinds=[];
  const ess0=g4.player.essence;for(let i=0;i<3;i++)D.step(g4,1/30,{});
  assert('cb8 fast clear bonus',g4.cleared&&g4.stats.fastClears>=1&&g4.player.essence>ess0+10)}
+// CB9 SAFE: stats shape finite after restart, snapshot stats
+{const g=D.createGame('CB9');D.startRun(g);
+ assert('cb9 stats all fields',Object.values(g.stats).every(v=>Number.isFinite(v))&&'hits' in g.stats&&'whiffs' in g.stats&&'routes' in g.stats&&'clangs' in g.stats&&'fastClears' in g.stats);
+ g.enemies.forEach(e=>{e.x+=3000;e.y+=3000});g.player.lock=null;g.player.slashCd=0;D.doSlash(g,false,'LIGHT');
+ assert('cb9 whiff counted finite',g.stats.whiffs===1&&Number.isFinite(g.stats.hits));
+ D.startRun(g);assert('cb9 restart stats reset finite',g.stats.whiffs===0&&Object.values(g.stats).every(v=>Number.isFinite(v)));
+ assert('cb9 snapshot stats',D.snapshot(g).stats&&typeof D.snapshot(g).stats.hits==='number');
+ assert('cb9 freshStats exported',D.freshStats().routes===0)}
 console.log(JSON.stringify({rooms,bossFights,cycles,fails}));
 process.exit(fails?1:0);
 """
