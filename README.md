@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat6
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT4`
+Play: https://antlerpaw.github.io/saint-decem/?v=wakelock1
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · WAKE LOCK`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -149,3 +149,7 @@ includes banked/room/kills/killer/ashesEarned/saintLv, death/menu force
 archive refresh, stamp metadata refreshes on better score; branch door
 labels appear in mapNext only once doors open (caption+objective+mapNext
 pile cut, route suffix dropped while choosing).
+
+Wake Lock slice: screen stays lit during play/draft (Screen Wake Lock API,
+re-acquired on resume/visibility return, released on title/end; no-op where
+unsupported) so portrait phone runs never dim mid-fight.

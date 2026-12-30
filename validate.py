@@ -209,6 +209,18 @@ for _n,_t in [("osaka fit4 stamp","OSAKA FIT4"),("osaka fit4 room truth","room t
  ("osaka fit4 stamp meta refresh","stamp meta refresh no stale")]:
     chk(_n,_t in html)
 
+for _n,_t in [("wake lock stamp","WAKE LOCK"),("wake lock api",'navigator.wakeLock.request("screen")'),
+ ("wake lock play draft only",'mode==="play"||mode==="draft"'),
+ ("wake lock release listener",'addEventListener("release"'),
+ ("wake lock unsupported noop",'"wakeLock" in navigator'),
+ ("wake lock start hook","WAKE LOCK acquire on run start"),
+ ("wake lock resume hook","WAKE LOCK re-acquire on resume"),
+ ("wake lock end release","WAKE LOCK release on end"),
+ ("wake lock title release","WAKE LOCK release on title"),
+ ("wake lock pause release","WAKE LOCK release on pause"),
+ ("wake lock visibility return","WAKE LOCK re-acquire on return")]:
+    chk(_n,_t in html)
+
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
