@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat5
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT3`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat6
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT4`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -135,3 +135,17 @@ score/essence block-wrap, mapNext route capped at 4 glyphs; doors:
 short dir (◀ NORTH / NORTH ▶ / NORTH ↑, branch ◀ LEFT · RIGHT ▶),
 one door voice (caseNote duplicate + room-clear cutin duplicate cut),
 minimap signature includes door x/label/next room.
+
+OSAKA FIT4 (Osaka combat5 rows: pass menu/upgrades/persistence/combat/
+clear/door; fail stale archive, death room/kills clip, door choice pile,
+banked; top3 stale, death clip, publish): root cause room counter never
+incremented (death ROOM/bestRoom/stamp room frozen at R1) — roomsEntered
+now counts every enterRoom, enemy room-speed factor capped; bankedScore
+set after clear/floor bonus (was before, bonus at-risk) and node clears
+bank too; death dossier shows BANKED + AT-RISK -> half kept, ROOM n ·
+Ff/5, KILLS, card scrolls inside viewport, stats wrap anywhere portrait
+2-col; archive header shows BANKED/ROOM/KILLS and cache signature
+includes banked/room/kills/killer/ashesEarned/saintLv, death/menu force
+archive refresh, stamp metadata refreshes on better score; branch door
+labels appear in mapNext only once doors open (caption+objective+mapNext
+pile cut, route suffix dropped while choosing).

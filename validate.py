@@ -187,6 +187,28 @@ for _n,_t in [("osaka fit2 rank thresholds","C 2000 · B 4000 · A 7000 · S 100
 chk("boss tithe pattern", html.count('pattern:"')>=12)
 chk("boss pattern kinds all", html.count('kind:"')>=12)
 
+for _n,_t in [("osaka fit3 stamp","OSAKA FIT3"),("osaka fit3 archive per-box","archive per-box cache"),
+ ("osaka fit3 archive sig currency","archive sig currency counts"),
+ ("osaka fit3 hud dom verified","hud cache DOM verified"),
+ ("osaka fit3 refresh counts","refreshTitleCounts"),
+ ("osaka fit3 bestline always","bestLine counts always"),
+ ("osaka fit3 doors short","doors short dir"),
+ ("osaka fit3 doors one voice","doors one voice"),
+ ("osaka fit3 mapnext capped","mapNext route capped"),
+ ("osaka fit3 archive wrap","#archiveBox .stampRow,#pauseArchiveBox .stampRow{display:flex!important;flex-wrap:wrap!important"),
+ ("osaka fit3 essence fresh shop","shop essence fresh")]:
+    chk(_n,_t in html)
+chk("osaka fit3 no north-west pile","NORTH-WEST" not in html)
+chk("osaka fit3 no case door dup",'DOOR "+doorDir()' not in html)
+
+for _n,_t in [("osaka fit4 stamp","OSAKA FIT4"),("osaka fit4 room truth","room truth death archive"),
+ ("osaka fit4 banked clear","banked includes clear bonus"),("osaka fit4 banked floor","banked includes floor bonus"),
+ ("osaka fit4 archive sig banked","archive sig banked room kills"),("osaka fit4 death banked","death banked room truth"),
+ ("osaka fit4 death scroll","#endScr .card{max-height:calc(100dvh - 24px)"),
+ ("osaka fit4 door one voice","door choice one voice mapNext only when open"),
+ ("osaka fit4 stamp meta refresh","stamp meta refresh no stale")]:
+    chk(_n,_t in html)
+
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
