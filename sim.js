@@ -55,7 +55,7 @@ try{S.teardownHUD();const box={innerHTML:'',classList:{toggle(){},contains:()=>f
 // LEVELS+STYLE unit asserts: slide, tunnel, LOS, movement, locked lunge, reset
 try{
  S.startRun(777);S.setLevel(0);S.enterRoom(1,true);
- const st=S.state(),ob=st.obstacles.find(b=>Math.abs(b[0])<st.bx-3&&Math.abs(b[1])<st.bz-3);
+ const st=S.state(),ob=st.obstacles.find(b=>b[5]!=='void'&&Math.abs(b[0])+b[2]/2<st.bx-4&&Math.abs(b[1])+b[3]/2<st.bz-4); // FLOOR GRAPH slide test needs a free-standing obstacle, not wall void mass
  if(ob){
   const o={x:ob[0]-ob[2]/2-.4,z:ob[1],y:0,vx:8,vz:6};S.collide(o,.55);
   if(!(o.vx<.01&&o.vz>5.9&&o.x<ob[0]-ob[2]/2))fails++; // slide kills normal keeps tangent
@@ -140,7 +140,7 @@ try{
 try{
  if(!/<span>ARCHIVE<\/span>/.test(html))fails++;
  if(!/MORE HALO/.test(html)||!/discount/.test(html))fails++;
- if(!/LEFT /.test(html)||!/SCORE RANK/.test(html)||!/KARMA RANK/.test(html))fails++;
+ if(!/doorChoice/.test(html)||!/SCORE RANK/.test(html)||!/KARMA RANK/.test(html))fails++;
  if(/C 1800/.test(html)||!/C 2000/.test(html))fails++;
  S.startRun(70707);S.setLevel(0);S.enterRoom(1,true);S.gainHalo(90);S.toggleWheel();
  const wb=document.getElementById('wheelBody').innerHTML;
@@ -193,7 +193,7 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/DOOR LOCKED · NEXT/.test(mn5))fails++;
+ if(!S.state().doorOpen&&!/DOOR LOCKED · BOSS IN/.test(mn5))fails++;
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
  if(document.getElementById('scoreLine').innerHTML.length>60)fails++;
@@ -267,58 +267,76 @@ try{
  const st8=S.state();if(!st8||st8.mode==='title')fails++;
 }catch(err){console.error('osaka fit8 assert',err);fails++}
 
-// CONNECTED LAYOUT asserts: one floor plan, adjacent cells, spatial doors, branch fork joins layout, entry continuity
+// FLOOR GRAPH asserts: generated spine+detours, link doors, altar ring, backtrack cleared, boss every floor
 try{
- let turns=0,sideExits=0;
+ let turns=0,detourTotal=0;const bossNames=[];
  for(let floor=0;floor<5;floor++){
-  S.startRun(20261230+floor);S.setLevel(floor);
+  if(floor===0)S.startRun(20261230);S.setLevel(floor); // one run, five floors: boss rotation distinct
   const st=S.state(),lay=st.floorLayout;
   if(lay.length!==st.floorRooms.length)fails++;
+  if(st.floorRooms[6]!=='boss'||S.bossNodeIdx()!==6)fails++;
+  if(st.detours!==2)fails++;detourTotal+=st.detours;
+  if(S.bossDist(0)!==6)fails++;
   const seen=new Set();
   for(let i=0;i<lay.length;i++){
    const k=lay[i].gx+','+lay[i].gy;if(seen.has(k))fails++;seen.add(k);
-   if(i>0){
-    if(Math.abs(lay[i].gx-lay[i-1].gx)+Math.abs(lay[i].gy-lay[i-1].gy)!==1)fails++;
-    if(lay[i].dir==='E'||lay[i].dir==='W'){turns++;sideExits++}
-    const want=lay[i].dir==='N'?[0,-1]:lay[i].dir==='E'?[1,0]:[-1,0];
-    if(lay[i].gx-lay[i-1].gx!==want[0]||lay[i].gy-lay[i-1].gy!==want[1])fails++;
-   }
+   if(i>0&&i<7&&lay[i].dir!=='N')turns++;
+   for(const j of lay[i].links){
+    if(Math.abs(lay[i].gx-lay[j].gx)+Math.abs(lay[i].gy-lay[j].gy)!==1)fails++;
+    if(!lay[j].links.includes(i))fails++;}
    S.enterRoom(i,true);
    const s2=S.state(),doors=S.roomDoors();
-   if(s2.roomType==='branch'){
-    if(doors.length!==2||doors[0].side!=='W'||doors[1].side!=='E')fails++;
-   }else if(i<lay.length-1){
-    if(doors.length!==1||doors[0].side!==lay[i+1].dir)fails++;
-   }
+   const wantDoors=lay[i].links.length+(s2.roomType==='boss'?1:0);
+   if(doors.length!==wantDoors)fails++;
+   for(const d of doors){
+    if(d.target>=0){const nb=lay[d.target];
+     const side=nb.gx>lay[i].gx?'E':nb.gx<lay[i].gx?'W':nb.gy<lay[i].gy?'N':'S';
+     if(d.side!==side)fails++;}
+    else if(d.label!=='EXIT FLOOR')fails++;}
    const ep=S.entryPoint();
    if(Math.hypot(s2.px-ep[0],s2.pz-ep[1])>3.5)fails++;
    if(!s2.layout||!s2.layout.ok)layoutFails++;
   }
+  // boss room: roster boss with pattern on every floor
+  S.enterRoom(6,true);
+  const be=S.enemies().find(e=>e.boss);
+  if(!be||!be.bossDef||!be.bossDef.pattern||!(be.hp>0))fails++;
+  else bossNames.push(be.bossDef.name);
+  if(!S.roomDoors().some(d=>d.target===-1&&d.label==='EXIT FLOOR'))fails++;
  }
- if(turns<3||sideExits<3)fails++; // plan actually turns, not a north strip
- // Branch fork: chosen west room becomes layout cell, suffix stays adjacent, entry comes through east wall heading west
- S.startRun(777001);S.setLevel(0);
- let bi=S.state().floorRooms.indexOf('branch');
- S.enterRoom(bi,true);
- const before=S.state().floorLayout.map(n=>({...n}));
- S.insertBranchRoom('loot','W');
- let st=S.state();
- if(st.floorRooms[bi+1]!=='loot')fails++;
- if(st.floorLayout[bi+1].gx!==before[bi].gx-1||st.floorLayout[bi+1].gy!==before[bi].gy||st.floorLayout[bi+1].dir!=='W')fails++;
- for(let i=1;i<st.floorLayout.length;i++)
-  if(Math.abs(st.floorLayout[i].gx-st.floorLayout[i-1].gx)+Math.abs(st.floorLayout[i].gy-st.floorLayout[i-1].gy)!==1)fails++;
- S.enterRoom(bi+1,true);st=S.state();
- if(st.entryHeading!=='W'||st.entrySide!=='E')fails++;
- if(st.px<st.bx-4.5)fails++; // entered from east wall
- // Loot node fits gameplay: calm centre, clear it, walk north corridor into next room from south
- const pl=S.player();pl.x=0;pl.z=-1.5;S.update(1/30);
- if(!S.state().doorOpen)fails++;
- const door=S.roomDoors()[0],ap=S.doorApproach(door);
- pl.x=ap[0];pl.z=door.side==='N'?-st.bz+1.2:ap[1];S.checkDoors();
- st=S.state();
- if(st.roomIdx!==bi+2)fails++;
- if(st.entryHeading!=='N'||st.pz<st.bz-4.5)fails++;
-}catch(err){console.error('connected layout assert',err);fails++}
+ if(turns<3)fails++; // spine actually turns
+ if(new Set(bossNames).size!==5)fails++; // five different floor bosses
+ // Altar detour: ring opens door, back door returns to junction, re-entry stays cleared
+ let altarDone=false;
+ for(let floor=0;floor<5&&!altarDone;floor++){
+  S.startRun(777001+floor);S.setLevel(floor);
+  const st=S.state(),di=st.floorLayout.findIndex(n=>n.side&&['loot','shrine','relic','rest','shop'].includes(n.type));
+  if(di<0)continue;
+  const junction=st.floorLayout[di].links[0];
+  S.enterRoom(di,true);
+  if(S.state().doorOpen)fails++;
+  const pl=S.player();pl.x=0;pl.z=-1.5;S.update(1/30);
+  if(!S.state().doorOpen)fails++;
+  if(!S.state().floorLayout[di].cleared)fails++;
+  const back=S.roomDoors().find(d=>d.target===junction);
+  if(!back||back.label!=='BACK')fails++;
+  const ap=S.doorApproach(back),bz=S.state().bz,bx=S.state().bx;
+  pl.x=back.side==='E'?bx-1.2:back.side==='W'?-bx+1.2:ap[0];
+  pl.z=back.side==='N'?-bz+1.2:back.side==='S'?bz-1.2:ap[1];
+  S.checkDoors();
+  if(S.state().roomIdx!==junction)fails++;
+  // junction offers spine + detour + back doors
+  if(S.roomDoors().length<3)fails++;
+  if(!S.roomDoors().some(d=>d.target===di&&/DETOUR/.test(d.label)))fails++;
+  S.enterRoom(di,true);
+  const re=S.state();
+  if(!re.doorOpen||re.enemies!==0)fails++; // cleared stays cleared, no respawn
+  altarDone=true;
+ }
+ if(!altarDone)fails++;
+ if(/box\(0,\.1,0,\.5,\.2,7/.test(html))fails++; // mystery cross decor gone
+ if(!/STEP INTO THE GOLD RING/.test(html))fails++;
+}catch(err){console.error('floor graph assert',err);fails++}
 repairs=S.layoutRepairs();
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);

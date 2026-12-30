@@ -2,9 +2,27 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat30
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat31
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH`
 
+
+FLOOR GRAPH (Lena order): each floor is now generated as a graph, not a
+fixed route. A seeded seven-room spine (combat/runner/elite pacing,
+elite guaranteed) turns through adjacent cells and ends in a boss room;
+two side detour rooms (loot/shrine/relic/rest/shop/elite) hang off
+junction rooms as optional reward/risk dead ends. Every graph link is a
+real door in the shared wall — forward, detour and BACK doors — so you
+can detour, backtrack, and re-enter cleared rooms, which stay cleared
+with no respawn. The minimap draws the whole graph with detour cells,
+link corridors and cleared ticks; boss distance is graph distance.
+Every floor now ends with a roster boss (12-boss rotation, never the
+same twice in a row) with its named pattern, phases, echo and prayer;
+the final floor keeps the full-HP Herald-scale fight, and the exit door
+opens after the boss. Empty node rooms are reworked into altars: a
+pulsing gold ring, light pillar, beacon, path dashes from the entry
+door and a distinct pedestal per reward (chest/shrine/relic/rest/shop),
+with the objective and prompt saying to step into the gold ring — the
+old mystery cross you had to walk across is gone.
 
 ARCHIVE SOLID GUARD (Osaka PAUSE TYPE rows): the archive sheet was
 translucent (rgba .92 over a .74 backdrop), so title and pause text bled

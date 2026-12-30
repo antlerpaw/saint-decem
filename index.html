@@ -1080,6 +1080,9 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 /* ARCHIVE SOLID GUARD Osaka rows: archive sheet was translucent, title and pause text bled through it and scrolled rows showed above the sticky CLOSE bar */
 #archiveBox,#pauseArchiveBox{background:#0a090b!important;box-shadow:0 0 0 100vmax rgba(5,3,5,.92),0 18px 60px rgba(0,0,0,.85),0 0 0 2px rgba(255,223,61,.35)!important}
 .archClose{box-shadow:0 -14px 0 #0a090b,0 6px 14px rgba(0,0,0,.55)!important}
+/* FLOOR GRAPH title stamp never under OPEN badge, caseName one line */
+#titleScr #buildStamp{max-width:calc(100% - 118px)!important}
+#caseName{white-space:nowrap;font-size:11px;letter-spacing:.04em}
 </style></head><body><svg width='0' height='0' style='position:absolute' aria-hidden='true'><defs><symbol id='i-petal' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3C21 9 21 16 16 22 11 16 11 9 16 3Z'/><path d='M16 22v7M10 26c4-3 8-3 12 0'/></symbol><symbol id='i-orb' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='8'/><path d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M25 7l-3 3'/></symbol><symbol id='i-halo' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='16' cy='13' rx='12' ry='6'/><ellipse cx='16' cy='13' rx='6' ry='2.6'/></symbol><symbol id='i-thorn' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 27C12 18 20 10 27 5M12 21l-5 1 3-5M18 15l-5 1 3-5M23 10l-4 1 2-4'/></symbol><symbol id='i-hand' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M10 28V13M15 28V8M20 28V10M25 28V15M10 20c-4-1-5-6-2-8 2 2 2 5 2 8ZM8 28h19'/></symbol><symbol id='i-tithe' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='11'/><path d='M16 9v14M20 12c-1-2-7-2-7 1 0 4 8 2 8 5 0 3-7 3-8 0'/></symbol><symbol id='i-verdict' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c5 6 5 13 0 19-5-6-5-13 0-19Z'/><path d='M6 27h20M10 23l6 4 6-4'/></symbol><symbol id='i-katana' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 27L23 9M23 9l4-5-1 6M9 19l4 4M5 27l-2 2'/></symbol><symbol id='i-claw' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4c3 8 3 16-2 24M16 3c3 9 3 17-2 25M25 4c3 8 3 16-2 24'/></symbol><symbol id='i-staff' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 12v17M16 12a6 6 0 1 1 6-6M22 6l4-3'/></symbol><symbol id='i-star' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l3 8 9-3-6 7 6 7-9-3-3 8-3-8-9 3 6-7-6-7 9 3Z'/></symbol><symbol id='i-jump' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V8M8 15l8-8 8 8M7 28h18'/></symbol><symbol id='i-weave' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 22c6-13 16-15 23-6M28 16l-7-1 3-6M6 27c7-4 14-4 20 0'/></symbol><symbol id='i-door' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M9 28V6h14v22M9 28h14M19 17h.1M16 3v3'/></symbol><symbol id='i-skull' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 20a8 8 0 1 1 16 0v6H8Z'/><circle cx='12' cy='16' r='2'/><circle cx='20' cy='16' r='2'/><path d='M13 26v3M19 26v3'/></symbol><symbol id='i-pulse' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 16h7l3-8 5 16 3-8h8'/></symbol><symbol id='i-karma' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c4 6 8 9 8 15a8 8 0 1 1-16 0c0-6 4-9 8-15Z'/><path d='M16 14c2 3 4 4 4 7a4 4 0 1 1-8 0c0-3 2-4 4-7Z'/></symbol><symbol id='i-shield' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l10 4v9c0 7-4 10-10 13C10 26 6 23 6 16V7Z'/><path d='M11 16l4 4 7-8'/></symbol><symbol id='i-die' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='22' height='22' rx='4'/><circle cx='11' cy='11' r='1.8'/><circle cx='21' cy='11' r='1.8'/><circle cx='16' cy='16' r='1.8'/><circle cx='11' cy='21' r='1.8'/><circle cx='21' cy='21' r='1.8'/></symbol><symbol id='i-lock' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='10'/><circle cx='16' cy='16' r='3'/><path d='M16 2v6M16 24v6M2 16h6M24 16h6'/></symbol><symbol id='i-ash' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 27c2-8 6-13 9-20 3 7 7 12 9 20M11 27h10M13 20h6'/></symbol><symbol id='i-seed' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V15M16 15C16 9 12 6 6 6c0 6 4 9 10 9ZM16 12c0-6 4-9 10-9 0 6-4 9-10 9Z'/></symbol><symbol id='i-archive' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 10h22v17H5zM3 10l3-5h20l3 5M12 16h8'/></symbol><symbol id='i-sound' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13v6h5l8 7V6l-8 7Z'/><path d='M22 11c3 3 3 7 0 10M25 8c5 5 5 11 0 16'/></symbol><symbol id='i-up' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V6M8 13l8-8 8 8'/></symbol><symbol id='i-rose' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='13' r='7'/><path d='M16 8a5 5 0 1 1-5 5 3.5 3.5 0 1 0 3.5-3.5M16 20v9M16 25c-4 0-6-2-7-5 4 0 6 2 7 5Z'/></symbol></defs></svg>
 <canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
@@ -1111,7 +1114,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><div id="buildStamp">4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD</div>
+ <div class="bigstamp">OPEN</div><div id="buildStamp">4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -1368,15 +1371,16 @@ function applyShrine(){const b=BLESSINGS[Math.floor(seedStream("shrine",1)*BLESS
  caption("SHRINE — "+b.name+" + "+(c?c.name:"NO CURSE LEFT"),"gold",2.4);cutin("BLESSING AND CURSE",b.name+" / "+(c?c.name:"CLEAN"));
  stamp("shrine","Shrine blessing and curse");if(c)stamp("curse-"+c.id,"Survived "+c.name);
  if(typeof store!=="undefined"&&store.meta)store.meta.curses=(store.meta.curses||0)+(c?1:0);sfx.stamp();return{b,c}}
-/* FLOORS FIX district floors 7 bigger rooms branch inserts extra room whole round much longer */
-function floorPlan(lv){const v=Math.floor(hash01(lv+levelLoop*5,levelLoop,555)*4); /* ENDLESS ACT 4 floors plus boss floor cycle seed variation per cycle */ /* district floors 7 bigger rooms rethink room floor amount */
- const plans=[
-  [["combat","branch","combat","runner","elite","branch","boss"],["combat","combat","branch","combat","elite","branch","boss"],["combat","branch","runner","combat","elite","branch","boss"],["combat","combat","branch","runner","elite","branch","boss"]],
-  [["combat","branch","elite","combat","runner","branch","boss"],["runner","combat","branch","elite","combat","branch","boss"],["combat","combat","branch","runner","elite","branch","boss"],["combat","branch","combat","elite","runner","branch","boss"]],
-  [["runner","branch","combat","elite","combat","branch","boss"],["combat","runner","branch","elite","runner","branch","boss"],["combat","branch","runner","combat","elite","branch","boss"],["elite","combat","branch","runner","combat","branch","boss"]],
-  [["combat","branch","elite","runner","combat","branch","boss"],["elite","branch","combat","combat","runner","branch","boss"],["combat","elite","branch","runner","elite","branch","boss"],["runner","elite","branch","combat","elite","branch","boss"]],
-  [["combat","branch","elite","combat","runner","elite","boss"],["elite","combat","branch","runner","elite","branch","boss"],["combat","runner","branch","elite","combat","elite","boss"],["combat","branch","runner","elite","runner","branch","boss"]]];
- return plans[Math.min(4,lv+levelLoop)][v]}
+/* FLOOR GRAPH generated floor: seeded spine pacing, side detours hang off junctions, boss closes the spine */
+function floorPlan(lv){const h=(slot,salt)=>hash01(lv+levelLoop*5,slot*31+7,salt);
+ const spine=["combat","combat","combat","elite","combat","combat","boss"];
+ if(lv>=2&&h(0,101)<.35)spine[0]="runner";
+ if(h(2,103)<.4)spine[2]="runner";else if(lv>=3&&h(2,107)<.3)spine[2]="elite";
+ if(h(3,109)<.35){spine[3]="combat";spine[4]="elite"}else if(h(4,113)<.45)spine[4]="runner";
+ if(h(5,127)<.45)spine[5]="elite";
+ if(spine[3]==="elite"&&spine[4]==="elite")spine[4]="combat";
+ if(!spine.includes("elite"))spine[3]="elite";
+ return spine} /* FLOOR GRAPH spine generated per floor cycle seed, elite guaranteed, runner rationed */
 function branchPair(){const opts=[{label:"LOOT ◆",choice:"loot"},{label:"ELITE ★ RISK",choice:"elite"},{label:"SHRINE ◎ CURSE",choice:"shrine"},{label:"RELIC ◆",choice:"relic"},{label:"REST ♥",choice:"rest"},{label:"SHOP $40",choice:"shop"}]; /* ROGUELIKE FLOOR GRAPH risk reward door choices rest shop nodes */
  const a=Math.floor(seedStream("branch",branchCount*2)*6);let b=Math.floor(seedStream("branch",branchCount*2+1)*6);if(b===a)b=(a+1+Math.floor(hash01(level,roomIdx,9)*5))%6;
  return[makeDoor("W",doorPickSide("W",(hash01(level,roomIdx,31)*2-1)*4),opts[a]),makeDoor("E",doorPickSide("E",(hash01(level,roomIdx,37)*2-1)*4),opts[b])]} /* CONNECTED LAYOUT branch fork west east doors in side walls, chosen room joins layout */
@@ -1438,7 +1442,7 @@ const LEVELS=[
 let level=0,levelResonance=0,levelKills=0,levelLoop=0;const ACT_FLOORS=5;function districtIdx(){return (levelLoop+level)%5} /* ENDLESS ACT district rotation all five districts cycle */
 /* WHOLE ROGUELIKE LEVELS: floor -> rooms/corridors/doors -> branch loot|elite -> elite -> boss -> aug -> next floor */
 let roomMod=0,flowT=0,flowChain=0; /* GAMEPLAY LEVEL PERFECT room geometry variety spawn choreography enemy pacing reinforcement elite enrage boss adds aug balance caps first10s metrics */ /* FLOW INTEGRATION seamless levels dopamine preserved */const ROOM_MODS=["","GOLD RUSH — DOUBLE ESSENCE","THORN STORM — FASTER IMPS","QUIET TAPE — SLOWER, RICHER","HALO RAIN — HALO DRIPS IN"];
-let floorRooms=["combat","combat","branch","combat","elite","boss"],floorLayout=[],pendingEntryPos=0,roomIdx=0,roomType="combat",
+let floorRooms=["combat","combat","combat","elite","combat","combat","boss"],floorLayout=[],pendingEntryPos=0,roomIdx=0,roomType="combat",curEntryHeading="N",prevRoomIdx=-1,nodePrompted=false,
 roomQuota=6,roomSpawned=0,roomKills=0,doorOpen=false,roomDoorSet=[],lootTaken=false,pendingFloor=null,doorLatch="",floorClearLatch="",visitedRooms=new Set([0]),spawnQueue=[],roomShape="RING",roomSizeClass="M",roomArea=1300,roomPace="FLOW",bossDown=false,clearWatchAt=0,clearWatchKills=-1;
 const ROOM_LABEL={combat:"COMBAT ROOM",branch:"BRANCH HALL",loot:"LOOT ROOM",elite:"ELITE ROOM",boss:"BOSS ROOM",runner:"RUNNER CORRIDOR",shrine:"SHRINE ROOM",relic:"RELIC VAULT",rest:"REST NODE",shop:"SHOP NODE"};
 const BOSS_ROSTER=[ /* BOSS ROSTER rotation distinct patterns names models telegraphs no repeat immediately */
@@ -1458,41 +1462,67 @@ let lastBossIdx=-1,curBoss=null;
 function pickBoss(){let idx=Math.floor(seedStream("boss",levelLoop*7+1)*BOSS_ROSTER.length)%BOSS_ROSTER.length;
  if(idx===lastBossIdx)idx=(idx+1+Math.floor(seedStream("boss2",levelLoop*7+3)*(BOSS_ROSTER.length-1)))%BOSS_ROSTER.length;
  lastBossIdx=idx;curBoss=BOSS_ROSTER[idx];return curBoss} /* BOSS ROSTER seed cycle pick no immediate repeat */
+function pickBossForFloor(lv){const off=Math.floor(hash01(runSeed,77,1234)*BOSS_ROSTER.length); /* FLOOR GRAPH boss rotation stable within a run */
+ const idx=(off+levelLoop*ACT_FLOORS+lv)%BOSS_ROSTER.length;lastBossIdx=idx;curBoss=BOSS_ROSTER[idx];return curBoss} /* FLOOR GRAPH roster boss every floor, rotation never repeats back to back */
 /* CONNECTED LAYOUT rooms are cells in one floor plan, doors sit in the shared wall, corridors and entry arches join them */
 const DIRV={N:[0,-1],E:[1,0],W:[-1,0],S:[0,1]},DIR_OPP={N:"S",S:"N",E:"W",W:"E"},DIR_ANGLE={N:-Math.PI/2,E:0,W:Math.PI,S:Math.PI/2};
-function layoutNode(i){return floorLayout[i]||{gx:0,gy:-i,dir:"N"}}
-function entryHeading(){return layoutNode(roomIdx).dir||"N"}
+function layoutNode(i){return floorLayout[i]||{gx:0,gy:-i,dir:"N",type:floorRooms[i]||"combat",links:[],cleared:false}}
+function entryHeading(){return curEntryHeading||layoutNode(roomIdx).dir||"N"}
 function entrySide(){return DIR_OPP[entryHeading()]}
-function exitDir(){if(roomType==="branch")return "W/E";const n=floorLayout[roomIdx+1];return n?n.dir:"N"}
-function buildFloorLayout(fromIdx){ /* CONNECTED LAYOUT deterministic snake plan, no cell reused, branch suffix rejoins north */
- if(!floorLayout.length||fromIdx===0)floorLayout=[{gx:0,gy:0,dir:"N"}];
- const start=Math.max(1,fromIdx||1);floorLayout.length=Math.min(floorLayout.length,start);
- const occupied=new Set(floorLayout.map(n=>n.gx+","+n.gy));
- for(let i=start;i<floorRooms.length;i++){
-  const prev=floorLayout[i-1],prevType=floorRooms[i-1],type=floorRooms[i];
-  let dirs;
-  if(prevType==="branch"||prevType==="runner"||type==="runner")dirs=["N"];
-  else{
-   const h=hash01(level+levelLoop*5,i*17+floorRooms.length,4242),turn=h<.42?(h<.21?"W":"E"):null;
-   dirs=turn?[turn,"N",turn==="W"?"E":"W"]:["N",h<.71?"E":"W",h<.71?"W":"E"];
+function bossNodeIdx(){const i=floorRooms.indexOf("boss");return i<0?floorRooms.length-1:i}
+function bossDist(from){const target=bossNodeIdx(),seen=new Map([[from,0]]),q=[from];
+ while(q.length){const cur=q.shift();if(cur===target)return seen.get(cur);
+  for(const j of layoutNode(cur).links||[])if(!seen.has(j)){seen.set(j,seen.get(cur)+1);q.push(j)}}
+ return Math.max(0,target-from)} /* FLOOR GRAPH boss distance is graph distance, detours count honestly */
+function exitDir(){const d=roomDoorSet.find(q=>q.target!==undefined&&q.target>=0&&!q.back);if(d)return d.side;
+ const node=layoutNode(roomIdx),dirs=(node.links||[]).filter(j=>j!==prevRoomIdx).map(j=>{const nb=layoutNode(j);
+  return nb.gx>node.gx?"E":nb.gx<node.gx?"W":nb.gy<node.gy?"N":"S"});
+ return dirs.find(x=>x==="E"||x==="W")||dirs[0]||"N"} /* FLOOR GRAPH exit dir from graph links before doors freeze */
+function buildFloorLayout(fromIdx){ /* FLOOR GRAPH generate the whole floor: turning spine, two side detour rooms, links are the doors */
+ if(fromIdx&&floorLayout.length>=floorRooms.length)return floorLayout;
+ const spine=floorPlan(level),nodes=[{gx:0,gy:0,dir:"N",type:spine[0],links:[],cleared:false,side:false}];
+ const occupied=new Set(["0,0"]);
+ for(let i=1;i<spine.length;i++){
+  const prev=nodes[i-1],type=spine[i];let dirs;
+  if(prev.type==="runner"||type==="runner")dirs=["N"];
+  else{const h=hash01(level+levelLoop*5,i*17+spine.length,4242),turn=h<.55?(h<.275?"W":"E"):null;
+   dirs=turn?[turn,"N",turn==="W"?"E":"W"]:["N",h<.78?"E":"W",h<.78?"W":"E"];
    if(prev.dir==="E")dirs=dirs.filter(d=>d!=="W");if(prev.dir==="W")dirs=dirs.filter(d=>d!=="E");
-   if(i>=2&&floorLayout[i-1].dir===floorLayout[i-2].dir&&floorLayout[i-1].dir!=="N")dirs=["N",...dirs.filter(d=>d!=="N")];
-  }
+   if(i>=2&&nodes[i-1].dir===nodes[i-2].dir&&nodes[i-1].dir!=="N")dirs=["N",...dirs.filter(d=>d!=="N")]}
   let chosen="N";
   for(const d of dirs){const gx=prev.gx+DIRV[d][0],gy=prev.gy+DIRV[d][1];if(!occupied.has(gx+","+gy)){chosen=d;break}}
-  const node={gx:prev.gx+DIRV[chosen][0],gy:prev.gy+DIRV[chosen][1],dir:chosen};
-  floorLayout.push(node);occupied.add(node.gx+","+node.gy);
+  const node={gx:prev.gx+DIRV[chosen][0],gy:prev.gy+DIRV[chosen][1],dir:chosen,type,links:[i-1],cleared:false,side:false};
+  nodes.push(node);prev.links.push(i);occupied.add(node.gx+","+node.gy)}
+ /* side detours: optional reward/risk rooms off junctions, dead ends you backtrack from */
+ const pool=["loot","shrine","relic","rest","shop","elite"];
+ const a=Math.floor(hash01(level+levelLoop*5,41,9001)*pool.length);
+ let b=Math.floor(hash01(level+levelLoop*5,43,9007)*pool.length);if(b===a)b=(a+2)%pool.length;
+ const detours=[{at:1,type:pool[a]},{at:4,type:pool[b]}];
+ for(const det of detours){
+  let placed=false;
+  for(const at of[det.at,2,3,5,1,4]){
+   if(placed||at>=spine.length-1)continue;
+   const jn=nodes[at],exitSide=nodes[at+1]?nodes[at+1].dir:null,entryS=DIR_OPP[jn.dir];
+   const cand=["E","W","N","S"].filter(d=>d!==exitSide&&d!==entryS)
+    .sort((x,y)=>hash01(level+at,x.charCodeAt(0),9100)-hash01(level+at,y.charCodeAt(0),9100));
+   for(const d of cand){
+    const gx=jn.gx+DIRV[d][0],gy=jn.gy+DIRV[d][1];
+    if(occupied.has(gx+","+gy))continue;
+    const idx=nodes.length;
+    nodes.push({gx,gy,dir:d,type:det.type,links:[at],cleared:false,side:true});
+    jn.links.push(idx);occupied.add(gx+","+gy);placed=true;break}}
  }
+ floorLayout=nodes;floorRooms=nodes.map(n=>n.type);
  return floorLayout}
-function insertBranchRoom(choice,side){ /* CONNECTED LAYOUT chosen fork room becomes a real layout cell, suffix translated or rebuilt */
+function insertBranchRoom(choice,side){ /* legacy fork insert kept for old saves/tests; generated floors use detour links instead */
  const at=roomIdx+1,branch=layoutNode(roomIdx),dx=DIRV[side][0];
  floorRooms.splice(at,0,choice);
- const suffix=floorLayout.slice(at).map(n=>({gx:n.gx+dx,gy:n.gy,dir:n.dir}));
- floorLayout.splice(at,0,{gx:branch.gx+dx,gy:branch.gy,dir:side});
+ const suffix=floorLayout.slice(at).map(n=>({gx:n.gx+dx,gy:n.gy,dir:n.dir,type:n.type,links:n.links,cleared:n.cleared,side:n.side}));
+ floorLayout.splice(at,0,{gx:branch.gx+dx,gy:branch.gy,dir:side,type:choice,links:[roomIdx],cleared:false,side:true});
  for(let j=0;j<suffix.length;j++)floorLayout[at+1+j]=suffix[j];
  const seen=new Set();let collision=false;
  for(const n of floorLayout){const k=n.gx+","+n.gy;if(seen.has(k))collision=true;seen.add(k)}
- if(collision)buildFloorLayout(at+1);
+ if(collision)buildFloorLayout(0);
  visitedRooms=new Set([...visitedRooms].map(i=>i>=at?i+1:i));
  return floorLayout}
 function doorWallPoint(side,pos){const L=LV();return side==="N"?[pos,-L.bz-1]:side==="S"?[pos,L.bz+1]:side==="E"?[L.bx+1,pos]:[-L.bx-1,pos]}
@@ -1530,44 +1560,69 @@ function doorPosFor(side){const L=LV();if(roomType==="runner"||roomType==="boss"
  const span=(side==="N"||side==="S"?L.bx:L.bz)*lim;
  return doorPickSide(side,(hash01(level,roomIdx,777)*2-1)*span)} /* DOORS VARY seeded door locations corridors apex safe no clip */
 function doorX(){const d=roomDoorSet[0];return d?(d.side==="N"||d.side==="S"?d.pos:d.x):doorPosFor("N")}
-function doorDir(){if(roomType==="branch")return "◀ WEST · EAST ▶";const side=roomDoorSet.length?roomDoorSet[0].side:exitDir();
- return side==="E"?"EAST ▶":side==="W"?"◀ WEST":"NORTH ↑"} /* OSAKA FIT3 doors short dir no truncation CONNECTED LAYOUT exit wall named */
+function doorDir(){const fwd=roomDoorSet.filter(d=>!d.back);
+ if(fwd.length>1)return "CHOOSE DOOR";
+ const side=fwd.length?fwd[0].side:exitDir();
+ return side==="E"?"EAST ▶":side==="W"?"◀ WEST":side==="S"?"SOUTH ▼":"NORTH ↑"} /* FLOOR GRAPH door choice named, single exit wall named */
 function computeRoomDoors(){if(roomType==="branch")return branchPair();
- const side=exitDir();return[makeDoor(side,doorPosFor(side),{label:roomIdx>=floorRooms.length-1?"EXIT FLOOR":"NEXT ROOM",next:floorRooms[roomIdx+1]||"floor"})]}
+ const node=layoutNode(roomIdx),doors=[];
+ for(const j of node.links||[]){
+  const nb=layoutNode(j),dx=nb.gx-node.gx,dy=nb.gy-node.gy;
+  const side=dx===1?"E":dx===-1?"W":dy===-1?"N":"S";
+  const back=j===prevRoomIdx||(node.side&&j===node.links[0]);
+  const label=nb.type==="boss"?"BOSS ☠":nb.side?"DETOUR "+ROOM_LABEL[nb.type].replace(" ROOM","").replace(" NODE","").replace(" VAULT",""):back?"BACK":ROOM_LABEL[nb.type].replace(" ROOM","").replace(" CORRIDOR","");
+  const pos=side===entrySide()?doorPickSide(side,pendingEntryPos||0):doorPosFor(side);
+  doors.push(makeDoor(side,pos,{label,target:j,back:!!back,next:nb.type}))}
+ if(roomType==="boss"){const used=new Set(doors.map(d=>d.side));
+  const side=["N","E","W","S"].find(x=>!used.has(x))||"N";
+  doors.push(makeDoor(side,doorPosFor(side),{label:"EXIT FLOOR",target:-1,back:false,next:"floor"}))}
+ return doors} /* FLOOR GRAPH every link is a real door in the shared wall, detour and back doors included */
 function roomDoors(){return (roomDoorSet.length?roomDoorSet:computeRoomDoors()).map(d=>Object.assign({},d))} /* DOORS EXIST AT ENTRY frozen door set locked bars until clear no spawn clip */
 function shortDoorLabel(x){const s=String(x||"DOOR").replace(" ROOM","").replace(" CORRIDOR","");return s.length<=16?s:s.slice(0,16).replace(/\s+\S*$/,"")||s.slice(0,16)} /* OSAKA doors labels short no clip */
-function drawMinimap(){const sig=[level,levelLoop,roomIdx,doorOpen?1:0,roomKills,roomQuota,roomType,roomShape,visitedRooms.size,floorRooms.length,floorLayout.map(n=>n.gx+","+n.gy).join(";"),roomDoorSet.map(d=>d.side+d.pos+":"+d.label).join(","),floorRooms[roomIdx+1]||""].join("|") /* OSAKA FIT3 minimap door sig no stale objective CONNECTED LAYOUT plan sig */;if(sig===mapCacheSig)return;mapCacheSig=sig; /* OSAKA archive lag minimap cache no redraw churn */const c=$("minimapCv");if(!c)return;const g=c.getContext("2d");
- /* CONNECTED LAYOUT minimap is the floor plan: rooms as cells, corridors as joins, branch fork ghost cells west/east */
+function drawMinimap(){const bossE=enemies.find(e=>e.boss&&!e.dead);
+ const sig=[level,levelLoop,roomIdx,doorOpen?1:0,roomKills,roomQuota,roomType,roomShape,visitedRooms.size,floorRooms.length,
+  floorLayout.map(n=>n.gx+","+n.gy+(n.cleared?"c":"")).join(";"),
+  roomDoorSet.map(d=>d.side+d.pos+":"+d.label).join(","),bossE?Math.ceil(bossE.hp):"",lootTaken?1:0].join("|"); /* FLOOR GRAPH minimap sig graph cleared boss hp */
+ if(sig===mapCacheSig)return;mapCacheSig=sig;
+ const c=$("minimapCv");if(!c)return;const g=c.getContext("2d");
+ /* FLOOR GRAPH minimap is the generated floor graph: spine, detour cells, link corridors, cleared ticks */
  if(floorLayout.length<floorRooms.length)buildFloorLayout(0);
  const W=c.width,H=c.height,n=floorRooms.length;
  const glyph={combat:"✕",branch:"?",loot:"●",elite:"★",boss:"☠",runner:"≫",shrine:"◎",relic:"◆",rest:"♥",shop:"$"};
- const cells=floorLayout.slice(0,n).map((nd,i)=>({gx:nd.gx,gy:nd.gy,i,ghost:false}));
- const bi=floorRooms.indexOf("branch",roomIdx);
- if(bi>=0&&floorLayout[bi]){cells.push({gx:floorLayout[bi].gx-1,gy:floorLayout[bi].gy,i:bi,ghost:true});cells.push({gx:floorLayout[bi].gx+1,gy:floorLayout[bi].gy,i:bi,ghost:true})}
+ const cells=floorLayout.slice(0,n).map((nd,i)=>({gx:nd.gx,gy:nd.gy,i,side:!!nd.side,cleared:!!nd.cleared}));
  const minX=Math.min(...cells.map(q=>q.gx)),maxX=Math.max(...cells.map(q=>q.gx)),minY=Math.min(...cells.map(q=>q.gy)),maxY=Math.max(...cells.map(q=>q.gy));
  const cell=Math.min(38,(W-24)/Math.max(1,maxX-minX+1),(H-16)/Math.max(1,maxY-minY+1));
  const ox=(W-cell*(maxX-minX+1))/2,oy=(H-cell*(maxY-minY+1))/2;
  const px=q=>ox+(q.gx-minX+.5)*cell,py=q=>oy+(q.gy-minY+.5)*cell;
  g.clearRect(0,0,W,H);g.lineCap="round";
- for(let i=1;i<n;i++){const a=cells[i-1],b=cells[i];g.strokeStyle=i<=roomIdx?"#c1121f":"rgba(242,234,217,.34)";g.lineWidth=Math.max(4,cell*.18);
-  g.beginPath();g.moveTo(px(a),py(a));g.lineTo(px(b),py(b));g.stroke()}
- if(bi>=0&&floorLayout[bi]){g.strokeStyle="rgba(212,160,23,.55)";g.lineWidth=3;if(g.setLineDash)g.setLineDash([5,5]);
-  for(const q of cells.filter(q=>q.ghost)){g.beginPath();g.moveTo(px(cells[bi]),py(cells[bi]));g.lineTo(px(q),py(q));g.stroke()}
-  if(g.setLineDash)g.setLineDash([])}
- for(const q of cells){const x=px(q),y=py(q),dims=q.ghost?[16,16]:(SHAPE_DIMS[shapeAt(level,q.i,floorRooms[q.i])]||[20,20]);
-  const nw=clamp(cell*.92,15,36),nh=clamp(cell*.92,15,36); /* minimap footprint sizes connected plan cells */
-  const cur=!q.ghost&&q.i===roomIdx,done=!q.ghost&&!cur&&visitedRooms.has(q.i);
-  g.fillStyle=q.ghost?"rgba(36,26,32,.55)":cur?"#d4a017":done?"#c1121f":"#241a20";
-  g.strokeStyle=q.ghost?"rgba(212,160,23,.7)":cur?"#f2ead9":done?"rgba(242,234,217,.75)":"rgba(242,234,217,.45)";g.lineWidth=cur?4:2.5;
+ const drawn=new Set();
+ for(let i=0;i<n;i++)for(const j of layoutNode(i).links||[]){
+  const k=Math.min(i,j)+"-"+Math.max(i,j);if(drawn.has(k))continue;drawn.add(k);
+  const a=cells[i],b=cells[j],detour=a.side||b.side;
+  g.strokeStyle=detour?"rgba(212,160,23,.65)":(a.cleared&&b.cleared)?"#c1121f":"rgba(242,234,217,.38)";
+  g.lineWidth=Math.max(4,cell*.18);if(detour&&g.setLineDash)g.setLineDash([6,5]);
+  g.beginPath();g.moveTo(px(a),py(a));g.lineTo(px(b),py(b));g.stroke();if(g.setLineDash)g.setLineDash([])}
+ for(const q of cells){const x=px(q),y=py(q);
+  const nw=clamp(cell*(q.side?.72:.92),13,36),nh=clamp(cell*(q.side?.72:.92),13,36);
+  const cur=q.i===roomIdx,done=!cur&&q.cleared;
+  g.fillStyle=cur?"#d4a017":done?"#c1121f":q.side?"#2e2114":"#241a20";
+  g.strokeStyle=cur?"#f2ead9":q.side?"rgba(212,160,23,.85)":done?"rgba(242,234,217,.75)":"rgba(242,234,217,.45)";g.lineWidth=cur?4:2.5;
   if(g.roundRect){g.beginPath();g.roundRect(x-nw/2,y-nh/2,nw,nh,6);g.fill();g.stroke()}
   else{g.fillRect(x-nw/2,y-nh/2,nw,nh);g.strokeRect(x-nw/2,y-nh/2,nw,nh)}
-  g.fillStyle=cur?"#0d0a0c":"#f2ead9";g.font="900 "+Math.max(13,Math.min(20,cell*.55))+"px monospace";g.textAlign="center";g.textBaseline="middle";
-  g.fillText(q.ghost?"?":done?"✓":(glyph[floorRooms[q.i]]||"✕"),x,y+1)}
+  g.fillStyle=cur?"#0d0a0c":"#f2ead9";g.font="900 "+Math.max(12,Math.min(20,cell*.55))+"px monospace";g.textAlign="center";g.textBaseline="middle";
+  g.fillText(done?"✓":(glyph[floorRooms[q.i]]||"✕"),x,y+1)}
  const ms=$("mapShape");if(ms)ms.textContent=roomShape;
- const o=$("objective");if(o)o.innerHTML=doorOpen?(roomType==="branch"?IC("door")+" CHOOSE DOOR":IC("door")+" GO "+doorDir()):roomType==="loot"?IC("orb")+" OPEN CHEST":roomType==="shrine"?IC("halo")+" TAKE SHRINE":roomType==="rest"?IC("petal")+" REST ♥":roomType==="shop"?IC("orb")+" SHOP $40":roomType==="boss"?IC("skull")+" SLAY THE BOSS":IC("skull")+" SLASH "+Math.max(0,roomQuota-roomKills)+" LEFT"; /* OSAKA FIT7 objective verb remaining plain no fraction pile */
- const mn=$("mapNext");if(mn){const _ra=floorRooms.slice(roomIdx+1);const route=_ra.slice(0,4).map(r=>glyph[r]||"·").join(" ")+(_ra.length>4?" …":""); /* OSAKA FIT3 mapNext route capped no pile */ /* ROGUELIKE FLOOR GRAPH route ahead preview seed nodes */
-  if(roomType==="branch"&&doorOpen&&roomDoors().length>=2)mn.innerHTML="<span class='doorChoice'>◀ <b>LEFT</b> "+shortDoorLabel(roomDoors()[0].label)+"</span><span class='doorChoice'><b>RIGHT</b> "+shortDoorLabel(roomDoors()[1].label)+" ▶</span>"; /* OSAKA FIT7 door choice stacked labels one voice no pile */
-  else mn.textContent=doorOpen?("GO "+doorDir()+" · "+shortDoorLabel((roomDoors()[0]||{}).label)):("DOOR LOCKED · NEXT "+(roomIdx+1<n?ROOM_LABEL[floorRooms[roomIdx+1]].replace(" ROOM","").replace(" CORRIDOR","").replace(" HALL","").replace(" NODE",""):"FLOOR CLEAR")+" · "+(n-1-roomIdx)+" TO BOSS")} /* OSAKA FIT7 mapNext progression dup cut casebar owns floor room */}
+ const nodeRoom=["loot","shrine","relic","rest","shop"].includes(roomType);
+ const o=$("objective");if(o)o.innerHTML=doorOpen?(roomDoorSet.filter(d=>!d.back).length>1?IC("door")+" CHOOSE DOOR":IC("door")+" GO "+doorDir())
+  :nodeRoom?IC("halo")+" "+({loot:"OPEN THE CHEST ↑",shrine:"TAKE THE SHRINE ↑",relic:"TAKE THE RELIC ↑",rest:"REST AT THE ALTAR ↑",shop:"SHOP AT THE ALTAR ↑"}[roomType])
+  :roomType==="boss"?IC("skull")+" SLAY "+((curBoss||{}).name||"THE BOSS")
+  :IC("skull")+" SLASH "+Math.max(0,roomQuota-roomKills)+" LEFT"; /* FLOOR GRAPH objective altar verb boss name door choice */
+ const mn=$("mapNext");if(mn){
+  const arrow={N:"↑",E:"▶",W:"◀",S:"▼"};
+  if(roomType==="boss"&&bossE&&!doorOpen)mn.textContent="☠ "+bossE.bossDef.name+" · "+bossE.bossDef.pattern+" · HP "+Math.ceil(bossE.hp)+"/"+bossE.maxHp;
+  else if(doorOpen)mn.innerHTML=roomDoorSet.map(d=>"<span class='doorChoice'>"+arrow[d.side]+" <b>"+shortDoorLabel(d.label)+"</b></span>").join(" ");
+  else if(nodeRoom)mn.textContent="STEP INTO THE GOLD RING — DOOR OPENS";
+  else mn.textContent="DOOR LOCKED · BOSS IN "+bossDist(roomIdx)+" · DETOURS ◆ ON MAP"} /* FLOOR GRAPH mapNext door choices boss bar altar prompt */}
 /* LEVELS VARIOUS SHAPES SIZES BIGGER LEVELS district arenas footprint variety wide tall compact huge pacing variety */
 const ROOM_SHAPES=["RING","PILLARS","WALLGAP","FUNNEL","LANES","CROSS","COURTYARD","DIAMOND","OCTAGON","L-SHAPE","T-SHAPE","DONUT","BRIDGE","CANYON","SPIRAL","BOWTIE","KEYHOLE","ZIGZAG","CIRCLE","TRIANGLE"];
 const SHAPE_DIMS={RING:[19,17],PILLARS:[27,16],WALLGAP:[16,27],FUNNEL:[24,19],LANES:[17,26],CROSS:[24,24],COURTYARD:[28,18],DIAMOND:[23,23],OCTAGON:[22,19],"L-SHAPE":[25,21],"T-SHAPE":[26,22],DONUT:[25,21],BRIDGE:[15,28],CANYON:[29,15],SPIRAL:[22,22],BOWTIE:[27,18],KEYHOLE:[20,26],ZIGZAG:[18,28],ALTAR:[20,20],CATHEDRAL:[22,22],VAULT:[15,15],CORRIDOR:[12,26],CIRCLE:[22,22],TRIANGLE:[24,26]};
@@ -1886,9 +1941,9 @@ function hitProp(pr){if(pr.used)return;pr.used=true;
  else{caption("BELL TOLL — ENEMIES STUNNED","gold",1.1);sfx.perfect();
   for(const e of enemies)if(!e.dead&&!(e.ally>0)&&!e.boss){e.state="recover";e.stateT=Math.max(e.stateT,1.3);e.staggerT=1.3}gainKarma(90)}}
 
-function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.add(i);roomsEntered++;room=roomsEntered; /* OSAKA FIT4 room truth death archive stamp never stale R1 */
+function enterRoom(i,announceIt,viaDoor){roomIdx=i;roomType=floorRooms[i];visitedRooms.add(i);roomsEntered++;room=roomsEntered;doorLatch="";nodePrompted=false;if(!viaDoor){curEntryHeading=layoutNode(i).dir||"N";prevRoomIdx=(layoutNode(i).links||[]).find(j=>j<i)??-1} /* FLOOR GRAPH direct entry heading from graph */ /* OSAKA FIT4 room truth death archive stamp never stale R1 */
  roomKills=0;roomSpawned=0;waveT=26;waveNum=0;doorOpen=false; /* VS wave surge timer per room */doorLatch="";lootTaken=false;bossDown=false;clearWatchAt=elapsed;clearWatchKills=0;roomDamage=false;enemies=enemies.filter(e=>e.ally>0);shots=[];gates=[];
- chapter=roomType==="runner"?"darling":"decem";if(floorLayout.length<floorRooms.length)buildFloorLayout(0);roomDoorSet=[];roomGeometry();roomDoorSet=computeRoomDoors();fitRoomGameplay();buildRoomFeatures();ensureReachable();const L=LV(); /* DOORS EXIST AT ENTRY freeze before first frame layout audit repair CONNECTED LAYOUT fit room to gameplay */
+ chapter=roomType==="runner"?"darling":"decem";if(floorLayout.length<floorRooms.length)buildFloorLayout(0);const graphNode=layoutNode(i),alreadyCleared=!!graphNode.cleared;roomDoorSet=[];roomGeometry();roomDoorSet=computeRoomDoors();fitRoomGameplay();buildRoomFeatures();ensureReachable();const L=LV(); /* DOORS EXIST AT ENTRY freeze before first frame layout audit repair CONNECTED LAYOUT fit room to gameplay */
  {const ep=entryPoint(),hd=entryHeading(),dv=DIRV[hd],sp=safePoint(ep[0],ep[1],.7);P.x=sp[0];P.z=sp[1];
   const carry=Math.max(8,Math.hypot(P.vx,P.vz)*.55);P.vx=dv[0]*carry;P.vz=dv[1]*carry;P.face=P.aim=DIR_ANGLE[hd];
   camTX=P.x*.72+dv[0]*2.2;camTZ=P.z*.72+dv[1]*2.2} /* CONNECTED LAYOUT enter through the shared door, momentum and facing carry into the next room seamless transition momentum carry */
@@ -1905,36 +1960,46 @@ function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.a
  buildSpawnQueue();
  if(roomType==="runner"){gates=[.42,.08,-.28,-.62].map((f,i)=>({z:L.bz*f,gap:[-.38,.34,-.3,.28][i]*L.bx,passed:false}));ghostGap=TUNE.ghostStartGap} /* TRAIN CORRIDOR fixed gates full width */
  if(roomMod)caption("ROOM MODIFIER — "+ROOM_MODS[roomMod],"gold",1.8);
- $("caseName").textContent=(levelLoop?"CYCLE "+(levelLoop+1)+" · ":"")+"FLOOR "+(level+1)+"/5 · ROOM "+(roomIdx+1)+"/"+floorRooms.length+(floorRooms.length-1-roomIdx>0?" · BOSS IN "+(floorRooms.length-1-roomIdx):" · BOSS"); /* OSAKA FIT6 progression plain floor room boss */ /* ENDLESS ACT portrait act floor boss distance minimal */ /* MAP MINIMAP FIX no truncation shape lives in mapHead */
- typeCase(L.sub+" · "+(roomType==="loot"?"LOOT: GOLD = SCORE+COMBO+HALO+PETAL":roomType==="boss"?"BOSS: FILE IT, DOOR OPENS":"CLEAR ROOM → DOOR OPENS "+doorDir()));
+ $("caseName").textContent=(levelLoop?"CYCLE "+(levelLoop+1)+" · ":"")+"FLOOR "+(level+1)+"/5 · ROOM "+(roomIdx+1)+"/"+floorRooms.length+(bossDist(roomIdx)>0?" · BOSS IN "+bossDist(roomIdx):" · BOSS"); /* FLOOR GRAPH boss graph distance */ /* OSAKA FIT6 progression plain floor room boss */ /* ENDLESS ACT portrait act floor boss distance minimal */ /* MAP MINIMAP FIX no truncation shape lives in mapHead */
+ typeCase(L.sub+" · "+(alreadyCleared?"CLEARED ROOM — DOORS OPEN, NO RESPAWN":["loot","shrine","relic","rest","shop"].includes(roomType)?"ALTAR: STEP INTO THE GOLD RING, REWARD OPENS THE DOOR":roomType==="boss"?"BOSS: FILE IT, EXIT DOOR OPENS":"CLEAR ROOM → DOORS OPEN · DETOUR = OPTIONAL REWARD")); /* FLOOR GRAPH case note teaches graph loop */
  if(announceIt!==false){if(roomType==="elite"||roomType==="boss")cutin("ROOM "+(roomIdx+1)+" — "+ROOM_LABEL[roomType],"FLOOR "+(level+1)+" · "+L.name); /* no cutin flow kill normal rooms */
-  caption(roomType==="runner"?"DARLING TRAIN — RUN ↑":roomType==="loot"?"LOOT ROOM":roomType==="shrine"?"SHRINE ◎":roomType==="relic"?"RELIC VAULT":roomType==="rest"?"REST ♥":roomType==="shop"?"SHOP $40":roomType==="branch"?"BRANCH HALL — WEST / EAST":"CLEAR → GO "+doorDir(),"gold",1.4);sfx.door()}
- if(["loot","shrine","relic","rest","shop"].includes(roomType)){for(let k=0;k<16;k++)spawnOrb(rand(-1.5,1.5),rand(-2.5,-.5),2);
+  caption(alreadyCleared?"CLEARED — CHOOSE A DOOR":roomType==="runner"?"DARLING TRAIN — RUN ↑":["loot","shrine","relic","rest","shop"].includes(roomType)?"GOLD RING = REWARD · DOOR OPENS AFTER":roomType==="branch"?"BRANCH HALL — WEST / EAST":"CLEAR → DOORS OPEN","gold",1.5);sfx.door()}
+ if(alreadyCleared){doorOpen=true;lootTaken=true;spawnQueue=[];enemies=enemies.filter(e=>e.ally>0)} /* FLOOR GRAPH cleared rooms stay cleared on backtrack */
+ else if(["loot","shrine","relic","rest","shop"].includes(roomType)){for(let k=0;k<16;k++)spawnOrb(rand(-1.5,1.5),rand(-2.5,-.5),2);
   floater(0,3,-1.5,roomType==="shrine"?"SHRINE":roomType==="relic"?"RELIC":roomType==="rest"?"REST ♥":roomType==="shop"?"SHOP $40":"GOLD CHEST","#d4a017")}
- else if(roomType==="boss"){const b=spawnEnemy(level===ACT_FLOORS-1?"boss":"brute");{const dv=DIRV[entryHeading()];b.x=dv[0]*Math.min(10,L.bx-4);b.z=dv[1]*Math.min(10,L.bz-4)} /* CONNECTED LAYOUT boss waits across the bowl from entry */{const sp=safePoint(b.x,b.z,1.6);b.x=sp[0];b.z=sp[1]}b.elite=true;b.floorBoss=level<ACT_FLOORS-1;
-  if(level===ACT_FLOORS-1){const def=pickBoss();b.bossDef=def;b.hp=b.maxHp=Math.round((TUNE.heraldHP+Math.min(30,soulEssence)+levelLoop*15)*def.hpMul);b.speed=def.speed;slowmo=Math.max(slowmo,.8);cutin(def.name,def.line+" · CYCLE "+(levelLoop+1))}
-  else{b.hp=b.maxHp=18+level*6;caption("FLOOR BOSS — BREAK IT, VACUUM THE FOUNTAIN","red",1.6)}
-  for(const[ek,ex]of[["shield",-4],["sniper",4]]){const ee=choreoSpawn(ek,ex<0?1:2);ee.x=ex;const sp=safePoint(ee.x,ee.z,1.4);ee.x=sp[0];ee.z=sp[1]}choreoSpawn("runner",3)} /* EVERY ROOM COMPLETABLE escort spawns safe no pillar clip */
+ else if(roomType==="boss"){const def=pickBossForFloor(level);const b=spawnEnemy("boss");
+  {const dv=DIRV[entryHeading()];b.x=dv[0]*Math.min(10,L.bx-4);b.z=dv[1]*Math.min(10,L.bz-4)} /* CONNECTED LAYOUT boss waits across the bowl from entry */
+  {const sp=safePoint(b.x,b.z,1.6);b.x=sp[0];b.z=sp[1]}b.elite=true;b.floorBoss=level<ACT_FLOORS-1;b.bossDef=def;
+  const finalFloor=level===ACT_FLOORS-1;
+  b.hp=b.maxHp=Math.round((finalFloor?TUNE.heraldHP+Math.min(30,soulEssence)+levelLoop*15:24+level*7+levelLoop*10)*def.hpMul);
+  b.speed=def.speed;b.novaT=2.8;b.phase=1;slowmo=Math.max(slowmo,.8);
+  cutin(def.name,def.line+" · "+def.pattern+(finalFloor?" · CYCLE "+(levelLoop+1):" · FLOOR "+(level+1)+" BOSS"));
+  caption("SLAY "+def.name+" — EXIT DOOR OPENS AFTER","red",1.7); /* FLOOR GRAPH roster boss every floor, pattern phases, exit after */
+  for(const[ek,ex]of[[def.adds,-4],[def.adds,4]]){const ee=choreoSpawn(ek,ex<0?1:2);ee.x=ex;const sp=safePoint(ee.x,ee.z,1.4);ee.x=sp[0];ee.z=sp[1]}choreoSpawn("runner",3)} /* EVERY ROOM COMPLETABLE escort spawns safe no pillar clip */
  else if(roomType==="elite"){const b=spawnEnemy(level>=2||levelLoop>=1?"bell":"officer"); /* MUSOU officer guards elite room */{const dv=DIRV[entryHeading()];b.x=dv[0]*Math.min(9,L.bx-4);b.z=dv[1]*Math.min(9,L.bz-4)} /* CONNECTED LAYOUT officer across the bowl */{const sp=safePoint(b.x,b.z,1.6);b.x=sp[0];b.z=sp[1]}b.elite=true;b.hp=b.maxHp=(level>=2||levelLoop>=1?16:13)+level*4+levelLoop*3;
   caption("ELITE — ESCORT FIRST OR BURST THE BIG ONE","red",1.6);
   for(const[ek,ex]of[["shield",-3.5],["sniper",3.5]]){const ee=choreoSpawn(ek,ex<0?1:2);ee.x=ex;const sp=safePoint(ee.x,ee.z,1.4);ee.x=sp[0];ee.z=sp[1]}choreoSpawn("runner",3)} /* EVERY ROOM COMPLETABLE escort spawns safe */
- if(!["loot","shrine","relic","rest","shop","boss"].includes(roomType))for(const sr of subRooms){
+ if(!alreadyCleared&&!["loot","shrine","relic","rest","shop","boss"].includes(roomType))for(const sr of subRooms){
   for(let k=0;k<5;k++)spawnOrb(sr.x+rand(-1.2,1.2),sr.z+rand(-1.2,1.2),1);
   floater(sr.x,3.2,sr.z,sr.kind,"#d4a017")} /* SUBROOMS loot alcoves */
  if(roomType==="boss"||roomType==="elite"){}
  else if(["loot","shrine","relic","rest","shop"].includes(roomType)){}
- else if(!["boss","elite","loot","shrine","relic","rest","shop"].includes(roomType)){const n=level===0&&roomIdx===0?3:Math.min(roomQuota,clamp(Math.round(roomArea/210),6,10)); /* initial wave scaled by room size */
+ else if(!alreadyCleared&&!["boss","elite","loot","shrine","relic","rest","shop"].includes(roomType)){const n=level===0&&roomIdx===0?3:Math.min(roomQuota,clamp(Math.round(roomArea/210),6,10)); /* initial wave scaled by room size */
   for(let k=0;k<n&&spawnQueue.length;k++)choreoSpawn(spawnQueue.shift(),k)} // spawn in view arc instant action
  spawnQueue=spawnQueue.slice(0,Math.max(0,roomQuota-roomSpawned)); /* FLOORS FIX queue never overruns quota */
  drawMinimap();updateHUD()}
 function checkRoomClear(){if(doorOpen||mode!=="play")return;
  const alive=enemies.filter(e=>!e.dead&&!(e.ally>0)).length;
- if(["loot","shrine","relic","rest","shop"].includes(roomType)){if(!lootTaken&&Math.hypot(P.x,P.z+1.5)<2.2){lootTaken=true;doorOpen=true;roomsCleared++;bankedScore=score; /* OSAKA FIT4 node clear banks */
+ if(["loot","shrine","relic","rest","shop"].includes(roomType)){
+  const altarD=Math.hypot(P.x,P.z+1.5);
+  if(!lootTaken&&altarD<6.5&&!nodePrompted){nodePrompted=true;caption("STEP INTO THE GOLD RING ↑ — REWARD OPENS THE DOOR","gold",1.8)} /* ALTAR ROOMS prompt before the ring, no mystery cross */
+  if(!lootTaken&&altarD<2.7){lootTaken=true;doorOpen=true;roomsCleared++;bankedScore=score;layoutNode(roomIdx).cleared=true; /* OSAKA FIT4 node clear banks FLOOR GRAPH node cleared */
    if(roomType==="shrine")applyShrine();else if(roomType==="relic")grantRelic("vault");
    else if(roomType==="rest"){P.hp=Math.min(P.maxHp,P.hp+2);gainHalo(4);caption("REST ♥♥","gold",1.4);sfx.stamp();stamp("rest-node","Rested at a node")}
    else if(roomType==="shop"){if(essence>=40){essence-=40;updateHUD(true); /* OSAKA FIT3 shop essence fresh */caption("SHOP -40 ◆","gold",1.4);sfx.hack();stamp("shop-node","Bought a draft");scheduleShopDraft() /* SHOP DRAFT GUARD paid draft pending, not bare timer */}else{essence+=20;updateHUD(true);caption("SHOP · +20 ◆","gold",1.4);sfx.stamp()}} /* ROGUELIKE FLOOR GRAPH rest heal shop essence draft */
    else{gainHalo(6);gainXp(10);if(P.hp<P.maxHp)P.hp++;
    caption("LOOT ↑","gold",1.4);sfx.stamp()}
+   caption("REWARD TAKEN — DOOR OPEN · "+doorDir(),"gold",1.7); /* ALTAR ROOMS door state said out loud */
    for(let k=0;k<12;k++)spawnOrb(P.x,P.z,2);for(let k=0;k<8;k++)spawnOrb((k%3-1)*.9,P.z-2-k*1.15,1);flowT=Math.max(flowT,1.2);drawMinimap()}return}
  /* EVERY ROOM COMPLETABLE stuck last-enemy failsafe: no kill 12s with queue empty, far enemies hunt to saint */
  if(alive>0&&spawnQueue.length===0&&roomType!=="boss"){
@@ -1946,9 +2011,9 @@ function checkRoomClear(){if(doorOpen||mode!=="play")return;
    if(moved)caption("LAST ONES COME TO YOU","gold",1.2)}}
  else{clearWatchKills=roomKills;clearWatchAt=elapsed}
  /* FLOORS FIX clear failsafe boss down opens door adds optional queue exhausted never softlocks */
- if(roomQuota>0&&((roomType==="boss"&&bossDown)||(roomType==="runner"&&roomKills>=roomQuota)||(alive===0&&(roomSpawned>=roomQuota||roomKills>=roomQuota||spawnQueue.length===0)))){doorOpen=true;roomsCleared++;if(firstRoomClearT<0)firstRoomClearT=runT;
+ if(roomQuota>0&&((roomType==="boss"&&bossDown)||(roomType==="runner"&&roomKills>=roomQuota)||(alive===0&&(roomSpawned>=roomQuota||roomKills>=roomQuota||spawnQueue.length===0)))){doorOpen=true;roomsCleared++;layoutNode(roomIdx).cleared=true; /* FLOOR GRAPH room cleared stays cleared */if(firstRoomClearT<0)firstRoomClearT=runT;
   addScore(CORE.clear_bonus(level,roomIdx,roomDamage?0:1),P.x,P.z,"ROOM CLEAR");bankedScore=score; /* OSAKA FIT4 banked includes clear bonus */gainXp(roomDamage?12:18,"ROOM");stamp("room"+level+"-"+roomIdx,"Room clear floor "+(level+1));
-  caption(roomType==="branch"?"CLEAR — CHOOSE ◀ LEFT / RIGHT ▶" /* OSAKA FIT7 caption short door labels mapNext only */:"CLEAR — GO "+doorDir(),"gold",1.6); /* OSAKA FIT3 doors one voice no caption cutin pile */sfx.door();sfx.stamp();
+  caption(roomDoorSet.filter(d=>!d.back).length>1?"CLEAR — CHOOSE A DOOR · DETOUR = REWARD":"CLEAR — GO "+doorDir(),"gold",1.6); /* FLOOR GRAPH junction choice caption */ /* OSAKA FIT3 doors one voice no caption cutin pile */sfx.door();sfx.stamp();
   {const td=roomDoors().reduce((a,d)=>{const ap=doorApproach(d),bp=doorApproach(a);return Math.hypot(ap[0]-P.x,ap[1]-P.z)<Math.hypot(bp[0]-P.x,bp[1]-P.z)?d:a},roomDoors()[0]),tp=doorApproach(td);for(let k=0;k<10;k++)spawnOrb(P.x+(tp[0]-P.x)*k/9,P.z+(tp[1]-P.z)*k/9,1)} /* door dopamine essence trail to nearest frozen door CONNECTED LAYOUT trail follows corridor */
   if(combo>0)comboT=Math.max(comboT,3);flowT=Math.max(flowT,1.2);drawMinimap()}}
 function checkDoors(){if(!doorOpen||augDraftOpen||pendingFloor!==null)return;const latchKey=levelLoop+":"+level+":"+roomIdx+":"+floorRooms.length;if(doorLatch===latchKey)return;const L=LV(); /* DOOR FIX ONCE latch no repeat trigger */
@@ -1956,13 +2021,16 @@ function checkDoors(){if(!doorOpen||augDraftOpen||pendingFloor!==null)return;con
   const inside=d.side==="N"?(P.z<-L.bz+1.9&&Math.abs(P.x-d.pos)<1.85):d.side==="S"?(P.z>L.bz-1.9&&Math.abs(P.x-d.pos)<1.85):d.side==="E"?(P.x>L.bx-1.9&&Math.abs(P.z-d.pos)<1.85):(P.x<-L.bx+1.9&&Math.abs(P.z-d.pos)<1.85);
   if(!inside)continue;
   doorLatch=latchKey;doorOpen=false; /* DOORS NO CLIP trigger inside gap only DOOR FIX ONCE consume before rewards CONNECTED LAYOUT trigger in shared-wall gap */
-  flowChain++;const fb=100+combo*10+flowChain*25;addScore(fb,P.x,P.z,"FLOW x"+flowChain); /* door dopamine flow bonus */
+  const freshDoor=d.target!==undefined&&d.target>=0&&!visitedRooms.has(d.target);if(freshDoor)flowChain++;const fb=freshDoor?100+combo*10+flowChain*25:0;if(fb)addScore(fb,P.x,P.z,"FLOW x"+flowChain); /* FLOOR GRAPH flow pays for new rooms, backtrack is free not farmable */
   gainHalo(1);if(combo>0)comboT=Math.max(comboT,3);
-  burst(P.x,1.8,P.z,"#d4a017",36,8,.8,.17);sfx.perfect();floater(P.x,3.6,P.z,"FLOW x"+flowChain+" — CHAIN CARRIED","#ffdf3d");
+  burst(P.x,1.8,P.z,"#d4a017",36,8,.8,.17);sfx.perfect();if(freshDoor)floater(P.x,3.6,P.z,"FLOW x"+flowChain+" — CHAIN CARRIED","#ffdf3d");
   pendingEntryPos=d.pos; /* CONNECTED LAYOUT corridor alignment carries through the wall */
-  if(d.choice){insertBranchRoom(d.choice,d.side);branchCount++;caption("BRANCH CHOSEN — "+d.label,"gold",1.4);stamp("branch-"+d.choice,"Branch "+d.label)}
-  if(roomIdx>=floorRooms.length-1){advanceLevel();return}
-  enterRoom(roomIdx+1);return}}
+  if(d.choice){insertBranchRoom(d.choice,d.side);branchCount++;caption("BRANCH CHOSEN — "+d.label,"gold",1.4);stamp("branch-"+d.choice,"Branch "+d.label);
+   prevRoomIdx=roomIdx;curEntryHeading=d.side;enterRoom(roomIdx+1,true,true);return}
+  if(d.target===-1){advanceLevel();return} /* FLOOR GRAPH boss exit door leaves the floor */
+  const target=d.target!==undefined?d.target:roomIdx+1;
+  prevRoomIdx=roomIdx;curEntryHeading=d.side; /* FLOOR GRAPH heading through the shared wall into the linked room */
+  enterRoom(target,true,true);return}}
 function LV(){return LEVELS[districtIdx()]}
 function collide(o,r){const L=LV(); /* COLLISIONS circle AABB corner normals slide velocity */
  for(let it=0;it<3;it++)for(const b of L.obstacles){
@@ -1982,10 +2050,10 @@ function losBlocked(x1,z1,x2,z2){const d=Math.hypot(x2-x1,z2-z1),n=Math.max(1,Ma
  for(let i=1;i<n;i++){const x=x1+(x2-x1)*i/n,z=z1+(z2-z1)*i/n;
   for(const b of LV().obstacles)if((b[5]==="void"||(b[4]||0)>1.15)&&Math.abs(x-b[0])<b[2]/2+.08&&Math.abs(z-b[1])<b[3]/2+.08)return true}return false}
 function setLevel(i,announceIt){level=((i%ACT_FLOORS)+ACT_FLOORS)%ACT_FLOORS;levelResonance=0;levelKills=0;mutation=level;pendingFloor=null;
- floorRooms=floorPlan(level);floorLayout=[];buildFloorLayout(0);pendingEntryPos=0; /* CONNECTED LAYOUT one plan per floor */
+ floorLayout=[];buildFloorLayout(0);pendingEntryPos=0;curEntryHeading="N";prevRoomIdx=-1;pickBossForFloor(level); /* FLOOR GRAPH generated floor graph plus its roster boss */
  visitedRooms=new Set();const L=LV();
  if(announceIt){cutin("ACT "+(levelLoop+1)+" · FLOOR "+(level+1)+"/5"+(level===ACT_FLOORS-1?" ☠ BOSS":"")+" — "+L.name,L.sub+" · ☠ "+floorRooms.length+" ROOMS · DIE "+die); /* ROGUELIKE FLOOR GRAPH escalating floors loop die */
-  caption("ACT "+(levelLoop+1)+" · F"+(level+1)+"/5","gold",1.4);sfx.door()}
+  caption("FLOOR "+(level+1)+" · BOSS "+curBoss.name+" · DETOURS ◆","gold",1.6);sfx.door()} /* FLOOR GRAPH floor intro names boss and detours */
  enterRoom(0,announceIt)}
 function advanceLevel(){const latchKey=levelLoop+":"+level;if(pendingFloor!==null||augDraftOpen||floorClearLatch===latchKey)return;floorClearLatch=latchKey; /* FLOOR CLEAR ONCE latch */
  const cleared=LV().name;breatheT=3;pendingFloor=level>=ACT_FLOORS-1?0:level+1;doorOpen=false;enemies=enemies.filter(e=>e.ally>0); /* pending first: gainXp cannot open milestone draft */
@@ -2315,8 +2383,8 @@ function killEnemy(e){e.dead=true;if(e.elite)eliteKills++;
  if(e.elite&&hash01(level,roomIdx,runKills*7)<(e.boss?1:.65))grantRelic(e.boss?"herald":"elite");
  if(P.bloodclock){P.bloodCount++;if(P.bloodCount>=8){P.bloodCount=0;timer+=.4;
   caption("BLOODCLOCK +0.4s","gold",.8)}}
- if(e.boss){caption("HERALD FILED. MIRACLE LOGGED.","gold",1.6);stamp("herald","Tenth Herald Down");
-  caption("BOSS FILED — DOOR OPENS NORTH","gold",1.8)}}
+ if(e.boss){stamp("boss-"+((e.bossDef||{}).id||"herald"),((e.bossDef||{}).name||"BOSS")+" filed");
+  caption(((e.bossDef||{}).name||"BOSS")+" FILED — EXIT DOOR OPEN","gold",1.9)}} /* FLOOR GRAPH boss death names boss and exit */
 function spawnOrb(x,z,val){ /* essence icons spaced combine visibility: nearby orbs merge into one bigger readable orb */
  let near=null,nd=2.4;for(const o of orbs){if(o.val>=14&&orbs.length<=34)continue;const d=Math.hypot(o.x-x,o.z-z);if(d<nd){nd=d;near=o}}
  if(near&&(near.val<14||orbs.length>34)){near.val+=val;near.t=Math.min(near.t,.12);return}
@@ -2624,7 +2692,7 @@ function update(dt){elapsed+=dt;
    const frac=e.hp/e.maxHp,phase=CORE.boss_phase(Math.round(frac*100));
    if(phase!==(e.phase||1)){e.phase=phase;mutation++;drawCollage(resonanceCount*3+phase);
     cutin(phase===2?"SIGNAL LOST, SAINT FOUND":"TAPE 10: NOISE CONFESSION",
-     phase===2?"HERALD PHASE 2":"HERALD PHASE 3 — FINISH THE PRAYER");
+     ((e.bossDef||{}).name||"BOSS")+" PHASE "+phase+" — "+((e.bossDef||{}).pattern||"NOVA")); /* FLOOR GRAPH boss phases named */
     if(phase===2){if(P.hp<=1&&P.hp<P.maxHp)P.hp++; // mercy heal once
      for(let i=0;i<2;i++){const a=spawnEnemy((e.bossDef||BOSS_ROSTER[0]).adds);a.x=e.x+rand(-4,4);a.z=e.z+rand(-3,3);const sp=safePoint(a.x,a.z,1.4);a.x=sp[0];a.z=sp[1]}} /* EVERY ROOM COMPLETABLE phase adds safe */
     if(phase===3){gainHalo(5);choreoSpawn("lancer",6);choreoSpawn("lancer",7);caption(((e.bossDef||{}).name||"HERALD")+" PHASE 3 — ADDS JOIN","red",1.4)}}
@@ -2640,9 +2708,9 @@ function update(dt){elapsed+=dt;
    if(frac<=.15&&!e.prayed){e.prayed=true;e.prayT=2;caption("FINAL PRAYER — BURST NOW","gold",1.6)}
    if(e.prayT>0){e.prayT-=dt;e.state="recover";e.stateT=.2;
     if(e.prayT<=0&&e.hp>0){e.hp=Math.min(e.maxHp,e.maxHp*((e.bossDef||{}).heal||.25));
-     caption("PRAYER COMPLETE — HERALD HEALS","red",1.4)}}
+     caption("PRAYER COMPLETE — "+((e.bossDef||{}).name||"BOSS")+" HEALS","red",1.4)}}
    if(bossT>TUNE.bossWindowSeconds){e.dead=true;bossDown=true;bossT=0; /* FLOORS FIX herald escape opens door */
-    caption("THE HERALD KEEPS THE REST","red",1.8);cutin("HERALD ESCAPES","NO SEAL. RUN CONTINUES.")}}
+    caption(((e.bossDef||{}).name||"BOSS")+" KEEPS THE REST","red",1.8);cutin(((e.bossDef||{}).name||"BOSS")+" ESCAPES","NO SEAL. EXIT DOOR OPENS.")}}
   if(e.officer&&!(e.ally>0)&&e.staggerT<=0){e.patternT-=dt;
    if(e.patternT<=0){const kinds=["ring","fan","spiral"],k=kinds[e.patternIdx++%3];e.patternT=3.7;
     bulletPattern(e,k);caption("OFFICER — "+k.toUpperCase()+" PATTERN · GRAZE IT","red",.9)}} /* TOUHOU officer patterns */
@@ -2834,9 +2902,24 @@ function drawArena(t){const L=LV();
    else{for(let i=-2;i<=2;i++)box(cx+tv[0]*i*.68,1.55,cz+tv[1]*i*.68,.14,3.1,.14,0,BONE);
     box(cx,3.35,cz,horiz?3.4:.4,.32,horiz?.4:3.4,0,BLOOD)}}; /* CONNECTED LAYOUT entry gate sealed behind saint, previous room still visible */
   for(const d of doors)drawJoin(d,false);
-  drawJoin(entry,true);
-  if(roomType==="loot"&&!lootTaken){box(0,.65,-1.5,2,1.3,1.4,0,"#5c0a13");box(0,1.45,-1.5,2.2,.35,1.6,0,GOLD);
-   box(0,2.1,-1.5,.6,.6,.6,t*2,GOLD)}}
+  if(!doors.some(d=>d.side===entry.side))drawJoin(entry,true); /* FLOOR GRAPH back door replaces sealed entry gate */
+  if(["loot","shrine","relic","rest","shop"].includes(roomType)&&!lootTaken){
+   /* ALTAR ROOMS gold ring pedestal beacon path: reward you can read from the door, no mystery cross */
+   const pulse=1+Math.sin(t*4)*.08;
+   for(let i=0;i<16;i++){const a=i/16*TAU;box(Math.cos(a)*2.7*pulse,.14,-1.5+Math.sin(a)*2.7*pulse,.62,.16,.62,-a,GOLD)}
+   for(let i=0;i<10;i++){const a=i/10*TAU+t*.6;box(Math.cos(a)*1.7,.5+Math.sin(t*3+i)*.12,-1.5+Math.sin(a)*1.7,.3,.3,.3,-a,"#ffdf3d")}
+   box(0,2.6,-1.5,.22,5.2,.22,0,GOLD,0,.55); /* altar light pillar */
+   box(0,5.1+Math.sin(t*3.4)*.3,-1.5,.8,.8,.8,t*2.2,GOLD,0,.85); /* altar beacon diamond */
+   const ep=entryPoint();
+   for(let i=1;i<7;i++){const f=i/7;box(ep[0]*(1-f),.12,ep[1]*(1-f)+(-1.5)*f,.85,.1,.85,0,i%2?GOLD:BONE)} /* altar path dashes entry to ring */
+   if(roomType==="loot"){box(0,.65,-1.5,2.2,1.3,1.5,0,"#5c0a13");box(0,1.5,-1.5,2.4,.4,1.7,0,GOLD);box(0,2.2,-1.5,.65,.65,.65,t*2,GOLD)}
+   else if(roomType==="shrine"){box(0,.5,-1.5,2.6,1,1.6,0,BONE);box(0,1.7,-1.5,.35,2.4,.35,0,BLOOD);
+    for(let i=0;i<8;i++){const a=i/8*TAU;box(Math.cos(a)*1.15,3.1,-1.5+Math.sin(a)*.4,.42,.42,.42,-a,i%2?BLOOD:GOLD)}}
+   else if(roomType==="relic"){box(0,1.1,-1.5,1.1,2.2,1.1,0,"#262a33");box(0,2.45,-1.5,1.5,.3,1.5,0,BONE);box(0,3.2+Math.sin(t*2.6)*.2,-1.5,.7,.95,.7,t*1.8,"#d6336c",0,.9)}
+   else if(roomType==="rest"){box(0,.45,-1.5,3.2,.9,1.9,0,"#5c0a13");box(0,1.05,-1.5,3.4,.3,2.1,0,BONE);
+    box(-.55,1.9,-1.5,.75,.75,.75,.6,BLOOD);box(.55,1.9,-1.5,.75,.75,.75,-.6,BLOOD);box(0,1.55,-1.5,.7,.7,.7,.78,BLOOD)}
+   else{box(0,.8,-1.5,3.4,1.6,1.5,0,"#262a33");box(0,1.75,-1.5,3.6,.3,1.7,0,GOLD);
+    for(const cx of[-1.1,0,1.1])box(cx,2.25,-1.5,.55,.55,.55,t*2+cx,GOLD)}}}
  for(const pf of platforms){box(pf.x,pf.h/2,pf.z,pf.w,pf.h,pf.d,0,"#262a33");box(pf.x,pf.h+.08,pf.z,pf.w+.3,.16,pf.d+.3,0,BONE);box(pf.x,pf.h+.18,pf.z,pf.w+.36,.07,pf.d+.36,0,GOLD);for(const sx of[-1,1])for(const sz of[-1,1])box(pf.x+sx*(pf.w/2-.3),pf.h/2,pf.z+sz*(pf.d/2-.3),.28,pf.h,.28,0,INK); /* platform bone gold supports */
   box(pf.x,pf.h+.45,pf.z,.4,.4,.4,t*2,GOLD)} /* platforms verticality draw */
  for(const hz of hazards){const on=hz.active!==false;
@@ -2856,7 +2939,7 @@ function drawArena(t){const L=LV();
   box(g[0],2.35,g[1],2.3,.35,.35,0,"#5c1620");box(g[0],.12,g[1],2,.1,2,0,"#24262d")}
  if(level===0){for(let i=0;i<10;i++){const a=i/10*TAU+t*.05; // tape ring petals
    box(Math.cos(a)*9.5,.16,Math.sin(a)*9.5,1.7,.3,.8,-a,i%2?BLOOD:"#7d0d18",0,.25)}
-  box(0,.1,0,.5,.2,7,0,BLOOD);box(0,.1,0,7,.2,.5,0,BLOOD)}
+  for(let i=0;i<14;i++){const a=i/14*TAU;box(Math.cos(a)*4.6,.12,Math.sin(a)*4.6,.7,.14,.7,-a,BLOOD)}} /* ALTAR ROOMS tape ring not cross, nothing to walk across */
  if(level===1)for(let x=-12;x<=12;x+=3)for(let z=-12;z<=12;z+=3) // halftone dot floor
   box(x,.07,z,.55,.08,.55,0,(x+z)%6?BONE:"#6e5560");
  if(level===3)for(let i=0;i<22;i++){const zz=-13+i*1.25; // harsh noise static bars
@@ -3533,6 +3616,6 @@ function frame(now){requestAnimationFrame(frame);
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  {const mk=$("saintMark");if(mk){const pp=(typeof project==="function"&&typeof P!=="undefined"&&P)?project(P.x,1.6,P.z):null;if(pp&&mode==="play") /* OSAKA paused ghost saint marker play only */{mk.style.display="block";mk.style.left=Math.max(42,Math.min(innerWidth-42,pp[0]))+"px";mk.style.top=Math.max(42,Math.min(innerHeight-96,pp[1]))+"px" /* OSAKA FIT8 saint beacon label never clipped */;mk.dataset.edge=(pp[0]<34||pp[0]>innerWidth-34||pp[1]<34||pp[1]>innerHeight-64)?"1":"" /* OSAKA FIT6 saint beacon labelled never lost edge clamp */}else mk.style.display="none"}} /* 4D REWRITE saint visible clamped marker never lost */
  syncFloaters()}
-window.__SAINT={build:"4D-REWRITE-UI-COMBAT-OSAKA-FIT8-WAKE-LOCK-FOCUS-GUARD-WAKE-RETRY-PAD-GUARD-CHARGE-OWNER-2026-12-30-PAD-HANDOFF-CHARGE-READ-MOUSE-GUARD-UT-READY-TONE-MOUSE-DECAY-RESIZE-GUARD-MUTE-GUARD-SHOP-DRAFT-GUARD-BOSS-ECHO-GUARD-TYPEWRITER-GUARD-QUEUE-GUARD-OVERLAY-GUARD-SECOND-RUN-GUARD-PAUSE-TYPE-GUARD-CONNECTED-LAYOUT-ARCHIVE-SOLID-GUARD",quitToTitle,pauseGame,freshStats,resetRunStats,renderArchive,teardownHUD,refreshTitleCounts,showBest,updateHUD,shortDoorLabel,elapsed:()=>elapsed,runT:()=>runT,stats:()=>({...runStats}),startRun,enterRoom,setLevel,queue,update:(dt)=>update(dt),setTouch:(x,z)=>{noteInput("touch");touchMove={x,z}},buffer:()=>buffer.map(b=>b.action),damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,gainBeat,releaseResonance,checkDoors,advanceLevel,pickAugDraft,openAugDraft,resonanceName,nextResonanceName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,roomDoors,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,chargeRead,chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,typeCase,cancelTypeCase,mouseGuardClaim,mouseGuardNeed,switchWeapon,mouseGuardViewport,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,cycleLock,renderWheel,selectWheel,moveWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,buildFloorLayout,insertBranchRoom,entryPoint,entryDoor,doorApproach,fitRoomGameplay,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,layoutAudit:()=>layoutAuditCache,layoutRepairs:()=>layoutRepairs,collide,moveActor,losBlocked,bulletPattern,styleRank,gainStyle,routeEffect,style:()=>({pts:stylePts,rank:styleRank(),route:[...routeHist]}),shots:()=>shots,dailySeed,hashSeed,checkSynergies,seedStream,seedProgression,pickAugChoices,pickBoss,BOSS_ROSTER,boss:()=>curBoss,state:()=>({mode,pauseWhy:($("pauseWhy")||{}).textContent||"",wakeRetries:wakeLockRetries,wakeHeld:!!wakeLockSentinel,padIndex,padLost,chargeSrc,lastNonPad,padDrove,mouseTravel:Math.round(mouseGuard.path),mouseNeed:mouseGuardNeed(),mouseStale:mouseGuardStale,shopDraftPending,bossEchoPending:!!bossEchoPending,caseTyping:!!caseTypeTimer,caseTypePending:!!caseTypePending,caseTypeIdx:caseTypePending?caseTypePending.i:-1,chargeTier:chargeRead(P.charge,utAbsorbed,P.charging).tier,chargeReady:chargeRead(P.charge,utAbsorbed,P.charging).ready,chargeCued:Object.keys(chargeCued),runSeed,seedMode,seedTier:seedProgression().tier,seedRoute:seedProgression().route,floorSeed:floorSeed(),draftCount,score,bankedScore,room,roomsEntered,runKills,roomsCleared, /* OSAKA FIT4 state room banked kills */runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],floorLayout:floorLayout.map(n=>({...n})),entryHeading:entryHeading(),entrySide:entrySide(),exitDir:exitDir(),roomType,roomIdx,level,levelLoop,act:levelLoop+1,district:districtIdx(),bossName:curBoss?curBoss.name:null,bossRooms:floorRooms.length-1-roomIdx,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,doors:roomDoors(),timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,augDraftOpen,lockKind:lockTarget?lockTarget.kind:null,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},lastInput,aimMode,buffer:buffer.map(b=>b.action),px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,resonance,resonanceCount,resonanceStyle:{...resonanceStyle},resonanceLast,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q})),gatesList:LV().gates.map(g=>[...g]),layout:layoutAuditCache,layoutRepairs,shots:shots.length,graze:grazeCount,grazeChain,stylePts,styleRank:styleRank(),waveNum,magnetT,officerCount,auto:{orbit:P.autoOrbit,fan:P.autoFan,nova:P.autoNova}})};
+window.__SAINT={build:"4D-REWRITE-UI-COMBAT-OSAKA-FIT8-WAKE-LOCK-FOCUS-GUARD-WAKE-RETRY-PAD-GUARD-CHARGE-OWNER-2026-12-30-PAD-HANDOFF-CHARGE-READ-MOUSE-GUARD-UT-READY-TONE-MOUSE-DECAY-RESIZE-GUARD-MUTE-GUARD-SHOP-DRAFT-GUARD-BOSS-ECHO-GUARD-TYPEWRITER-GUARD-QUEUE-GUARD-OVERLAY-GUARD-SECOND-RUN-GUARD-PAUSE-TYPE-GUARD-CONNECTED-LAYOUT-ARCHIVE-SOLID-GUARD-FLOOR-GRAPH",quitToTitle,pauseGame,freshStats,resetRunStats,renderArchive,teardownHUD,refreshTitleCounts,showBest,updateHUD,shortDoorLabel,elapsed:()=>elapsed,runT:()=>runT,stats:()=>({...runStats}),startRun,enterRoom,setLevel,queue,update:(dt)=>update(dt),setTouch:(x,z)=>{noteInput("touch");touchMove={x,z}},buffer:()=>buffer.map(b=>b.action),damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,gainBeat,releaseResonance,checkDoors,advanceLevel,pickAugDraft,openAugDraft,resonanceName,nextResonanceName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,roomDoors,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,chargeRead,chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,typeCase,cancelTypeCase,mouseGuardClaim,mouseGuardNeed,switchWeapon,mouseGuardViewport,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,cycleLock,renderWheel,selectWheel,moveWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,buildFloorLayout,insertBranchRoom,pickBossForFloor,bossDist,bossNodeIdx,entryPoint,entryDoor,doorApproach,fitRoomGameplay,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,layoutAudit:()=>layoutAuditCache,layoutRepairs:()=>layoutRepairs,collide,moveActor,losBlocked,bulletPattern,styleRank,gainStyle,routeEffect,style:()=>({pts:stylePts,rank:styleRank(),route:[...routeHist]}),shots:()=>shots,dailySeed,hashSeed,checkSynergies,seedStream,seedProgression,pickAugChoices,pickBoss,BOSS_ROSTER,boss:()=>curBoss,state:()=>({mode,pauseWhy:($("pauseWhy")||{}).textContent||"",wakeRetries:wakeLockRetries,wakeHeld:!!wakeLockSentinel,padIndex,padLost,chargeSrc,lastNonPad,padDrove,mouseTravel:Math.round(mouseGuard.path),mouseNeed:mouseGuardNeed(),mouseStale:mouseGuardStale,shopDraftPending,bossEchoPending:!!bossEchoPending,caseTyping:!!caseTypeTimer,caseTypePending:!!caseTypePending,caseTypeIdx:caseTypePending?caseTypePending.i:-1,chargeTier:chargeRead(P.charge,utAbsorbed,P.charging).tier,chargeReady:chargeRead(P.charge,utAbsorbed,P.charging).ready,chargeCued:Object.keys(chargeCued),runSeed,seedMode,seedTier:seedProgression().tier,seedRoute:seedProgression().route,floorSeed:floorSeed(),draftCount,score,bankedScore,room,roomsEntered,runKills,roomsCleared, /* OSAKA FIT4 state room banked kills */runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],floorLayout:floorLayout.map(n=>({...n,links:[...(n.links||[])]} )),bossDist:bossDist(roomIdx),clearedRooms:floorLayout.filter(n=>n.cleared).length,detours:floorLayout.filter(n=>n.side).length,entryHeading:entryHeading(),entrySide:entrySide(),exitDir:exitDir(),roomType,roomIdx,level,levelLoop,act:levelLoop+1,district:districtIdx(),bossName:curBoss?curBoss.name:null,bossRooms:bossDist(roomIdx),roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,doors:roomDoors(),timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,augDraftOpen,lockKind:lockTarget?lockTarget.kind:null,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},lastInput,aimMode,buffer:buffer.map(b=>b.action),px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,resonance,resonanceCount,resonanceStyle:{...resonanceStyle},resonanceLast,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q})),gatesList:LV().gates.map(g=>[...g]),layout:layoutAuditCache,layoutRepairs,shots:shots.length,graze:grazeCount,grazeChain,stylePts,styleRank:styleRank(),waveNum,magnetT,officerCount,auto:{orbit:P.autoOrbit,fan:P.autoFan,nova:P.autoNova}})};
 requestAnimationFrame(frame);
 </script></body></html>
