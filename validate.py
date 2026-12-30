@@ -624,7 +624,8 @@ chk("corridor jump zone", "CORRIDOR JUMP wall jump away from current room wall" 
 chk("corridor jump no origin", "(P.x>0?-1:1)*13" not in html and "(P.z>0?-1:1)*13" not in html)
 chk("verdict one", "VERDICT ONE button is the halo meter" in html)
 chk("seed harder default", 'let seedMode="random"' in html and "new seed every run" in html)
-chk("seed harder difficulty", "enemy hp+18 speed+8" in html and "attack tokens" in html and "v76 SEED HARDER</div>" in html)
+chk("seed harder difficulty", "enemy hp+18 speed+8" in html and "attack tokens" in html  )
+chk("crazy fast", "CRAZY FAST saint speed" in html and "CRAZY FAST slash recovery" in html and "CRAZY FAST crowd density" in html and "v77 CRAZY FAST</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:

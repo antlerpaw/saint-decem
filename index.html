@@ -1200,7 +1200,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER --><div id="buildStamp">BUILD 2026-12-30 · v76 SEED HARDER</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST --><div id="buildStamp">BUILD 2026-12-30 · v77 CRAZY FAST</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -1375,7 +1375,7 @@ const CASES=["The clock apologised. Nobody accepted.","Witnesses heard a drum. T
 "The city applauds. The city is lying.","Tape missing. Saint present.","Contract expired. Saint did not.",
 "Petals were found in the teeth of the door.","The tenth second is missing from every recording."];
 const AUGS=[
- {id:"halo",name:"WASD HALO",rare:"COMMON",desc:"+10% move speed, capped. The saint strafes like scripture.",apply:()=>P.speed=Math.min(13.5,P.speed*1.10)},
+ {id:"halo",name:"WASD HALO",rare:"COMMON",desc:"+10% move speed, capped. The saint strafes like scripture.",apply:()=>P.speed=Math.min(19,P.speed*1.10)},
  {id:"mouse",name:"MOUSE SAINT",rare:"COMMON",desc:"+18% slash arc and range. Aim is a form of prayer.",apply:()=>{P.arc=Math.min(2.9,P.arc*1.15);P.range=Math.min(4.6,P.range*1.12)}},
  {id:"over",name:"OVERCLOCK",rare:"RARE",desc:"+20% slash damage, capped, combo decays slower.",apply:()=>{P.dmg=Math.min(2.2,P.dmg*1.20);P.decay=Math.min(4,P.decay+.6)}},
  {id:"ghost",name:"SYNAPTIC GHOST",rare:"RARE",desc:"GHOST: perfect-weave window +60ms, slow-mo longer, counter hits harder.",apply:()=>{P.perfectWin=Math.min(.27,P.perfectWin+.05);P.slowDur=Math.min(1.6,P.slowDur+.3)}},
@@ -1424,12 +1424,12 @@ const RELICS=[
  {id:"mirror-eye",name:"MIRROR EYE",desc:"perfect window +40ms, perfect +2 halo",apply:()=>{P.perfectWin=Math.min(.30,P.perfectWin+.04);P.mirrorEye=true}},
  {id:"ash-tea",name:"ASH TEA",desc:"combo decay +1s",apply:()=>{P.decay=Math.min(5,P.decay+1)}},
  {id:"velvet-key",name:"VELVET KEY",desc:"refuse one fatal hit",apply:()=>{P.fatalGuard=true}},
- {id:"darling-ribbon",name:"DARLING RIBBON",desc:"vacuum +2.5, speed +5%",apply:()=>{P.magnet=Math.min(12,(P.magnet||6)+2.5);P.speed=Math.min(14,P.speed*1.05)}}];
+ {id:"darling-ribbon",name:"DARLING RIBBON",desc:"vacuum +2.5, speed +5%",apply:()=>{P.magnet=Math.min(12,(P.magnet||6)+2.5);P.speed=Math.min(19,P.speed*1.05)}}];
 const BLESSINGS=[
  {id:"petal",name:"PETAL BLESSING",desc:"heal 2 petals",apply:()=>{P.hp=Math.min(P.maxHp,P.hp+2)}},
  {id:"halo",name:"HALO BLESSING",desc:"+10 halo now",apply:()=>{gainHalo(10)}},
  {id:"gold",name:"GOLD BLESSING",desc:"essence +20%",apply:()=>{P.essenceMul=Math.min(2.6,P.essenceMul*1.2)}},
- {id:"swift",name:"SWIFT BLESSING",desc:"speed +8%, weave faster",apply:()=>{P.speed=Math.min(14,P.speed*1.08);P.stepCd=Math.max(.45,(P.stepCd||1)*.85)}}];
+ {id:"swift",name:"SWIFT BLESSING",desc:"speed +8%, weave faster",apply:()=>{P.speed=Math.min(19,P.speed*1.08);P.stepCd=Math.max(.45,(P.stepCd||1)*.85)}}];
 const CURSES=[
  {id:"thorn",name:"THORN CURSE",desc:"enemies +12% speed"},
  {id:"hunger",name:"HUNGER CURSE",desc:"combo decays 20% faster"},
@@ -2099,7 +2099,7 @@ function enterRoom(i,announceIt,viaDoor,walkIn){if(zones.length&&zones[roomIdx]&
  flowT=Math.max(flowT,.9);burst(P.x,1.4,P.z,"#d4a017",22,6,.6,.15)
  roomMod=typeof CORE!=="undefined"?CORE.room_modifier(runSeed,level+levelLoop*5,roomIdx):0;
  roomQuota=CORE.room_quota({combat:0,branch:1,loot:2,elite:3,boss:4,runner:5,shrine:2,relic:2,rest:2,shop:2}[roomType],level,roomIdx);
- if(roomType==="combat")roomQuota=15+level*3+roomIdx+levelLoop*4 /* SEED HARDER quota */; /* district quotas trimmed no grind */
+ if(roomType==="combat")roomQuota=19+level*4+roomIdx+levelLoop*5 /* CRAZY FAST quota feeds speed */ /* SEED HARDER quota */; /* district quotas trimmed no grind */
  if(roomType==="branch")roomQuota=11+level*2+roomIdx;
  if(roomType==="runner")roomQuota=10+level*2+levelLoop*3; /* TRAIN CORRIDOR reach exit or clear quota */
  if(roomType==="elite")roomQuota=15+level*3+levelLoop*4;if(roomType==="boss")roomQuota=6;
@@ -2218,12 +2218,12 @@ let customCombo=[0,1,0],unlockedMoves=[0,1,3]; // move ids, see MOVES v4
 let store={best:0,bestRoom:0,stamps:{},ashes:0,metaUp:{petal:0,halo:0,xp:0,mastery:0},meta:{runs:0,deaths:0,cashes:0,relics:0,curses:0,synergies:0,dailyBest:{},seedBest:{},deathsBy:{}}};
 try{store=Object.assign(store,JSON.parse(localStorage.getItem("saint-decem-3d")||"{}"))}catch(e){} metaInit();
 function save(){try{localStorage.setItem("saint-decem-3d",JSON.stringify(store))}catch(e){}}
-function newPlayer(){return{x:0,z:4,y:0,vy:0,face:-Math.PI/2,aim:-Math.PI/2,hp:5,maxHp:5,speed:9.5,
+function newPlayer(){return{x:0,z:4,y:0,vy:0,face:-Math.PI/2,aim:-Math.PI/2,hp:5,maxHp:5,speed:13.5 /* CRAZY FAST saint speed */,
  dmg:1,arc:1.9,range:3.4,decay:2,perfectWin:.15,slowDur:.8,rouletteRate:1,essenceMul:1,
  slashRate:1,hackOnPerfect:false,chainMax:3,chain:0,chainT:0,slashCd:0,slashAnim:0,
  charge:0,charging:false,dodgeT:0,dodgeCd:0,dashCd:0,invuln:0,heat:0,overheated:false,
  fatalGuard:false,bloodclock:false,bloodCount:0,thornLv:0,secondLv:0,titheLv:0,verdictLv:0,haloDebt:0,patience:0,
- vx:0,vz:0,walk:0,tauntAnim:0,augs:{},guardMeter:100,guardBroken:0,weaveKind:"",y:0,vy:0,guarding:false,magnet:6,autoOrbit:1,autoFan:0,autoNova:0,stepCd:1, /* VS auto arms build starts orbit */goldVein:0,thornEcho:false,thornCrown:false,mirrorEye:false}}
+ vx:0,vz:0,walk:0,tauntAnim:0,augs:{},guardMeter:100,guardBroken:0,weaveKind:"",y:0,vy:0,guarding:false,magnet:9,autoOrbit /* CRAZY FAST essence vacuum dopamine */:1,autoFan:0,autoNova:0,stepCd:1, /* VS auto arms build starts orbit */goldVein:0,thornEcho:false,thornCrown:false,mirrorEye:false}}
 P=newPlayer();
 let lastCap="";function caption(txt,cls,hold){if(typeof mode!=="undefined"&&(mode==="end"||mode==="title"))return;if(cls!=="red"&&(stampToastT>0||cutinT>0))return; /* OSAKA one voice toast no overlap */if(txt===lastCap&&captionT>0)return;if(cls!=="red"&&captionT>.55&&(hold||1.1)<1.3)return; /* texts spam combine visibility caption priority */if(txt.length>74)txt=txt.slice(0,73)+"…"; /* LOWER TEXT SCREEN caption cap 38 */lastCap=txt;const c=$("caption");c.textContent=txt; /* UI OVERFLOW FIX caption fits two lines */c.className=cls||"";captionT=Math.min(hold||1.1,1.25)} /* UI TEXT CUT caption dedupe short hold */
 let stampToastT=0,pendingStampToast="";function showToast(kind,label,sub,hold){const t=$("stampToast");t.innerHTML="<small>"+kind+"</small><b>"+label+"</b>"+(sub?"<span>"+sub+"</span>":"");t.className="on";stampToastT=hold||2.2} /* OSAKA FIT roulette toast plain feedback always visible */
@@ -2413,11 +2413,11 @@ function routeEffect(name){gainStyle(14);gainTension(8);comboT=Math.max(comboT,2
 
 /* 4D REWRITE debt cut: dead duplicate dodge removed, live definition kept */
  // dodge cancels slash recovery
-function dash(){if(P.dashCd>0)return;P.dashCd=.8;P.invuln=Math.max(P.invuln,.22);
+function dash(){if(P.dashCd>0)return;P.dashCd=.45; /* CRAZY FAST dash */P.invuln=Math.max(P.invuln,.22);
  const mv=padMove||{x:0,z:0};let mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+mv.x+touchMove.x;
  let mz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+mv.z+touchMove.z;
  const a=Math.hypot(mx,mz)>.25?Math.atan2(mz,mx):Math.hypot(P.vx,P.vz)>2?Math.atan2(P.vz,P.vx):P.aim; /* dash input velocity aim priority predictable */
- P.vx=Math.cos(a)*30;P.vz=Math.sin(a)*30;P.face=a;
+ P.vx=Math.cos(a)*38;P.vz=Math.sin(a)*38;P.face=a;
  burst(P.x,.6,P.z,"#c1121f",16,4,.45,.14);noise(.14,.06,1200)}
 function hackNearest(){
  let best=null,bd=1e9;
@@ -2523,7 +2523,7 @@ function killEnemy(e){e.dead=true;if(e.elite)eliteKills++;
   for(let i=0;i<extra;i++)spawnOrb(e.x,e.z,1);
   if(P.thornEcho&&kills%5===0){caption("THORN ECHO NOVA","gold",.9);burst(e.x,1.6,e.z,"#d4a017",40,9,.8,.18);
    for(const o of[...enemies])if(o!==e&&!o.dead&&!o.ally&&Math.hypot(o.x-e.x,o.z-e.z)<5)damageEnemy(o,2,false,true)}}
- if(combo>0)comboT=Math.max(comboT,2);sfx.kill(combo); /* kill refreshes chain */if(combo>0&&combo%10===0)sfx.chord(combo);sfx.noiseBurst(e.brute?.4:.16,e.brute?.18:.08,e.brute?600:1600);shake=Math.max(shake,e.brute?.3:.12);hitstop=Math.max(hitstop,CORE.hitstop_ms(e.brute?65:30,1)/1000);
+ if(combo>0)comboT=Math.max(comboT,2.8);sfx.kill(combo) /* CRAZY FAST combo sustain dopamine */; /* kill refreshes chain */if(combo>0&&combo%10===0)sfx.chord(combo);sfx.noiseBurst(e.brute?.4:.16,e.brute?.18:.08,e.brute?600:1600);shake=Math.max(shake,e.brute?.3:.12);hitstop=Math.max(hitstop,CORE.hitstop_ms(e.brute?40:18,1) /* CRAZY FAST hitstop snap *//1000);
  document.body.classList.remove("chroma") /* no chromatic jump */;setTimeout(()=>document.body.classList.remove("chroma"),90);
  if(e.brute||e.boss)cutin(e.boss?"SAINT DECEM":"TEN BEATS VIOLENCE",e.boss?"THE HAND REMEMBERS":"PRAY FASTER");
  for(let i=0;i<(e.brute||e.boss?14:4);i++)spawnOrb(e.x,e.z,2); // essence explosion fountain, every kill pays
@@ -2597,7 +2597,7 @@ function spawnEnemy(kind){if(kind==="shield"&&!shieldTaught&&mode==="play"){shie
    base.x=clamp(px+Math.cos(a)*12.5,-LV().bx+1.5,LV().bx-1.5);
    base.z=clamp(pz+Math.sin(a)*12.5,-LV().bz+1.5,LV().bz-1.5)}
   base.x+=zo[0];base.z+=zo[1]} /* GIANT LEVEL spawns in world space */
- if(kind==="officer")base.hp=base.maxHp*=1.9; /* MUSOU officer tanky not sponge */ base.speed*=1.08*(1+(die-1)*.09+Math.min(room,40)*.012+(level+levelLoop*3)*.03);if(kind!=="boss"){base.hp=base.maxHp*=1.18*(1+(level+levelLoop*3)*.12)} /* SEED HARDER enemy hp+18 speed+8 */ /* PROGRESSION difficulty scales floor loop */ /* OSAKA FIT4 room speed capped endless */if(runT<30)base.speed*=.82 /* SEED HARDER early pressure */;enemies.push(base);roomSpawned++;return base}
+ if(kind==="officer")base.hp=base.maxHp*=1.9; /* MUSOU officer tanky not sponge */ base.speed*=1.24* /* CRAZY FAST enemies keep up */(1+(die-1)*.09+Math.min(room,40)*.012+(level+levelLoop*3)*.03);if(kind!=="boss"){base.hp=base.maxHp*=1.18*(1+(level+levelLoop*3)*.12)} /* SEED HARDER enemy hp+18 speed+8 */ /* PROGRESSION difficulty scales floor loop */ /* OSAKA FIT4 room speed capped endless */if(runT<30)base.speed*=.82 /* SEED HARDER early pressure */;enemies.push(base);roomSpawned++;return base}
 function startRoom(){timer=1200; /* whole round much longer 20 minutes then endless */level=0;levelResonance=0;levelKills=0;levelLoop=0;lastBossIdx=-1;curBoss=null;resonance=0;resonanceCount=0;resonanceIdle=0;resonanceStyle={blade:0,grace:0,greed:0};resonanceLast="";runT=0;augDraftOpen=false;endless=false;chapter="decem";breatheT=0;bankedScore=0;soulEssence=0;gates=[];gateT=0;ghostGap=TUNE.ghostStartGap;runnerSpeed=TUNE.runnerBaseSpeed;speedBoost=0;mutation=0;enemies=[];shots=[];spawnT=0;roomDamage=false;
  perfectDodges=0;P.x=0;P.z=5;P.vx=P.vz=0;
  mode="play";$("hud").style.display="block";$("touch").style.display="";$("touch").className="on";hudCache={};mapCacheSig="";
@@ -2721,10 +2721,10 @@ function update(dt){gateRiseT+=dt;
   else if(ghostGap<6&&Math.random()<dt*.5)announce("DARLING IS CLOSE")}
  // spawn pacing: teach -> pressure -> climax, nothing after 8.5s elapsed
  spawnT-=dt;
- const cap=Math.max(6,(runT<30?8:Math.min(22,12+die+Math.min(4,resonanceCount>>1)+(combo>=25?4:combo>=12?2:0)))+(roomSizeClass==="XL"?2:roomSizeClass==="S"?-2:0)); /* MUSOU crowd mowing feed density footprint readable cap */
+ const cap=Math.max(8,(runT<30?11:Math.min(28, /* CRAZY FAST crowd density */12+die+Math.min(4,resonanceCount>>1)+(combo>=25?4:combo>=12?2:0)))+(roomSizeClass==="XL"?2:roomSizeClass==="S"?-2:0)); /* MUSOU crowd mowing feed density footprint readable cap */
  const alive=enemies.filter(e=>!e.dead).length;
  if(breatheT>0)breatheT-=dt;
- if(spawnT<=0&&alive<cap&&breatheT<=0&&!doorOpen&&roomSpawned<roomQuota&&!["loot","shrine","relic","rest","shop","boss"].includes(roomType)){spawnT=(alive<=2?.12:runT<10?.55:runT<30?.8:clamp(.72-die*.04-resonanceCount*.015,.34,.72))*(roomSizeClass==="S"?.78:roomSizeClass==="XL"?1.14:1); /* compact rooms refill faster huge rooms breathe */
+ if(spawnT<=0&&alive<cap&&breatheT<=0&&!doorOpen&&roomSpawned<roomQuota&&!["loot","shrine","relic","rest","shop","boss"].includes(roomType)){spawnT=(alive<=2?.08:runT<10?.34:runT<30?.5:clamp(.48-die*.04-resonanceCount*.015,.22,.48)) /* CRAZY FAST spawn refill */*(roomSizeClass==="S"?.78:roomSizeClass==="XL"?1.14:1); /* compact rooms refill faster huge rooms breathe */
   if(chapter==="darling"&&roomType!=="runner"){const e=spawnEnemy(Math.random()<.25?"runner":"imp");
    e.x=rand(-8,8);e.z=-14;e.stream=true}
   else{choreoSpawn(spawnQueue.length?spawnQueue.shift():"imp",roomSpawned);
@@ -3301,7 +3301,7 @@ function render(t){
   ctx2.fillRect(0,0,cv2.width,cv2.height);ctx2.globalAlpha=1}
  const pm=portraitMix; /* MOBILE PORTRAIT camera pull back wider fov saint above thumbs, camera lookahead kept */
  const tx=mode==="title"?0:P.x+clamp(P.vx*.13,-1.7,1.7)+Math.cos(P.aim)*.65,
-  tz=mode==="title"?0:P.z-1.2-pm*1.3+clamp(P.vz*.13,-1.7,1.7)+Math.sin(P.aim)*.65; /* GIANT LEVEL camera follows saint across the whole floor */ /* camera velocity aim lookahead capped saint centred */
+  tz=mode==="title"?0:P.z-1.2-pm*1.3+clamp(P.vz*.22,-3.2,3.2) /* CRAZY FAST camera lookahead */+Math.sin(P.aim)*.65; /* GIANT LEVEL camera follows saint across the whole floor */ /* camera velocity aim lookahead capped saint centred */
  const camDist=Math.hypot(tx-camTX,tz-camTZ),damp=1-Math.exp(-(camDist>6?8.5:camDist<.35?2.2:5.5)*Math.max(frameDt,.001));
  camTX=lerp(camTX,tx,damp);camTZ=lerp(camTZ,tz,damp); /* camera deadzone far catchup */
  const orbit=mode==="title"?Math.sin(t*.16)*7:0;
@@ -3497,7 +3497,7 @@ function rank(){return score>=20000?"SS — TENTH MIRACLE":score>=10000?"S — S
 
 /* slash: custom combo move, counter, juggle slam, hitstop tiers */
 function slash(){if(P.slashCd>0||P.guardBroken>0)return;
- P.chain=(P.chainT>0)?(P.chain%customCombo.length)+1:1;P.chainT=.95; /* chain window forgiving dopamine */
+ P.chain=(P.chainT>0)?(P.chain%customCombo.length)+1:1;P.chainT=.8; /* chain window forgiving dopamine */
  P.vx+=Math.cos(P.aim)*2;P.vz+=Math.sin(P.aim)*2; /* slash lunge hit feel, move lunge after aim */
  const move=weaponMoves()[customCombo[P.chain-1]];lastMove=move;const WPN=WEAPONS[curWeapon];
  /* COMBAT OVERHAUL routes hit-confirmed only, resolved after hit below */
@@ -3508,7 +3508,7 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  if(branch&&P.chain>1)floater(P.x,3.6,P.z,branch,"#ffdf3d");if(finisher)burst(P.x,1,P.z,"#ffdf3d",18,7,.45,.14); /* DECEM VERDICT chain finisher reads */
  const atkKind=airSlash?"HIGH":(P.guarding||P.dodgeT>0)?"LOW":"LIGHT";lastAttack=atkKind; /* ATTACKS low high light */
  if(atkKind!=="LIGHT")floater(P.x,3.4,P.z,atkKind==="LOW"?"LOW SWEEP — TRIP":"HIGH CUT — LAUNCH","#ffdf3d");
- P.slashCd=move.cd*WPN.cd*(P.slashRate||1)*(airSlash?.8:1);P.slashAnim=.22;if(airSlash&&!airSlashUsed){airSlashUsed=true;P.vy=Math.max(P.vy,2.4)} /* COMBAT OVERHAUL air slash hang juggle saint */
+ P.slashCd=move.cd*WPN.cd*(P.slashRate||1)*(airSlash?.8:1)*.62;P.slashAnim=.15 /* CRAZY FAST slash recovery */;if(airSlash&&!airSlashUsed){airSlashUsed=true;P.vy=Math.max(P.vy,2.4)} /* COMBAT OVERHAUL air slash hang juggle saint */
  if(lockTarget&&!lockTarget.dead)P.aim=Math.atan2(lockTarget.z-P.z,lockTarget.x-P.x);
  else{let ba=null,bd=1e9,bt=null;const kbOnly=lastInput==="keyboard"&&(elapsed-mouseMovedAt>3||mouseGuardStale),touchAim=lastInput==="touch"; /* RESIZE GUARD stale mouse geometry counts as keyboard-only for slash assist */
    for(const e of enemies){if(e.dead||e.ally>0)continue;
@@ -3575,7 +3575,7 @@ function dodge(){if(P.dodgeCd>0)return;
  let kind="duck",speed=15,inv=.25; // i-frames 250ms
  if(hasDir&&Math.abs(rel)>2.35){kind="backflip";speed=23;inv=.32;P.vy=8.5}
  else if(hasDir&&Math.abs(rel)>.75){kind="sidestep";speed=26;inv=.28}
- P.weaveKind=kind;P.dodgeT=kind==="backflip"?.42:.28;P.dodgeCd=.35*(P.stepCd||1); // weave cooldown 350ms, SAINT STEP cuts it
+ P.weaveKind=kind;P.dodgeT=kind==="backflip"?.42:.28;P.dodgeCd=.22*(P.stepCd||1) /* CRAZY FAST weave */; // weave cooldown 350ms, SAINT STEP cuts it
  P.invuln=Math.max(P.invuln,inv);
  const a=hasDir?Math.atan2(mz,mx):(lastInput==="touch"&&perfectSrc?Math.atan2(P.z-perfectSrc.z,P.x-perfectSrc.x):P.aim+Math.PI); /* MOBILE COMBAT ABSOLUTE neutral weave escapes attacker */
  P.vx=Math.cos(a)*speed;P.vz=Math.sin(a)*speed;
