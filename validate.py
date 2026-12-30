@@ -104,7 +104,7 @@ for _n,_t in [("layout audit repair","layoutAudit"),("layout reachability","ensu
  ("collision platform side","platform side no teleport up"),("movement accel decel reverse","accel decel counter-strafe"),
  ("movement analog curve","analog deadzone curve"),("movement dash priority","dash input velocity aim priority"),
  ("movement coyote buffer landing","coyote buffer"),("movement wallrun tangent","wallrun tangent only stick"),
- ("movement wall jump exit","wallrun exit jump"),("movement mouse foreshorten","mouse aim perspective foreshorten"),
+ ("movement wall jump exit","CORRIDOR JUMP wall jump"),("movement mouse foreshorten","mouse aim perspective foreshorten"),
  ("movement touch sticky","touch aim sticky hysteresis"),("camera saint centred","camera velocity aim lookahead capped"),
  ("combat locked lane","locked telegraph lane at windup start"),("combat lunge no homing","lunge locked direction dodgeable"),
  ("combat sniper lane","sniper aim lane telegraph"),("combat slash cover height","slash cover height truth"),
@@ -620,8 +620,9 @@ chk("hud truth", "HUD TRUTH" in html)
 chk("hud truth", "HUD TRUTH" in html)
 chk("ui stable css", "UI STABLE fixed HUD boxes" in html and "#combo{width:140px!important;height:92px!important" in html)
 chk("ui stable rows", "tr.style.visibility" in html and "_crow.style.visibility" in html)
-chk("corridor jump zone", "CORRIDOR JUMP wall jump away from current room wall" in html and "no wallrun start in corridor" in html and "v74 CORRIDOR JUMP</div>" in html)
+chk("corridor jump zone", "CORRIDOR JUMP wall jump away from current room wall" in html and "no wallrun start in corridor" in html)
 chk("corridor jump no origin", "(P.x>0?-1:1)*13" not in html and "(P.z>0?-1:1)*13" not in html)
+chk("verdict one", "VERDICT ONE button is the halo meter" in html and "v75 VERDICT ONE</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
