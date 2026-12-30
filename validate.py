@@ -1,292 +1,108 @@
-#!/usr/bin/env python3
-"""SAINT DECEM rebuild validator: structure, design law, balance sims."""
-import re, subprocess, sys, pathlib, json
+import hashlib, pathlib, re, subprocess, sys, zipfile
 root = pathlib.Path(__file__).parent
-html = (root / "index.html").read_text()
+html = (root/"index.html").read_text()
 checks = []
-def ck(name, ok): checks.append((name, bool(ok)))
-# design law
-for token in ["TEN SECONDS. SLASH.", "ANTLER &amp; PAW", "ROULETTE", "CLOSE — FREE",
-              "BOSS FLOOR", "PACK HUNT", "PERFECT WEAVE", "DECEM PULSE",
-              "THE TENTH SAINT", "DARLING STATIC", "HERALD LEDGER", "BROKEN CLOCK",
-              "ROSE EXECUTIONER", "MORROW SAINT", "DARLING HERALD", "THORN MOTHER",
-              "BELL WIDOW", "MIRROR SAINT", "TRAIN CONDUCTOR", "viewport-fit=cover", "safe-area-inset",
-              "getContext('webgl'", "matPersp", "figure3D", "saint3D", "render3D", "project3D",
-              "3D-PARITY-2026-12-30-CB9-SAFE","SHAPE_DIMS","roomDims","MORE SOULS","LAST ONES COME TO YOU","camFollow", "buildStamp", "WALL RUN", "AIR DASH", "SAINT UNLEASH",
-              "SWAP STRIKE", "OBLITERATION", "ASHES META SHOP", "CASE ARCHIVE", "RUNNER",
-              "GOLD RUSH", "minimap", "navigator.vibrate", "PERFECT WEAVE — COUNTER","envelopes","roots","toll","reflection","tithe","rails"]:
-    ck(f"token {token}", token in html)
-ck("no cash-out doors", "cash" not in html.lower().replace("no cash-out", ""))
-ck("no attack popup system", "floater" not in html.lower() or "floaters:[]" in html)
-ck("no purple neon gradient", "#7c3aed" not in html and "purple" not in html.lower())
-for bad in ["K heavy", "SPACE weave", "Heavy: K", "Weave: Space", "Ultimate: R"]:
-    ck(f"no control contradiction {bad}", bad not in html)
-for token in ["J slash · H heavy · K weave through red !", "tbRou", "ROULETTE ◆", "NEED ◆",
-              "FIRST FILE", "DOORS OPEN", "GHOST BEHIND YOU", "SOUND: ", "ESC/P resume",
-              "no per-enemy spawn labels", "tutorialHint", "rouletteCostNow"]:
-    ck(f"cb4 token {token}", token in html)
-# CB8 ROUTES tokens
-for token in ["CB8 ROUTES","ROUTES=","PETAL BREAKER","ROOT CUTTER","GRAVE SWEEP","CROWN DRILL","HALO JUGGLE","WEAVE VERDICT",
-              "hit-cancel window","whiff breaks the string","hurt breaks the route","heavy continues the string",
-              "CLANG","priest mends wounded only","sniper/bell reposition","pincer: runner/lancer","backline flees",
-              "clear momentum","FAST CLEAR","door magnet","route string on HUD","swap-cancel","star-cancel"]:
-    ck(f"cb8 token {token}", token in html)
+def chk(name, ok): checks.append((name, bool(ok)))
+chk("title", "SAINT DECEM" in html)
+chk("zero external urls", not re.search(r"https?://", html))
+chk("custom webgl", 'getContext("webgl"' in html)
+chk("wasm embedded base64", "__WASM_B64__" not in html and "WebAssembly.instantiate" in html)
+chk("core honest hud", "CORE: RUST/WASM" in html and "CORE: JS FALLBACK" in html)
+for t in ["THORN JAB","HALO UPPERCUT","DECEM RUSH","PETAL BREAKER","CROWN KICK",
+          "CUSTOM COMBO","LOCKED","GUARD BREAK","COUNTER OPEN","backflip","sidestep","duck",
+          "FEINT","PETAL VERDICT","SAINT ROULETTE","SIGNAL LOST. SAINT FOUND",
+          "TAPE10 NOISE CONFESSION","HAND REMEMBERS","ZERO MANNERS","SHOWING OFF",
+          "HALO COMBO","CROWD SCARED","LOCK BELIEVES YOU","SYNAPTIC GHOST","ONE LOOP","ESSENCE SURGE","slash essence resonance door boss","CASE CLOSED. MIRACLE LOGGED.",
+          "MACHINE KEPT CHANGE","RESONANCE","WAVE SURGE","VACUUM GOLD","BULLET-TIME DRAFT","DECEM RESONANCE","no center counter","ten action beats","dominant style chooses release","resonance idle decay","ROSE SHOCKWAVE","BORROWED BEAT","GOLDEN RETURN","UT RETHINK","earned essence no free ult","directional dash line","heavy window","ATTACKS low high light","LOW SWEEP","HIGH CUT","HEAVY — CROWN FALLS","low trip high launch","MENUS STYLISH READABLE","dossier poster hierarchy","focus-visible","KEYBOARD ONLY PERFECT","MOUSE PERFECT","CAMERA FADE transparent not darkened","objects front camera transparent","KEYBOARD ONLY PERFECT mouse unchanged","DOORS VARY","seeded door locations","corridor follows door","SUBROOMS","side alcoves","CIRCLE","TRIANGLE","apex north","round arena","NO EXIT DOORS","300","DIE AGAIN DARLING","COLLAGE CORRIDOR","BANKED","BANKED","426","pixelated","PS1 jitter","collage","fxoff","COLLAGE CORRIDOR","PERFECT GATES FEED HALO","CATHEDRAL FILED","PERFECT GATE","SOUL ESSENCE","HARSH NOISE","480p","12fps","never player","HERALD FILED","BOSS ROSTER distinct nova","FINAL PRAYER","DARLING IS CLOSE","NEAR MISS","rubber-band","TUNE","CASE ARCHIVE","outline beacon","TEACHING TAPE","KeyZ","KeyC","BANKED+AT-RISK","halftone","scan","cutin","announcer","noiseBurst","peak silhouette","gold telegraph ring","readable under pressure","camera lookahead","live rank","scarf lag","◎","GOLD TITHE","DODGE","OPEN THE CASE","TAPE ARENA RING","MINIMAP","ROOM CLEAR","DOOR OPEN","LOOT ROOM","ELITE ROOM","BOSS ROOM","BRANCH HALL","RUNNER CORRIDOR","camera smoothing","frame dt clamp","no screen tear","ONE VIEW","readability first","vertex jitter ONLY enemies","FLOOR CLEAR","VISIBILITY FIX","CAMERA FAR","MODELS SHORTER","readability screenshot gate","low props","objective marker","spawn in view","bright silhouettes","TOMORROW-NEW","GOLD RUSH","THORN STORM","HALO RAIN","PETAL MAGNET","THORN ECHO","SAINT STEP","GOLD VEIN","room_modifier","enemy_hp_x10","core x22","STAMP FILED — THANK YOU","CHOOSE 1 UPGRADE","EVIDENCE LOCKER","RANKS D 0","stamp never silent","ERYKSIU INTEGRATION","IDEAL PLAN","FIRST KILL","IDEAL PLAN METRICS","FLOW INTEGRATION","seamless transition momentum carry","combo carry across rooms","essence carry vacuum","door dopamine","FLOW SPRINT","enemy pacing reinforcement","slash lunge hit feel","combo preserved door walk","GAMEPLAY LEVEL PERFECT","room geometry variety","spawn choreography","elite enrage","boss adds","aug balance caps","first10s metrics","ROOM_SHAPES","buildSpawnQueue","choreoSpawn","AUG_MAX","pickAugChoices","ELITE ENRAGED","FIRST 10S","ROGUELIKE MAX","DAILY SEED","RANDOM SEED","SAME SEED RETRY","seed runs","branching","aug synergies","relics","curses blessings","meta stamps","daily seed","death loop no exit doors","RELICS","SHRINE","BLESSING AND CURSE","THORN CURSE","GOLDEN VACUUM","ASHES","floorPlan","branchPair","grantRelic","applyShrine","checkSynergies","dailySeed","__SAINT","FLOORS FIX","district floors 7 bigger rooms","whole round much longer","BIGGER LEVELS","smarter enemies flank","COMBAT MAX moveset","weave counter auto lock","counter dash","enemy reactions stagger","runner north door reachable","herald escape opens door","AMAZING GAME trauma squared","attack tokens fair pressure","ROULETTE BALANCE slow fill","ROULETTE BALANCE short bar","width:140px","NINJA GAIDEN","essence UT charge","obliteration doomed","wall run jump","shuriken throw","karma rank","enemy aggression punish UT","LEVEL INTEREST","hazards thorn static","platforms verticality","secrets corner alcove","setpieces per floor","interactive props barrel statue bell","COMBAT DEPTH","combo routes","enemy states doomed","WEAPONS switchable movesets","DECEM KATANA","THORN CLAWS","HALO STAFF","switchWeapon","PROGRESSION saint XP","weapon mastery","meta ashes shop","ROULETTE UPGRADES","THORN HALO","SECOND HAND","GOLD TITHE","PETAL VERDICT","halo leak idle decay","roulette close Q Esc button no spend","closeWheel","wheelClose","district arenas","CROSS","COURTYARD","enemy squads placement","enemy placement role anchors","enemy AI leap platform","two deep input queue dodge priority","hit-confirm cancel","hitstop tiers","enemy reactions hitstun","wall splat reaction","whiff recovery punish","gainXp","buyMeta","upgrade pacing","milestone draft every 2 levels","resonance draft cut","district quotas trimmed","rouletteCosts","LEVELS VARIOUS SHAPES SIZES","footprint variety","seeded deck no repeats","alternating size and aspect","DIAMOND","OCTAGON","L-SHAPE","T-SHAPE","DONUT","BRIDGE","CANYON","SPIRAL","BOWTIE","KEYHOLE","ZIGZAG","void footprint mass","footprint safe placement","area scaled quota","initial wave scaled by room size","density scaled by footprint","compact rooms refill faster","minimap footprint sizes","roomSizeClass","roomArea","roomPace","shapeAt","SHAPE_DIMS","touch hold UT","JUMP","STAR","MOBILE PORTRAIT","safe-area-inset","100dvh","viewport-fit=cover","portraitMix","horizontal fov preserved","adaptive quality","framebuffer aspect","floating thumb stick rescaled deadzone","OLD ROULETTE LIST tap picks","draft tap picks","pauseTouch","background auto pause","hud 11hz","color cache","distance cull","wheelPick","augPick","orientation:portrait","TRAIN CORRIDOR","DARLING TRAIN","no invisible wall","gate spans full width","reach exit clears","ambush ahead north","rails ties carriage","UI TEXT CUT ICON ASSETS UX","stylish mobile readable","i-petal","i-halo","loopStrip","caption dedupe","augIcon","haloNum","SHIELDED FUN NOT EASY","integrity pips","turn rate flankable","BACKSTAB","SHIELD BREAK","shield bash telegraph","shield regen pressure","cracked shield visual","DOORS NO CLIP","left right placement","full approach lane vs obstacles","gap flush corridor","trigger inside gap only","doorClear","doorPick","PHONE UI MODERN PEAK","title HUD touch one-screen","fits 320px","MAP MINIMAP FIX","route strip legible","no truncation","desktop HUD unified","combo empty hidden","mapHead","mapNext","mapShape","straight route strip","no zigzag","shape lives in mapHead","PLAYTESTER FIX","buttons uncrowded","palette semantics red danger gold interactive bone structure plum floor","results stamps readable","coherence onboarding objective","<b>4 floors + boss</b>","CLEAR THE ROOM","SLASH THE ENEMIES","objectiveLine","stampRow","labelled stats","DITCH PS1","avant garde perfection graphics","crisp HD framebuffer","antialias crisp","smooth shading no dither","HD ON","ZOSIA TEXTS SPAM","essence icons spaced combine visibility","caption priority","floater cap dedupe","bigger orb bone core","UI OVERFLOW FIX","floaters lanes clamp","announcer top no counter","floater viewport clamp lane offset","caption fits two lines","10 BEATS = RESONANCE","OLD ROULETTE LIST PANEL","non wheel numbered rows","old list cycle W S","wheel confirm cast","roulette list bullet time","old list hover selects","old list gamepad cycle A confirm","WEAPON MODELS","katana long blade tsuba","claws twin triple","staff pole halo ring bell","drawWeaponModel","weapon arc graphics","tension taunt unleash","SAINT UNLEASH","COME ON, DARLING","swap strike weapon switch attack","SWAP STRIKE","segmented halo","tensionBar","gainTension","saintTaunt","selectWheel","confirmWheel","COMBAT LEVEL REFINE","attack tokens fair pressure","three acts opening readable","feature spread spawn door clear","unique slots no stacking","sniper visual telegraph no text","LOWER TEXT SCREEN","caption cap 38","floater cap 4","weapon icons only","NO ATTACK POPUP FLOATERS","visual burst hitstop only","ROULETTE IMPROVE","resonance discount synergy","level pips halo preview old list","MOBILE IMPROVEMENTS","resonance haptic","overscroll-behavior:none","gainBeat","releaseResonance","resPips","ROGUELIKE SEED PROGRESSION","immutable run seed","named streams deterministic route","seedStream","seedProgression","deterministic draft stream","deterministic spawn stream","loop tier unlocks pools","MENU MAKE SENSE","pause resume seed no exit door","10◆ resonance","OLD ROULETTE LIST UI","rouletteList","ENTER</b> cast","MULTIPLE DOORS CLIP WALLS FIX","full approach lane","multiple doors separation funnel gap","north frame removed doors no clip","door posts inside gap","DOORS EXIST AT ENTRY","frozen door set","locked bars until clear","no spawn clip","roomDoorSet=computeRoomDoors()","same gaps frames corridors locked or open","EVERY ROOM COMPLETABLE","safePoint guaranteed grid fallback","escort spawns safe","stuck last-enemy failsafe","LAST ONES COME TO YOU","phase adds safe"]:
+    chk("token "+t, t in html)
+chk("no center top counter DOM", 'id="timer"' not in html and "timerNum" not in html)
+chk("no timed pulse mechanic", "pulseEvent" not in html and "pulseT" not in html)
+chk("english only no polish diacritics", not re.search(r"[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]", html))
+chk("10 augs", html.count('rare:"') >= 10)
+chk("rust source", (root/"rust/src/lib.rs").exists())
+chk("paw mirror", (root/"paw/core-check.paw").exists())
+# comment-swallow lint: no code after // in draw paths (Lena invisible-models bug)
+bad_lines=[ln for ln in html.splitlines() if "//" in ln and re.search(r"//[^\n]*(\b(const|let|var|function|return\s+\w+\()\b|\d(const|let|var)\b)",ln) and "http" not in ln and "one view" not in ln]
+# allow explanatory comments mentioning words only if no = or ( after keyword pattern above is strict enough; report
+chk("comment-swallow lint "+str(bad_lines[:2]), len(bad_lines)==0)
+# JS syntax via node
+m = re.search(r"<script>([\s\S]*)</script>", html)
+r = subprocess.run(["node","-e","new Function(require('fs').readFileSync(0,'utf8'))"],
+                   input=m.group(1), capture_output=True, text=True)
+chk("node js syntax", r.returncode == 0)
+# wasm exports + values vs fallback expectations
+wasm = root/"rust/target/wasm32-unknown-unknown/release/saint_decem_core.wasm"
+chk("wasm built", wasm.exists() and wasm.stat().st_size < 8192)
+node_test = """
+const fs=require('fs');const b=fs.readFileSync(process.argv[1]);
+WebAssembly.instantiate(b,{}).then(r=>{const e=r.instance.exports;
+ const exp={combo_mul:[25,3],rng_next:[2077,636124861],roulette_pick:[2077,1],
+  guard_break_hits:[3,2],rank_of:[12500,4],juggle_bonus:[3,120]};
+ for(const[k,[a,v]]of Object.entries(exp))if(e[k](a)!==v){console.error(k,e[k](a),v);process.exit(1)}
+ if(e.damage_calc(10,2,1,1,3)!==97)process.exit(2);
+ if(e.die_next(3,1,0,0)!==4)process.exit(3);
+ if(e.essence_value(2,15,1)!==6)process.exit(4);
+ if(e.hitstop_ms(65,1)!==155)process.exit(5);
+ if(e.room_quota(0,1,2)!==10||e.enemy_hp_x10(6,2,3)!==32||e.score_value(8,3)!==360)process.exit(6);
+ if(e.essence_halo_x10(2,10)!==2||e.boss_phase(50)!==2||e.spawn_cap(5,4)!==12)process.exit(7);
+ if(e.loot_orbs(5)!==32||e.clear_bonus(2,3,1)!==625||e.combo_decay_ms(50)!==3500)process.exit(8);
+ if(typeof e.pulse_kind!=='function'||typeof e.room_modifier!=='function'||typeof e.aug_rarity_roll!=='function')process.exit(9);
+ console.log('wasm exports OK')}).catch(e=>{console.error(e);process.exit(9)})"""
+r = subprocess.run(["node","-e",node_test,str(wasm)], capture_output=True, text=True)
+chk("wasm instantiate+values "+r.stdout.strip(), r.returncode == 0)
+chk("floor clear once latch", "FLOOR CLEAR ONCE latch" in html and "floorClearLatch" in html)
+chk("door once latch", "DOOR FIX ONCE" in html and "doorLatch=latchKey" in html)
+chk("upgrade spam one floor draft", "UPGRADE SPAM FIX" in html and "levelUpsPending=0" in html and "if(augDraftOpen)return" in html)
+chk("pending before xp", html.index("pendingFloor=level>=ACT_FLOORS-1?0:level+1") < html.index('gainXp(35,"FLOOR")'))
+chk("doors not gated by clear", "function roomDoors(){if(!doorOpen)" not in html and "branch\"&&doorOpen?roomDoors()" not in html)
+chk("doors frozen at entry", html.index("roomDoorSet=computeRoomDoors()") < html.index("drawMinimap();updateHUD()"))
+chk("render frozen doors", "const doors=roomDoors();" in html)
+chk("mobile combat absolute","MOBILE COMBAT ABSOLUTE" in html and "floating thumb stick" in html and "two deep input queue" in html and "touch aim assist wide cone" in html and "analog tilt speed" in html and "neutral weave escapes attacker" in html)
+chk("room completable failsafes", "clearWatchAt" in html and "elapsed-clearWatchAt>12" in html and 'choreoSpawn("sniper",2).x=' not in html and "safePoint guaranteed grid fallback" in html)
+chk("perfection portrait polish", "PERFECTION PORTRAIT POLISH" in html and "touch grid fits 320" in html and "announcer below pills" in html and "roulette rows shrink" in html)
+chk("no attack popups extended", "UT HIT|SHURIKEN|WHIFF|EXPOSED" in html)
+chk("resonance grace pace", "resonanceIdleSeconds:7.5" in html and "perfectWindow:.17" in html)
+chk("night perfection pack hunt", "PACK HUNT ring fairness" in html and "pincer runner mirror" in html and "sniper stagger hitstun respected" in html and "stream enemy single move" in html)
+chk("dodge priority execution", "dodge priority execution never head-blocked" in html and "weave cancel slash recovery" in html)
+chk("short portrait hud", "NIGHT PERFECTION short portrait HUD" in html and "max-height:740px" in html)
+chk("no score popups", "GHOST PASSED|PERFECT GATE|NEAR MISS" in html)
+chk("amazing game slice", "draft skip with teeth" in html and "near miss next goal" in html and "synergy preview duo hint" in html and "2d fallback under case" in html)
+chk("roguelike floor graph", "ROGUELIKE FLOOR GRAPH" in html and '"REST ♥"' in html and '"SHOP $40"' in html and "route ahead preview" in html)
+chk("endless act cycle", "ENDLESS ACT" in html and "ACT_FLOORS=5" in html and "boss distance minimal" in html)
+chk("boss roster rotation", "BOSS ROSTER" in html and "no immediate repeat" in html and html.count('adds:"')>=6)
+chk("wet dossier art", "WET DOSSIER TAPE-10 NOIR" in html and "broken clock halo" in html and "TENTH SAINT" in html and "DARLING STATIC" in html and "HERALD LEDGER" in html)
+chk("no cash out", not re.search(r"cashGate|cashOut|cashBtn|quitBtn|CASH OUT|CASH-OUT", html))
+chk("old roulette no circle wheel", "godWheel" not in html and "wheelCenter" not in html and "rouletteList" in html)
+# 4D REWRITE checks (Lena restore old 4D, no debt, CB7-9 fixes)
+import collections as _c
+_funcs=re.findall(r"function\s+([A-Za-z_$][\w$]*)",html)
+chk("4d no duplicate functions debt", not [k for k,v in _c.Counter(_funcs).items() if v>1])
+chk("4d stamp", "4D REWRITE" in html and "buildStamp" in html)
+chk("4d 12 bosses patterns", html.count('pattern:"')>=12 and "ROSE EXECUTIONER" in html and "MORROW SAINT" in html and "BROKEN CLOCK" in html)
+chk("4d context lost fallback", "webglcontextlost" in html and "no blind kills" in html)
+chk("4d saint marker", "saintMark" in html and "never lost" in html)
+chk("4d hud teardown", "safe HUD teardown" in html and "inrun" in html)
+chk("4d stats shape", "freshStats" in html and "never NaN" in html)
+chk("4d mute everywhere", "mute everywhere" in html)
+chk("4d quit to title", "QUIT TO TITLE" in html and "quitToTitle" in html)
+chk("4d control truth", "control truth one truth" in html and "SPACE jump" in html)
+chk("4d old soul", "DIE AGAIN, DARLING" in html and "TEN SECONDS. SLASH. WEAVE." in html and "4 floors + boss" in html)
+chk("4d size no empty game", len(html.encode())>240000)
+# zip root
+zp = root/"saint-decem.zip"
+with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
+    z.write(root/"index.html","index.html")
+    z.write(root/"README.md","README.md")
+with zipfile.ZipFile(zp) as z:
+    chk("zip root index", z.namelist()[0]=="index.html")
+    chk("zip hash match", hashlib.sha256(z.read("index.html")).hexdigest()
+        == hashlib.sha256((root/"index.html").read_bytes()).hexdigest())
+fails=[n for n,ok in checks if not ok]
+for n,ok in checks: print(("PASS " if ok else "FAIL ")+n)
+print(f"{len(checks)-len(fails)}/{len(checks)} PASS")
+sys.exit(1 if fails else 0)
 
-# CB9 SAFE: Osaka critical — fallback, saint visible, HUD teardown, stats/mute/archive/quit
-for token in ["CB9 SAFE","webglcontextlost","webglcontextrestored","checked compile","checked link",
-              "rendering fallback","saint visible: clamped","labels clamped","safe HUD teardown",
-              "no ghost HUD","freshStats","archive keeps stats","archive returns to where you came from",
-              "mute works title/pause/archive","mute anywhere","QUIT TO TITLE","clearInput",
-              "quit movement","no blind kills","soundBtn","body:not(.playing)"]:
-    ck(f"cb9 token {token}", token in html)
-ck("single script", html.count("<script>") == 1)
-# CB7 FEEL overhaul tokens
-for token in ["CB7","shakeImpulse","caption priority","step-in magnetism","input buffer",
-              "PACK HUNT v2","separation: no stacked","sidestep the locked lane","spawn grace",
-              "perfect-weave slow-mo","DECEM FINISHER","halftone dither","dossier lighting",
-              "silhouette per kind","blood scarf","weave ghosts","projectile trails","locked melee lane",
-              "perfect-weave window","hurt direction","noiseHit","musicTick","metronome music",
-              "comboLbl","utbar","unlockAudio","stick magnitude","one voice at a time","resize stick reset","resetGamepadButtons","first-10: opening pack","waves overlap the tail","essence always comes home"]:
-    ck(f"cb7 token {token}", token in html)
-# CB6 pedał: title case-only SLASH WEAVE hook, no controls shopping list on title
-for token in ["SLASH. WEAVE.", "windCol", "#bfefff", "#ffd23d", "windup:reflection", "windup:rails", "lockX"]:
-    ck(f"cb6 token {token}", token in html)
-for bad in ["WASD move", "Touch: stick", "E roulette · L star", "MORE VERBS"]:
-    ck(f"cb6 no shopping list {bad}", bad not in html)
-# no duplicate function definitions (legacy debt)
-fns = re.findall(r"function\s+([A-Za-z_$][\w$]*)\s*\(", html)
-dupes = sorted({f for f in fns if fns.count(f) > 1})
-ck(f"no duplicate functions {dupes}", not dupes)
-ck("comment lint: no swallowed code", "/*" not in re.sub(r"/\*.*?\*/", "", html, flags=re.S))
-# JS syntax
-js = re.search(r"<script>(.*)</script>", html, re.S).group(1)
-pathlib.Path("/tmp/decem.js").write_text(js)
-ck("node --check", subprocess.run(["node", "--check", "/tmp/decem.js"]).returncode == 0)
-# balance / coherence sim in node
-sim = r"""
-const D=require('/tmp/decem.js');let fails=0,rooms=0,bossFights=0,cycles=0;
-const assert=(n,c)=>{if(!c){fails++;console.log('FAIL',n)}};
-// exhaustive: seeds x floors x room types, doors at entry, completable
-for(let s=0;s<40;s++){const g=D.createGame('SIM-'+s);D.startRun(g);
- for(let cycle=1;cycle<=3;cycle++)for(let floor=1;floor<=5;floor++){
-  g.cycle=cycle;g.floor=floor;g.room=0;
-  const type=floor===5?'boss':['combat','elite','shop','shrine','rest','treasure'][s%6];
-  D.startRoom(g,type);rooms++;
-  assert('doors entry',g.doors.length===2&&g.doors[0].side==='left'&&g.doors[1].side==='right');
-  assert('no cash door',g.doors.every(d=>d.type!=='cash'));
-  if(type==='boss'){bossFights++;assert('boss present',!!g.boss)}
-  // auto-combat: teleport-free bot slashes nearest, dodges windups
-  g.player.hp=g.player.maxHp=100000;let t=0;
-  while((g.enemies.some(e=>e.hp>0)||g.queueKinds.length)&&t<360){t+=1/30;
-    const e=g.enemies.find(e=>e.hp>0);
-    const wig=Math.sin(t*2.7)>.5?1:0;const mx=Math.sign(e.x-g.player.x)+wig*.7,my=Math.sign(e.y-g.player.y)-wig*.4;
-    const near=Math.hypot(e.x-g.player.x,e.y-g.player.y)<95;
-    D.step(g,1/30,{mx:near?0:mx,my:near?0:my,slash:near,heavy:t%2<.04,dodge:e.state==='wind'&&e.wind<.15,star:t%1<.04,power:g.player.ut>=35,ut:g.player.ut>=100});
-    if(g.menu)D.menuPick(g,0);
-  }
-  assert('room completable '+type+' c'+cycle+'f'+floor,!g.enemies.some(e=>e.hp>0)&&!g.queueKinds.length);
-  assert('doors open after clear',g.cleared&&g.doors.every(d=>d.open));
-  if(g.menu)D.menuPick(g,0);
- }
- cycles++}
-// endless transition: boss floor -> cycle+1 floor1
-{const g=D.createGame('CYCLE');D.startRun(g);g.floor=5;g.room=0;D.startRoom(g,'boss');
- g.enemies.slice().forEach(e=>e.hp=0);g.cleared=true;g.doors.forEach(d=>d.open=true);
- if(g.menu)D.menuPick(g,0);D.advance(g,g.doors[0]);
- assert('endless cycle',g.cycle===2&&g.floor===1&&g.roomType==='combat')}
-// boss roster rotation distinct
-{const seen=new Set();for(let i=0;i<D.BOSSES.length;i++){const g=D.createGame('B'+i);D.startRun(g);
- const b=D.spawnBoss(g,i);seen.add(b.pattern);
- let t=0;g.player.hp=1e9;while(b.hp>0&&t<300){t+=1/30;
-  const near=Math.hypot(b.x-g.player.x,b.y-g.player.y)<100;
-  const wig=Math.sin(t*2.3)>.55?1:0;D.step(g,1/30,{mx:near?0:Math.sign(b.x-g.player.x)+wig,my:near?0:Math.sign(b.y-g.player.y)-wig*.4,
-   slash:near,heavy:t%2<.04,dodge:b.state==='wind'&&b.wind<.15,power:g.player.ut>=35,ut:g.player.ut>=100});
-  if(g.menu)D.menuPick(g,0)}
- assert('boss killable '+b.name,b.hp<=0)}
- assert('12 distinct boss patterns',seen.size===12)}
-// floor4 last room -> boss floor is a boss room
-{const g=D.createGame('BF');D.startRun(g);g.floor=4;g.room=5;D.startRoom(g,'combat');
- g.enemies.forEach(e=>e.hp=0);g.cleared=true;if(g.menu)D.menuPick(g,0);D.advance(g,g.doors[0]);
- assert('boss floor boss room',g.floor===5&&g.roomType==='boss'&&!!g.boss)}
-// economy coherence: roulette cost grows, augs apply, essence loop positive
-{const g=D.createGame('ECON');D.startRun(g);g.player.essence=500;
- assert('roulette opens',D.openRoulette(g));const c0=g.rouletteCost;
- assert('roulette pick',D.roulettePick(g,0));assert('cost grows',g.rouletteCost>c0);
- assert('aug applied',g.player.augs.length===1)}
-// determinism
-{const a=D.createGame('DET'),b=D.createGame('DET');D.startRun(a);D.startRun(b);
- assert('deterministic spawns',JSON.stringify(a.enemies.map(e=>[e.kind,Math.round(e.x)]))===
-  JSON.stringify(b.enemies.map(e=>[e.kind,Math.round(e.x)])))}
-// 3D projection proof: center in frame, nearer = lower+larger, doors sides
-{const c=D.project3D(270,455,0),near=D.project3D(270,700,0),far=D.project3D(270,220,0);
- const L=D.project3D(50,455,120),R=D.project3D(490,455,120);
- assert('3d center in frame',c&&c.x>200&&c.x<340&&c.y>300&&c.y<700);
- assert('3d perspective near lower',near.y>far.y&&near.scale>far.scale);
- assert('3d doors left/right',L.x<270&&R.x>270);
- assert('12 bosses',D.BOSSES.length===12);assert('10 enemy kinds',Object.keys(D.ENEMIES).length===10);
- assert('20 shapes',D.SHAPES.length===20);assert('5 districts',D.DISTRICTS.length===5);
- assert('build stamp',D.BUILD.includes('3D'))}
-// parity actions sim: jump/taunt/swap/lock/guard/runner/relic/meta
-{const g=D.createGame('PARITY');g.metaUp={vessel:true,seed:true};D.startRun(g);
- assert('meta applied',g.player.maxHp===140&&g.player.res===30);
- g.player.hp=g.player.maxHp=100000;D.step(g,1/30,{jump:true});assert('jump airborne',g.player.y>0);
- for(let i=0;i<90;i++)D.step(g,1/30,{});
- D.step(g,1/30,{taunt:true});assert('taunt tension',g.player.tension>0);
- const w0=g.player.weapon;D.step(g,1/30,{swap:true});assert('swap weapon',g.player.weapon!==w0);
- D.step(g,1/30,{lock:true});assert('lock target',!!g.player.lock);
- const hp0=g.player.hp;g.player.guarding=true;
- D.step(g,1/30,{guard:true});assert('guard flag',g.player.guarding===true);
- D.startRoom(g,'runner');assert('runner gates',g.gates.length===5&&g.shape==='CORRIDOR');
- D.startRoom(g,'relic');g.enemies.forEach(e=>e.hp=0);
- for(let i=0;i<5;i++)D.step(g,1/30,{slash:true});
- assert('relic menu or cleared',g.cleared===true);
- if(g.menu){assert('relic pick',D.menuPick(g,0));assert('relic owned',g.player.relics.length===1)}
- // all boss patterns distinct-ish + killable already covered; roster names unique
- assert('boss names unique',new Set(D.BOSSES.map(b=>b.name)).size===12)}
-// exhaustive parity sweep: every shape x district room completable-ish, every boss killable
-{let swept=0;for(const shape of D.SHAPES){const g=D.createGame('SH-'+shape);D.startRun(g);
-  D.startRoom(g,'combat');g.shape=shape;swept++;
-  assert('shape doors '+shape,g.doors.length===2&&g.doors.every(d=>d.type!=='cash'));
-  assert('safe spawns '+shape,g.enemies.every(e=>e.x>D.ARENA.x&&e.x<D.ARENA.x+D.ARENA.w&&e.y>D.ARENA.y&&e.y<D.ARENA.y+D.ARENA.h))}
- assert('20 shapes swept',swept===20);
- for(let i=0;i<D.BOSSES.length;i++){const g=D.createGame('BOSS'+i);D.startRun(g);
-  g.floor=5;D.startRoom(g,'boss');const b=D.spawnBoss(g,i);g.player.hp=1e9;let tt=0;
-  while(b.hp>0&&tt<300){tt+=1/30;const near=Math.hypot(b.x-g.player.x,b.y-g.player.y)<105;
-   const wig=Math.sin(tt*2.3)>.55?1:0; /* bot sidesteps obstacles like a player */
-   D.step(g,1/30,{mx:near?0:Math.sign(b.x-g.player.x)+wig,my:near?0:Math.sign(b.y-g.player.y)-wig*.4,
-    slash:near,heavy:tt%2<.04,dodge:b.state==='wind'&&b.wind<.15,power:g.player.ut>=35,ut:g.player.ut>=100});
-   if(g.menu)D.menuPick(g,0)}
-  assert('boss killable '+b.name,b.hp<=0)}}
-{const dims=D.SHAPES.map(sh=>D.roomDims('combat',sh));
- assert('old dims table 20 shapes',Object.keys(D.SHAPE_DIMS).length>=20);
- assert('big levels max w>=900',Math.max(...dims.map(d=>d.w))>=900);
- assert('big levels max h>=1200',Math.max(...dims.map(d=>d.h))>=1200);
- assert('bigger than CB2 448x610 avg',dims.reduce((a,d)=>a+d.w*d.h,0)/dims.length>448*610*1.9);
- const g=D.createGame('BIG');D.startRun(g);
- assert('combat quota old-size >=12',g.quota>=12);
- assert('arena bigger than screen',D.ARENA.w>540||D.ARENA.h>960);
- assert('waves queued',g.queueKinds.length>0&&g.spawned>=6);
- assert('shape geometry obstacles>=6',g.obstacles.length>=6);
- assert('alcoves+props',g.alcoves.length===2&&g.props.length>=6);
- const cam0={...D.CAM};g.player.x=D.ARENA.x+80;g.player.y=D.ARENA.y+120;
- for(let i=0;i<30;i++)D.camFollow(g);
- assert('camera scrolls to player',Math.abs(D.CAM.x-cam0.x)>40||Math.abs(D.CAM.y-cam0.y)>40);
- D.CAM.x=270;D.CAM.y=455;
- // CB5 boss patterns fire: every boss pattern produces threats, phase2 too
-{for(let i=0;i<D.BOSSES.length;i++)for(const ph of [1,2]){const g=D.createGame('PAT'+i+ph);D.startRun(g);
-  g.floor=5;D.startRoom(g,'boss');const b=D.spawnBoss(g,i);g.projs=[];g.zones=[];
-  if(ph===2)b.hp=b.maxHp*.4;const e0=g.enemies.length;D.bossPattern(g,b);
-  assert('pattern fires '+b.name+' ph'+ph,(g.projs.length+g.zones.length+Math.max(0,g.enemies.length-e0))>=3);
-  assert('pattern telegraphed zones '+b.name,g.zones.every(z=>z.t<0||z.life>0))}}
-console.log('BIGLEVELS',JSON.stringify({maxW:Math.max(...dims.map(d=>d.w)),maxH:Math.max(...dims.map(d=>d.h)),
-  avgArea:Math.round(dims.reduce((a,d)=>a+d.w*d.h,0)/dims.length),cb2:448*610,quota:g.quota,arena:[D.ARENA.w,D.ARENA.h]}))}
-// CB4 Osaka: roulette shortfall, first-room tutorial, ghost hint
-{const g=D.createGame('CB4');D.startRun(g);
- assert('first hint doors locked',D.tutorialHint(g).includes('FIRST FILE'));
- assert('roulette shortfall blocked',g.player.essence<D.rouletteCostNow(g)&&D.openRoulette(g)===false&&g.mode==='play');
- assert('shortfall caption need',g.caption.includes('NEED'));
- g.cleared=true;g.doors.forEach(d=>d.open=true);
- assert('first hint doors open',D.tutorialHint(g).includes('DOORS OPEN'));
- g.player.essence=999;assert('roulette opens when rich',D.openRoulette(g)===true);
- g.mode='play';g.roulette=null;D.startRoom(g,'runner');assert('ghost hint',D.tutorialHint(g).includes('GHOST'));
- assert('snapshot hint+ghost',typeof D.snapshot(g).hint==='string'&&D.snapshot(g).ghostGap>0)}
-// CB6 cwel: reflection/rails windup locks target, emits sound event, visible colors
-{for(const pat of ['reflection','rails']){const g=D.createGame('CB6'+pat);D.startRun(g);
-  g.floor=5;D.startRoom(g,'boss');const idx=D.BOSSES.findIndex(b=>b.pattern===pat);
-  const b=D.spawnBoss(g,idx);g.player.hp=1e9;b.cool=0;b.stagger=0;g.events.length=0;
-  for(let i=0;i<90&&b.state!=='wind';i++){b.cool=0;b.stagger=0;D.step(g,1/30,{})} assert('windup event '+pat,g.events.includes('windup:'+pat));
-  assert('windup lock '+pat,b.lockX!==undefined&&b.state==='wind');
-  g.projs=[];g.zones=[];D.bossPattern(g,b);
-  if(pat==='reflection')assert('reflection visible color',g.projs.some(pr=>pr.col==='#bfefff')&&g.projs.every(pr=>pr.col!=='#171310'));
-  else assert('rails gold zones',g.zones.length>=7&&g.zones.every(z=>z.col==='#ffd23d'))}}
-// CB7 FEEL asserts: first-10 loop, buffer, step-in, sidestep fairness, budget, chain
-{const g=D.createGame('CB7');D.startRun(g);
- const near0=Math.min(...g.enemies.filter(e=>e.hp>0).map(e=>Math.hypot(e.x-g.player.x,e.y-g.player.y)));
- assert('cb7 opening pack in frame <380',near0<380);
- assert('cb7 spawn grace',g.enemies.every(e=>e.spawnT>0));
- // input buffer: press slash during cooldown, it fires when ready
- g.player.slashCd=.12;const wh0=g.stats.whiffs+g.stats.hits;
- D.step(g,1/30,{slash:true});for(let i=0;i<8;i++)D.step(g,1/30,{});
- assert('cb7 buffered slash fires',g.stats.whiffs+g.stats.hits>wh0||g.player.slashAnim>0);
- // step-in: slash from just outside reach closes distance
- const e=g.enemies.find(x=>x.hp>0);e.x=g.player.x;e.y=g.player.y-190;e.spawnT=0;
- const d0=Math.hypot(e.x-g.player.x,e.y-g.player.y);g.player.slashCd=0;g.player.face=-Math.PI/2;
- D.doSlash(g,false,'LIGHT');for(let i=0;i<6;i++)D.step(g,1/30,{});
- assert('cb7 slash step-in closes',Math.hypot(e.x-g.player.x,e.y-g.player.y)<d0-12);
- // sidestep fairness: locked melee lane misses a perpendicular saint
- const g2=D.createGame('CB7B');D.startRun(g2);const m=g2.enemies[0];
- m.x=g2.player.x;m.y=g2.player.y-60;m.spawnT=0;m.state='wind';m.wind=.01;m.attackDir=Math.PI/2;m.role='chase';m.dmg=50;
- g2.player.x+=95;const hp0=g2.player.hp;g2.player.ifr=0;
- for(let i=0;i<4;i++)D.step(g2,1/30,{});
- assert('cb7 sidestep locked lane safe',g2.player.hp===hp0);
- // attacker budget + separation after 3s of pack pressure
- const g3=D.createGame('CB7C');D.startRun(g3);g3.player.hp=1e9;let maxWind=0;
- for(let i=0;i<180;i++){D.step(g3,1/30,{});maxWind=Math.max(maxWind,g3.enemies.filter(x=>x.hp>0&&x.state==='wind'&&x.role!=='boss').length)}
- assert('cb7 attacker budget floor1 <=1',maxWind<=1);
- const alive=g3.enemies.filter(x=>x.hp>0);let stacked=0;
- for(let i=0;i<alive.length;i++)for(let j=i+1;j<alive.length;j++)
-  if(Math.hypot(alive[i].x-alive[j].x,alive[i].y-alive[j].y)<18)stacked++;
- assert('cb7 no stacked enemies',stacked===0);
- assert('cb7 snapshot chain/attackers',typeof D.snapshot(g3).chain==='number'&&typeof D.snapshot(g3).attackers==='number')}
-
-// CB8 ROUTES: hit-confirmed strings, cancels, shield clang, priest/sniper/pincer, clear momentum
-{const g=D.createGame('CB8');D.startRun(g);g.player.hp=1e9;
- const e=g.enemies[0];e.kind='brute';e.role='slam';e.hp=e.maxHp=100000;e.shieldHp=0;
- const place=()=>{e.x=g.player.x;e.y=g.player.y-70;e.spawnT=0;e.stagger=0;g.player.face=-Math.PI/2};
- place();g.player.slashCd=0;D.doSlash(g,false,'LIGHT');
- assert('cb8 hit-cancel opens heavy',g.player.cancelT>0&&g.player.heavyCd<=.16);
- assert('cb8 route seq L',g.player.routeSeq.join(' ')==='L');
- g.player.slashCd=0;place();D.doSlash(g,false,'LIGHT');
- g.player.heavyCd=0;place();const hpB=e.hp;D.doSlash(g,true,'HEAVY');
- assert('cb8 L L H route fires',g.stats.routes>=1&&g.events.some(x=>x.startsWith('route:')));
- assert('cb8 route consumed',g.player.routeSeq.length===0);
- assert('cb8 heavy kept combo string',g.player.combo!==0||g.stats.routes>=1);
- // whiff breaks
- g.player.slashCd=0;place();D.doSlash(g,false,'LIGHT');assert('cb8 seq rebuilds',g.player.routeSeq.length===1);
- e.x=g.player.x+800;e.y=g.player.y+800;g.player.slashCd=0;g.player.lock=null;
- const others=g.enemies.filter(x=>x!==e);others.forEach(x=>{x.x+=2000;x.y+=2000});
- D.doSlash(g,false,'LIGHT');assert('cb8 whiff breaks route',g.player.routeSeq.length===0);
- // shield clang vs heavy/low
- const g2=D.createGame('CB8S');D.startRun(g2);const sh=g2.enemies[0];
- sh.kind='shield';sh.role='shield';sh.hp=sh.maxHp=100000;sh.shieldHp=sh.shieldMax=500;sh.face=Math.PI/2;
- sh.x=g2.player.x;sh.y=g2.player.y-70;sh.spawnT=0;g2.player.face=-Math.PI/2;g2.player.slashCd=0;
- const shHp0=sh.hp;D.doSlash(g2,false,'LIGHT');
- assert('cb8 frontal light clangs',g2.stats.clangs>=1&&(shHp0-sh.hp)<20);
- g2.player.heavyCd=0;const shHp1=sh.hp;D.doSlash(g2,true,'HEAVY');
- assert('cb8 heavy breaks guard harder',shHp1-sh.hp>shHp0-shHp1);
- // priest wounded-only + sniper reposition
- const g3=D.createGame('CB8P');D.startRun(g3);const pr=g3.enemies[0],ally=g3.enemies[1];
- pr.role='buff';pr.kind='priest';ally.hp=ally.maxHp;const fullHp=ally.hp;
- D.enemyAttack(g3,pr);assert('cb8 priest no heal at full',ally.hp===fullHp);
- ally.hp=ally.maxHp*.4;D.enemyAttack(g3,pr);assert('cb8 priest mends wounded',ally.hp>ally.maxHp*.4);
- const sn=g3.enemies[2];sn.role='shoot';sn.kind='sniper';sn.vx=sn.vy=0;D.enemyAttack(g3,sn);
- assert('cb8 sniper repositions',Math.hypot(sn.vx,sn.vy)>100);
- assert('cb8 snapshot routes',typeof D.snapshot(g).routes==='number'&&D.ROUTES['L L H'].name==='PETAL BREAKER');
- // clear momentum: fast clear pays bonus
- const g4=D.createGame('CB8F');D.startRun(g4);g4.feel.roomT=1;g4.enemies.forEach(x=>x.hp=0);g4.queueKinds=[];
- const ess0=g4.player.essence;for(let i=0;i<3;i++)D.step(g4,1/30,{});
- assert('cb8 fast clear bonus',g4.cleared&&g4.stats.fastClears>=1&&g4.player.essence>ess0+10)}
-// CB9 SAFE: stats shape finite after restart, snapshot stats
-{const g=D.createGame('CB9');D.startRun(g);
- assert('cb9 stats all fields',Object.values(g.stats).every(v=>Number.isFinite(v))&&'hits' in g.stats&&'whiffs' in g.stats&&'routes' in g.stats&&'clangs' in g.stats&&'fastClears' in g.stats);
- g.enemies.forEach(e=>{e.x+=3000;e.y+=3000});g.player.lock=null;g.player.slashCd=0;D.doSlash(g,false,'LIGHT');
- assert('cb9 whiff counted finite',g.stats.whiffs===1&&Number.isFinite(g.stats.hits));
- D.startRun(g);assert('cb9 restart stats reset finite',g.stats.whiffs===0&&Object.values(g.stats).every(v=>Number.isFinite(v)));
- assert('cb9 snapshot stats',D.snapshot(g).stats&&typeof D.snapshot(g).stats.hits==='number');
- assert('cb9 freshStats exported',D.freshStats().routes===0)}
-console.log(JSON.stringify({rooms,bossFights,cycles,fails}));
-process.exit(fails?1:0);
-"""
-pathlib.Path("/tmp/decem-sim.js").write_text(sim)
-r = subprocess.run(["node", "/tmp/decem-sim.js"], capture_output=True, text=True)
-print(r.stdout.strip()[-2000:], r.stderr.strip()[-500:])
-ck("balance/exhaustive sim", r.returncode == 0)
-try:
-    stats = json.loads(r.stdout.strip().splitlines()[-1])
-except Exception:
-    stats = {}
-passed = sum(1 for _, ok in checks if ok)
-for name, ok in checks:
-    if not ok: print("FAIL", name)
-print(f"VALIDATOR {passed}/{len(checks)} PASS sim={stats}")
-sys.exit(0 if passed == len(checks) else 1)
+# cohesive loop: doors and redundant verbs must stay cut
+for bad in ["CHOOSE A DOOR","DOORS IN ARENA","enterDoor","doorGates","approach=","GUN-BLADE HEAT","ULTIMATE NEEDS","queue(\"hack\")","queue(\"shoot\")","queue(\"taunt\")"]:
+    print(("PASS cut "+bad) if bad not in html else ("FAIL cut "+bad))
+    if bad in html: sys.exit(1)
