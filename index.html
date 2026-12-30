@@ -1182,7 +1182,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE --><div id="buildStamp">BUILD 2026-12-30 · v65 BIG UPDATE</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA --><div id="buildStamp">BUILD 2026-12-30 · v66 OFFICER AURA</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -3262,6 +3262,7 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
  if(e.boss){for(let i=0;i<10;i++){if(i===3)continue;const a=i/10*TAU+t*.7; /* boss broken clock halo gap hands */
    box(e.x+Math.cos(a)*1.9,3.9+e.y+Math.sin(a)*.55,e.z+Math.sin(a)*1.9,.55,.18,.3,-a,(e.bossDef||{}).color||GOLD)}
   box(e.x,3.9+e.y,e.z,.16,1.1,.16,0,BONE,0,t*2);box(e.x+.35,3.9+e.y,e.z,.7,.14,.14,0,BLOOD)}
+ if(e.officer&&!(e.ally>0)&&!e.dead){for(let i=0;i<18;i++){const a=i/18*TAU+t*.8;box(e.x+Math.cos(a)*7.5,.09,e.z+Math.sin(a)*7.5,.8,.08,.28,-a,i%3?"#5c0a13":GOLD)}} /* OFFICER AURA ring shows buff radius, kill officer first */
  // telegraph: red ring + pillar of light
  if(e.state==="windup"&&!(e.ally>0)){const la=e.lockA!==undefined?e.lockA:e.face,ll=e.bash?5.6:4.4; /* locked lane telegraph */
   for(let i=0;i<6;i++)box(e.x+Math.cos(la)*(1+i*ll/6),.1,e.z+Math.sin(la)*(1+i*ll/6),ll/6,.09,.95*s,-la,i%2?"#ff2233":"#5c0a13");
@@ -3269,7 +3270,7 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
   box(e.x+Math.cos(la)*(1+ll),.16,e.z+Math.sin(la)*(1+ll),1.15,.14,.28,-la,"#ff2233",0,-.78);
   for(let i=0;i<10;i++){const a=i/10*TAU+t*9;
    box(e.x+Math.cos(a)*1.5*s,.14,e.z+Math.sin(a)*1.5*s,.55,.16,.3,-a,"#ff2233")}
-  box(e.x,3.4*s,e.z,.22,4.6*s,.22,0,"#ff2233")}
+  box(e.x,3.4*s,e.z,.22,4.6*s,.22,0,"#ff2233");box(e.x,5.9*s+e.y,e.z,.55,.55,.55,t*6,"#ffffff")} /* OFFICER AURA windup token diamond = attack token spent */
  // hp pips for tough enemies
  if(e.maxHp>3){const w=1.7*s,f=clamp(e.hp/e.maxHp,0,1);
   box(e.x,3.05*s+e.y,e.z,w,.16,.1,0,"#000000");

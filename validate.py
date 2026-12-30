@@ -600,6 +600,8 @@ chk("big update stamp short", "v65 BIG UPDATE</div>" in html and "PEDESTAL CAPS 
 chk("big update caption diet", 'caption("BOSS ITEM \u2014 "+a.name' in html and 'caption("BOSS ITEM PEDESTAL' in html)
 chk("big update verdict button", 'id="verdictBtn"' in html and "castVerdict()}; /* BIG UPDATE desktop verdict button */" in html and "VERDICT READY" in html)
 chk("big update art declutter", 'pf.d+.36,0,"#3a3442") /* BIG UPDATE platform dark top' in html and "i%5===0?trim" in html)
+chk("officer aura ring", "OFFICER AURA ring shows buff radius" in html and "windup token diamond" in html)
+chk("officer aura stamp", "v66 OFFICER AURA</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
