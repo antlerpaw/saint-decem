@@ -342,7 +342,7 @@ for _n,_t in [("mouse guard stamp","MOUSE GUARD"),
  ("mouse guard aug pick type","MOUSE GUARD mouse aug pick claims keyboard"),
  ("mouse guard travel reset","MOUSE GUARD pad/touch claim resets mouse travel"),
  ("mouse guard state exposed","mouseTravel:Math.round(mouseGuard.path)"),
- ("mouse guard helper exposed","chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,mouseGuardClaim,mouseGuardNeed,switchWeapon"),
+ ("mouse guard helper exposed","chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,typeCase,cancelTypeCase,mouseGuardClaim,mouseGuardNeed,switchWeapon"),
  ("mouse guard build id","CHARGE-READ-MOUSE-GUARD")]:
     chk(_n,_t in html)
 for _n,_t in [("ut ready tone stamp","UT READY TONE"),
@@ -358,7 +358,7 @@ for _n,_t in [("ut ready tone stamp","UT READY TONE"),
  ("ut ready tone absorb crossing","UT READY TONE absorb crossing same latched cue"),
  ("ut ready tone jump max only","essence jump past both thresholds cues max only"),
  ("ut ready tone state exposed","chargeCued:Object.keys(chargeCued)"),
- ("ut ready tone helper exposed","chargeRead,chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,mouseGuardClaim"),
+ ("ut ready tone helper exposed","chargeRead,chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,typeCase,cancelTypeCase,mouseGuardClaim"),
  ("ut ready tone build id","MOUSE-GUARD-UT-READY-TONE")]:
     chk(_n,_t in html)
 chk("ut ready tone no old jump-skip branch","else if(_ab<8&&utAbsorbed>=8)" not in html)
@@ -409,7 +409,7 @@ for _n,_t in [("shop draft guard stamp","MUTE GUARD \u00b7 SHOP DRAFT GUARD"),
  ("shop draft guard resume rearm","SHOP DRAFT GUARD deferred paid draft opens after resume"),
  ("shop draft guard teardown cancel","SHOP DRAFT GUARD teardown cancels pending paid draft"),
  ("shop draft guard new run cancel","SHOP DRAFT GUARD new run never inherits a paid draft"),
- ("shop draft guard exposed","toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,mouseGuardClaim"),
+ ("shop draft guard exposed","toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,typeCase,cancelTypeCase,mouseGuardClaim"),
  ("shop draft guard state exposed","shopDraftPending,"),
  ("shop draft guard build id","MUTE-GUARD-SHOP-DRAFT-GUARD")]:
     chk(_n,_t in html)
@@ -424,10 +424,23 @@ for _n,_t in [("boss echo guard stamp","SHOP DRAFT GUARD \u00b7 BOSS ECHO GUARD"
  ("boss echo guard membership check","!enemies.includes(q.e)"),
  ("boss echo guard teardown cancel","BOSS ECHO GUARD teardown cancels pending echo"),
  ("boss echo guard new run cancel","BOSS ECHO GUARD new run never inherits an echo"),
- ("boss echo guard exposed","scheduleBossEcho,cancelBossEcho,mouseGuardClaim"),
+ ("boss echo guard exposed","scheduleBossEcho,cancelBossEcho,typeCase,cancelTypeCase,mouseGuardClaim"),
  ("boss echo guard state exposed","bossEchoPending:!!bossEchoPending,"),
  ("boss echo guard build id","SHOP-DRAFT-GUARD-BOSS-ECHO-GUARD")]:
     chk(_n,_t in html)
+for _n,_t in [("typewriter guard stamp","BOSS ECHO GUARD \u00b7 TYPEWRITER GUARD"),
+ ("typewriter guard owned interval","TYPEWRITER GUARD one owned interval: a new room note kills the old typer"),
+ ("typewriter guard hud yields","TYPEWRITER GUARD timer lane yields while the case note types"),
+ ("typewriter guard hud site","if(!caseTypeTimer)hudSet(\"caseNote\""),
+ ("typewriter guard finish frees","TYPEWRITER GUARD finishing frees the lane back to the HUD timer"),
+ ("typewriter guard teardown cancel","TYPEWRITER GUARD teardown cancels the typer"),
+ ("typewriter guard new run cancel","TYPEWRITER GUARD new run never inherits a typer"),
+ ("typewriter guard exposed","typeCase,cancelTypeCase,mouseGuardClaim"),
+ ("typewriter guard state exposed","caseTyping:!!caseTypeTimer,"),
+ ("typewriter guard force wins","TYPEWRITER GUARD forced HUD refresh wins instantly"),
+ ("typewriter guard build id","BOSS-ECHO-GUARD-TYPEWRITER-GUARD")]:
+    chk(_n,_t in html)
+chk("typewriter guard no bare interval","const iv=setInterval(()=>{el.textContent=note" not in html)
 chk("boss echo guard no bare timer","setTimeout(()=>{if(!e.dead" not in html)
 # zip root
 zp = root/"saint-decem.zip"
