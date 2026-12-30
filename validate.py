@@ -503,8 +503,9 @@ for _n,_t in [("archive solid guard stamp","CONNECTED LAYOUT \u00b7 ARCHIVE SOLI
  ("archive solid guard close cap",".archClose{box-shadow:0 -14px 0 #0a090b"),
  ("archive solid guard build id","CONNECTED-LAYOUT-ARCHIVE-SOLID-GUARD")]:
     chk(_n,_t in html)
-for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR \u00b7 HUD DIET"),
- ("hud diet","HUD DIET arena-dense rows cut"),
+for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR \u00b7 HUD DIET \u00b7 CORRIDOR FIX"),
+ ("corridor fix lane","CORRIDOR FIX door lane clear"),
+ ("hud diet","arena-dense rows cut"),
  ("verdict copy purge","Q verdict"),
  ("boss grammar prayer","heavy interrupts prayer heal"),
  ("boss grammar no soul scaling","no soulEssence HP scaling"),
