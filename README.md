@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=wakelock1
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · WAKE LOCK`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat7
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT5 · WAKE LOCK`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -29,7 +29,7 @@ R swap · T taunt · M mute. Touch stick + buttons, gamepad.
 
 Osaka CB9 fixes on 4D base: HUD overlap/ghost/clip lanes + teardown, stats/timer full reset (elapsed/runT), archive metadata (seed/room/score/time, legacy stamps) + cached capped render, roulette/stamp toast one-voice (no caption duplicates), short door labels, HUD/minimap write caches.
 
-Proof: validator 654/654, exhaustive sim 4,200 rooms / 5,278 doors /
+Proof: validator 700/700, exhaustive sim 4,200 rooms / 5,278 doors /
 ~79.9k spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
 feature overlaps 152 fallback slots (`node sim.js index.html`).
@@ -153,3 +153,18 @@ pile cut, route suffix dropped while choosing).
 Wake Lock slice: screen stays lit during play/draft (Screen Wake Lock API,
 re-acquired on resume/visibility return, released on title/end; no-op where
 unsupported) so portrait phone runs never dim mid-fight.
+
+OSAKA FIT5 (Osaka combat6 rows: pass purchase/death/persistence/objective/
+combat; fail stale mixed archive, banked/best clip, HUD pile; top3 archive
+labels, death banked progression, doors): archive split into labelled
+LIFETIME (best score/room, ashes, runs/deaths/stamps) vs THIS RUN in pause
+(score/banked/at-risk/room/kills/essence/halo) vs LAST RUN on title from a
+persisted lastRun record written at endRun — title archive no longer shows
+leftover live globals as if current; bestLine labelled BEST/STAMPS/ASHES
+and wraps (no ellipsis clip); stamp meta labelled SEED/ROOM/SCORE/TIME;
+death dossier BANKED equation (BANKED b + KEPT k of AT-RISK a = score),
+SCORE · BEST, NEW BEST/BEST progression in endSub, ASHES EARNED + TOTAL;
+HUD score/essence lines shortened to one line each (no wrap pile, labels
+not icon soup); doors: mapNext DOOR LOCKED · NEXT x · R../.. · n TO BOSS
+while closed, GO dir · label · progression when open, branch ◀ LEFT label
+· RIGHT label ▶ in mapNext and clear caption.

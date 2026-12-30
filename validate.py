@@ -221,6 +221,21 @@ for _n,_t in [("wake lock stamp","WAKE LOCK"),("wake lock api",'navigator.wakeLo
  ("wake lock visibility return","WAKE LOCK re-acquire on return")]:
     chk(_n,_t in html)
 
+
+for _n,_t in [("osaka fit5 stamp","OSAKA FIT5"),("osaka fit5 archive labels","archive labels lifetime vs"),
+ ("osaka fit5 lastRun persisted","lastRun persisted archive never stale"),
+ ("osaka fit5 death banked equation","death banked equation"),
+ ("osaka fit5 death best progression","death best progression"),
+ ("osaka fit5 bestline labels","bestLine labels no clip"),
+ ("osaka fit5 hud short score","hud short score line no pile"),
+ ("osaka fit5 hud short essence","hud short essence line labels"),
+ ("osaka fit5 doors left right","doors LEFT RIGHT words progression"),
+ ("osaka fit5 door locked progression","door locked next progression"),
+ ("osaka fit5 stamp labels","archive stamp labels"),
+ ("osaka fit5 ashes total","ashes progression total")]:
+    chk(_n,_t in html)
+chk("osaka fit5 no mixed archive line",'STAMPS "+ids.length+" · ◆"+essence' not in html)
+
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:

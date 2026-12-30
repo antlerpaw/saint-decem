@@ -156,12 +156,12 @@ try{
  const boxB={id:'pauseArchiveBox',innerHTML:'STALE-OLD',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(boxA,false);S.renderArchive(boxB,true);
  if(/STALE-OLD/.test(boxB.innerHTML))fails++; // per-box cache no cross-box stale
- if(!/◆\d+ · HALO \d+\/100/.test(boxA.innerHTML))fails++;
+ if(!/LIFETIME/.test(boxA.innerHTML)||!/LAST RUN/.test(boxA.innerHTML))fails++; // FIT5 title archive labelled, no live currency
  const before=boxA.innerHTML;
- S.gainHalo(37);S.renderArchive(boxA,false);
- if(boxA.innerHTML===before)fails++; // currency in sig -> rerender
+ S.gainHalo(37);const boxP={id:'pauseArchiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};S.renderArchive(boxP,true);
+ if(!/THIS RUN/.test(boxP.innerHTML)||!/HALO \d+\/100/.test(boxP.innerHTML))fails++; // FIT5 pause THIS RUN currency labelled
  S.refreshTitleCounts();
- if(!/★ \d+ · ✓ \d+/.test(document.getElementById('bestLine').innerHTML))fails++;
+ if(!/BEST ★ \d+ · STAMPS ✓ \d+ · ASHES \d+/.test(document.getElementById('bestLine').innerHTML))fails++; // FIT5 bestLine labels
  if(!/OSAKA FIT3/.test(html)||/NORTH-WEST/.test(html))fails++;
  S.teardownHUD();S.updateHUD(true);
  if(!/◆/.test(document.getElementById('essenceLine').innerHTML))fails++; // DOM-verified hudSet rewrites after teardown
@@ -172,10 +172,10 @@ try{
  S.startRun(90909);S.setLevel(0);
  const r0=S.state().room;S.enterRoom(1,true);S.enterRoom(2,true);
  if(!(r0>=1&&S.state().room===r0+2))fails++; // room never stale R1
- const boxC={id:'archiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
- S.renderArchive(boxC,false);
- if(!/BANKED \d+ · ROOM \d+ · KILLS \d+/.test(boxC.innerHTML))fails++;
- if(!new RegExp('ROOM '+S.state().room+' ').test(boxC.innerHTML))fails++;
+ const boxC={id:'pauseArchiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(boxC,true);
+ if(!/THIS RUN/.test(boxC.innerHTML)||!/BANKED \d+ · AT-RISK \d+/.test(boxC.innerHTML))fails++;
+ if(!new RegExp('ROOM '+S.state().room+' · KILLS').test(boxC.innerHTML))fails++;
  S.endRun(false);
  const es=document.getElementById('endStats').innerHTML;
  if(!/BANKED/.test(es)||!/ROOM/.test(es)||!/KILLS/.test(es))fails++;
@@ -188,6 +188,29 @@ try{
   const mn=document.getElementById('mapNext').textContent;
   if(/◀ .* · .* ▶/.test(mn)&&!S.state().doorOpen)fails++;}
 }catch(err){console.error('osaka fit4 assert',err);fails++}
+
+// OSAKA FIT5 asserts: archive labels, lastRun, death banked equation, hud short, doors progression
+try{
+ S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
+ const mn5=document.getElementById('mapNext').textContent;
+ if(!S.state().doorOpen&&!/DOOR LOCKED · NEXT/.test(mn5))fails++;
+ if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
+ S.updateHUD(true);
+ if(document.getElementById('scoreLine').innerHTML.length>60)fails++;
+ if(!/◆ \d+ · Lv\d+/.test(document.getElementById('essenceLine').innerHTML))fails++;
+ S.endRun(false);
+ const es5=document.getElementById('endStats').innerHTML;
+ if(!/BANKED \d+ \+ KEPT \d+ of AT-RISK \d+ = \d+/.test(es5))fails++;
+ if(!/BEST \d+/.test(es5)||!/ASHES EARNED/.test(es5)||!/TOTAL \d+/.test(es5))fails++;
+ if(!/BEST ★ \d+|NEW BEST/.test(document.getElementById('endSub').textContent))fails++;
+ const boxT={id:'archiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(boxT,false);
+ if(!/LIFETIME/.test(boxT.innerHTML)||!/LAST RUN/.test(boxT.innerHTML)||/THIS RUN/.test(boxT.innerHTML))fails++;
+ const lr=S.state().meta.lastRun;
+ if(!lr||!/SCORE \d+ · BANKED \d+ · KEPT \d+/.test(boxT.innerHTML))fails++;
+ if(lr&&boxT.innerHTML.indexOf('SCORE '+lr.score+' · BANKED '+lr.banked)<0)fails++; // archive = death dossier, never stale
+ if(!/OSAKA FIT5/.test(html))fails++;
+}catch(err){console.error('osaka fit5 assert',err);fails++}
 repairs=S.layoutRepairs();
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
