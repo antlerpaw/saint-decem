@@ -503,7 +503,9 @@ for _n,_t in [("archive solid guard stamp","CONNECTED LAYOUT \u00b7 ARCHIVE SOLI
  ("archive solid guard close cap",".archClose{box-shadow:0 -14px 0 #0a090b"),
  ("archive solid guard build id","CONNECTED-LAYOUT-ARCHIVE-SOLID-GUARD")]:
     chk(_n,_t in html)
-for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT"),
+for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR"),
+ ("boss grammar prayer","BOSS GRAMMAR heavy interrupts prayer heal"),
+ ("boss grammar no soul scaling","BOSS GRAMMAR no soulEssence HP scaling"),
  ("giant level zones","GIANT LEVEL one continuous floor"),
  ("giant level gates seal active","gates seal the zone you are in"),
  ("giant level boss beam","GIANT LEVEL boss beam landmark"),
