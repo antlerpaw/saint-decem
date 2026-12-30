@@ -379,6 +379,7 @@ try{ // BOSS EXIT KEEP sim assert: kill boss, leave, return -> bossDown restored
   if(!S.state().bossDown)fails++;
   if(S.gateLocked(bi,{target:-1}))fails++}
 }catch(err){console.error('boss exit keep assert',err);fails++}
+if(!/TOUCH RELEASE GUARD full re-dock/.test(html)||(html.match(/releaseTouch\(\)/g)||[]).length<7)fails++; // TOUCH RELEASE sim assert
 if(!/STICK ANCHOR dock yields to floating/.test(html)||/left:12px!important/.test(html))fails++; // STICK ANCHOR sim assert
 if(!/CARRY CLEAR carried pack never gates/.test(html))fails++; // CARRY CLEAR sim assert
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
