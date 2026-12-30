@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat12
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat13
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -39,8 +39,14 @@ it with capped backoff (1s/3s/9s, max 3, reset after a 10s hold) instead
 of silently letting the screen dim mid-floor. Our own release on
 pause/title/end never retries.
 
-Proof: validator 753/753, exhaustive sim 4,200 rooms / 5,278 doors /
-79,995 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+PAD GUARD: unplugging the controller mid-run auto-pauses with the reason
+shown (only when the pad was driving — keyboard/touch players are not
+interrupted), clears stuck guard/prev-button state and cancels a held
+charge whose RT release will never fire. The controller line on the title
+screen is actually visible now (it was display:none forever).
+
+Proof: validator 762/762, exhaustive sim 4,200 rooms / 5,278 doors /
+79,992 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
 feature overlaps 150 fallback slots (`node sim.js index.html`).
 

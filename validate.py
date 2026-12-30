@@ -278,9 +278,18 @@ for _n,_t in [("wake retry stamp","WAKE RETRY"),("wake retry system release","WA
  ("wake retry own release no retry","WAKE RETRY own release sentinel already null no retry"),
  ("wake retry held resets","WAKE RETRY held sentinel resets backoff"),
  ("wake retry state exposed","wakeRetries:wakeLockRetries"),
- ("wake retry build id","WAKE-RETRY-2026-12-30")]:
+ ("wake retry build id","WAKE-RETRY-PAD-GUARD-2026-12-30")]:
     chk(_n,_t in html)
 
+for _n,_t in [("pad guard stamp","PAD GUARD"),("pad guard autopause","AUTO-PAUSED — CONTROLLER LOST"),
+ ("pad guard only when driving","PAD GUARD autopause only when pad was driving"),
+ ("pad guard other pad ignore","PAD GUARD other pad unplugged ignore"),
+ ("pad guard stuck state clear","PAD GUARD clear stuck guard"),
+ ("pad guard charge cancel","PAD GUARD cancel held charge"),
+ ("pad guard padline visible","PAD GUARD pad line actually visible"),
+ ("pad guard state exposed","padIndex,padLost,"),
+ ("pad guard build id","PAD-GUARD-2026-12-30")]:
+    chk(_n,_t in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
