@@ -1200,7 +1200,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE --><div id="buildStamp">BUILD 2026-12-30 · v82 FOV STABLE</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA --><div id="buildStamp">BUILD 2026-12-30 · v83 BOSS GATES ARENA</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -1558,7 +1558,7 @@ function layoutNode(i){return floorLayout[i]||{gx:0,gy:-i,dir:"N",type:floorRoom
 let zones=[],zonePitch=76,zoneActivated=new Set();
 function zoneOff(i){const z=zones[i];if(z&&z.ox!==undefined)return[z.ox,z.oz];const n=layoutNode(i);return[n.gx*zonePitch,n.gy*zonePitch]} /* WALL MIX wall-to-wall or corridor offsets */
 function curOff(){return zoneOff(roomIdx)}
-function zoneLocked(i){const n=layoutNode(i);if(n.cleared)return false;return["combat","branch","elite","boss","runner"].includes(floorRooms[i])} /* GIANT LEVEL combat gates seal, altar/shop never seal */
+function zoneLocked(i){const n=layoutNode(i);if(n.cleared)return false;return floorRooms[i]==="boss" /* BOSS GATES ARENA only boss rooms seal, floors flow like large arenas */} /* GIANT LEVEL combat gates seal, altar/shop never seal */
 function gateLocked(i,d){if(d.target===-1)return!bossDown;if(i===roomIdx&&zoneLocked(i))return true;return false /* DOOR FIX loop shortcut open, traversal never blocked */} /* GIANT LEVEL gates seal the zone you are in, entry stays open */ /* GIANT LEVEL loop shortcut opens from far side */
 function addLoopEdge(){ /* GIANT LEVEL one shortcut loop: adjacent spine zones not already linked */
  for(let i=0;i<floorLayout.length;i++)for(let j=i+3;j<floorLayout.length;j++){
@@ -1592,7 +1592,7 @@ function worldColliders(){const sig=floorLayout.map(n=>n.cleared?1:0).join("")+(
   for(const b of z.obstacles)out.push([b[0]+o[0],b[1]+o[1],b[2],b[3],b[4],b[5]]);
   const openings=z.doors;
   const segsFor=(side,half)=>{let segs=[[-half-1,half+1]];
-   for(const d of openings.filter(q=>q.side===side)){const nx=[];for(const sg of segs){if(d.pos-3.2>sg[0])nx.push([sg[0],d.pos-3.2]);if(d.pos+3.2<sg[1])nx.push([d.pos+3.2,sg[1]])}segs=nx}
+   for(const d of openings.filter(q=>q.side===side)){const nx=[];for(const sg of segs){if(d.pos-4.4>sg[0])nx.push([sg[0],d.pos-4.4]);if(d.pos+4.4<sg[1])nx.push([d.pos+4.4,sg[1]])}segs=nx}
    return segs.filter(sg=>sg[1]>sg[0])};
   for(const sg of segsFor("N",z.bx))out.push([(sg[0]+sg[1])/2+o[0],-z.bz-1+o[1],sg[1]-sg[0],.7,3,"void"]);
   for(const sg of segsFor("S",z.bx))out.push([(sg[0]+sg[1])/2+o[0],z.bz+1+o[1],sg[1]-sg[0],.7,3,"void"]);
@@ -1600,7 +1600,7 @@ function worldColliders(){const sig=floorLayout.map(n=>n.cleared?1:0).join("")+(
    for(const sg of segsFor(side,z.bz))out.push([x,(sg[0]+sg[1])/2+o[1],.7,sg[1]-sg[0],3,"void"])}
   for(const d of z.doors){if(!gateLocked(i,d))continue;const nv=DIRV[d.side],tv=[-nv[1],nv[0]];
    const cx=o[0]+(d.side==="N"||d.side==="S"?d.pos:nv[0]*(z.bx+1)),cz=o[1]+(d.side==="N"||d.side==="S"?nv[1]*(z.bz+1):d.pos);
-   out.push([cx,cz,d.side==="N"||d.side==="S"?6.4:.7,d.side==="N"||d.side==="S"?.7:6.4,3,"void"])}}
+   out.push([cx,cz,d.side==="N"||d.side==="S"?8.8:.7,d.side==="N"||d.side==="S"?.7:8.8,3,"void"])}}
  const drawn=new Set();
  for(let i=0;i<zones.length;i++)for(const d of zones[i].doors){if(d.target<0)continue;
   const k=Math.min(i,d.target)+"-"+Math.max(i,d.target);if(drawn.has(k))continue;drawn.add(k);
@@ -1608,7 +1608,7 @@ function worldColliders(){const sig=floorLayout.map(n=>n.cleared?1:0).join("")+(
   const ax=a[0]+(d.side==="N"||d.side==="S"?d.pos:nv[0]*(za.bx+1)),az=a[1]+(d.side==="N"||d.side==="S"?nv[1]*(za.bz+1):d.pos);
   const bx2=b[0]+(d.side==="N"||d.side==="S"?d.pos:-nv[0]*(zb.bx+1)),bz2=b[1]+(d.side==="N"||d.side==="S"?-nv[1]*(zb.bz+1):d.pos);
   const len=Math.hypot(bx2-ax,bz2-az),mx=(ax+bx2)/2,mz=(az+bz2)/2;
-  if(len>7)for(const ts of[-1,1])out.push([mx+tv[0]*3.7*ts,mz+tv[1]*3.7*ts,d.side==="N"||d.side==="S"?.6:len, d.side==="N"||d.side==="S"?len:.6,3,"void"])} /* WALL MIX no corridor colliders on wall links */
+  if(len>7)for(const ts of[-1,1])out.push([mx+tv[0]*4.9*ts,mz+tv[1]*4.9*ts,d.side==="N"||d.side==="S"?.6:len, d.side==="N"||d.side==="S"?len:.6,3,"void"])} /* WALL MIX no corridor colliders on wall links */
  colliderCache=out;return out} /* GIANT LEVEL collider cache, rebuilt only when a gate state flips */
 function entryHeading(){return curEntryHeading||layoutNode(roomIdx).dir||"N"}
 function entrySide(){return DIR_OPP[entryHeading()]}
@@ -3030,7 +3030,7 @@ function drawArena(t){ /* GIANT LEVEL draw every zone near camera in one world: 
   const len=Math.hypot(bx2-ax,bz2-az),mx=(ax+bx2)/2,mz=(az+bz2)/2;
   if(Math.hypot(mx-camTX,mz-camTZ)>118)continue;
   if(len>7){box(mx,-.4,mz,horiz?4.6:len+2,.8,horiz?len+2:4.6,0,LV().floor); /* WALL MIX corridor floor only on corridor links, wall links share the wall */
-  for(const ts of[-1,1])for(let q=0;q<Math.ceil(len/4);q++){const f=(q+.5)/Math.ceil(len/4);box(ax+(bx2-ax)*f+tv[0]*3.7*ts,1.3,az+(bz2-az)*f+tv[1]*3.7*ts,horiz?.7:4.1,2.6,horiz?4.1:.7,0,"#26232b")} /* ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH corridor walls opaque chunked fade front only */ /* CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH corridor walls low translucent, saint never hidden */
+  for(const ts of[-1,1])for(let q=0;q<Math.ceil(len/4);q++){const f=(q+.5)/Math.ceil(len/4);box(ax+(bx2-ax)*f+tv[0]*4.9*ts,1.3,az+(bz2-az)*f+tv[1]*4.9*ts,horiz?.7:4.1,2.6,horiz?4.1:.7,0,"#26232b")} /* ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH corridor walls opaque chunked fade front only */ /* CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH corridor walls low translucent, saint never hidden */
   const open=!gateLocked(i,d)&&!gateLocked(d.target,zones[d.target].doors.find(q=>q.target===i)||d);
   if(open)for(let q=0;q<5;q++){const f=(q+.5)/5;box(ax+(bx2-ax)*f,.16,az+(bz2-az)*f,horiz?3:.8,.12,horiz?.8:3,0,GOLD)}}}
  {const bi=bossNodeIdx(),bo=zoneOff(bi);
@@ -3064,7 +3064,7 @@ function drawZoneBody(t,isActive){const L=LV();
     box(x+(horiz?f*len:0),wallH/2,z+(horiz?0:f*len),horiz?len/n+.06:.8,wallH,horiz?.8:len/n+.06,0,"#26232b");
     box(x+(horiz?f*len:0),wallH+.14,z+(horiz?0:f*len),horiz?len/n+.1:1,.28,horiz?1:len/n+.1,0,trim);box(x+(horiz?f*len:0),1.1,z+(horiz?0:f*len),horiz?len/n+.08:.86,.16,horiz?.86:len/n+.08,0,"#3a3442")}}; /* ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH wall panel stripe */
   const segsFor=(side,half)=>{let segs=[[-half-1,half+1]];
-   for(const d of openings.filter(o=>o.side===side)){const out=[];for(const sg of segs){if(d.pos-3.2>sg[0])out.push([sg[0],d.pos-3.2]);if(d.pos+3.2<sg[1])out.push([d.pos+3.2,sg[1]])}segs=out}
+   for(const d of openings.filter(o=>o.side===side)){const out=[];for(const sg of segs){if(d.pos-4.4>sg[0])out.push([sg[0],d.pos-4.4]);if(d.pos+4.4<sg[1])out.push([d.pos+4.4,sg[1]])}segs=out}
    return segs.filter(sg=>sg[1]>sg[0])}; /* DOORS NO CLIP gap flush corridor */
   for(const sg of segsFor("N",L.bx))chunkWall((sg[0]+sg[1])/2,-L.bz-1,sg[1]-sg[0],true);
   for(const sg of segsFor("S",L.bx))chunkWall((sg[0]+sg[1])/2,L.bz+1,sg[1]-sg[0],true); /* ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH south wall opaque, fades in front of camera */
@@ -3077,9 +3077,9 @@ function drawZoneBody(t,isActive){const L=LV();
    const nv=DIRV[d.side],tv=[-nv[1],nv[0]],cx=d.x,cz=d.z,horiz=d.side==="N"||d.side==="S";
    const mx=cx+nv[0]*6,mz=cz+nv[1]*6; /* GIANT LEVEL real corridor and next zone beyond, no fake mouth */
    for(const ts of[-1,1]){
-    box(cx+tv[0]*1.92*ts,2,cz+tv[1]*1.92*ts,horiz?.34:.56,4,horiz?.56:.34,0,BONE);
-    box(cx+tv[0]*1.92*ts-nv[0]*.32,2,cz+tv[1]*1.92*ts-nv[1]*.32,horiz?.38:.12,4,horiz?.12:.38,0,BLOOD)} /* door paper frame blood edge */ /* door posts inside gap no wall clip */
-   box(cx,4.15,cz,horiz?3.7:.55,.45,horiz?.55:3.7,0,isEntry?BONE:doorOpen?GOLD:BLOOD);
+    box(cx+tv[0]*3.1*ts,2,cz+tv[1]*3.1*ts,horiz?.34:.56,4,horiz?.56:.34,0,BONE);
+    box(cx+tv[0]*3.1*ts-nv[0]*.32,2,cz+tv[1]*3.1*ts-nv[1]*.32,horiz?.38:.12,4,horiz?.12:.38,0,BLOOD)} /* door paper frame blood edge */ /* door posts inside gap no wall clip */
+   box(cx,4.15,cz,horiz?6:.55,.45,horiz?.55:6,0,isEntry?BONE:doorOpen?GOLD:BLOOD);
    if(!isEntry){
     box(cx,3.4,cz,.34,3.6,.34,0,doorOpen?GOLD:BLOOD); // objective marker light pillar
     box(cx,5.6+Math.sin(t*4)*.35,cz,.85,.85,.85,t*2.4,doorOpen?GOLD:BLOOD,0,.78); // objective marker diamond
