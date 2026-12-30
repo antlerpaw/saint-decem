@@ -2,9 +2,15 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat29
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat30
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD`
 
+
+ARCHIVE SOLID GUARD (Osaka PAUSE TYPE rows): the archive sheet was
+translucent (rgba .92 over a .74 backdrop), so title and pause text bled
+through it and scrolled rows showed in the gap above the sticky CLOSE
+bar. The sheet is now opaque dossier black, the backdrop shadow is .92,
+and CLOSE carries a solid shadow cap covering the sticky gap.
 
 CONNECTED LAYOUT (Lena order): rooms are no longer a northbound strip of
 isolated arenas. Each floor is one plan of adjacent room cells that turns

@@ -496,6 +496,13 @@ for _n,_t in [("connected layout stamp","PAUSE TYPE GUARD \u00b7 CONNECTED LAYOU
  ("connected layout calm nodes","CONNECTED LAYOUT calm nodes no hazard camp"),
  ("connected layout build id","PAUSE-TYPE-GUARD-CONNECTED-LAYOUT")]:
     chk(_n,_t in html)
+for _n,_t in [("archive solid guard stamp","CONNECTED LAYOUT \u00b7 ARCHIVE SOLID GUARD"),
+ ("archive solid guard opaque","ARCHIVE SOLID GUARD Osaka rows: archive sheet was translucent"),
+ ("archive solid guard sheet","#archiveBox,#pauseArchiveBox{background:#0a090b!important"),
+ ("archive solid guard backdrop","0 0 0 100vmax rgba(5,3,5,.92)"),
+ ("archive solid guard close cap",".archClose{box-shadow:0 -14px 0 #0a090b"),
+ ("archive solid guard build id","CONNECTED-LAYOUT-ARCHIVE-SOLID-GUARD")]:
+    chk(_n,_t in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
