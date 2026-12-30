@@ -1275,7 +1275,7 @@ body:has(#augDraft.on) #verdictBtn.ready,body:has(#draftScr.on) #verdictBtn.read
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT · KEY DRAFT · HUD DEBLOAT · VERDICT RETURN · VERDICT SYSTEM · ROOM REDESIGN · VISUAL DOSSIER --><div id="buildStamp">BUILD 2026-12-30 · v114 VERDICT READ</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT · KEY DRAFT · HUD DEBLOAT · VERDICT RETURN · VERDICT SYSTEM · ROOM REDESIGN · VISUAL DOSSIER · RHYTHM COMBAT --><div id="buildStamp">BUILD 2026-12-30 · v115 RHYTHM COMBAT</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -2878,7 +2878,7 @@ function update(dt){gateRiseT+=dt;
   let bi=buffer.findIndex(b=>(b.action==="dodge"||b.action==="dash")&&readyOf(b.action)); /* dodge priority execution never head-blocked by slash cooldown */
   if(bi<0&&readyOf(buffer[0].action))bi=0;
   if(bi>=0){const a=buffer.splice(bi,1)[0].action;({slash,dodge,dash,roulette:rouletteSpin,weapon:switchWeapon,jump:jumpSaint,shuriken:throwShuriken})[a]()} }
- if(keys.KeyJ&&P.slashCd<=0&&!P.charging)slash(); // hold J = repeat chain fallback
+ /* RHYTHM COMBAT hold never auto-repeats slash, deliberate tap or buffered chain only, hold is charge */
  // movement
  const prevPz=P.z; /* TRAIN CORRIDOR gate crossing */
  const mv=padMove||{x:0,z:0};
@@ -2886,7 +2886,7 @@ function update(dt){gateRiseT+=dt;
  let mz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+mv.z+touchMove.z;
  const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
  const analog=clamp(ml,0,1),curve=analog<.16?0:Math.pow((analog-.16)/.84,.72); /* analog deadzone curve tilt walk full run */
- const spd=P.speed*(unleashT>0?1.16:1)*(P.charging&&P.charge>.2?.42:(doorOpen||layoutNode(roomIdx).cleared)?1.38: /* BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH cleared zones fast */roomType==="runner"?1.14:flowT>0?1.18:1)*(landT>0?.82:1);
+ const spd=P.speed*(P.slashCd>0&&P.dodgeT<=0?.55:1)*(unleashT>0?1.16:1)* /* RHYTHM COMBAT move speed capped in slash recovery, weave cancels */(P.charging&&P.charge>.2?.42:(doorOpen||layoutNode(roomIdx).cleared)?1.38: /* BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH cleared zones fast */roomType==="runner"?1.14:flowT>0?1.18:1)*(landT>0?.82:1);
  let dvx=0,dvz=0;if(ml>.16&&curve>0){const dl=Math.hypot(mx,mz)||1;dvx=mx/dl*spd*(.34+.66*curve);dvz=mz/dl*spd*(.34+.66*curve)}
  if(wallT>0){if(wallAxis===1){dvx=0;dvz=(dvz||P.vz)<0?-Math.max(14,spd):Math.max(14,spd)}else{dvz=0;dvx=(dvx||P.vx)<0?-Math.max(14,spd):Math.max(14,spd)}}
  const air=P.y>groundYAt(P.x,P.z)+.25,reverse=(dvx*P.vx+dvz*P.vz)<0;
@@ -3598,7 +3598,7 @@ function rank(){return score>=20000?"SS — TENTH MIRACLE":score>=10000?"S — S
 /* slash: custom combo move, counter, juggle slam, hitstop tiers */
 function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  P.chain=(P.chainT>0)?(P.chain%customCombo.length)+1:1;P.chainT=.8; /* chain window forgiving dopamine */
- P.vx+=Math.cos(P.aim)*3.2;P.vz+=Math.sin(P.aim)*3.2; /* ARENA REWORK slash lunge */ /* slash lunge hit feel, move lunge after aim */
+ /* RHYTHM COMBAT no stacked base lunge, one step-in per swing below */
  const move=weaponMoves()[customCombo[P.chain-1]];lastMove=move;const WPN=WEAPONS[curWeapon];
  /* COMBAT OVERHAUL routes hit-confirmed only, resolved after hit below */
  const finisher=P.chain===customCombo.length,airSlash=P.y>.25;
@@ -3608,7 +3608,7 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  if(branch&&P.chain>1)floater(P.x,3.6,P.z,branch,"#ffdf3d");if(finisher)burst(P.x,1,P.z,"#ffdf3d",18,7,.45,.14); /* DECEM VERDICT chain finisher reads */
  const atkKind=airSlash?"HIGH":(P.guarding||P.dodgeT>0)?"LOW":"LIGHT";lastAttack=atkKind; /* ATTACKS low high light */
  if(atkKind!=="LIGHT")floater(P.x,3.4,P.z,atkKind==="LOW"?"LOW SWEEP — TRIP":"HIGH CUT — LAUNCH","#ffdf3d");
- P.slashCd=move.cd*WPN.cd*(P.slashRate||1)*(airSlash?.8:1)*.62;P.slashAnim=.15 /* CRAZY FAST slash recovery */;if(airSlash&&!airSlashUsed){airSlashUsed=true;P.vy=Math.max(P.vy,2.4)} /* COMBAT OVERHAUL air slash hang juggle saint */
+ P.slashCd=Math.max([.20,.15,.30][curWeapon],move.cd*WPN.cd*(P.slashRate||1)*(airSlash?.85:1));P.slashAnim=.15 /* RHYTHM COMBAT real recovery floor katana .20 claws .15 staff .30, hold cannot out-perform tap */;if(airSlash&&!airSlashUsed){airSlashUsed=true;P.vy=Math.max(P.vy,2.4)} /* COMBAT OVERHAUL air slash hang juggle saint */
  if(lockTarget&&!lockTarget.dead)P.aim=Math.atan2(lockTarget.z-P.z,lockTarget.x-P.x);
  else{let ba=null,bd=1e9,bt=null;const kbOnly=lastInput==="keyboard"&&(elapsed-mouseMovedAt>3||mouseGuardStale),touchAim=lastInput==="touch"; /* RESIZE GUARD stale mouse geometry counts as keyboard-only for slash assist */
    for(const e of enemies){if(e.dead||e.ally>0)continue;
@@ -3617,7 +3617,7 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
    if(d<(kbOnly?9.5:touchAim?P.range+3.6:P.range+2.2)&&ad<(kbOnly?1.25:touchAim?.98:.52)&&score<bd){bd=score;ba=a;bt=e}} /* MOBILE COMBAT ABSOLUTE touch aim assist wide cone best target KEYBOARD ONLY PERFECT mouse unchanged */
   if(ba!==null){P.aim=ba;
    if(bt){const td=Math.hypot(bt.x-P.x,bt.z-P.z); /* DECEM VERDICT slash magnetism every input, saint steps to the pack */
-    if(td>P.range*.82&&td<P.range+5.2){const pull=Math.min(15,(td-P.range*.72)*3.8); /* ARENA REWORK slash magnetism at speed */
+    if(td>P.range*.82&&td<P.range+5.2){const pull=Math.min(6,(td-P.range*.72)*2.2); /* RHYTHM COMBAT magnetism capped, no hold turbo travel */
      P.vx+=Math.cos(P.aim)*pull;P.vz+=Math.sin(P.aim)*pull}}}} /* touch gap closer lunge */
  P.face=P.aim; // slash snaps facing, katana shows direction
  const counter=counterT>0,crit=slowmo>0||counter;lastCounter=counter;
@@ -3625,7 +3625,7 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
  if(lockTarget&&!lockTarget.dead){const ld=Math.hypot(lockTarget.x-P.x,lockTarget.z-P.z);
   if(counter&&ld>2.2&&ld<9){P.vx=Math.cos(P.aim)*30;P.vz=Math.sin(P.aim)*30;floater(P.x,3.2,P.z,"COUNTER DASH","#ffdf3d")}
   else if(ld>P.range+1&&ld<8){P.vx+=Math.cos(P.aim)*move.lunge*1.5;P.vz+=Math.sin(P.aim)*move.lunge*1.5}}
- else{const lw=move.lunge*(finisher?1.35:1);P.vx+=Math.cos(P.aim)*lw;P.vz+=Math.sin(P.aim)*lw} /* PEDAL slash weight finisher step-in momentum */
+ else{const lw=(P.chain===1||finisher)?move.lunge*(finisher?1.35:1):move.lunge*.35;P.vx+=Math.cos(P.aim)*lw;P.vz+=Math.sin(P.aim)*lw} /* RHYTHM COMBAT step-in first swing and finisher, mid-chain small */
  if(finisher)floater(P.x,3.4,P.z,move.name+" FINISHER","#ffdf3d");
  if(counter){counterT=0;gainBeat("grace",1);caption("COUNTER","gold",.9);announce("SHOWING OFF");
   document.body.classList.remove("tear") /* no screen tear in normal play */;setTimeout(()=>document.body.classList.remove("tear"),110)}
@@ -3653,7 +3653,7 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
    routeHist.push(move.id);routeT=2.6;if(routeHist.length>3)routeHist.shift();
    {const rt=routeHist.join("-");const routes={"0-1-3":"SKY ROUTE","2-0-4":"CROWN ROUTE","3-0-1":"BREAK ROUTE","1-3-4":"HALO ROUTE","2-3-0":"RUSH ROUTE","0-3-4":"GRAVE ROUTE","4-1-2":"WEAVE ROUTE","1-0-3":"ROOT ROUTE","3-4-1":"SKY BREAKER","0-2-1":"HALO RUSH","4-3-0":"CROWN GRAVE","2-1-4":"WEAVE SKY"};
     if(routes[rt]){runStats.routes++;caption("ROUTE — "+routes[rt],"gold",1.1);announce(routes[rt]);gainKarma(160,routes[rt]);addScore(260,P.x,P.z,routes[rt]);routeEffect(routes[rt]);routeHist=[]}} /* COMBAT OVERHAUL 12 routes hit-confirmed */
-   P.slashCd*=.55; /* COMBAT OVERHAUL hit-confirm cancel weave jump swap shuriken all cancel recovery */
+   P.slashCd=Math.max([.12,.10,.22][curWeapon],P.slashCd*.7); /* RHYTHM COMBAT hit-confirm trims recovery to floor, never turbo */
    hitstop=Math.max(hitstop,counter?.085:finisher?.07:slammed?.075:.032+Math.min(.018,hit*.004)); /* CWEL hitstop tiers light snappy heavy weight counter slam */
   if(combo>0)comboT=Math.max(comboT,1.6);
   shake=Math.max(shake,slammed?.4:.15);
