@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat3
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -29,8 +29,8 @@ R swap · T taunt · M mute. Touch stick + buttons, gamepad.
 
 Osaka CB9 fixes on 4D base: HUD overlap/ghost/clip lanes + teardown, stats/timer full reset (elapsed/runT), archive metadata (seed/room/score/time, legacy stamps) + cached capped render, roulette/stamp toast one-voice (no caption duplicates), short door labels, HUD/minimap write caches.
 
-Proof: validator 618/618, exhaustive sim 4,200 rooms / 5,275 doors /
-80,394 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+Proof: validator 630/630, exhaustive sim 4,200 rooms / 5,278 doors /
+79,995 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
 feature overlaps 152 fallback slots (`node sim.js index.html`).
 
@@ -89,3 +89,13 @@ hook big HUD small, Osaka lanes/timer/HP/souls/menus/captions/telegraph):
   Touhou cross + wall-with-gap graze lanes, graze chain feeds PULSE.
   Musou officer down staggers crowd + magnet; VS auto-arms boss falloff
   so slash stays king.
+
+OSAKA FIT (Osaka 4duicombat2 rows: pass run/bottom/archive/contrast/pause/
+combat; fail title bottom + archive fold, roulette no toast, HUD truncation
+pile; top3 title fit, roulette feedback, readability): title is one-screen
+flex, dvh-scaled type, archive scrolls internally inside the card (pause
+archive too), icon/loop strips hide on short portrait, meta shop 2-col
+compact; roulette pick/need/wait/close all plain toast (name, -cost halo,
+left), duplicate roulette cutins cut; HUD score/essence/combo/map lines
+wrap instead of nowrap-truncate, toast lane above wheel. Sim asserts
+roulette toast pick + NEED feedback.

@@ -116,6 +116,26 @@ try{
  if(!isFinite(S.state().stylePts))fails++;
 }catch(err){console.error('ui-combat assert',err);fails++}
 
+// OSAKA FIT asserts: roulette toast feedback pick + need, title/archive css tokens in html
+try{
+ S.startRun(60606);S.setLevel(0);S.enterRoom(1,true);
+ S.gainHalo(200);S.toggleWheel();
+ if(!S.state().wheelOpen)fails++;
+ const haloBefore=S.state().roulette;
+ S.pickRoulette(2);
+ const toast=document.getElementById('stampToast');
+ if(S.state().wheelOpen)fails++;
+ if(!(S.state().roulette<haloBefore))fails++;
+ if(!/ROULETTE/.test(toast.innerHTML)||!/GOLD TITHE/.test(toast.innerHTML)||!/left/.test(toast.innerHTML))fails++;
+ if(toast.className!=='on')fails++;
+ S.startRun(60607);S.setLevel(0);S.enterRoom(1,true);
+ S.toggleWheel(); // halo 0 -> NEED toast, wheel stays closed
+ if(S.state().wheelOpen)fails++;
+ if(!/NEED \d+ HALO/.test(document.getElementById('stampToast').innerHTML))fails++;
+ if(!/OSAKA FIT title one-screen/.test(html))fails++;
+ if(!/#titleScr #archiveBox\{flex:1 1 auto/.test(html))fails++;
+}catch(err){console.error('osaka fit assert',err);fails++}
+
 repairs=S.layoutRepairs();
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);

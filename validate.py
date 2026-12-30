@@ -146,6 +146,19 @@ for _n,_t in [("ui fix lanes","UI FIX LENA one truth lanes"),("ui hook big hud s
  ("pedal weave cancel","PEDAL weave cancel"),("pedal clang","PEDAL clang feedback")]:
     chk(_n,_t in html)
 chk("ui combat stamp","4D REWRITE · UI+COMBAT" in html)
+for _n,_t in [("osaka fit title one screen","OSAKA FIT title one-screen"),
+ ("osaka fit archive internal scroll","#titleScr #archiveBox{flex:1 1 auto;min-height:0;overflow-y:auto"),
+ ("osaka fit title dvh type","min(21vw,11dvh)"),
+ ("osaka fit pause archive scroll","#pauseScr #pauseArchiveBox{flex:1 1 auto"),
+ ("osaka fit roulette toast fn","OSAKA FIT roulette toast plain feedback"),
+ ("osaka fit roulette pick toast","OSAKA FIT roulette pick toast cost left"),
+ ("osaka fit roulette need toast",'showToast("ROULETTE","NEED "'),
+ ("osaka fit hud wrap","#scoreLine,#essenceLine{white-space:normal!important;flex-wrap:wrap"),
+ ("osaka fit combo wrap","#comboLab{white-space:normal!important"),
+ ("osaka fit map wrap","#mapHead,#objective,#mapNext{white-space:normal!important"),
+ ("osaka fit toast above wheel","#stampToast{z-index:30!important")]:
+    chk(_n,_t in html)
+chk("osaka fit no roulette cutin pile",'cutin("THORN HALO"' not in html and 'cutin("PETAL VERDICT"' not in html)
 chk("boss tithe pattern", html.count('pattern:"')>=12)
 chk("boss pattern kinds all", html.count('kind:"')>=12)
 
