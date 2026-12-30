@@ -301,6 +301,19 @@ for _n,_t in [("charge owner stamp","CHARGE OWNER"),
  ("charge owner build id","CHARGE-OWNER-2026-12-30")]:
     chk(_n,_t in html)
 chk("charge owner no raw pad release",'!g.buttons[7].pressed&&P.charging)releaseUT' not in html)
+for _n,_t in [("pad handoff stamp","PAD HANDOFF"),
+ ("pad handoff connect no steal","PAD HANDOFF connect alone never steals"),
+ ("pad handoff handback","PAD HANDOFF prompt/aim hand back to last real"),
+ ("pad handoff was driving","padDrove&&lastInput===\"gamepad\""),
+ ("pad handoff any button drives","g.buttons.some(x=>x&&x.pressed)"),
+ ("pad handoff note input records",'if(src!=="gamepad")lastNonPad=src'),
+ ("pad handoff coarse default","(pointer:coarse)"),
+ ("pad handoff prompt cache","if(p.textContent!==t)p.textContent=t"),
+ ("pad handoff state exposed","chargeSrc,lastNonPad,padDrove,"),
+ ("pad handoff build id","PAD-HANDOFF")]:
+    chk(_n,_t in html)
+chk("pad handoff connect no noteinput",'gamepadconnected",e=>{padIndex=e.gamepad.index;noteInput' not in html)
+chk("pad handoff no stale autopause gate",'mode==="play"&&lastInput==="gamepad")pauseGame' not in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:

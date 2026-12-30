@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat14
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat15
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -53,10 +53,20 @@ mouse charge resets absorbed essence like every other source, and
 blur/pagehide/tab-hidden cancels the hold instead of leaving the saint
 stuck charging (and slowed) after resume.
 
-Proof: validator 772/772, exhaustive sim 4,200 rooms / 5,279 doors /
-79,982 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+PAD HANDOFF (pedał row): input truth hands over cleanly. Connecting a
+controller alone no longer steals the prompt/aim from a keyboard/touch
+player (and unplugging a never-used pad no longer auto-pauses); any pad
+button or stick counts as driving, not only RT; on disconnect the
+prompt/aim hand back to the last real keyboard/touch input instead of
+showing dead pad glyphs, auto-pause fires only when the pad was actually
+driving, and the handback target defaults to the device's real pointer
+(coarse = touch). Touch/keyboard switches repaint the prompt at once.
+
+Proof: validator 784/784, exhaustive sim 4,200 rooms / 5,278 doors /
+79,873 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
-feature overlaps 150 fallback slots (`node sim.js index.html`).
+feature overlaps 149 fallback slots (`node sim.js index.html`),
+pad-handoff harness 18/18 (old build 7/18).
 
 LEVELS+STYLE overhaul (Lena order: levels, collisions, movement, combat,
 then graphics; Osaka/pedał/cwel steering folded in):
