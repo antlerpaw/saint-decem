@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat7
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT6 · WAKE LOCK`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat9
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT7 · WAKE LOCK`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -29,8 +29,8 @@ R swap · T taunt · M mute. Touch stick + buttons, gamepad.
 
 Osaka CB9 fixes on 4D base: HUD overlap/ghost/clip lanes + teardown, stats/timer full reset (elapsed/runT), archive metadata (seed/room/score/time, legacy stamps) + cached capped render, roulette/stamp toast one-voice (no caption duplicates), short door labels, HUD/minimap write caches.
 
-Proof: validator 700/700, exhaustive sim 4,200 rooms / 5,278 doors /
-~79.9k spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+Proof: validator 724/724, exhaustive sim 4,200 rooms / 5,278 doors /
+80,114 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
 feature overlaps 152 fallback slots (`node sim.js index.html`).
 
@@ -181,3 +181,10 @@ rows hidden; saint marker is a labelled SAINT beacon, bigger, edge-clamped
 with its label kept on screen, never lost in the crowd; death BANKED
 equation stacked on three short lines (no mid-number wrap); progression
 plain in the casebar — FLOOR n/5 · ROOM n/n · BOSS IN n.
+
+Osaka combat7 FIT7: archive stacked lines fit (recent 24 stamps, overlay
+92-94vw), kept fraction derived (score-banked, ½ only when true; cashed
+shows bonus, no kept; pause KEPT IF DEAD fresh), door choice stacked
+LEFT/RIGHT in mapNext only (caption/objective short CHOOSE), objective
+verb+remaining (SLASH n LEFT / SLAY THE BOSS), difficulty DIE n plain in
+casebar, mapNext progression dup cut.

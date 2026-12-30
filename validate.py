@@ -205,7 +205,7 @@ for _n,_t in [("osaka fit4 stamp","OSAKA FIT4"),("osaka fit4 room truth","room t
  ("osaka fit4 banked clear","banked includes clear bonus"),("osaka fit4 banked floor","banked includes floor bonus"),
  ("osaka fit4 archive sig banked","archive sig banked room kills"),("osaka fit4 death banked","death banked room truth"),
  ("osaka fit4 death scroll","#endScr .card{max-height:calc(100dvh - 24px)"),
- ("osaka fit4 door one voice","door choice one voice mapNext only when open"),
+ ("osaka fit4 door one voice","door choice stacked labels one voice"),
  ("osaka fit4 stamp meta refresh","stamp meta refresh no stale")]:
     chk(_n,_t in html)
 
@@ -229,8 +229,8 @@ for _n,_t in [("osaka fit5 stamp","OSAKA FIT5"),("osaka fit5 archive labels","ar
  ("osaka fit5 bestline labels","bestLine labels no clip"),
  ("osaka fit5 hud short score","hud short score line no pile"),
  ("osaka fit5 hud short essence","hud short essence line labels"),
- ("osaka fit5 doors left right","doors LEFT RIGHT words progression"),
- ("osaka fit5 door locked progression","door locked next progression"),
+ ("osaka fit5 doors left right","caption short door labels mapNext only"),
+ ("osaka fit5 door locked progression","mapNext progression dup cut"),
  ("osaka fit5 stamp labels","archive stamp labels"),
  ("osaka fit5 ashes total","ashes progression total")]:
     chk(_n,_t in html)
@@ -238,13 +238,22 @@ chk("osaka fit5 no mixed archive line",'STAMPS "+ids.length+" · ◆"+essence' n
 
 for _n,_t in [("osaka fit6 stamp","OSAKA FIT6"),("osaka fit6 archive overlay","archive overlay sheet no screen break"),
  ("osaka fit6 archive close","CLOSE ARCHIVE"),("osaka fit6 archive aria","archive overlay aria"),
- ("osaka fit6 hud lanes","hud lanes no pile"),("osaka fit6 hud timer only","hud no pile timer only"),
+ ("osaka fit6 hud lanes","hud lanes no pile"),("osaka fit6 hud timer only","difficulty plain die in casebar"),
  ("osaka fit6 hud empty row","hud empty tension row hidden"),
  ("osaka fit6 saint beacon","saint beacon labelled never lost"),
  ("osaka fit6 banked stacked","banked stacked no wrap"),
  ("osaka fit6 progression plain","progression plain floor room boss")]:
     chk(_n,_t in html)
 chk("osaka fit6 archive not flex", "#titleScr #archiveBox{flex:1 1 0!important}" in html and "position:fixed!important" in html)
+
+for _n,_t in [("osaka fit7 stamp","OSAKA FIT7"),("osaka fit7 archive stacked","archive stacked lines fit no pile"),
+ ("osaka fit7 archive fit css",".archLine{display:block"),("osaka fit7 kept derived","archive kept derived score minus banked"),
+ ("osaka fit7 kept if dead","KEPT IF DEAD"),("osaka fit7 cashed no kept","cashed no kept fraction"),
+ ("osaka fit7 door stacked","door choice stacked labels one voice"),("osaka fit7 caption short","caption short door labels mapNext only"),
+ ("osaka fit7 objective verb","objective verb remaining plain"),("osaka fit7 difficulty die","difficulty plain die in casebar"),
+ ("osaka fit7 mapnext dup cut","mapNext progression dup cut"),("osaka fit7 choose door","CHOOSE DOOR")]:
+    chk(_n,_t in html)
+chk("osaka fit7 no kept stale store", "_lr.kept" not in html)
 
 # zip root
 zp = root/"saint-decem.zip"

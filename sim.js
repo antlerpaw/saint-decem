@@ -174,7 +174,7 @@ try{
  if(!(r0>=1&&S.state().room===r0+2))fails++; // room never stale R1
  const boxC={id:'pauseArchiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(boxC,true);
- if(!/THIS RUN/.test(boxC.innerHTML)||!/BANKED \d+ · AT-RISK \d+/.test(boxC.innerHTML))fails++;
+ if(!/THIS RUN/.test(boxC.innerHTML)||!/AT-RISK \d+ · KEPT IF DEAD \d+/.test(boxC.innerHTML))fails++; // FIT7 kept-if-dead fresh
  if(!new RegExp('ROOM '+S.state().room+' · KILLS').test(boxC.innerHTML))fails++;
  S.endRun(false);
  const es=document.getElementById('endStats').innerHTML;
@@ -200,15 +200,15 @@ try{
  if(!/◆ \d+ · Lv\d+/.test(document.getElementById('essenceLine').innerHTML))fails++;
  S.endRun(false);
  const es5=document.getElementById('endStats').innerHTML;
- if(!/BANKED \d+<br>\+ KEPT \d+ of AT-RISK \d+<br>= SCORE \d+/.test(es5))fails++; // FIT6 banked stacked
+ if(!/BANKED \d+<br>\+ KEPT \d+ \(½ of AT-RISK \d+\)<br>= SCORE \d+/.test(es5))fails++; // FIT7 kept fraction explicit derived
  if(!/BEST \d+/.test(es5)||!/ASHES EARNED/.test(es5)||!/TOTAL \d+/.test(es5))fails++;
  if(!/BEST ★ \d+|NEW BEST/.test(document.getElementById('endSub').textContent))fails++;
  const boxT={id:'archiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(boxT,false);
  if(!/LIFETIME/.test(boxT.innerHTML)||!/LAST RUN/.test(boxT.innerHTML)||/THIS RUN/.test(boxT.innerHTML))fails++;
  const lr=S.state().meta.lastRun;
- if(!lr||!/SCORE \d+ · BANKED \d+ · KEPT \d+/.test(boxT.innerHTML))fails++;
- if(lr&&boxT.innerHTML.indexOf('SCORE '+lr.score+' · BANKED '+lr.banked)<0)fails++; // archive = death dossier, never stale
+ if(!lr||!/BANKED \d+ \+ KEPT \d+/.test(boxT.innerHTML))fails++; // FIT7 archive kept equation
+ if(lr&&boxT.innerHTML.indexOf('BANKED '+lr.banked+' + KEPT '+(lr.score-lr.banked))<0)fails++; // FIT7 archive kept derived, never stale
  if(!/OSAKA FIT5/.test(html))fails++;
 }catch(err){console.error('osaka fit5 assert',err);fails++}
 
@@ -229,6 +229,34 @@ try{
  const es6=document.getElementById('endStats').innerHTML;
  if(!/BANKED \d+<br>/.test(es6))fails++; // banked stacked no wrap
 }catch(err){console.error('osaka fit6 assert',err);fails++}
+// OSAKA FIT7 asserts: archive fit stacked, kept fraction derived/cashed, door choice stacked, objective/difficulty plain
+try{
+ if(!/OSAKA FIT7/.test(html)||!/archLine/.test(html)||!/doorChoice/.test(html))fails++;
+ if(/_lr\.kept/.test(html))fails++; // stale stored kept never displayed
+ S.startRun(131313);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();S.updateHUD(true);
+ const obj=document.getElementById('objective').innerHTML;
+ if(!/SLASH \d+ LEFT|SLAY THE BOSS|CHOOSE DOOR|GO /.test(obj))fails++; // objective verb+remaining
+ if(/\d+\/\d+/.test(obj))fails++; // no fraction pile objective
+ const cn7=document.getElementById('caseNote').textContent;
+ if(!/DIE \d+/.test(cn7))fails++; // difficulty plain
+ const mn7=document.getElementById('mapNext').textContent;
+ if(!S.state().doorOpen&&/· R\d+\/\d+/.test(mn7))fails++; // progression dup cut
+ const box7={id:'pauseArchiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box7,true);
+ if(!/KEPT IF DEAD \d+ \(½\)/.test(box7.innerHTML))fails++;
+ if(!/archLine/.test(box7.innerHTML))fails++; // stacked fit
+ S.endRun(false);
+ const lr7=S.state().meta.lastRun;
+ if(!lr7||lr7.banked+lr7.kept!==lr7.score)fails++; // kept equation truth
+ const box7t={id:'archiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box7t,false);
+ if(box7t.innerHTML.indexOf('BANKED '+lr7.banked+' + KEPT '+(lr7.score-lr7.banked))<0)fails++;
+ S.startRun(141414);S.setLevel(0);S.enterRoom(1,true);S.endRun(true);
+ const box7c={id:'archiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box7c,false);
+ if(/KEPT/.test(box7c.innerHTML))fails++; // cashed: no kept fraction
+ if(!/CASE CLOSED/.test(box7c.innerHTML))fails++;
+}catch(err){console.error('osaka fit7 assert',err);fails++}
 repairs=S.layoutRepairs();
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
