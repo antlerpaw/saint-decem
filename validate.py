@@ -109,7 +109,7 @@ for _n,_t in [("layout audit repair","layoutAudit"),("layout reachability","ensu
  ("combat locked lane","locked telegraph lane at windup start"),("combat lunge no homing","lunge locked direction dodgeable"),
  ("combat sniper lane","sniper aim lane telegraph"),("combat slash cover height","slash cover height truth"),
  ("combat saint pile","saint pile separation"),("combat aim truth","aim wedge matches slash arc range"),
- ("graphics dossier prayer","DOSSIER PRAYER GRAPHICS OVERHAUL"),("graphics saint brightest","saint brightest white ground halo"),
+ ("graphics dossier prayer","DOSSIER PRAYER GRAPHICS OVERHAUL"),("graphics saint brightest","VERDICT SYSTEM halo ring segments"),
  ("graphics enemy ink","enemies ink plum saint brightest"),("graphics mask tape","bone mask black eye band"),
  ("graphics door paper x","locked door red X"),("graphics void x","void ink red X"),
  ("osaka rerow below fold","OSAKA REROW below-fold ghost clip"),("osaka menu ghost hide","body.menu #hud"),
@@ -158,7 +158,7 @@ for _n,_t in [("osaka fit title one screen","OSAKA FIT title one-screen"),
  ("osaka fit map wrap","#mapHead,#objective,#mapNext{white-space:normal!important"),
  ("osaka fit toast above wheel","#stampToast{z-index:30!important")]:
     chk(_n,_t in html)
-chk("osaka fit no roulette cutin pile",'cutin("THORN HALO"' not in html and 'cutin("PETAL VERDICT"' not in html)
+chk("osaka fit no roulette cutin pile",'cutin("THORN HALO","12S SHREDDER AURA")' in html and 'showToast("DECEM VERDICT",verdictPower()' not in html)
 for _n,_t in [("death dossier killer named","DEATH DOSSIER killer named boss kind pattern room"),
  ("death dossier histogram","DEATH DOSSIER histogram persisted"),
  ("death dossier archive top killer","DEATH DOSSIER archive top killer"),
@@ -598,7 +598,7 @@ chk("pedestal caps math "+_r3.stdout.strip(),_r3.returncode==0)
 # BIG UPDATE v65 stamp diet caption diet verdict button art declutter
 chk("big update stamp short", "BUILD 2026-12-30 \u00b7 v" in html and "BIG UPDATE" in html)
 chk("big update caption diet", 'caption("BOSS ITEM \u2014 "+a.name' in html and 'caption("BOSS ITEM PEDESTAL' in html)
-chk("big update verdict button", 'id="verdictBtn"' in html and "castVerdict()}; /* BIG UPDATE desktop verdict button */" in html and "VERDICT READY" in html)
+chk("big update verdict button", 'id="verdictBtn"' in html and "castVerdict()}; /* BIG UPDATE desktop verdict button */" in html and "VERDICT SYSTEM pill names weapon power" in html)
 chk("big update art declutter", 'pf.d+.36,0,"#3a3442") /* BIG UPDATE platform dark top' in html and "i%5===0?trim" in html)
 chk("officer aura ring", "OFFICER AURA ring shows buff radius" in html and "windup token diamond" in html)
 chk("officer aura stamp", "OFFICER AURA" in html)
@@ -622,39 +622,40 @@ chk("ui stable css", "UI STABLE fixed HUD boxes" in html and "#combo{width:140px
 chk("ui stable rows", "tr.style.visibility" in html and "_crow.style.visibility" in html)
 chk("corridor jump zone", "CORRIDOR JUMP wall jump away from current room wall" in html and "no wallrun start in corridor" in html)
 chk("corridor jump no origin", "(P.x>0?-1:1)*13" not in html and "(P.z>0?-1:1)*13" not in html)
-chk("verdict one", "VERDICT ONE button is the halo meter" in html)
+chk("verdict one", "ring is the meter" in html and 'id="rouletteBar"' not in html)
 chk("seed harder default", 'let seedMode="random"' in html and "new seed every run" in html)
 chk("seed harder difficulty", "enemy hp+18 speed+8" in html and "attack tokens" in html  )
 chk("crazy fast", "CRAZY FAST saint speed" in html and "CRAZY FAST slash recovery" in html and "CRAZY FAST crowd density" in html  )
 chk("speed fov", "FOV STABLE static wide" in html  )
 chk("petal purpose", "petals are HP" in html and "skyline columns removed" in html  )
 chk("readable rooms", "READABLE ROOMS obstacles lighter" in html  )
-chk("verdict rare", "VERDICT RARE halo gain third" in html and "petal verdict room nuke" in html  )
+chk("verdict rare", "VERDICT RARE halo gain third" in html and "VERDICT SYSTEM katana room nuke" in html  )
 chk("fov stable", "no velocity kick" in html  )
 chk("boss gates arena", "combat elite branch boss seal" in html)
 chk("arena pack", "pack chases through doors" in html  )
 chk("arena rework", "spawn refill to kill target" in html and "slash magnetism at speed" in html  )
-chk("gates back", "GATES BACK combat elite branch boss seal" in html and "v110 VERDICT RETURN</div>" in html)
-chk("corridor path", "corridorPathTarget" in html and "pack flows through corridors" in html and "v110 VERDICT RETURN</div>" in html)
-chk("carry clear", "CARRY CLEAR carried pack never gates" in html and "roomKills+zoneAlive<roomQuota" in html and "roomKills+zoneAlive+1+k<roomQuota" in html and "v110 VERDICT RETURN</div>" in html)
+chk("gates back", "GATES BACK combat elite branch boss seal" in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("corridor path", "corridorPathTarget" in html and "pack flows through corridors" in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("carry clear", "CARRY CLEAR carried pack never gates" in html and "roomKills+zoneAlive<roomQuota" in html and "roomKills+zoneAlive+1+k<roomQuota" in html and "v111 VERDICT SYSTEM</div>" in html)
 chk("map truth", "MAP TRUTH saint dot" in html  )
 chk("challenge rooms", "GATES BACK combat elite branch boss seal" in html)
-chk("pack follows stairs", "enemies steer through doors" in html and "exit staircase" in html and "v110 VERDICT RETURN</div>" in html)
-chk("corridor saint", "CORRIDOR SAINT saint in corridor" in html and "nearestCorridor" in html and "ez>=0&&ez===pz" in html and "v110 VERDICT RETURN</div>" in html)
-chk("gate height", "GATE HEIGHT sealed gate full height" in html and 'b[5]!=="gate"' in html and "v110 VERDICT RETURN</div>" in html)
-chk("feature world", "FEATURE WORLD hazards secret props setpiece in world space" in html and "FEATURE WORLD secret findable past zone 0" in html and "v110 VERDICT RETURN</div>" in html)
-chk("controls fixed", "CONTROLS FIXED px anchored no vw jump" in html and "v110 VERDICT RETURN</div>" in html)
+chk("pack follows stairs", "enemies steer through doors" in html and "exit staircase" in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("corridor saint", "CORRIDOR SAINT saint in corridor" in html and "nearestCorridor" in html and "ez>=0&&ez===pz" in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("gate height", "GATE HEIGHT sealed gate full height" in html and 'b[5]!=="gate"' in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("feature world", "FEATURE WORLD hazards secret props setpiece in world space" in html and "FEATURE WORLD secret findable past zone 0" in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("controls fixed", "CONTROLS FIXED px anchored no vw jump" in html and "v111 VERDICT SYSTEM</div>" in html)
 chk("ui stable left", "UI STABLE LEFT fixed HUD no jump moving" in html)
-chk("camera close", "CAMERA CLOSE tight follow no left jump" in html and "10.2+pm*1.6" in html and "v110 VERDICT RETURN</div>" in html)
-chk("boss exit keep", "BOSS EXIT KEEP cleared boss node keeps exit open" in html and "BOSS EXIT KEEP re-entering cleared boss room" in html and "v110 VERDICT RETURN</div>" in html)
-chk("stick anchor", "STICK ANCHOR dock yields to floating" in html and "#stick.floating{bottom:auto!important" in html and "left:12px!important" not in html and "v110 VERDICT RETURN</div>" in html)
-chk("touch release", "TOUCH RELEASE GUARD full re-dock" in html and html.count("releaseTouch()")>=7 and "sid=null;touchMove={x:0,z:0};setNub(0,0)" in html and "v110 VERDICT RETURN</div>" in html)
-chk("level choice", "LEVEL CHOICE draft every saint level" in html and "v110 VERDICT RETURN</div>" in html)
-chk("key release", "KEY RELEASE GUARD one focus-loss release" in html and html.count("releaseKeys()")>=3 and "if(document.hidden){releaseKeys();cancelCharge();releaseTouch()}" in html and "v110 VERDICT RETURN</div>" in html)
-chk("pad draft", "PAD DRAFT GUARD draft owns D-pad" in html and "PAD DRAFT GUARD A confirms" in html and "function highlightAugDraft" in html and "if(b(14))padSel=(padSel+3)%4" not in html and "v110 VERDICT RETURN</div>" in html)
-chk("key draft", "KEY DRAFT GUARD room draft arrows" in html and "KEY DRAFT GUARD level-up draft Tab" in html and "KEY DRAFT GUARD Enter confirms" in html and html.count('(lastInput==="gamepad"||lastInput==="keyboard")&&i===padSel')==2 and "v110 VERDICT RETURN</div>" in html)
-chk("hud debloat", "HUD DEBLOAT v109" in html and "#combo,#die,#minimap,#prompt,#caseNote" in html and "#pauseTouch{position:fixed!important;top:calc(var(--sat,0px) + 10px)!important;right:calc(var(--sar,0px) + 10px)!important" in html and "v110 VERDICT RETURN</div>" in html)
-chk("verdict return", "VERDICT RETURN v110 transient ready-only" in html and "#left .haloRow:has(#verdictBtn.ready){display:flex!important" in html and "@media(pointer:fine){" in html and "v110 VERDICT RETURN</div>" in html)
+chk("camera close", "CAMERA CLOSE tight follow no left jump" in html and "10.2+pm*1.6" in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("boss exit keep", "BOSS EXIT KEEP cleared boss node keeps exit open" in html and "BOSS EXIT KEEP re-entering cleared boss room" in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("stick anchor", "STICK ANCHOR dock yields to floating" in html and "#stick.floating{bottom:auto!important" in html and "left:12px!important" not in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("touch release", "TOUCH RELEASE GUARD full re-dock" in html and html.count("releaseTouch()")>=7 and "sid=null;touchMove={x:0,z:0};setNub(0,0)" in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("level choice", "LEVEL CHOICE draft every saint level" in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("key release", "KEY RELEASE GUARD one focus-loss release" in html and html.count("releaseKeys()")>=3 and "if(document.hidden){releaseKeys();cancelCharge();releaseTouch()}" in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("pad draft", "PAD DRAFT GUARD draft owns D-pad" in html and "PAD DRAFT GUARD A confirms" in html and "function highlightAugDraft" in html and "if(b(14))padSel=(padSel+3)%4" not in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("key draft", "KEY DRAFT GUARD room draft arrows" in html and "KEY DRAFT GUARD level-up draft Tab" in html and "KEY DRAFT GUARD Enter confirms" in html and html.count('(lastInput==="gamepad"||lastInput==="keyboard")&&i===padSel')==2 and "v111 VERDICT SYSTEM</div>" in html)
+chk("hud debloat", "HUD DEBLOAT v109" in html and "#combo,#die,#minimap,#prompt,#caseNote" in html and "#pauseTouch{position:fixed!important;top:calc(var(--sat,0px) + 10px)!important;right:calc(var(--sar,0px) + 10px)!important" in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("verdict return", "VERDICT RETURN v110 transient ready-only" in html and "v111 VERDICT SYSTEM</div>" in html)
+chk("verdict pill", "VERDICT SYSTEM halo ring segments" in html and "VERDICT WHIFF — 40 HALO BACK" in html and "VERDICT PILL v111" in html and "#verdictBtn.ready{display:block!important;position:fixed!important;left:50%!important" in html and "VERDICT SYSTEM pill names weapon power" in html and 'id="verdictBtn"' in html and html.index('id="verdictBtn"')>html.index('id="coreLine"') and "#hp{min-height:26px!important" in html and "v111 VERDICT SYSTEM</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
