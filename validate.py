@@ -596,12 +596,13 @@ _node3=(_m4.group(0)+_m5.group(0)+
 _r3=subprocess.run(["node","-e",_node3],capture_output=True,text=True)
 chk("pedestal caps math "+_r3.stdout.strip(),_r3.returncode==0)
 # BIG UPDATE v65 stamp diet caption diet verdict button art declutter
-chk("big update stamp short", "v65 BIG UPDATE</div>" in html and "PEDESTAL CAPS \u00b7 BIG UPDATE -->" in html)
+chk("big update stamp short", "BUILD 2026-12-30 \u00b7 v" in html and "BIG UPDATE" in html)
 chk("big update caption diet", 'caption("BOSS ITEM \u2014 "+a.name' in html and 'caption("BOSS ITEM PEDESTAL' in html)
 chk("big update verdict button", 'id="verdictBtn"' in html and "castVerdict()}; /* BIG UPDATE desktop verdict button */" in html and "VERDICT READY" in html)
 chk("big update art declutter", 'pf.d+.36,0,"#3a3442") /* BIG UPDATE platform dark top' in html and "i%5===0?trim" in html)
 chk("officer aura ring", "OFFICER AURA ring shows buff radius" in html and "windup token diamond" in html)
-chk("officer aura stamp", "v66 OFFICER AURA</div>" in html)
+chk("officer aura stamp", "OFFICER AURA" in html)
+chk("timer casebar", "TIMER CASEBAR clock always readable" in html and "v67 TIMER CASEBAR</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
