@@ -358,6 +358,16 @@ try{ // GATE HEIGHT sim assert: saint at jump apex over sealed gate is pushed ou
   const off=gate[2]<gate[3]?Math.abs(o.x-gate[0]):Math.abs(o.z-gate[1]);
   if(off<.8)fails++}
 }catch(err){console.error('gate height assert',err);fails++}
+try{ // FEATURE WORLD sim assert: secret in a nonzero-offset zone is found standing on its drawn world spot
+ S.startRun(616161);S.setLevel(0);
+ let found=false;
+ for(let i=1;i<S.state().zones.length&&!found;i++){const zo=S.zoneOff(i);if(!zo[0]&&!zo[1])continue;
+  S.enterRoom(i,true);const sp=S.state().secretPos;if(!sp)continue;
+  const pl=S.player();pl.x=sp.x+zo[0];pl.z=sp.z+zo[1];pl.y=0;pl.vx=0;pl.vz=0;
+  for(let t=0;t<5;t++)S.update(1/30);
+  found=S.state().secretFound}
+ if(!found)fails++;
+}catch(err){console.error('feature world assert',err);fails++}
 if(!/CARRY CLEAR carried pack never gates/.test(html))fails++; // CARRY CLEAR sim assert
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);

@@ -1200,7 +1200,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT --><div id="buildStamp">BUILD 2026-12-30 · v98 GATE HEIGHT</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD --><div id="buildStamp">BUILD 2026-12-30 · v99 FEATURE WORLD</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -2079,12 +2079,12 @@ function releaseUT(){chargeSrc=null;if(!P.charging)return;const held=P.charge; /
   damageEnemy(e,dmg*.6,true,true); /* UT RETHINK lv2 end shockwave */
  P.x=ex;P.z=ez;collide(P,.55);P.vx=Math.cos(ax)*10;P.vz=Math.sin(ax)*10;P.face=ax;
  floater(P.x,3.6,P.z,"UT HIT x"+hit,"#ffdf3d");utAbsorbed=0} /* essence UT charge release */
-function hitProp(pr){if(pr.used)return;pr.used=true;
- if(pr.kind==="barrel"){burst(pr.x,1.2,pr.z,"#ff7a1a",60,10,.9,.2);shake=Math.max(shake,.4);sfx.noiseBurst(.35,.16,500);
+function hitProp(pr){if(pr.used)return;pr.used=true;const pzo=curOff(),wx=pr.x+pzo[0],wz=pr.z+pzo[1]; /* FEATURE WORLD hazards secret props setpiece in world space: zone-local features offset by curOff, only zone 0 worked before */
+ if(pr.kind==="barrel"){burst(wx,1.2,wz,"#ff7a1a",60,10,.9,.2);shake=Math.max(shake,.4);sfx.noiseBurst(.35,.16,500);
   caption("BARREL — TAPE EXPLODES","gold",.9);gainKarma(60);
-  for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-pr.x,e.z-pr.z)<4.6)damageEnemy(e,3.2,true,true);
-  if(Math.hypot(P.x-pr.x,P.z-pr.z)<2.2)hurtPlayer({x:pr.x,z:pr.z})}
- else if(pr.kind==="statue"){caption("ESSENCE STATUE — FOUNTAIN","gold",1);for(let i=0;i<14;i++)spawnOrb(pr.x,pr.z,2);gainKarma(80)}
+  for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-wx,e.z-wz)<4.6)damageEnemy(e,3.2,true,true);
+  if(Math.hypot(P.x-wx,P.z-wz)<2.2)hurtPlayer({x:wx,z:wz})}
+ else if(pr.kind==="statue"){caption("ESSENCE STATUE — FOUNTAIN","gold",1);for(let i=0;i<14;i++)spawnOrb(wx,wz,2);gainKarma(80)}
  else{caption("BELL TOLL — ENEMIES STUNNED","gold",1.1);sfx.perfect();
   for(const e of enemies)if(!e.dead&&!(e.ally>0)&&!e.boss){e.state="recover";e.stateT=Math.max(e.stateT,1.3);e.staggerT=1.3}gainKarma(90)}}
 
@@ -2969,7 +2969,7 @@ function update(dt){gateRiseT+=dt;
    if(bt&&bd<90){const a=Math.atan2(bt.z-s.z,bt.x-s.x),ca=Math.atan2(s.vz,s.vx),na=ca+clamp(angDiff(a,ca),-3.2*dt,3.2*dt);
     s.vx=Math.cos(na)*27;s.vz=Math.sin(na)*27}} /* shuriken homing */
   {const px0=s.x,pz0=s.z;s.x+=s.vx*dt;s.z+=s.vz*dt;if(losBlocked(px0,pz0,s.x,s.z)){burst(s.x,1.5,s.z,"#f2ead9",5,2,.3,.1);s.t=9}} /* shots blocked tall cover */
-  if(s.friendly)for(const pr of roomProps)if(!pr.used&&Math.hypot(pr.x-s.x,pr.z-s.z)<1){hitProp(pr);s.t=9;break}
+  if(s.friendly){const pzo=curOff();for(const pr of roomProps)if(!pr.used&&Math.hypot(pr.x+pzo[0]-s.x,pr.z+pzo[1]-s.z)<1){hitProp(pr);s.t=9;break}} /* FEATURE WORLD shuriken props world */
   if(s.friendly){for(const e of enemies)if(!e.dead&&!(e.ally>0)&&
     Math.hypot(e.x-s.x,e.z-s.z)<e.r+.35){damageEnemy(e,s.dmg,false,false);s.t=9;break}}
   else{const pd=Math.hypot(P.x-s.x,P.z-s.z);
@@ -3003,17 +3003,17 @@ function update(dt){gateRiseT+=dt;
    tone(990+combo*18+essenceSinceHeal*30,.07,"sine",.035,1480)}}
  orbs=orbs.filter(o=>!o.got&&o.t<8);
  if(roomMod===4)gainHalo(dt*0.25); if(hasCurse("static"))roulette=clamp(roulette-dt*0.8,0,100); // HALO RAIN modifier slow
- for(const hz of hazards){const active=Math.sin(elapsed*1.7+hz.ph)>-.2;hz.active=active;
-  if(active&&P.y<.6&&Math.hypot(P.x-hz.x,P.z-hz.z)<hz.r)hurtPlayer({x:hz.x,z:hz.z});
-  if(active)for(const e of enemies)if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-hz.x,e.z-hz.z)<hz.r&&Math.random()<dt*.9)damageEnemy(e,.5,false,false)} /* hazards hurt both */
- if(secret&&!secret.found&&Math.hypot(P.x-secret.x,P.z-secret.z)<2.4){secret.found=true;
+ const fzo=curOff();for(const hz of hazards){const active=Math.sin(elapsed*1.7+hz.ph)>-.2;hz.active=active;
+  if(active&&P.y<.6&&Math.hypot(P.x-hz.x-fzo[0],P.z-hz.z-fzo[1])<hz.r)hurtPlayer({x:hz.x+fzo[0],z:hz.z+fzo[1]});
+  if(active)for(const e of enemies)if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-hz.x-fzo[0],e.z-hz.z-fzo[1])<hz.r&&Math.random()<dt*.9)damageEnemy(e,.5,false,false)} /* FEATURE WORLD hazards hurt both where drawn */
+ if(secret&&!secret.found&&Math.hypot(P.x-secret.x-fzo[0],P.z-secret.z-fzo[1])<2.4){secret.found=true;
   caption("SECRET ◆","gold",1.2);stamp("secret-"+level+"-"+roomIdx,"Secret alcove");
-  for(let i=0;i<16;i++)spawnOrb(secret.x,secret.z,2);gainKarma(300,"SECRET");gainXp(15,"SECRET");sfx.perfect()} /* secrets */
+  for(let i=0;i<16;i++)spawnOrb(secret.x+fzo[0],secret.z+fzo[1],2);gainKarma(300,"SECRET");gainXp(15,"SECRET");sfx.perfect()} /* FEATURE WORLD secret findable past zone 0 */
  setpieceT-=dt;if(setpieceT<=0&&mode==="play"){setpieceT=20;cutin("SETPIECE — "+setpieceName,"FLOOR "+(level+1));
   if(level===1)for(const e of enemies)if(!e.dead&&!(e.ally>0)&&!e.boss){e.state="recover";e.stateT=1.2}
-  else if(level===2)for(let i=0;i<10;i++){const a=i/10*TAU;shots.push({x:0,z:-8,vx:Math.cos(a)*8,vz:Math.sin(a)*8,t:0,dmg:1,friendly:false})}
-  else if(level===3)for(let i=0;i<14;i++)spawnOrb(rand(-9,9),rand(-9,3),2);
-  else for(let i=0;i<12;i++)spawnOrb(rand(-8,8),rand(-10,0),2);
+  else if(level===2)for(let i=0;i<10;i++){const a=i/10*TAU;shots.push({x:fzo[0],z:fzo[1]-8,vx:Math.cos(a)*8,vz:Math.sin(a)*8,t:0,dmg:1,friendly:false})}
+  else if(level===3)for(let i=0;i<14;i++)spawnOrb(fzo[0]+rand(-9,9),fzo[1]+rand(-9,3),2);
+  else for(let i=0;i<12;i++)spawnOrb(fzo[0]+rand(-8,8),fzo[1]+rand(-10,0),2);
   gainKarma(100,"SETPIECE")} /* setpieces */
  checkRoomClear();checkDoors();updateHUD()}
 let padMove=null;
@@ -3565,7 +3565,7 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
     for(const o of[...enemies])if(o!==e&&!o.dead&&Math.hypot(o.x-e.x,o.z-e.z)<2.6)
      damageEnemy(o,dmg*.7,false,false);
    }else{damageEnemy(e,dmg*(e.air?1.4:1),move.launch||atkKind==="HIGH"||branch==="LAUNCHER",crit);if(e.air)e.vy=Math.max(e.vy||0,3.2); /* COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH juggle air damage refresh */if(atkKind==="LOW"&&!e.boss&&!e.brute){e.staggerT=Math.max(e.staggerT||0,.9);e.state="recover";e.stateT=Math.max(e.stateT,.7);floater(e.x,2.6,e.z,"TRIPPED","#cfd8ff")}}}} /* ATTACKS low trip high launch */
- for(const pr of roomProps)if(!pr.used&&Math.hypot(pr.x-P.x,pr.z-P.z)<P.range+1.1&&Math.abs(angDiff(Math.atan2(pr.z-P.z,pr.x-P.x),P.aim))<P.arc/2)hitProp(pr); /* interactive props slash */
+ {const pzo=curOff();for(const pr of roomProps)if(!pr.used&&Math.hypot(pr.x+pzo[0]-P.x,pr.z+pzo[1]-P.z)<P.range+1.1&&Math.abs(angDiff(Math.atan2(pr.z+pzo[1]-P.z,pr.x+pzo[0]-P.x),P.aim))<P.arc/2)hitProp(pr)} /* FEATURE WORLD interactive props slash world */
  const arcN=curWeapon===1?26:curWeapon===2?22:18,arcR=curWeapon===2?P.range*1.08:P.range*.88; /* weapon arc graphics claws double staff ring katana clean */
  for(let i=0;i<arcN;i++){const a=P.aim-P.arc/2+P.arc*i/(arcN-1)+(curWeapon===1?(i%2?.16:-.16):0),r=arcR*(curWeapon===1?.78+(i%3)*.14:1);
   parts.push({x:P.x+Math.cos(a)*r,y:1.3+(P.y||0),z:P.z+Math.sin(a)*r,vx:Math.cos(a)*3.4,
