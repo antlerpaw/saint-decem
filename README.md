@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat17
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat18
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -86,10 +86,23 @@ and pad/touch claims reset mouse travel so the next tiny move cannot
 instantly reclaim. Real mouse players: click or sweep = instant claim,
 owner movement unchanged.
 
-Proof: validator 815/815, exhaustive sim 4,200 rooms / 5,276 doors /
-80,029 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+UT READY TONE (pedał tier-tick row): every charge tier crossing now cues
+through one latched helper for every owner (keyboard/mouse/touch/pad) —
+heavy 660Hz and need 494Hz ticks kept, UT Lv1 ready ascending 880→1320Hz
+chime + 10ms haptic, UT Lv2 max distinct higher 1046→1568Hz chime + 22ms
+haptic. Audit found the old absorb path toned normal Lv1/Lv2 crossings but
+an essence jump past both thresholds (e.g. 2→9) skipped the max cue, the
+time-crossing path had no UT ready tone, and Lv2 was a single indistinct
+1320Hz. Now both paths share the latched cue: exactly once per tier per
+hold, no spam on hold/repeat crossing, jump-to-max cues max only, mute
+respected inside tone(). Cancel/release fizzle audited: no tone added
+(cancel is blur/unplug, fizzle already floaters) — same-class only.
+
+Proof: validator 831/831, exhaustive sim 4,200 rooms / 5,278 doors /
+80,114 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
-feature overlaps 149 fallback slots (`node sim.js index.html`),
+feature overlaps 151 fallback slots (`node sim.js index.html`),
+ut-ready-tone harness 15/15 (old build: no latched helper, jump-skip),
 mouse-guard harness 15/15 (old build 10/15), charge-read harness 18/18,
 pad-handoff harness 18/18.
 

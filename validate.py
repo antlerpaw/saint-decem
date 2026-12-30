@@ -342,9 +342,26 @@ for _n,_t in [("mouse guard stamp","MOUSE GUARD"),
  ("mouse guard aug pick type","MOUSE GUARD mouse aug pick claims keyboard"),
  ("mouse guard travel reset","MOUSE GUARD pad/touch claim resets mouse travel"),
  ("mouse guard state exposed","mouseTravel:Math.round(mouseGuard.path)"),
- ("mouse guard helper exposed","chargeRead,mouseGuardClaim,switchWeapon"),
+ ("mouse guard helper exposed","chargeTierCue,mouseGuardClaim,switchWeapon"),
  ("mouse guard build id","CHARGE-READ-MOUSE-GUARD")]:
     chk(_n,_t in html)
+for _n,_t in [("ut ready tone stamp","UT READY TONE"),
+ ("ut ready tone latched per hold","UT READY TONE one latched cue per tier per hold every owner"),
+ ("ut ready tone mute via tone","function tone(f,d,type,g,slide){if(muted||!audio())return"),
+ ("ut ready tone heavy kept",'if(tier==="heavy")tone(660,.07,"square",.04)'),
+ ("ut ready tone need kept",'else if(tier==="need")tone(494,.09,"square",.035,330)'),
+ ("ut ready tone ut1 chime","UT READY TONE Lv1 ready ascending chime plus haptic"),
+ ("ut ready tone ut2 distinct","UT READY TONE Lv2 max distinct higher chime"),
+ ("ut ready tone latch reset start","UT READY TONE latch reset per hold"),
+ ("ut ready tone latch reset cancel","UT READY TONE cancel clears cue latch"),
+ ("ut ready tone time crossing","UT READY TONE time crossing cues heavy need ut1 ut2"),
+ ("ut ready tone absorb crossing","UT READY TONE absorb crossing same latched cue"),
+ ("ut ready tone jump max only","essence jump past both thresholds cues max only"),
+ ("ut ready tone state exposed","chargeCued:Object.keys(chargeCued)"),
+ ("ut ready tone helper exposed","chargeRead,chargeTierCue,mouseGuardClaim"),
+ ("ut ready tone build id","MOUSE-GUARD-UT-READY-TONE")]:
+    chk(_n,_t in html)
+chk("ut ready tone no old jump-skip branch","else if(_ab<8&&utAbsorbed>=8)" not in html)
 chk("mouse guard no raw mousemove steal",'mouseMovedAt=elapsed;noteInput("keyboard")});' not in html)
 chk("charge read no misleading score heavy",'" \u00b7 HEAVY":" \u00b7 UT "' not in html and 'P.charge<.5?"' not in html)
 # zip root
