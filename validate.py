@@ -503,8 +503,9 @@ for _n,_t in [("archive solid guard stamp","CONNECTED LAYOUT \u00b7 ARCHIVE SOLI
  ("archive solid guard close cap",".archClose{box-shadow:0 -14px 0 #0a090b"),
  ("archive solid guard build id","CONNECTED-LAYOUT-ARCHIVE-SOLID-GUARD")]:
     chk(_n,_t in html)
-for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR \u00b7 HUD DIET \u00b7 CORRIDOR FIX \u00b7 HALO ECONOMY"),
- ("halo economy","HALO ECONOMY verdict 2-4 casts per floor"),
+for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR \u00b7 HUD DIET \u00b7 CORRIDOR FIX \u00b7 HALO ECONOMY \u00b7 MINIMAP FOG"),
+ ("minimap fog","MINIMAP FOG unvisited unknown"),
+ ("halo economy","verdict 2-4 casts per floor"),
  ("corridor fix lane","door lane clear"),
  ("hud diet","arena-dense rows cut"),
  ("verdict copy purge","Q verdict"),
@@ -512,7 +513,7 @@ for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b
  ("boss grammar no soul scaling","no soulEssence HP scaling"),
  ("giant level zones","GIANT LEVEL one continuous floor"),
  ("giant level gates seal active","gates seal the zone you are in"),
- ("giant level boss beam","GIANT LEVEL boss beam landmark"),
+ ("giant level boss beam","boss beam landmark tall"),
  ("verdict weapon power","DECEM VERDICT weapon owns the power"),
  ("verdict tithe passive","full halo = gold tithe"),
  ("no rust wasm ui","DECEM VERDICT no RUST/WASM text in UI"),
