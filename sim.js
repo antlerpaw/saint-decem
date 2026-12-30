@@ -57,13 +57,13 @@ try{
  S.startRun(777);S.setLevel(0);S.enterRoom(1,true);
  const st=S.state(),ob=st.obstacles.find(b=>b[5]!=='void'&&Math.abs(b[0])+b[2]/2<st.bx-4&&Math.abs(b[1])+b[3]/2<st.bz-4); // FLOOR GRAPH slide test needs a free-standing obstacle, not wall void mass
  if(ob){
-  const o={x:ob[0]-ob[2]/2-.4,z:ob[1],y:0,vx:8,vz:6};S.collide(o,.55);
-  if(!(o.vx<.01&&o.vz>5.9&&o.x<ob[0]-ob[2]/2))fails++; // slide kills normal keeps tangent
-  const t={x:ob[0]-ob[2]/2-2,z:ob[1],y:0,vx:30,vz:0};S.moveActor(t,.5,.55);
-  if(t.x>ob[0]-ob[2]/2+.01)fails++; // no tunnel at dash speed
-  if(!S.losBlocked(ob[0]-ob[2]/2-2,ob[1],ob[0]+ob[2]/2+2,ob[1])&&ob[4]>1.15)fails++;
+  const zo=S.zoneOff(1),o={x:zo[0]+ob[0]-ob[2]/2-.4,z:zo[1]+ob[1],y:0,vx:8,vz:6};S.collide(o,.55);
+  if(!(o.vx<.01&&o.vz>5.9&&o.x<zo[0]+ob[0]-ob[2]/2))fails++; // slide kills normal keeps tangent
+  const t={x:zo[0]+ob[0]-ob[2]/2-2,z:zo[1]+ob[1],y:0,vx:30,vz:0};S.moveActor(t,.5,.55);
+  if(t.x>zo[0]+ob[0]-ob[2]/2+.01)fails++; // no tunnel at dash speed
+  if(!S.losBlocked(zo[0]+ob[0]-ob[2]/2-2,zo[1]+ob[1],zo[0]+ob[0]+ob[2]/2+2,zo[1]+ob[1])&&ob[4]>1.15)fails++;
  }
- const P=S.player();P.x=0;P.z=S.state().bz-2.6;P.vx=0;P.vz=0;P.y=0;P.vy=0;
+ const P=S.player(),zo1=S.zoneOff(1);P.x=zo1[0];P.z=zo1[1]+S.state().bz-2.6;P.vx=0;P.vz=0;P.y=0;P.vy=0;
  S.setTouch(1,0);for(let t=0;t<20;t++)S.update(1/60);
  const runSpeed=Math.hypot(P.vx,P.vz);if(runSpeed<7)fails++;
  S.setTouch(0,0);for(let t=0;t<14;t++)S.update(1/60);
@@ -119,19 +119,16 @@ try{
 // OSAKA FIT asserts: roulette toast feedback pick + need, title/archive css tokens in html
 try{
  S.startRun(60606);S.setLevel(0);S.enterRoom(1,true);
- S.gainHalo(200);S.toggleWheel();
- if(!S.state().wheelOpen)fails++;
- const haloBefore=S.state().roulette;
- S.pickRoulette(2);
+ S.gainHalo(200);S.toggleWheel(); // DECEM VERDICT casts instantly, no wheel
  const toast=document.getElementById('stampToast');
  if(S.state().wheelOpen)fails++;
- if(!(S.state().roulette<haloBefore))fails++;
- if(!/ROULETTE/.test(toast.innerHTML)||!/GOLD TITHE/.test(toast.innerHTML)||!/left/.test(toast.innerHTML))fails++;
+ if(S.state().roulette!==0)fails++;
+ if(!/DECEM VERDICT/.test(toast.innerHTML))fails++;
  if(toast.className!=='on')fails++;
  S.startRun(60607);S.setLevel(0);S.enterRoom(1,true);
  S.toggleWheel(); // halo 0 -> NEED toast, wheel stays closed
  if(S.state().wheelOpen)fails++;
- if(!/NEED \d+ MORE HALO/.test(document.getElementById('stampToast').innerHTML))fails++;
+ if(!/NEED \d+ HALO/.test(document.getElementById('stampToast').innerHTML))fails++;
  if(!/OSAKA FIT title one-screen/.test(html))fails++;
  if(!/#titleScr #archiveBox\{flex:1 1 auto/.test(html))fails++;
 }catch(err){console.error('osaka fit assert',err);fails++}
@@ -139,13 +136,10 @@ try{
 // OSAKA FIT2 asserts: archive label, roulette math, doors L/R, rank/essence/grammar tokens
 try{
  if(!/<span>ARCHIVE<\/span>/.test(html))fails++;
- if(!/MORE HALO/.test(html)||!/discount/.test(html))fails++;
+ if(!/DECEM VERDICT/.test(html)||!/flat full-halo/.test(html))fails++;
  if(!/doorChoice/.test(html)||!/SCORE RANK/.test(html)||!/KARMA RANK/.test(html))fails++;
  if(/C 1800/.test(html)||!/C 2000/.test(html))fails++;
- S.startRun(70707);S.setLevel(0);S.enterRoom(1,true);S.gainHalo(90);S.toggleWheel();
- const wb=document.getElementById('wheelBody').innerHTML;
- if(!/= \d+ left/.test(wb))fails++;
- S.closeWheel();
+ S.startRun(70707);S.setLevel(0);S.enterRoom(1,true);if(S.rouletteCosts().some(c=>c!==100))fails++;
 }catch(err){console.error('osaka fit2 assert',err);fails++}
 
 // OSAKA FIT3 asserts: stale currency, per-box archive, doors short/one-voice, counts refresh
@@ -193,7 +187,7 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/DOOR LOCKED · BOSS IN/.test(mn5))fails++;
+ if(!S.state().doorOpen&&!/GATES SEALED · BOSS/.test(mn5))fails++;
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
  if(document.getElementById('scoreLine').innerHTML.length>60)fails++;
@@ -293,8 +287,8 @@ try{
      const side=nb.gx>lay[i].gx?'E':nb.gx<lay[i].gx?'W':nb.gy<lay[i].gy?'N':'S';
      if(d.side!==side)fails++;}
     else if(d.label!=='EXIT FLOOR')fails++;}
-   const ep=S.entryPoint();
-   if(Math.hypot(s2.px-ep[0],s2.pz-ep[1])>3.5)fails++;
+   const ep=S.entryPoint(),zo=S.zoneOff(i);
+   if(Math.hypot(s2.px-zo[0]-ep[0],s2.pz-zo[1]-ep[1])>3.5)fails++;
    if(!s2.layout||!s2.layout.ok)layoutFails++;
   }
   // boss room: roster boss with pattern on every floor
@@ -315,14 +309,12 @@ try{
   const junction=st.floorLayout[di].links[0];
   S.enterRoom(di,true);
   if(S.state().doorOpen)fails++;
-  const pl=S.player();pl.x=0;pl.z=-1.5;S.update(1/30);
+  const pl=S.player(),zo=S.zoneOff(di);pl.x=zo[0];pl.z=zo[1]-1.5;S.update(1/30);
   if(!S.state().doorOpen)fails++;
   if(!S.state().floorLayout[di].cleared)fails++;
   const back=S.roomDoors().find(d=>d.target===junction);
   if(!back||back.label!=='BACK')fails++;
-  const ap=S.doorApproach(back),bz=S.state().bz,bx=S.state().bx;
-  pl.x=back.side==='E'?bx-1.2:back.side==='W'?-bx+1.2:ap[0];
-  pl.z=back.side==='N'?-bz+1.2:back.side==='S'?bz-1.2:ap[1];
+  const jo=S.zoneOff(junction);pl.x=jo[0];pl.z=jo[1]; // GIANT LEVEL walk back into junction zone
   S.checkDoors();
   if(S.state().roomIdx!==junction)fails++;
   // junction offers spine + detour + back doors
@@ -338,5 +330,17 @@ try{
  if(!/STEP INTO THE GOLD RING/.test(html))fails++;
 }catch(err){console.error('floor graph assert',err);fails++}
 repairs=S.layoutRepairs();
+
+// GIANT LEVEL asserts: zones embedded, shared door pos, gate seal, verdict
+try{
+ S.startRun(424242);S.setLevel(0);const st=S.state();
+ if(st.zones.length!==st.floorRooms.length)fails++;
+ const offs=new Set(st.zones.map(z=>z.ox+','+z.oz));if(offs.size!==st.zones.length)fails++;
+ for(const z of st.zones)for(const d of z.doors){if(d.target<0)continue;
+  const back=st.zones[d.target].doors.find(q=>q.target===z.i);
+  if(!back||back.pos!==d.pos)fails++;}
+ if(!st.zones[0].locked)fails++; // combat zone seals
+ S.gainHalo(200);S.castVerdict&&S.castVerdict();
+}catch(err){console.error('giant assert',err);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);

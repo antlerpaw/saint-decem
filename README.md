@@ -2,9 +2,23 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat32
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat33
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT`
 
+
+GIANT LEVEL + DECEM VERDICT (Lena order, research + DAO + element audit):
+every floor is now ONE continuous level. All zones and corridors are
+embedded in one world; the saint walks the whole floor with no
+room-swap teleport, sees neighbouring zones through wide mouths, and
+combat gates seal the zone you are in until it clears, then open
+forever. A shortcut loop joins distant zones, the boss beam marks the
+boss arena across the level, altar rooms never seal, and cleared zones
+drop an Isaac-style reward. Roulette is replaced by DECEM VERDICT: one
+power button, full halo fires instantly in-world, the current weapon
+owns the power (Katana Petal Verdict, Claws Thorn Halo, Staff Second
+Hand), full halo doubles essence as Gold Tithe until spent, and swap
+swaps power. Tension/taunt/unleash merged into halo; slash magnetism
+and chain finisher rebuilt; no RUST/WASM text in the UI.
 
 FLOOR GRAPH (Lena order): each floor is now generated as a graph, not a
 fixed route. A seeded seven-room spine (combat/runner/elite pacing,
