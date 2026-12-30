@@ -442,6 +442,17 @@ for _n,_t in [("typewriter guard stamp","BOSS ECHO GUARD \u00b7 TYPEWRITER GUARD
     chk(_n,_t in html)
 chk("typewriter guard no bare interval","const iv=setInterval(()=>{el.textContent=note" not in html)
 chk("boss echo guard no bare timer","setTimeout(()=>{if(!e.dead" not in html)
+
+for _n,_t in [("queue guard stamp","TYPEWRITER GUARD \u00b7 QUEUE GUARD"),
+ ("queue guard mode gate","QUEUE GUARD buffered verbs only exist in play"),
+ ("queue guard menu press","a menu press used to live forever"),
+ ("queue guard new run clear","QUEUE GUARD new run never inherits a buffered verb"),
+ ("queue guard pause clear","QUEUE GUARD pause drops the buffered verb"),
+ ("queue guard draft clear","QUEUE GUARD room clear drops the buffered verb"),
+ ("queue guard death clear","QUEUE GUARD death drops the buffered verb"),
+ ("queue guard build id","TYPEWRITER-GUARD-QUEUE-GUARD")]:
+    chk(_n,_t in html)
+chk("queue guard gate site",'function queue(a){if(mode!=="play")return;' in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:

@@ -2,8 +2,18 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat24
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat25
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD`
+
+
+QUEUE GUARD (own input audit, no new DAO crack): the two-deep input buffer
+only decays in play, but queue() accepted verbs on any screen — pad LT/X/B
+(or a touch tap) on title/pause/draft/end queued a slash or dodge that
+lived forever and fired stale in the next run or on resume (proven in the
+sim harness: title-queued dodge lunged the saint at run start). Now
+queue() only accepts in play, and pause, room-clear draft, death and new
+run each drop any buffered verb instead of freezing it. In-play buffering,
+dodge priority and touch timing unchanged.
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
