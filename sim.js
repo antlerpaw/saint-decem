@@ -351,6 +351,13 @@ try{ // CORRIDOR SAINT sim assert: saint mid-corridor, pack in zone paths via do
  if(!wp||Math.hypot(wp[0]-pl.x,wp[1]-pl.z)>=Math.hypot(o0[0]-pl.x,o0[1]-pl.z))fails++;
  if(S.corridorPathTarget({x:pl.x+2,z:pl.z})!==null)fails++;
 }catch(err){console.error('corridor saint assert',err);fails++}
+try{ // GATE HEIGHT sim assert: saint at jump apex over sealed gate is pushed out, never hops the seal
+ S.startRun(515151);S.setLevel(0);S.enterRoom(0,true);
+ const gate=S.worldColliders().find(b=>b[5]==="gate");
+ if(!gate)fails++;else{const o={x:gate[0],z:gate[1],y:2.6,vx:0,vz:0};S.collide(o,.5);
+  const off=gate[2]<gate[3]?Math.abs(o.x-gate[0]):Math.abs(o.z-gate[1]);
+  if(off<.8)fails++}
+}catch(err){console.error('gate height assert',err);fails++}
 if(!/CARRY CLEAR carried pack never gates/.test(html))fails++; // CARRY CLEAR sim assert
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
