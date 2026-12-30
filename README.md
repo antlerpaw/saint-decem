@@ -3,7 +3,7 @@
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
 Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat7
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT5 · WAKE LOCK`
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT6 · WAKE LOCK`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -168,3 +168,16 @@ HUD score/essence lines shortened to one line each (no wrap pile, labels
 not icon soup); doors: mapNext DOOR LOCKED · NEXT x · R../.. · n TO BOSS
 while closed, GO dir · label · progression when open, branch ◀ LEFT label
 · RIGHT label ▶ in mapNext and clear caption.
+
+OSAKA FIT6 (Osaka wake-lock rows: pass title/combat/pause/end, phone sleep
+unverified; fail archive breaks screen, HUD pile, saint lost, banked wrap;
+top3 pile, archive, HUD progression): archive is now a fixed overlay sheet
+with a sticky CLOSE ARCHIVE button and aria-expanded — opening it never
+reflows or breaks the title/pause screen, it scrolls inside itself; HUD
+lanes de-piled in portrait (casebar/minimap top row, vitals below-left,
+announcer/combo right, toast mid, caption above touch), caseNote timer
+only (kills live once in objective), essence one line, empty tension/lock
+rows hidden; saint marker is a labelled SAINT beacon, bigger, edge-clamped
+with its label kept on screen, never lost in the crowd; death BANKED
+equation stacked on three short lines (no mid-number wrap); progression
+plain in the casebar — FLOOR n/5 · ROOM n/n · BOSS IN n.

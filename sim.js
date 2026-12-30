@@ -200,7 +200,7 @@ try{
  if(!/◆ \d+ · Lv\d+/.test(document.getElementById('essenceLine').innerHTML))fails++;
  S.endRun(false);
  const es5=document.getElementById('endStats').innerHTML;
- if(!/BANKED \d+ \+ KEPT \d+ of AT-RISK \d+ = \d+/.test(es5))fails++;
+ if(!/BANKED \d+<br>\+ KEPT \d+ of AT-RISK \d+<br>= SCORE \d+/.test(es5))fails++; // FIT6 banked stacked
  if(!/BEST \d+/.test(es5)||!/ASHES EARNED/.test(es5)||!/TOTAL \d+/.test(es5))fails++;
  if(!/BEST ★ \d+|NEW BEST/.test(document.getElementById('endSub').textContent))fails++;
  const boxT={id:'archiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
@@ -211,6 +211,24 @@ try{
  if(lr&&boxT.innerHTML.indexOf('SCORE '+lr.score+' · BANKED '+lr.banked)<0)fails++; // archive = death dossier, never stale
  if(!/OSAKA FIT5/.test(html))fails++;
 }catch(err){console.error('osaka fit5 assert',err);fails++}
+
+// OSAKA FIT6 asserts: archive overlay close, hud no pile, saint beacon, banked stacked, progression plain
+try{
+ if(!/OSAKA FIT6/.test(html)||!/CLOSE ARCHIVE/.test(html)||!/position:fixed!important/.test(html))fails++;
+ if(!/SAINT/.test(html)||!/saint beacon labelled/.test(html))fails++;
+ S.startRun(121212);S.setLevel(0);S.enterRoom(1,true);S.updateHUD(true);
+ const cn=document.getElementById('caseNote').textContent;
+ if(/☠/.test(cn))fails++; // kills not duplicated in caseNote
+ const caseName=document.getElementById('caseName').textContent;
+ if(!/FLOOR \d+\/5 · ROOM \d+\/\d+/.test(caseName))fails++; // progression plain
+ if(!/BOSS/.test(caseName))fails++;
+ const boxF={id:'archiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(boxF,false);
+ if(!/CLOSE ARCHIVE/.test(boxF.innerHTML)||!/LIFETIME/.test(boxF.innerHTML))fails++;
+ S.endRun(false);
+ const es6=document.getElementById('endStats').innerHTML;
+ if(!/BANKED \d+<br>/.test(es6))fails++; // banked stacked no wrap
+}catch(err){console.error('osaka fit6 assert',err);fails++}
 repairs=S.layoutRepairs();
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);

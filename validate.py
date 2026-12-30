@@ -236,6 +236,16 @@ for _n,_t in [("osaka fit5 stamp","OSAKA FIT5"),("osaka fit5 archive labels","ar
     chk(_n,_t in html)
 chk("osaka fit5 no mixed archive line",'STAMPS "+ids.length+" · ◆"+essence' not in html)
 
+for _n,_t in [("osaka fit6 stamp","OSAKA FIT6"),("osaka fit6 archive overlay","archive overlay sheet no screen break"),
+ ("osaka fit6 archive close","CLOSE ARCHIVE"),("osaka fit6 archive aria","archive overlay aria"),
+ ("osaka fit6 hud lanes","hud lanes no pile"),("osaka fit6 hud timer only","hud no pile timer only"),
+ ("osaka fit6 hud empty row","hud empty tension row hidden"),
+ ("osaka fit6 saint beacon","saint beacon labelled never lost"),
+ ("osaka fit6 banked stacked","banked stacked no wrap"),
+ ("osaka fit6 progression plain","progression plain floor room boss")]:
+    chk(_n,_t in html)
+chk("osaka fit6 archive not flex", "#titleScr #archiveBox{flex:1 1 0!important}" in html and "position:fixed!important" in html)
+
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
