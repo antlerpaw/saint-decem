@@ -1191,7 +1191,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
  </div>
  <div id="die" class="panel"></div><div id="minimap" class="panel" aria-label="MINIMAP connected floor plan"><div id="mapHead"><span id="mapShape">RING</span><span id="objective"></span></div><canvas id="minimapCv" width="288" height="96"></canvas><div id="mapNext"></div></div>
  <div id="caption" aria-live="polite"></div>
- <div id="prompt" class="panel">WASD move · J slash · K weave · SPACE jump · C verdict · M mute</div>
+ <div id="prompt" class="panel">WASD move · J slash · K weave · SPACE jump · Q/C verdict · M mute</div>
 </div>
 
 <div id="touch"><button id="pauseTouch" aria-label="Pause">II</button><div id="stick"><div id="nub"></div></div>
@@ -1200,7 +1200,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS --><div id="buildStamp">BUILD 2026-12-30 · v90 PACK FOLLOWS STAIRS</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES --><div id="buildStamp">BUILD 2026-12-30 · v91 DOOR LANES</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -2287,7 +2287,7 @@ addEventListener("keydown",e=>{if(e.repeat)return;keys[e.code]=true;pressed[e.co
   if(e.code==="KeyJ"){queue("slash");startCharge("keyboard")} if(e.code==="KeyF")throwShuriken(); if(e.code==="KeyR")switchWeapon(); if(e.code==="KeyK"||e.code==="ShiftLeft"||e.code==="ShiftRight")queue("dodge");
   if(e.code==="KeyL")queue("roulette"); if(e.code==="Space"&&!wheelOpen)jumpSaint();
   if(e.code==="KeyZ"){queue("slash");startCharge("keyboard")} if(e.code==="KeyX")queue("dodge");
-  if(e.code==="KeyC")castVerdict(); if(e.code==="KeyT"&&!e.repeat)saintTaunt(); /* TENSION UNLEASH C verdict, T taunt per README, full tension unleashes */ /* tension taunt unleash key */
+  if(e.code==="KeyC")castVerdict(); if(e.code==="KeyT"&&!e.repeat)saintTaunt(); /* TENSION UNLEASH Q/C verdict, T taunt per README, full tension unleashes */ /* tension taunt unleash key */
  }else if(mode==="pause"){if(e.code==="Escape"||e.code==="Enter")pauseGame(false);
   else if(e.code==="KeyQ")pauseGame(false)} /* KEYBOARD ONLY PERFECT pause resume no exit door */
  else if(mode==="draft"){if(["Digit1","Digit2","Digit3"].includes(e.code))pickChoice(+e.code.slice(-1)-1);
@@ -2388,7 +2388,7 @@ function updatePrompt(){const p=$("prompt");if(!p)return;
  const t=lastInput==="touch"?"Stick move · SLASH attack · WEAVE dodge"
   :lastInput==="gamepad"
   ?"Stick move · RT slash · LT weave · Y halo"
-  :"WASD move · J/LMB slash · K/RMB weave · SPACE jump · C verdict · R swap · M mute";
+  :"WASD move · J/LMB slash · K/RMB weave · SPACE jump · Q/C verdict · R swap · M mute";
  if(p.textContent!==t)p.textContent=t} /* 4D REWRITE control truth one truth + PAD HANDOFF prompt write cached, input switches repaint at once */
 
 /* ===== combat ===== */
@@ -3641,7 +3641,7 @@ function pickRoulette(i){if(!wheelOpen||augDraftOpen)return; /* OVERLAY GUARD no
   ""}}
 function rouletteSpin(){toggleWheel()}
 
-/* v4 keys: Tab lock, C verdict list, 1-4 pick, W/S cycle, 4-7 combo edit in draft */
+/* v4 keys: Tab lock, Q/C verdict list, 1-4 pick, W/S cycle, 4-7 combo edit in draft */
 addEventListener("keydown",e=>{
  if(e.code==="Tab"&&mode==="play"){e.preventDefault();cycleLock()} /* KEYBOARD ONLY PERFECT tab menus focus lock in play */
  if(mode==="play"&&e.code==="KeyQ"&&!e.repeat)toggleWheel();

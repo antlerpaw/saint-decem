@@ -636,7 +636,7 @@ chk("arena pack", "pack chases through doors" in html  )
 chk("arena rework", "spawn refill to kill target" in html and "slash magnetism at speed" in html  )
 chk("map truth", "MAP TRUTH saint dot" in html  )
 chk("challenge rooms", "CHALLENGE ROOMS boss elite branch seal" in html  )
-chk("pack follows stairs", "enemies steer through doors" in html and "exit staircase" in html and "v90 PACK FOLLOWS STAIRS</div>" in html)
+chk("pack follows stairs", "enemies steer through doors" in html and "exit staircase" in html and "v91 DOOR LANES</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
