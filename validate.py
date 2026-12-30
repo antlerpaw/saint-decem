@@ -159,6 +159,12 @@ for _n,_t in [("osaka fit title one screen","OSAKA FIT title one-screen"),
  ("osaka fit toast above wheel","#stampToast{z-index:30!important")]:
     chk(_n,_t in html)
 chk("osaka fit no roulette cutin pile",'cutin("THORN HALO"' not in html and 'cutin("PETAL VERDICT"' not in html)
+for _n,_t in [("death dossier killer named","DEATH DOSSIER killer named boss kind pattern room"),
+ ("death dossier histogram","DEATH DOSSIER histogram persisted"),
+ ("death dossier archive top killer","DEATH DOSSIER archive top killer"),
+ ("death dossier killed by stat",'"KILLED BY"'),
+ ("death dossier reset",'lastHitBy="THE MACHINE";elapsed=0')]:
+    chk(_n,_t in html)
 chk("boss tithe pattern", html.count('pattern:"')>=12)
 chk("boss pattern kinds all", html.count('kind:"')>=12)
 

@@ -99,3 +99,9 @@ compact; roulette pick/need/wait/close all plain toast (name, -cost halo,
 left), duplicate roulette cutins cut; HUD score/essence/combo/map lines
 wrap instead of nowrap-truncate, toast lane above wheel. Sim asserts
 roulette toast pick + NEED feedback.
+
+DEATH DOSSIER: every death names its killer on the end dossier
+(KILLED BY boss / enemy kind / bullet pattern / the room, with your
+death count to that killer); a persisted deaths-by histogram feeds
+TOP KILLER — REVENGE PENDING in the archive. Balance proof hook:
+death-cause histogram for DAO playtest rows.
