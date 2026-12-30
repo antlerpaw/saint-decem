@@ -634,7 +634,8 @@ chk("fov stable", "no velocity kick" in html  )
 chk("boss gates arena", "only boss rooms seal" in html  )
 chk("arena pack", "pack chases through doors" in html  )
 chk("arena rework", "spawn refill to kill target" in html and "slash magnetism at speed" in html  )
-chk("map truth", "MAP TRUTH saint dot" in html and "v87 VALIDATOR FLOW</div>" in html)
+chk("map truth", "MAP TRUTH saint dot" in html  )
+chk("challenge rooms", "CHALLENGE ROOMS boss elite branch seal" in html and "v88 CHALLENGE ROOMS</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
