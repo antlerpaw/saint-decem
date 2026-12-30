@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat102
-Stamp: `BUILD 2026-12-30 · v102 CONTROLS FIXED`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat103
+Stamp: `BUILD 2026-12-30 · v103 STICK ANCHOR`
 
 
 GIANT LEVEL + DECEM VERDICT (Lena order, research + DAO + element audit):
