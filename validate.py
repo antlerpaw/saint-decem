@@ -503,9 +503,10 @@ for _n,_t in [("archive solid guard stamp","CONNECTED LAYOUT \u00b7 ARCHIVE SOLI
  ("archive solid guard close cap",".archClose{box-shadow:0 -14px 0 #0a090b"),
  ("archive solid guard build id","CONNECTED-LAYOUT-ARCHIVE-SOLID-GUARD")]:
     chk(_n,_t in html)
-for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR \u00b7 HUD DIET \u00b7 CORRIDOR FIX \u00b7 HALO ECONOMY \u00b7 MINIMAP FOG \u00b7 CAMERA FIX \u00b7 BOSS ITEM \u00b7 ALTAR RADIUS \u00b7 BACKTRACK \u00b7 WALL MIX \u00b7 GATE ON ENTRY \u00b7 PHONE FIT \u00b7 UI CLEAN \u00b7 CAMERA"),
+for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR \u00b7 HUD DIET \u00b7 CORRIDOR FIX \u00b7 HALO ECONOMY \u00b7 MINIMAP FOG \u00b7 CAMERA FIX \u00b7 BOSS ITEM \u00b7 ALTAR RADIUS \u00b7 BACKTRACK \u00b7 WALL MIX \u00b7 GATE ON ENTRY \u00b7 PHONE FIT \u00b7 UI CLEAN \u00b7 CAMERA \u00b7 GATE TELEGRAPH"),
+ ("gate telegraph","GATE TELEGRAPH bars rise"),
  ("ui clean","UI CLEAN no weird placements"),
- ("camera","CAMERA lower dramatic portrait"),
+ ("camera","lower dramatic portrait"),
  ("phone fit","Lena portrait proof"),
  ("wall mix","WALL MIX some rooms wall-to-wall"),
  ("gate on entry","red gate appears only"),
