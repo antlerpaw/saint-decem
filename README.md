@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat4
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT2`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat5
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT3`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -121,3 +121,17 @@ Death-dossier rows folded in: rank thresholds one truth (C2000/S10000),
 SCORE RANK vs KARMA RANK labelled, essence HUD forced fresh on start/
 draft, side/end stats wrap instead of clip, death grammar singular/
 plural (1 death / n deaths, TOP KILLER, PERFECT WEAVE).
+
+OSAKA FIT3 (Osaka combat4 rows: pass archive/roulette/rank/side/combat;
+fail archive clip, HUD truncation pile, essence stale, reload counts;
+top3 stale currency, clip pile, doors): archive cache is per-box with
+currency/counts/deathsBy/metaUp in the signature (cross-box stale killed),
+archive header shows ◆essence + HALO, title counts (best/stamps/ashes +
+meta shop + open archive) refresh on quit/menu/stamp/boot and bestLine
+shows counts even at best 0; hudSet verifies DOM before trusting cache
+(teardown/reload blank killed), shop/act/roulette/skip force HUD;
+clip pile: archive rows flex-wrap with min-width 0, minimap unclipped,
+score/essence block-wrap, mapNext route capped at 4 glyphs; doors:
+short dir (◀ NORTH / NORTH ▶ / NORTH ↑, branch ◀ LEFT · RIGHT ▶),
+one door voice (caseNote duplicate + room-clear cutin duplicate cut),
+minimap signature includes door x/label/next room.
