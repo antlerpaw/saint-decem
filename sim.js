@@ -14,7 +14,7 @@ global.performance={now:()=>Date.now()};global.requestAnimationFrame=()=>{};glob
 global.URLSearchParams=URLSearchParams;global.visualViewport=null;
 eval(js);
 const S=global.__SAINT; if(!S){console.error('no __SAINT');process.exit(1)}
-let rooms=0,doors=0,spawns=0,fails=0,bossFights=0;
+let rooms=0,doors=0,spawns=0,fails=0,bossFights=0,layoutFails=0,featureOverlaps=0,minGateSep=1e9,minSpawnClear=1e9,repairs=0;
 const shapes=new Set(),bosses=new Set();
 for(let seed=1;seed<=40;seed++){
  S.startRun(seed*7919);
@@ -29,6 +29,11 @@ for(let seed=1;seed<=40;seed++){
     spawns+=s2.enemies+s2.spawnQueue;
     if(!isFinite(s2.px)||!isFinite(s2.pz))fails++;
     const sp=S.safePoint(0,0,1);if(!sp||!isFinite(sp[0]))fails++;
+    const la=S.layoutAudit();if(!la||!la.ok)layoutFails+=(la?(la.fails||1):1);
+    const feats=[...s2.platformsList.map(q=>[q.x,q.z,Math.max(q.w,q.d)/2]),...s2.hazardsList.map(q=>[q.x,q.z,q.r]),...s2.propsList.map(q=>[q.x,q.z,.8]),...s2.subRooms.map(q=>[q.x,q.z,2.7])];
+    for(let i=0;i<feats.length;i++)for(let j=i+1;j<feats.length;j++){const d=Math.hypot(feats[i][0]-feats[j][0],feats[i][1]-feats[j][1]);if(d<feats[i][2]+feats[j][2]-.6)featureOverlaps++}
+    for(let i=0;i<s2.gatesList.length;i++)for(let j=i+1;j<s2.gatesList.length;j++)minGateSep=Math.min(minGateSep,Math.hypot(s2.gatesList[i][0]-s2.gatesList[j][0],s2.gatesList[i][1]-s2.gatesList[j][1]));
+    for(const e of S.enemies())if(!e.dead)minSpawnClear=Math.min(minSpawnClear,Math.hypot(e.x-s2.px,e.z-s2.pz));
     for(let t=0;t<30;t++)S.update(1/30);
    }
   }
@@ -46,5 +51,32 @@ if(S.elapsed()>0.01||S.runT()>0.01)fails++;
 const st0=S.stats();if(Object.values(st0).some(v=>v!==0))fails++;
 if(S.shortDoorLabel('NEXT ROOM CORRIDOR EXTRA LONG').length>16)fails++;
 try{S.teardownHUD();const box={innerHTML:'',classList:{toggle(){},contains:()=>false}};S.renderArchive(box,false);if(!/EVIDENCE LOCKER/.test(box.innerHTML))fails++;const h1=box.innerHTML;S.renderArchive(box,false);if(box.innerHTML!==h1)fails++;}catch(e){console.error('osaka assert',e);fails++}
-console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
-process.exit(fails?1:0);
+
+// LEVELS+STYLE unit asserts: slide, tunnel, LOS, movement, locked lunge, reset
+try{
+ S.startRun(777);S.setLevel(0);S.enterRoom(1,true);
+ const st=S.state(),ob=st.obstacles.find(b=>Math.abs(b[0])<st.bx-3&&Math.abs(b[1])<st.bz-3);
+ if(ob){
+  const o={x:ob[0]-ob[2]/2-.4,z:ob[1],y:0,vx:8,vz:6};S.collide(o,.55);
+  if(!(o.vx<.01&&o.vz>5.9&&o.x<ob[0]-ob[2]/2))fails++; // slide kills normal keeps tangent
+  const t={x:ob[0]-ob[2]/2-2,z:ob[1],y:0,vx:30,vz:0};S.moveActor(t,.5,.55);
+  if(t.x>ob[0]-ob[2]/2+.01)fails++; // no tunnel at dash speed
+  if(!S.losBlocked(ob[0]-ob[2]/2-2,ob[1],ob[0]+ob[2]/2+2,ob[1])&&ob[4]>1.15)fails++;
+ }
+ const P=S.player();P.x=0;P.z=S.state().bz-2.6;P.vx=0;P.vz=0;P.y=0;P.vy=0;
+ S.setTouch(1,0);for(let t=0;t<20;t++)S.update(1/60);
+ const runSpeed=Math.hypot(P.vx,P.vz);if(runSpeed<7)fails++;
+ S.setTouch(0,0);for(let t=0;t<14;t++)S.update(1/60);
+ if(Math.hypot(P.vx,P.vz)>1.2)fails++; // hard stop
+ S.setTouch(-1,0);for(let t=0;t<20;t++)S.update(1/60);
+ if(P.vx>-6)fails++; // counter-strafe dance
+ S.setTouch(0,0);
+ const e=S.spawnEnemy('imp');e.x=P.x+3;e.z=P.z;e.state='windup';e.stateT=.01;e.lockA=0;e.feint=false;P.z-=6;
+ S.update(1/30);
+ if(!(e.state==='lunge'&&e.vx>10&&Math.abs(e.vz)<.01))fails++; // locked lane no homing
+ S.gainBeat('blade',3);S.startRun(778);
+ const st2=S.state();if(st2.resonance!==0||st2.timer<1199||st2.combo!==0)fails++; // full reset
+}catch(err){console.error('levels assert',err);fails++}
+repairs=S.layoutRepairs();
+console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
+process.exit(fails||layoutFails?1:0);

@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4dosaka
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · OSAKA`
+Play: https://antlerpaw.github.io/saint-decem/?v=4dlevels
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · LEVELS+STYLE`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -29,6 +29,32 @@ R swap · T taunt · M mute. Touch stick + buttons, gamepad.
 
 Osaka CB9 fixes on 4D base: HUD overlap/ghost/clip lanes + teardown, stats/timer full reset (elapsed/runT), archive metadata (seed/room/score/time, legacy stamps) + cached capped render, roulette/stamp toast one-voice (no caption duplicates), short door labels, HUD/minimap write caches.
 
-Proof: validator 531/531, exhaustive sim 4,200 rooms / 5,275 doors /
-80,394 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails
-(`node sim.js index.html`).
+Proof: validator 569/569, exhaustive sim 4,200 rooms / 5,275 doors /
+80,394 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
+feature overlaps 152 fallback slots (`node sim.js index.html`).
+
+LEVELS+STYLE overhaul (Lena order: levels, collisions, movement, combat,
+then graphics; Osaka/pedał/cwel steering folded in):
+1. Levels: layout audit + reachability repair every room; features
+   (platforms/hazards/props/secret/alcoves/gates) placed in deterministic
+   clear slots avoiding obstacles, spawn apron, door lanes, each other;
+   gates separated, spawns keep clearance from the saint.
+2. Collisions: circle-vs-AABB corner normals + velocity slide, swept
+   substepped movement (no dash/lunge/knockback tunneling), tall cover
+   blocks slash/shots, safePoint hazard pushout, platform land/fall/step-off.
+3. Movement: accel/decel/counter-strafe rates, analog deadzone curve,
+   dodge momentum preserved, air control, coyote + jump buffer + landing,
+   wall-run tangent stick + exit jump, dash input>velocity>aim, mouse aim
+   foreshorten correction, touch aim sticky, camera lookahead/deadzone/clamp.
+4. Combat: windup locks its lane (no homing lunge), locked-lane + sniper
+   aim-lane telegraphs, aim wedge/reticle match slash arc/range, slash
+   respects cover/height, saint/pack separation (no saint pile).
+5. Graphics: dossier-prayer overhaul — bone paper, black tape, blood rules,
+   serif/mono, square stamps; saint brightest (white halo), enemies ink/plum
+   with bone masks + tape X; paper-top obstacles, void red X, door paper
+   frames + locked red X, halftone fog shader.
+Osaka re-row fixes: menus scroll (nothing below fold), HUD hidden in menus
+(no ghost/clip), text wraps instead of truncating, stamp toast lane moved
++ play-only, full reset (endless/resonance/chapter/combo/latches), archive
+cache hashes every stamp.
