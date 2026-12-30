@@ -1200,7 +1200,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR --><div id="buildStamp">BUILD 2026-12-30 · v93 CARRY CLEAR</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH --><div id="buildStamp">BUILD 2026-12-30 · v94 CORRIDOR PATH</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -1600,7 +1600,7 @@ function worldColliders(){const sig=floorLayout.map(n=>n.cleared?1:0).join("")+(
    for(const sg of segsFor(side,z.bz))out.push([x,(sg[0]+sg[1])/2+o[1],.7,sg[1]-sg[0],3,"void"])}
   for(const d of z.doors){if(!gateLocked(i,d))continue;const nv=DIRV[d.side],tv=[-nv[1],nv[0]];
    const cx=o[0]+(d.side==="N"||d.side==="S"?d.pos:nv[0]*(z.bx+1)),cz=o[1]+(d.side==="N"||d.side==="S"?nv[1]*(z.bz+1):d.pos);
-   out.push([cx,cz,d.side==="N"||d.side==="S"?8.8:.7,d.side==="N"||d.side==="S"?.7:8.8,3,"void"])}}
+   out.push([cx,cz,d.side==="N"||d.side==="S"?8.8:.7,d.side==="N"||d.side==="S"?.7:8.8,3,"gate"])}}
  const drawn=new Set();
  for(let i=0;i<zones.length;i++)for(const d of zones[i].doors){if(d.target<0)continue;
   const k=Math.min(i,d.target)+"-"+Math.max(i,d.target);if(drawn.has(k))continue;drawn.add(k);
@@ -2183,9 +2183,27 @@ function checkDoors(){
   prevRoomIdx=from;curEntryHeading=nb.gx>na.gx?"E":nb.gx<na.gx?"W":nb.gy<na.gy?"N":"S";
   pendingEntryPos=0;enterRoom(zi,true,true,true)}}
 function LV(){return LEVELS[districtIdx()]}
+function corridorPathTarget(e){const ez=zoneAt(e.x,e.z),pz=zoneAt(P.x,P.z);if(ez===pz)return null;
+ if(ez<0){let best=null,bd=1e9;const seen=new Set();
+  for(let i=0;i<zones.length;i++)for(const dr of zones[i].doors){if(dr.target<0)continue;const k=Math.min(i,dr.target)+"-"+Math.max(i,dr.target);if(seen.has(k))continue;seen.add(k);
+   const a=zoneOff(i),b=zoneOff(dr.target),nv=DIRV[dr.side];
+   const ax=a[0]+(dr.side==="N"||dr.side==="S"?dr.pos:nv[0]*(zones[i].bx+1)),az=a[1]+(dr.side==="N"||dr.side==="S"?nv[1]*(zones[i].bz+1):dr.pos);
+   const bx2=b[0]+(dr.side==="N"||dr.side==="S"?dr.pos:-nv[0]*(zones[dr.target].bx+1)),bz2=b[1]+(dr.side==="N"||dr.side==="S"?-nv[1]*(zones[dr.target].bz+1):dr.pos);
+   const vx=bx2-ax,vz=bz2-az,L2=vx*vx+vz*vz||1,t=clamp(((e.x-ax)*vx+(e.z-az)*vz)/L2,0,1),px=ax+vx*t,pz2=az+vz*t,dd=Math.hypot(e.x-px,e.z-pz2);
+   if(dd<bd){bd=dd;best={ax,az,bx:bx2,bz:bz2,nv,i,j:dr.target}}}
+  if(!best)return null;
+  const toB=Math.hypot(best.bx-P.x,best.bz-P.z)<Math.hypot(best.ax-P.x,best.az-P.z);
+  return toB?[best.bx-best.nv[0]*5,best.bz-best.nv[1]*5]:[best.ax+best.nv[0]*5,best.az+best.nv[1]*5]} /* CORRIDOR PATH in corridor follow its centerline to saint end */
+ const prev=new Map([[ez,-1]]),q=[ez];
+ while(q.length){const cur=q.shift();if(cur===pz)break;for(const j of layoutNode(cur).links||[])if(!prev.has(j)){prev.set(j,cur);q.push(j)}}
+ if(!prev.has(pz))return null;let nxt=pz;while(prev.get(nxt)!==ez&&prev.get(nxt)>=0)nxt=prev.get(nxt);
+ const dr=(zones[ez].doors||[]).find(d=>d.target===nxt);if(!dr)return null;
+ const o=zoneOff(ez),nv=DIRV[dr.side];
+ const wx=o[0]+(dr.side==="N"||dr.side==="S"?dr.pos:nv[0]*(zones[ez].bx+7)),wz=o[1]+(dr.side==="N"||dr.side==="S"?nv[1]*(zones[ez].bz+7):dr.pos);
+ return[wx,wz]} /* CORRIDOR PATH BFS zone graph door waypoint into corridor */
 function collide(o,r){ /* GIANT LEVEL collide against the whole floor: zone obstacles, walls, sealed gates, corridor sides */
  const cols=zones.length?worldColliders():LV().obstacles;
- for(let it=0;it<3;it++)for(const b of cols){
+ for(let it=0;it<3;it++)for(const b of cols){if(b[5]==="gate"&&o.kind)continue; /* CORRIDOR PATH gates seal saint, pack flows through corridors */
   if((o.y||0)>Math.min(b[4]||1.2,1.45)+.25&&b[5]!=="void")continue; /* jump clears low props, void always solid */
   const cx=clamp(o.x,b[0]-b[2]/2,b[0]+b[2]/2),cz=clamp(o.z,b[1]-b[3]/2,b[1]+b[3]/2);
   let dx=o.x-cx,dz=o.z-cz,d2=dx*dx+dz*dz;
@@ -2835,7 +2853,7 @@ function update(dt){gateRiseT+=dt;
   let tx=P.x,tz=P.z;
   if(e.ally>0){let bd=1e9;for(const o of enemies)if(o!==e&&!o.dead&&!(o.ally>0)){
     const d=dist2(e.x,e.z,o.x,o.z);if(d<bd){bd=d;tx=o.x;tz=o.z}}}
-  if(!(e.ally>0)&&!e.boss&&zoneAt(e.x,e.z)!==zoneAt(P.x,P.z)){const ez=zoneAt(e.x,e.z);if(ez>=0&&zones[ez]){let bd2=1e9,bdDoor=null;for(const dr of zones[ez].doors){if(dr.target<0)continue;const o2=zoneOff(ez),nv2=DIRV[dr.side],dx2=o2[0]+(dr.side==="N"||dr.side==="S"?dr.pos:nv2[0]*(zones[ez].bx+2)),dz2=o2[1]+(dr.side==="N"||dr.side==="S"?nv2[1]*(zones[ez].bz+2):dr.pos),dd=Math.hypot(dx2-P.x,dz2-P.z);if(dd<bd2){bd2=dd;bdDoor=[dx2,dz2]}}if(bdDoor&&Math.hypot(bdDoor[0]-e.x,bdDoor[1]-e.z)>1.2){tx=bdDoor[0];tz=bdDoor[1]}}} /* PACK FOLLOWS enemies steer through doors to saint, never despawn */
+  if(!(e.ally>0)&&!e.boss){const wp=corridorPathTarget(e);if(wp){tx=wp[0];tz=wp[1]}} /* CORRIDOR PATH pack pathfinds rooms corridors gates to saint, enemies steer through doors */
   const dx=tx-e.x,dz=tz-e.z,d=Math.hypot(dx,dz)||1;
    {const wantFace=Math.atan2(dz,dx); /* SHIELDED FUN turn rate flankable backstab window */
     if(e.state==="windup"&&e.lockA!==undefined)e.face=e.lockA; /* locked lane no homing */
