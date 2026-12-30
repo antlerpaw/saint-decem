@@ -77,6 +77,25 @@ try{
  S.gainBeat('blade',3);S.startRun(778);
  const st2=S.state();if(st2.resonance!==0||st2.timer<1199||st2.combo!==0)fails++; // full reset
 }catch(err){console.error('levels assert',err);fails++}
+
+// MUSOU/TOUHOU/VS asserts: officer pattern, graze core, auto arms, magnet
+try{
+ S.startRun(999);S.setLevel(0);S.enterRoom(1,true);
+ const P=S.player();P.hp=P.maxHp=5;P.invuln=0;
+ const off=S.spawnEnemy('officer');off.x=P.x;off.z=P.z-8;
+ const n0=S.shots().length,spawned=S.bulletPattern(off,'ring');
+ if(!(spawned>=12&&S.shots().length>=n0+12))fails++;
+ if(S.bulletPattern(off,'fan')!==7)fails++;
+ if(S.bulletPattern(off,'spiral')!==12)fails++;
+ S.shots().length=0;const hp0=P.hp,g0=S.state().graze;
+ S.shots().push({x:P.x+1.25,z:P.z,vx:0,vz:-7,t:0,dmg:1,friendly:false,grazed:false});
+ S.update(1/60);
+ if(!(S.state().graze>g0&&P.hp===hp0))fails++; // graze no hit
+ S.grantAug('auto-fan');S.grantAug('auto-nova');
+ if(!(S.state().auto.fan>=1&&S.state().auto.nova>=1&&S.state().auto.orbit>=1))fails++;
+ for(let t=0;t<240;t++)S.update(1/60); // auto arms fire, waves tick, no crash
+ if(!isFinite(P.x)||!isFinite(P.z))fails++;
+}catch(err){console.error('musou assert',err);fails++}
 repairs=S.layoutRepairs();
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
