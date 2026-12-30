@@ -626,10 +626,11 @@ chk("verdict one", "VERDICT ONE button is the halo meter" in html)
 chk("seed harder default", 'let seedMode="random"' in html and "new seed every run" in html)
 chk("seed harder difficulty", "enemy hp+18 speed+8" in html and "attack tokens" in html  )
 chk("crazy fast", "CRAZY FAST saint speed" in html and "CRAZY FAST slash recovery" in html and "CRAZY FAST crowd density" in html  )
-chk("speed fov", "SPEED FOV kick at velocity" in html  )
+chk("speed fov", "FOV STABLE static wide" in html  )
 chk("petal purpose", "petals are HP" in html and "skyline columns removed" in html  )
 chk("readable rooms", "READABLE ROOMS obstacles lighter" in html  )
-chk("verdict rare", "VERDICT RARE halo gain third" in html and "petal verdict room nuke" in html and "v81 VERDICT RARE</div>" in html)
+chk("verdict rare", "VERDICT RARE halo gain third" in html and "petal verdict room nuke" in html  )
+chk("fov stable", "no velocity kick" in html and "v82 FOV STABLE</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
