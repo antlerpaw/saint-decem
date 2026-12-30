@@ -557,6 +557,19 @@ for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b
  ("floor graph build id","ARCHIVE-SOLID-GUARD-FLOOR-GRAPH")]:
     chk(_n,_t in html)
 chk("altar cross decor gone","box(0,.1,0,.5,.2,7" not in html)
+# STYLE VERDICT: styleRank is a function; comparing it to "SS" was dead code, S/SS -20 never fired
+chk("style verdict calls styleRank", 'styleRank()==="SS"||styleRank()==="S"' in html)
+chk("style verdict no dead compare", 'styleRank==="SS"' not in html and 'styleRank==="S"' not in html)
+chk("style verdict stamp", "VERDICT COST \u00b7 STYLE VERDICT" in html)
+chk("style verdict exposed", "castVerdict,verdictCost,verdictPower" in html)
+_m1=re.search(r"function styleRank\(\)\{[^}]*\}",html); _m2=re.search(r"function verdictCost\(\)\{[^}]*\}",html)
+_node=("let stylePts=0,saintLv=1,P={haloDebt:0};"+_m1.group(0)+_m2.group(0)+
+ "const eq=(a,b)=>{if(a!==b){console.error(a,b);process.exit(1)}};"+
+ "eq(verdictCost(),100);stylePts=65;eq(verdictCost(),80);stylePts=90;eq(verdictCost(),80);"+
+ "stylePts=45;eq(verdictCost(),100);P.haloDebt=2;saintLv=10;eq(verdictCost(),79);"+
+ "P.haloDebt=9;stylePts=90;eq(verdictCost(),70);console.log('style verdict math OK')")
+_r=subprocess.run(["node","-e",_node],capture_output=True,text=True)
+chk("style verdict math "+_r.stdout.strip(),_r.returncode==0)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
