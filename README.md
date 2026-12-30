@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat95
-Stamp: `BUILD 2026-12-30 · v95 CORRIDOR SAINT`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat96
+Stamp: `BUILD 2026-12-30 · v96 GATES BACK`
 
 
 GIANT LEVEL + DECEM VERDICT (Lena order, research + DAO + element audit):
@@ -291,7 +291,7 @@ hook big HUD small, Osaka lanes/timer/HP/souls/menus/captions/telegraph):
   Musou officer down staggers crowd + magnet; VS auto-arms boss falloff
   so slash stays king.
 
-OSAKA FIT (Osaka 4duicombat94 rows: pass run/bottom/archive/contrast/pause/
+OSAKA FIT (Osaka 4duicombat96 rows: pass run/bottom/archive/contrast/pause/
 combat; fail title bottom + archive fold, roulette no toast, HUD truncation
 pile; top3 title fit, roulette feedback, readability): title is one-screen
 flex, dvh-scaled type, archive scrolls internally inside the card (pause
