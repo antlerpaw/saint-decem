@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat16
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat17
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -72,11 +72,26 @@ UT Lv1 n/8 · RELEASE! at 3+, UT Lv2 MAX · RELEASE! at 8. Segmented bar
 Lv1/Lv2 ready, and the 3D ring changes colour/size by tier (bone hold,
 gold heavy, blood no-release, bright ready, counter-ring at Lv2 max).
 
-Proof: validator 800/800, exhaustive sim 4,200 rooms / 5,278 doors /
-79,992 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+MOUSE GUARD (pedał mousemove rysa): an accidental mouse nudge during
+pad/touch play no longer steals the prompts or aim. Mouse ownership now
+needs a deliberate signal — a click (menus and play, instant), a held-
+button drag, 64px displacement or 160px of travel inside 1.5s; small
+nudges and slow creep only track position, never refresh mouse-aim
+freshness. Adjacent steals fixed in the same audit: roulette/aug mouse
+picks claim keyboard (not touch), hover under a stationary/nudged mouse
+no longer changes roulette selection under pad play, stray mouseup
+never refreshes mouse aim, modifier-only keys (Ctrl/Alt/Meta/Caps…)
+with no game verb no longer steal pad prompts (Shift is still dodge),
+and pad/touch claims reset mouse travel so the next tiny move cannot
+instantly reclaim. Real mouse players: click or sweep = instant claim,
+owner movement unchanged.
+
+Proof: validator 815/815, exhaustive sim 4,200 rooms / 5,276 doors /
+80,029 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
-feature overlaps 150 fallback slots (`node sim.js index.html`),
-charge-read harness 18/18 (old build 0/18), pad-handoff harness 18/18.
+feature overlaps 149 fallback slots (`node sim.js index.html`),
+mouse-guard harness 15/15 (old build 10/15), charge-read harness 18/18,
+pad-handoff harness 18/18.
 
 LEVELS+STYLE overhaul (Lena order: levels, collisions, movement, combat,
 then graphics; Osaka/pedał/cwel steering folded in):

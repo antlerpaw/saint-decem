@@ -330,6 +330,22 @@ for _n,_t in [("charge read stamp","CHARGE READ"),
  ("charge read state exposed","chargeTier:chargeRead(P.charge,utAbsorbed,P.charging).tier"),
  ("charge read build id","PAD-HANDOFF-CHARGE-READ")]:
     chk(_n,_t in html)
+for _n,_t in [("mouse guard stamp","MOUSE GUARD"),
+ ("mouse guard deliberate only","MOUSE GUARD deliberate mouse only"),
+ ("mouse guard thresholds","64px displacement or 160px path in 1.5s"),
+ ("mouse guard nudge no aim freshness","MOUSE GUARD position tracked, ownership and aim freshness only on deliberate claim"),
+ ("mouse guard click instant","MOUSE GUARD deliberate click claims at once in menus and play"),
+ ("mouse guard stray mouseup","MOUSE GUARD stray mouseup never refreshes mouse aim"),
+ ("mouse guard modifier no steal","MOUSE GUARD modifier-only key has no game verb"),
+ ("mouse guard hover no steal","MOUSE GUARD hover under stationary or nudged mouse never steals roulette"),
+ ("mouse guard wheel pick type","MOUSE GUARD mouse roulette pick claims keyboard"),
+ ("mouse guard aug pick type","MOUSE GUARD mouse aug pick claims keyboard"),
+ ("mouse guard travel reset","MOUSE GUARD pad/touch claim resets mouse travel"),
+ ("mouse guard state exposed","mouseTravel:Math.round(mouseGuard.path)"),
+ ("mouse guard helper exposed","chargeRead,mouseGuardClaim,switchWeapon"),
+ ("mouse guard build id","CHARGE-READ-MOUSE-GUARD")]:
+    chk(_n,_t in html)
+chk("mouse guard no raw mousemove steal",'mouseMovedAt=elapsed;noteInput("keyboard")});' not in html)
 chk("charge read no misleading score heavy",'" \u00b7 HEAVY":" \u00b7 UT "' not in html and 'P.charge<.5?"' not in html)
 # zip root
 zp = root/"saint-decem.zip"
