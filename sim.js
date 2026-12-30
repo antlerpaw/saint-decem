@@ -187,7 +187,7 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/GATES SEALED · BOSS/.test(mn5))fails++;
+ if(!S.state().doorOpen&&!/SEALED · BOSS/.test(mn5))fails++;
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
  if(document.getElementById('scoreLine').innerHTML.length>60)fails++;

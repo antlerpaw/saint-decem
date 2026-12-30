@@ -230,7 +230,7 @@ for _n,_t in [("osaka fit5 stamp","OSAKA FIT5"),("osaka fit5 archive labels","ar
  ("osaka fit5 hud short score","hud short score line no pile"),
  ("osaka fit5 hud short essence","hud short essence line labels"),
  ("osaka fit5 doors left right","CHOOSE A DOOR"),
- ("osaka fit5 gates sealed","GATES SEALED · BOSS"),
+ ("osaka fit5 gates sealed","SEALED · BOSS"),
  ("osaka fit5 stamp labels","archive stamp labels"),
  ("osaka fit5 ashes total","ashes progression total")]:
     chk(_n,_t in html)
@@ -251,7 +251,7 @@ for _n,_t in [("osaka fit7 stamp","OSAKA FIT7"),("osaka fit7 archive stacked","a
  ("osaka fit7 kept if dead","KEPT IF DEAD"),("osaka fit7 cashed no kept","cashed no kept fraction"),
  ("osaka fit7 door stacked","doorChoice"),("osaka fit7 caption short","junction choice caption"),
  ("osaka fit7 objective verb","objective altar verb"),("osaka fit7 difficulty die","difficulty plain die in casebar"),
- ("osaka fit7 mapnext dup cut","GATES SEALED · BOSS"),("osaka fit7 choose door","CHOOSE DOOR")]:
+ ("osaka fit7 mapnext dup cut","SEALED · BOSS"),("osaka fit7 choose door","CHOOSE DOOR")]:
     chk(_n,_t in html)
 chk("osaka fit7 no kept stale store", "_lr.kept" not in html)
 for _n,_t in [("osaka fit8 stamp","OSAKA FIT8"),("osaka fit8 archive overlap","archive overlap hud clip pile"),
@@ -503,8 +503,9 @@ for _n,_t in [("archive solid guard stamp","CONNECTED LAYOUT \u00b7 ARCHIVE SOLI
  ("archive solid guard close cap",".archClose{box-shadow:0 -14px 0 #0a090b"),
  ("archive solid guard build id","CONNECTED-LAYOUT-ARCHIVE-SOLID-GUARD")]:
     chk(_n,_t in html)
-for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR \u00b7 HUD DIET \u00b7 CORRIDOR FIX \u00b7 HALO ECONOMY \u00b7 MINIMAP FOG"),
- ("minimap fog","MINIMAP FOG unvisited unknown"),
+for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR \u00b7 HUD DIET \u00b7 CORRIDOR FIX \u00b7 HALO ECONOMY \u00b7 MINIMAP FOG \u00b7 CAMERA FIX"),
+ ("camera fix","CAMERA FIX corridor walls low translucent"),
+ ("minimap fog","unvisited unknown, boss always marked"),
  ("halo economy","verdict 2-4 casts per floor"),
  ("corridor fix lane","door lane clear"),
  ("hud diet","arena-dense rows cut"),
