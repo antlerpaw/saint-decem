@@ -627,7 +627,8 @@ chk("seed harder default", 'let seedMode="random"' in html and "new seed every r
 chk("seed harder difficulty", "enemy hp+18 speed+8" in html and "attack tokens" in html  )
 chk("crazy fast", "CRAZY FAST saint speed" in html and "CRAZY FAST slash recovery" in html and "CRAZY FAST crowd density" in html  )
 chk("speed fov", "SPEED FOV kick at velocity" in html  )
-chk("petal purpose", "petals are HP" in html and "skyline columns removed" in html and "v79 PETAL PURPOSE</div>" in html)
+chk("petal purpose", "petals are HP" in html and "skyline columns removed" in html  )
+chk("readable rooms", "READABLE ROOMS obstacles lighter" in html and "v80 READABLE ROOMS</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
