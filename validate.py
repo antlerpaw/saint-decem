@@ -543,7 +543,7 @@ for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b
  ("verdict weapon power","DECEM VERDICT weapon owns the power"),
  ("verdict tithe passive","full halo = gold tithe"),
  ("no rust wasm ui","DECEM VERDICT no RUST/WASM text in UI"),
- ("tension merged","tension merged into halo"),
+ ("tension unleash live","tension really rises again"),
  ("archive opaque guard","ARCHIVE OPAQUE GUARD Osaka rows"),
  ("floor graph spine","FLOOR GRAPH spine generated per floor cycle seed"),
  ("floor graph detours","detour links"),
@@ -570,6 +570,17 @@ _node=("let stylePts=0,saintLv=1,P={haloDebt:0};"+_m1.group(0)+_m2.group(0)+
  "P.haloDebt=9;stylePts=90;eq(verdictCost(),70);console.log('style verdict math OK')")
 _r=subprocess.run(["node","-e",_node],capture_output=True,text=True)
 chk("style verdict math "+_r.stdout.strip(),_r.returncode==0)
+# TENSION UNLEASH: gainTension only fed halo, tension never rose, unleash branch unreachable, KeyT cast verdict despite README "T taunt"
+chk("tension unleash rises", "tension=clamp(tension+n,0,100);gainHalo(n*.35)" in html)
+chk("tension unleash keyT taunt", 'e.code==="KeyT"&&!e.repeat)saintTaunt()' in html and 'e.code==="KeyC")castVerdict()' in html)
+chk("tension unleash stamp", "STYLE VERDICT \u00b7 TENSION UNLEASH" in html)
+_m3=re.search(r"function gainTension\(n\)\{[^}]*\}",html)
+_node2=("let tension=0,halo=0;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const gainHalo=n=>{halo+=n};"+_m3.group(0)+
+ "const eq=(a,b)=>{if(a!==b){console.error(a,b);process.exit(1)}};"+
+ "gainTension(18);eq(tension,18);gainTension(30);gainTension(30);gainTension(30);eq(tension,100);"+
+ "if(Math.abs(halo-37.8)>1e-9)process.exit(1);console.log('tension unleash math OK')")
+_r2=subprocess.run(["node","-e",_node2],capture_output=True,text=True)
+chk("tension unleash math "+_r2.stdout.strip(),_r2.returncode==0)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
