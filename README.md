@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat10
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat11
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -29,10 +29,14 @@ R swap · T taunt · M mute. Touch stick + buttons, gamepad.
 
 Osaka CB9 fixes on 4D base: HUD overlap/ghost/clip lanes + teardown, stats/timer full reset (elapsed/runT), archive metadata (seed/room/score/time, legacy stamps) + cached capped render, roulette/stamp toast one-voice (no caption duplicates), short door labels, HUD/minimap write caches.
 
-Proof: validator 735/735, exhaustive sim 4,200 rooms / 5,276 doors /
-80,148 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+FOCUS GUARD: window blur, tab hidden (even with roulette open) and
+pagehide auto-pause mid-run with the reason shown on the pause screen —
+no blind deaths while alt-tabbed; manual pause reads CASE HELD.
+
+Proof: validator 745/745, exhaustive sim 4,200 rooms / 5,278 doors /
+79,873 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
-feature overlaps 152 fallback slots (`node sim.js index.html`).
+feature overlaps 149 fallback slots (`node sim.js index.html`).
 
 LEVELS+STYLE overhaul (Lena order: levels, collisions, movement, combat,
 then graphics; Osaka/pedał/cwel steering folded in):

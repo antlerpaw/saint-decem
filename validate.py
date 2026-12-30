@@ -263,6 +263,17 @@ for _n,_t in [("osaka fit8 stamp","OSAKA FIT8"),("osaka fit8 archive overlap","a
  ("osaka fit8 sniper cover","sniper pathing reposition no cover shot")]:
     chk(_n,_t in html)
 
+for _n,_t in [("focus guard stamp","FOCUS GUARD"),("focus guard pause why el",'id="pauseWhy"'),
+ ("focus guard manual default","CASE HELD — RESUME WHEN READY"),
+ ("focus guard blur autopause","AUTO-PAUSED — WINDOW LOST FOCUS"),
+ ("focus guard pagehide autopause","AUTO-PAUSED — PAGE HIDDEN"),
+ ("focus guard tab hidden autopause","AUTO-PAUSED — TAB HIDDEN"),
+ ("focus guard roulette covered","even roulette open"),
+ ("focus guard state exposed","pauseWhy:"),
+ ("focus guard build id","WAKE-LOCK-FOCUS-GUARD-2026-12-30")]:
+    chk(_n,_t in html)
+chk("focus guard no wheel exception",'mode==="play"&&!wheelOpen)pauseGame' not in html)
+
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
