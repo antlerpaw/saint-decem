@@ -619,7 +619,9 @@ chk("hud truth", "HUD TRUTH" in html)
 chk("hud truth", "HUD TRUTH" in html)
 chk("hud truth", "HUD TRUTH" in html)
 chk("ui stable css", "UI STABLE fixed HUD boxes" in html and "#combo{width:140px!important;height:92px!important" in html)
-chk("ui stable rows", "tr.style.visibility" in html and "_crow.style.visibility" in html and "v73 UI STABLE</div>" in html)
+chk("ui stable rows", "tr.style.visibility" in html and "_crow.style.visibility" in html)
+chk("corridor jump zone", "CORRIDOR JUMP wall jump away from current room wall" in html and "no wallrun start in corridor" in html and "v74 CORRIDOR JUMP</div>" in html)
+chk("corridor jump no origin", "(P.x>0?-1:1)*13" not in html and "(P.z>0?-1:1)*13" not in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
