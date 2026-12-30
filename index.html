@@ -1102,7 +1102,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><div id="buildStamp">4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD</div>
+ <div class="bigstamp">OPEN</div><div id="buildStamp">4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -1713,7 +1713,7 @@ function heavyStrike(){ /* ATTACKS heavy short hold overhead guard break */
    damageEnemy(e,P.dmg*2.3,true,counterT>0);e.staggerT=Math.max(e.staggerT||0,.7)}}
  burst(P.x+Math.cos(P.aim)*2.4,1.4,P.z+Math.sin(P.aim)*2.4,"#ffdf3d",34,8,.6,.18);
  if(hit){gainKarma(60*hit);gainStyle(6);P.slashCd=Math.min(P.slashCd,.26)} /* COMBAT OVERHAUL heavy hit-confirm cancel */return hit}
-function releaseUT(){if(!P.charging)return;const held=P.charge;P.charging=false;P.charge=0;
+function releaseUT(){chargeSrc=null;if(!P.charging)return;const held=P.charge; /* CHARGE OWNER release clears owner */P.charging=false;P.charge=0;
  if(mode!=="play"){utAbsorbed=0;return}
  if(held>=.24&&held<.5&&utAbsorbed<3){heavyStrike();utAbsorbed=0;return} /* ATTACKS heavy window */
  if(held<.5||utAbsorbed<3){if(held>=.5)floater(P.x,3.4,P.z,"UT NEEDS 3 ESSENCE — "+utAbsorbed+"/3","#ffdf3d");
@@ -1876,6 +1876,11 @@ function queue(a){const t=lastInput==="touch"?.24:.15;
  if(buffer.length&&buffer[buffer.length-1].action===a){buffer[buffer.length-1].t=t;return}
  if(buffer.length>=2&&a!=="dodge")return; /* cap protects queued dodge */
  buffer.push({action:a,t});if(buffer.length>2)buffer.shift()}
+/* CHARGE OWNER charge belongs to the input that started it: idle pad RT poll, stray mouseup/keyup or touch release must never steal a keyboard/mouse/touch/pad heavy-UT hold */
+let chargeSrc=null;
+function startCharge(src){P.charging=true;P.charge=0;utAbsorbed=0;chargeSrc=src} /* CHARGE OWNER start resets absorbed essence every source mouse included */
+function releaseCharge(src){if(chargeSrc&&chargeSrc!==src)return;chargeSrc=null;releaseUT()} /* CHARGE OWNER only owner release fires */
+function cancelCharge(){chargeSrc=null;if(P){P.charging=false;P.charge=0}utAbsorbed=0} /* CHARGE OWNER cancel clears absorbed no stale essence leak */
 addEventListener("keydown",e=>{if(e.repeat)return;keys[e.code]=true;pressed[e.code]=true;lastInput="keyboard";if(e.code==="KeyM"&&mode!=="title"){$("muteBtn").click();return} /* 4D REWRITE mute everywhere M */
  if(["Space","ArrowUp","ArrowDown"].includes(e.code))e.preventDefault();
  if(mode==="title"){ /* KEYBOARD ONLY PERFECT title meta seed settings */
@@ -1891,9 +1896,9 @@ addEventListener("keydown",e=>{if(e.repeat)return;keys[e.code]=true;pressed[e.co
    buyMeta(META_UP[+e.code.slice(-1)-1].id)}
  else if(mode==="play"){
   if(e.code==="Escape"){if(wheelOpen)closeWheel();else pauseGame(true)} /* roulette close Esc no spend */
-  if(e.code==="KeyJ"){queue("slash");P.charging=true;P.charge=0;utAbsorbed=0} if(e.code==="KeyF")throwShuriken(); if(e.code==="KeyR")switchWeapon(); if(e.code==="KeyK"||e.code==="ShiftLeft"||e.code==="ShiftRight")queue("dodge");
+  if(e.code==="KeyJ"){queue("slash");startCharge("keyboard")} if(e.code==="KeyF")throwShuriken(); if(e.code==="KeyR")switchWeapon(); if(e.code==="KeyK"||e.code==="ShiftLeft"||e.code==="ShiftRight")queue("dodge");
   if(e.code==="KeyL")queue("roulette"); if(e.code==="Space"&&!wheelOpen)jumpSaint();
-  if(e.code==="KeyZ"){queue("slash");P.charging=true;P.charge=0;utAbsorbed=0} if(e.code==="KeyX")queue("dodge");
+  if(e.code==="KeyZ"){queue("slash");startCharge("keyboard")} if(e.code==="KeyX")queue("dodge");
   if(e.code==="KeyC")toggleWheel(); if(e.code==="KeyT")saintTaunt(); /* tension taunt unleash key */
  }else if(mode==="pause"){if(e.code==="Escape"||e.code==="Enter")pauseGame(false);
   else if(e.code==="KeyQ")pauseGame(false)} /* KEYBOARD ONLY PERFECT pause resume no exit door */
@@ -1904,13 +1909,12 @@ addEventListener("keydown",e=>{if(e.repeat)return;keys[e.code]=true;pressed[e.co
   else if(e.code==="KeyT")startRun(runSeed);
   else if(e.code==="KeyM")$("muteBtn").click()}
  updatePrompt()});
-addEventListener("keyup",e=>{keys[e.code]=false;if(e.code==="KeyJ"||e.code==="KeyZ")releaseUT()});
+addEventListener("keyup",e=>{keys[e.code]=false;if(e.code==="KeyJ"||e.code==="KeyZ")releaseCharge("keyboard")}); /* CHARGE OWNER keyup only releases keyboard charge */
 addEventListener("mousemove" /* MOUSE PERFECT window listener canvas pointer none */,e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouseMovedAt=elapsed;lastInput="keyboard"}); /* old list hover selects, no mouse direction aim */
 addEventListener("mousedown",e=>{if(mode!=="play")return;audio();lastInput="keyboard"; /* MOUSE PERFECT */
- if(e.button===0){mouse.down=true;P.charging=true;P.charge=0;queue("slash")}
+ if(e.button===0){mouse.down=true;startCharge("mouse");queue("slash")} /* CHARGE OWNER mouse charge resets absorbed like every source */
  if(e.button===2){mouse.rdown=true;queue("dodge")}});
-addEventListener("mouseup",e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouseMovedAt=elapsed;if(e.button===0){mouse.down=false;
- releaseUT()}
+addEventListener("mouseup",e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouseMovedAt=elapsed;if(e.button===0){mouse.down=false;releaseCharge("mouse")} /* CHARGE OWNER mouseup only releases mouse charge */
  if(e.button===2)mouse.rdown=false});
 addEventListener("contextmenu",e=>{if(mode==="play")e.preventDefault()});
 /* gamepad */
@@ -1920,7 +1924,7 @@ addEventListener("gamepadconnected",e=>{padIndex=e.gamepad.index;lastInput="game
  const pl=$("padLine");pl.textContent="Controller connected: "+e.gamepad.id.slice(0,48);pl.style.display="";updatePrompt()}); /* PAD GUARD pad line actually visible */
 addEventListener("gamepaddisconnected",e=>{if(padIndex>=0&&e.gamepad&&e.gamepad.index!==padIndex)return; /* PAD GUARD other pad unplugged ignore */
  padIndex=-1;padPrev=[];padGuard=false;padLost++; /* PAD GUARD clear stuck guard and prev-button state */
- if(P&&P.charging){P.charging=false;P.charge=0} /* PAD GUARD cancel held charge, RT release will never fire */
+ if(chargeSrc==="pad")cancelCharge(); /* PAD GUARD cancel held charge, RT release will never fire + CHARGE OWNER keyboard charge survives pad unplug */
  const pl=$("padLine");if(pl){pl.textContent="Controller disconnected — keyboard/touch live";pl.style.display=""} /* PAD GUARD disconnect shown */
  if(mode==="play"&&lastInput==="gamepad")pauseGame(true,"AUTO-PAUSED — CONTROLLER LOST · NO BLIND DEATHS"); /* PAD GUARD autopause only when pad was driving */
  updatePrompt()});
@@ -1932,8 +1936,8 @@ function pollPad(dt){const g=pad();if(!g)return null;
  if(mv.x||mv.z||mv.ax||mv.az)lastInput="gamepad";
  const b=i=>padPressed(g,i);
  // RT slash, LT weave, Y halo, LB lock: four verbs only
- if(b(7)){lastInput="gamepad";if(mode==="play"){P.charging=true;P.charge=0;queue("slash")}}
- if(g.buttons[7]&&!g.buttons[7].pressed&&P.charging)releaseUT()
+ if(b(7)){lastInput="gamepad";if(mode==="play"){startCharge("pad");queue("slash")}}
+ if(g.buttons[7]&&!g.buttons[7].pressed&&chargeSrc==="pad")releaseCharge("pad") /* CHARGE OWNER idle RT never steals keyboard mouse touch charge */
  if(b(6))queue("dodge");                  // LT weave
  if(b(0)){if(wheelOpen)confirmWheel();else if(mode==="play")jumpSaint();else if(mode==="draft")pickChoice(padSel);
   else if(mode==="title"||mode==="end")startRun()}
@@ -1979,9 +1983,9 @@ document.querySelectorAll(".tbtn").forEach(b=>{let bid=null;
   try{b.setPointerCapture(bid)}catch(x){}b.classList.add("held");
   if(b.dataset.t==="pause"){if(mode==="play")pauseGame(true);return}
   queue(b.dataset.t);
-  if(b.dataset.t==="slash"&&mode==="play"){P.charging=true;P.charge=0;utAbsorbed=0}}); /* touch hold UT */
+  if(b.dataset.t==="slash"&&mode==="play")startCharge("touch")}); /* touch hold UT CHARGE OWNER */
  const done=e=>{if(bid!==null&&e.pointerId!==bid)return;bid=null;b.classList.remove("held");
-  if(b.dataset.t==="slash")releaseUT()};
+  if(b.dataset.t==="slash")releaseCharge("touch")}; /* CHARGE OWNER touch release only touch charge */
  b.addEventListener("pointerup",done);b.addEventListener("pointercancel",done);
  b.addEventListener("contextmenu",e=>e.preventDefault())});
 const pauseTouch=$("pauseTouch");if(pauseTouch)pauseTouch.addEventListener("pointerdown",e=>{
@@ -2364,7 +2368,7 @@ function update(dt){elapsed+=dt;
     P.vy=0;coyoteT=.11;if(jumpBufT>0){jumpBufT=0;P.vy=10.5;P.y=gy+.05;noise(.1,.04,700)}}}
   else{P.y=gy;P.vy=0;coyoteT=.11;airSlashUsed=false}} /* platforms land fall step-off coyote buffer */
  if(lockTarget&&(lockTarget.dead||!enemies.includes(lockTarget)||dist2(P.x,P.z,lockTarget.x,lockTarget.z)>324)){lockTarget=null;const n=enemies.filter(e=>!e.dead&&!e.ally).sort((a,b)=>dist2(P.x,P.z,a.x,a.z)-dist2(P.x,P.z,b.x,b.z))[0];if(n&&dist2(P.x,P.z,n.x,n.z)<144)lockTarget=n} // break 12u, retarget
- if(utCd>0)utCd-=dt;if(P.charging&&utCd>0){P.charging=false;P.charge=0;utAbsorbed=0}if(P.charging)P.charge=Math.min(1.4,P.charge+dt); /* UT RETHINK cooldown charge cap */
+ if(utCd>0)utCd-=dt;if(P.charging&&utCd>0){P.charging=false;P.charge=0;utAbsorbed=0;chargeSrc=null} /* CHARGE OWNER cooldown cancel clears owner */if(P.charging)P.charge=Math.min(1.4,P.charge+dt); /* UT RETHINK cooldown charge cap */
  if(flowT>0)flowT-=dt;
  if(comboT>0&&!doorOpen&&!augDraftOpen){comboT-=dt;if(comboT<=0){combo=0;flowChain=0}} /* combo preserved door walk draft */
  // MOBILE COMBAT ABSOLUTE queued inputs expire individually dodge jumps slash
@@ -3278,8 +3282,8 @@ function renderArchive(b,compact){metaInit();const ids=Object.keys(store.stamps|
  b.innerHTML="<button class='archClose' type='button' onclick='closeArchive()'>✕ CLOSE ARCHIVE</button>" /* OSAKA FIT6 archive overlay close no screen break */+(_tk?"<small>☠ TOP KILLER "+_tk[0]+" · "+_tk[1]+(_tk[1]===1?" DEATH":" DEATHS")+" — REVENGE PENDING</small><br>":"")+"<span class='archSec'>LIFETIME</span><b><span class='archLine'>BEST SCORE ★ "+store.best+" · BEST ROOM "+(store.bestRoom||0)+"</span><span class='archLine'>ASHES "+store.ashes+" · STAMPS "+ids.length+"</span></b><small><span class='archLine'>RUNS "+store.meta.runs+" · DEATHS "+store.meta.deaths+"</span></small>" /* OSAKA FIT7 lifetime stacked fit */+_runSec+"<span class='archSec'>EVIDENCE LOCKER — STAMPS</span>"+rows+(ids.length>24?"<span class='stampRow'><small>+"+(ids.length-24)+" older stamps</small></span>":"")}
 window.closeArchive=()=>{for(const id of["archiveBox","pauseArchiveBox"]){const e=$(id);if(e)e.classList.add("hidden")}for(const id of["archiveBtn","pauseArchiveBtn"]){const e=$(id);if(e)e.setAttribute("aria-expanded","false")}}; /* OSAKA FIT6 archive overlay close */
 $("pauseArchiveBtn").onclick=()=>{const b=$("pauseArchiveBox");b.classList.toggle("hidden");$("pauseArchiveBtn").setAttribute("aria-expanded",String(!b.classList.contains("hidden")));if(!b.classList.contains("hidden"))renderArchive(b,true)}; /* OSAKA archive pause metadata cached */
-addEventListener("blur",()=>{for(const k in keys)keys[k]=false;buffer=[];if(typeof mode!=="undefined"&&mode==="play"&&typeof pauseGame==="function")pauseGame(true,"AUTO-PAUSED — WINDOW LOST FOCUS · NO BLIND DEATHS")}); /* FOCUS GUARD blur auto-pause clears stuck input no blind deaths */
-addEventListener("pagehide",()=>{for(const k in keys)keys[k]=false;buffer=[];if(typeof mode!=="undefined"&&mode==="play"&&typeof pauseGame==="function")pauseGame(true,"AUTO-PAUSED — PAGE HIDDEN · NO BLIND DEATHS")}); /* FOCUS GUARD pagehide auto-pause mobile swipe-away */
+addEventListener("blur",()=>{for(const k in keys)keys[k]=false;buffer=[];cancelCharge();mouse.down=false;mouse.rdown=false;touchMove={x:0,z:0}; /* CHARGE OWNER blur cancels held charge no stuck slow saint on resume */if(typeof mode!=="undefined"&&mode==="play"&&typeof pauseGame==="function")pauseGame(true,"AUTO-PAUSED — WINDOW LOST FOCUS · NO BLIND DEATHS")}); /* FOCUS GUARD blur auto-pause clears stuck input no blind deaths */
+addEventListener("pagehide",()=>{for(const k in keys)keys[k]=false;buffer=[];cancelCharge();mouse.down=false;mouse.rdown=false;touchMove={x:0,z:0}; /* CHARGE OWNER pagehide cancels held charge */if(typeof mode!=="undefined"&&mode==="play"&&typeof pauseGame==="function")pauseGame(true,"AUTO-PAUSED — PAGE HIDDEN · NO BLIND DEATHS")}); /* FOCUS GUARD pagehide auto-pause mobile swipe-away */
 const rb=$("restartBtn");if(rb)rb.onclick=()=>{pauseGame(false);startRun(runSeed)}; /* MENU MAKE SENSE pause resume seed no exit door */
 $("muteBtn").textContent="♪ "+(muted?"OFF":"ON");$("muteBtn").onclick=e=>{muted=!muted;try{localStorage.setItem("saint-decem-muted",muted?"1":"0")}catch(x){}e.target.textContent="♪ "+(muted?"OFF":"ON")};
 $("archiveBtn").onclick=()=>{const b=$("archiveBox");b.classList.toggle("hidden");$("archiveBtn").setAttribute("aria-expanded",String(!b.classList.contains("hidden")));if(!b.classList.contains("hidden"))renderArchive(b,false)}; /* OSAKA FIT6 archive overlay aria */ /* OSAKA archive title metadata cached no lag */
@@ -3304,7 +3308,7 @@ function wakeLockSync(){try{
    if((mode==="play"||mode==="draft")&&!document.hidden&&wakeLockRetries<3&&!wakeLockRetryT){const d=[1000,3000,9000][wakeLockRetries];wakeLockRetries++;wakeLockRetryT=setTimeout(()=>{wakeLockRetryT=null;wakeLockSync()},d)}});
   if(mode!=="play"&&mode!=="draft")wakeLockSync()}).catch(()=>{wakeLockPending=false});
 }catch(e){wakeLockPending=false}}
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&mode==="play")pauseGame(true,"AUTO-PAUSED — TAB HIDDEN · NO BLIND DEATHS");else if(!document.hidden)wakeLockSync()}); /* FOCUS GUARD background auto pause tab hidden even roulette open + WAKE LOCK re-acquire on return */
+document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelCharge();mouse.down=false;mouse.rdown=false;touchMove={x:0,z:0}} /* CHARGE OWNER tab hidden cancels held charge mobile swipe-away */if(document.hidden&&mode==="play")pauseGame(true,"AUTO-PAUSED — TAB HIDDEN · NO BLIND DEATHS");else if(!document.hidden)wakeLockSync()}); /* FOCUS GUARD background auto pause tab hidden even roulette open + WAKE LOCK re-acquire on return */
 function frame(now){requestAnimationFrame(frame);
  document.body.classList.toggle("menu",mode!=="play");document.body.classList.toggle("inrun",mode==="play"||mode==="pause"||mode==="draft"); /* 4D REWRITE HUD only in run */
  let rawDt=(now-last)/1000;last=now;
@@ -3325,6 +3329,6 @@ function frame(now){requestAnimationFrame(frame);
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  {const mk=$("saintMark");if(mk){const pp=(typeof project==="function"&&typeof P!=="undefined"&&P)?project(P.x,1.6,P.z):null;if(pp&&mode==="play") /* OSAKA paused ghost saint marker play only */{mk.style.display="block";mk.style.left=Math.max(42,Math.min(innerWidth-42,pp[0]))+"px";mk.style.top=Math.max(42,Math.min(innerHeight-96,pp[1]))+"px" /* OSAKA FIT8 saint beacon label never clipped */;mk.dataset.edge=(pp[0]<34||pp[0]>innerWidth-34||pp[1]<34||pp[1]>innerHeight-64)?"1":"" /* OSAKA FIT6 saint beacon labelled never lost edge clamp */}else mk.style.display="none"}} /* 4D REWRITE saint visible clamped marker never lost */
  syncFloaters()}
-window.__SAINT={build:"4D-REWRITE-UI-COMBAT-OSAKA-FIT8-WAKE-LOCK-FOCUS-GUARD-WAKE-RETRY-PAD-GUARD-2026-12-30",quitToTitle,freshStats,resetRunStats,renderArchive,teardownHUD,refreshTitleCounts,showBest,updateHUD,shortDoorLabel,elapsed:()=>elapsed,runT:()=>runT,stats:()=>({...runStats}),startRun,enterRoom,setLevel,queue,update:(dt)=>update(dt),setTouch:(x,z)=>{lastInput="touch";touchMove={x,z}},buffer:()=>buffer.map(b=>b.action),damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,gainBeat,releaseResonance,checkDoors,advanceLevel,pickAugDraft,openAugDraft,resonanceName,nextResonanceName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,roomDoors,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,selectWheel,moveWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,layoutAudit:()=>layoutAuditCache,layoutRepairs:()=>layoutRepairs,collide,moveActor,losBlocked,bulletPattern,styleRank,gainStyle,routeEffect,style:()=>({pts:stylePts,rank:styleRank(),route:[...routeHist]}),shots:()=>shots,dailySeed,hashSeed,checkSynergies,seedStream,seedProgression,pickAugChoices,pickBoss,BOSS_ROSTER,boss:()=>curBoss,state:()=>({mode,pauseWhy:($("pauseWhy")||{}).textContent||"",wakeRetries:wakeLockRetries,wakeHeld:!!wakeLockSentinel,padIndex,padLost,runSeed,seedMode,seedTier:seedProgression().tier,seedRoute:seedProgression().route,floorSeed:floorSeed(),draftCount,score,bankedScore,room,roomsEntered,runKills,roomsCleared, /* OSAKA FIT4 state room banked kills */runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,act:levelLoop+1,district:districtIdx(),bossName:curBoss?curBoss.name:null,bossRooms:floorRooms.length-1-roomIdx,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,doors:roomDoors(),timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},lastInput,aimMode,buffer:buffer.map(b=>b.action),px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,resonance,resonanceCount,resonanceStyle:{...resonanceStyle},resonanceLast,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q})),gatesList:LV().gates.map(g=>[...g]),layout:layoutAuditCache,layoutRepairs,shots:shots.length,graze:grazeCount,grazeChain,stylePts,styleRank:styleRank(),waveNum,magnetT,officerCount,auto:{orbit:P.autoOrbit,fan:P.autoFan,nova:P.autoNova}})};
+window.__SAINT={build:"4D-REWRITE-UI-COMBAT-OSAKA-FIT8-WAKE-LOCK-FOCUS-GUARD-WAKE-RETRY-PAD-GUARD-CHARGE-OWNER-2026-12-30",quitToTitle,freshStats,resetRunStats,renderArchive,teardownHUD,refreshTitleCounts,showBest,updateHUD,shortDoorLabel,elapsed:()=>elapsed,runT:()=>runT,stats:()=>({...runStats}),startRun,enterRoom,setLevel,queue,update:(dt)=>update(dt),setTouch:(x,z)=>{lastInput="touch";touchMove={x,z}},buffer:()=>buffer.map(b=>b.action),damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,gainBeat,releaseResonance,checkDoors,advanceLevel,pickAugDraft,openAugDraft,resonanceName,nextResonanceName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,roomDoors,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,selectWheel,moveWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,layoutAudit:()=>layoutAuditCache,layoutRepairs:()=>layoutRepairs,collide,moveActor,losBlocked,bulletPattern,styleRank,gainStyle,routeEffect,style:()=>({pts:stylePts,rank:styleRank(),route:[...routeHist]}),shots:()=>shots,dailySeed,hashSeed,checkSynergies,seedStream,seedProgression,pickAugChoices,pickBoss,BOSS_ROSTER,boss:()=>curBoss,state:()=>({mode,pauseWhy:($("pauseWhy")||{}).textContent||"",wakeRetries:wakeLockRetries,wakeHeld:!!wakeLockSentinel,padIndex,padLost,chargeSrc,runSeed,seedMode,seedTier:seedProgression().tier,seedRoute:seedProgression().route,floorSeed:floorSeed(),draftCount,score,bankedScore,room,roomsEntered,runKills,roomsCleared, /* OSAKA FIT4 state room banked kills */runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,act:levelLoop+1,district:districtIdx(),bossName:curBoss?curBoss.name:null,bossRooms:floorRooms.length-1-roomIdx,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,doors:roomDoors(),timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},lastInput,aimMode,buffer:buffer.map(b=>b.action),px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,resonance,resonanceCount,resonanceStyle:{...resonanceStyle},resonanceLast,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q})),gatesList:LV().gates.map(g=>[...g]),layout:layoutAuditCache,layoutRepairs,shots:shots.length,graze:grazeCount,grazeChain,stylePts,styleRank:styleRank(),waveNum,magnetT,officerCount,auto:{orbit:P.autoOrbit,fan:P.autoFan,nova:P.autoNova}})};
 requestAnimationFrame(frame);
 </script></body></html>
