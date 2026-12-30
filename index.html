@@ -1200,7 +1200,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE --><div id="buildStamp">BUILD 2026-12-30 · v75 VERDICT ONE</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER --><div id="buildStamp">BUILD 2026-12-30 · v76 SEED HARDER</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -1403,7 +1403,7 @@ const AUGS=[
 const TAUNTS=["Final prayer wasted.","Nine seconds. Saint bored.","Again. Louder.","Is that all the city sent?"];
 const DIE_NAMES=["","DUST","THORN","PETAL","HALO","DECEM"];
 /* ===== ROGUELIKE MAX: seed runs branching aug synergies relics curses blessings meta stamps daily seed death loop no exit doors ===== */
-let seedMode="daily",runSeed=2077,runRngState=2077,branchCount=0,ashesEarned=0,runRelics=[],runCurses=[],runBlessings=[],runSynergies=[];
+let seedMode="random" /* SEED HARDER new seed every run, daily opt-in */,runSeed=2077,runRngState=2077,branchCount=0,ashesEarned=0,runRelics=[],runCurses=[],runBlessings=[],runSynergies=[];
 function hashSeed(s){let x=2166136261;const t=String(s);for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return (x>>>0)%900000000+1000}
 function dailySeed(){try{const d=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Warsaw",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return hashSeed("DECEM-"+d)}catch(e){return hashSeed("DECEM-"+new Date().toISOString().slice(0,10))}}
 function srandInit(s){runRngState=(s>>>0)||2077}
@@ -2099,10 +2099,10 @@ function enterRoom(i,announceIt,viaDoor,walkIn){if(zones.length&&zones[roomIdx]&
  flowT=Math.max(flowT,.9);burst(P.x,1.4,P.z,"#d4a017",22,6,.6,.15)
  roomMod=typeof CORE!=="undefined"?CORE.room_modifier(runSeed,level+levelLoop*5,roomIdx):0;
  roomQuota=CORE.room_quota({combat:0,branch:1,loot:2,elite:3,boss:4,runner:5,shrine:2,relic:2,rest:2,shop:2}[roomType],level,roomIdx);
- if(roomType==="combat")roomQuota=13+level*3+roomIdx+levelLoop*4; /* district quotas trimmed no grind */
+ if(roomType==="combat")roomQuota=15+level*3+roomIdx+levelLoop*4 /* SEED HARDER quota */; /* district quotas trimmed no grind */
  if(roomType==="branch")roomQuota=11+level*2+roomIdx;
  if(roomType==="runner")roomQuota=10+level*2+levelLoop*3; /* TRAIN CORRIDOR reach exit or clear quota */
- if(roomType==="elite")roomQuota=13+level*3+levelLoop*4;if(roomType==="boss")roomQuota=6;
+ if(roomType==="elite")roomQuota=15+level*3+levelLoop*4;if(roomType==="boss")roomQuota=6;
  if(roomType==="combat"||roomType==="branch"||roomType==="elite")roomQuota=Math.max(9,roomQuota+(roomSizeClass==="XL"?2:roomSizeClass==="L"?1:roomSizeClass==="S"?-2:0)); /* area scaled quota clear time pacing */
  buildSpawnQueue();
  if(zones[i]&&zones[i].st&&zoneActivated.has(i)&&!alreadyCleared){roomKills=zones[i].st.kills;roomSpawned=zones[i].st.spawned;roomQuota=zones[i].st.quota;spawnQueue=zones[i].st.queue} /* GIANT LEVEL re-entering a zone resumes its fight, no respawn farm */
@@ -2557,7 +2557,7 @@ function hurtPlayer(src){if(P.invuln>0||mode!=="play")return;
  if(P.guardBroken>0)P.invuln=0;
  if(P.hp<=1&&P.fatalGuard){P.fatalGuard=false;P.hp=1;P.invuln=1.6;
   caption("VELVET PLATING — FATALITY REFUSED","gold",1.3);sfx.perfect();return}
- lastHitBy=src&&src.bossDef?src.bossDef.name:src&&src.kind?("THE "+String(src.kind).toUpperCase()):src&&src.pattern?("A "+String(src.pattern).toUpperCase()+" PATTERN"):"THE ROOM"; /* DEATH DOSSIER killer named boss kind pattern room */P.hp--;loseBeats(3);damageTaken++;roomDamage=true;P.invuln=1.1;combo=Math.floor(combo/2);comboT=combo>0?1.6:0;stylePts=Math.floor(stylePts*.45);routeHist=[];shake=.5;hitstop=.05;sfx.hurt(); /* COMBAT OVERHAUL hurt halves combo style not zero fair */
+ lastHitBy=src&&src.bossDef?src.bossDef.name:src&&src.kind?("THE "+String(src.kind).toUpperCase()):src&&src.pattern?("A "+String(src.pattern).toUpperCase()+" PATTERN"):"THE ROOM"; /* DEATH DOSSIER killer named boss kind pattern room */P.hp--;loseBeats(3);damageTaken++;roomDamage=true;P.invuln=.9;combo= /* SEED HARDER shorter mercy */Math.floor(combo/2);comboT=combo>0?1.6:0;stylePts=Math.floor(stylePts*.45);routeHist=[];shake=.5;hitstop=.05;sfx.hurt(); /* COMBAT OVERHAUL hurt halves combo style not zero fair */
  caption("THE SAINT BLEEDS","red",.9);burst(P.x,1.4,P.z,"#c1121f",30,6,.8,.18);
  die=CORE.die_next(die,0,1,0);
  if(navigator.vibrate)navigator.vibrate(60);
@@ -2597,7 +2597,7 @@ function spawnEnemy(kind){if(kind==="shield"&&!shieldTaught&&mode==="play"){shie
    base.x=clamp(px+Math.cos(a)*12.5,-LV().bx+1.5,LV().bx-1.5);
    base.z=clamp(pz+Math.sin(a)*12.5,-LV().bz+1.5,LV().bz-1.5)}
   base.x+=zo[0];base.z+=zo[1]} /* GIANT LEVEL spawns in world space */
- if(kind==="officer")base.hp=base.maxHp*=1.9; /* MUSOU officer tanky not sponge */ base.speed*=1+(die-1)*.09+Math.min(room,40)*.012+(level+levelLoop*3)*.03;if(kind!=="boss"){base.hp=base.maxHp*=1+(level+levelLoop*3)*.12} /* PROGRESSION difficulty scales floor loop */ /* OSAKA FIT4 room speed capped endless */if(runT<30)base.speed*=.72;enemies.push(base);roomSpawned++;return base}
+ if(kind==="officer")base.hp=base.maxHp*=1.9; /* MUSOU officer tanky not sponge */ base.speed*=1.08*(1+(die-1)*.09+Math.min(room,40)*.012+(level+levelLoop*3)*.03);if(kind!=="boss"){base.hp=base.maxHp*=1.18*(1+(level+levelLoop*3)*.12)} /* SEED HARDER enemy hp+18 speed+8 */ /* PROGRESSION difficulty scales floor loop */ /* OSAKA FIT4 room speed capped endless */if(runT<30)base.speed*=.82 /* SEED HARDER early pressure */;enemies.push(base);roomSpawned++;return base}
 function startRoom(){timer=1200; /* whole round much longer 20 minutes then endless */level=0;levelResonance=0;levelKills=0;levelLoop=0;lastBossIdx=-1;curBoss=null;resonance=0;resonanceCount=0;resonanceIdle=0;resonanceStyle={blade:0,grace:0,greed:0};resonanceLast="";runT=0;augDraftOpen=false;endless=false;chapter="decem";breatheT=0;bankedScore=0;soulEssence=0;gates=[];gateT=0;ghostGap=TUNE.ghostStartGap;runnerSpeed=TUNE.runnerBaseSpeed;speedBoost=0;mutation=0;enemies=[];shots=[];spawnT=0;roomDamage=false;
  perfectDodges=0;P.x=0;P.z=5;P.vx=P.vz=0;
  mode="play";$("hud").style.display="block";$("touch").style.display="";$("touch").className="on";hudCache={};mapCacheSig="";
@@ -2825,7 +2825,7 @@ function update(dt){gateRiseT+=dt;
  {const turn=(P.y>.25?10.5:14.5)*dt,d=angDiff(P.aim,P.face); /* turn rate ground snappy air committed */
   P.face+=clamp(d,-turn,turn)}
  // enemies
- let telegraphs=enemies.filter(e=>!e.dead&&e.state==="windup"&&!(e.ally>0)).length;const atkBudget=runT<20?2:roomType==="boss"?2:3; /* CWEL windup token budget boss fair */ /* COMBAT LEVEL REFINE attack tokens fair pressure */
+ let telegraphs=enemies.filter(e=>!e.dead&&e.state==="windup"&&!(e.ally>0)).length;const atkBudget=runT<20?3:roomType==="boss"?3:4 /* SEED HARDER attack tokens */; /* CWEL windup token budget boss fair */ /* COMBAT LEVEL REFINE attack tokens fair pressure */
  for(const e of enemies)if(!e.dead&&e.state==="windup"&&e.stateT<P.perfectWin&&Math.hypot(e.x-P.x,e.z-P.z)<3.6&&captionT<=0)caption("!","red",.45);
  for(const e of enemies){if(e.dead)continue;e.flash-=dt;e.walk+=dt*7;if(e.riseT>0){e.riseT-=dt;e.vx=e.vz=0;continue} /* SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH rising */
   if(e.ally>0)e.ally-=dt;

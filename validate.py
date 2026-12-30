@@ -622,7 +622,9 @@ chk("ui stable css", "UI STABLE fixed HUD boxes" in html and "#combo{width:140px
 chk("ui stable rows", "tr.style.visibility" in html and "_crow.style.visibility" in html)
 chk("corridor jump zone", "CORRIDOR JUMP wall jump away from current room wall" in html and "no wallrun start in corridor" in html)
 chk("corridor jump no origin", "(P.x>0?-1:1)*13" not in html and "(P.z>0?-1:1)*13" not in html)
-chk("verdict one", "VERDICT ONE button is the halo meter" in html and "v75 VERDICT ONE</div>" in html)
+chk("verdict one", "VERDICT ONE button is the halo meter" in html)
+chk("seed harder default", 'let seedMode="random"' in html and "new seed every run" in html)
+chk("seed harder difficulty", "enemy hp+18 speed+8" in html and "attack tokens" in html and "v76 SEED HARDER</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
