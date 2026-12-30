@@ -342,6 +342,15 @@ try{
  if(!st.zones[0].locked)fails++; // combat zone seals
  S.gainHalo(200);S.castVerdict&&S.castVerdict();
 }catch(err){console.error('giant assert',err);fails++}
+try{ // CORRIDOR SAINT sim assert: saint mid-corridor, pack in zone paths via door not wall; same corridor direct
+ S.startRun(424243);S.setLevel(0);S.enterRoom(0,true);
+ const lay=S.state().floorLayout,link=lay[0].links[0],o0=S.zoneOff(0),o1=S.zoneOff(link),pl=S.player();
+ pl.x=(o0[0]+o1[0])/2;pl.z=(o0[1]+o1[1])/2;
+ if(S.zoneAt(pl.x,pl.z)!==-1)fails++;
+ const wp=S.corridorPathTarget({x:o0[0],z:o0[1]});
+ if(!wp||Math.hypot(wp[0]-pl.x,wp[1]-pl.z)>=Math.hypot(o0[0]-pl.x,o0[1]-pl.z))fails++;
+ if(S.corridorPathTarget({x:pl.x+2,z:pl.z})!==null)fails++;
+}catch(err){console.error('corridor saint assert',err);fails++}
 if(!/CARRY CLEAR carried pack never gates/.test(html))fails++; // CARRY CLEAR sim assert
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
