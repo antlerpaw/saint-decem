@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat20
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat21
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -127,12 +127,25 @@ resize() calls at the same size keep legitimate evidence untouched.
 Deliberate sweep, click, held-button drag and owner movement after a
 resize claim exactly as before.
 
-Proof: validator 853/853, exhaustive sim 4,200 rooms / 5,277 doors /
-80,238 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+MUTE GUARD (pedał crack: mute, hold, unmute produced a delayed ready
+tone): the UT ready chime's second note was scheduled with a raw
+setTimeout, so a cue that started muted (first note silenced by tone())
+still fired its second note if the player unmuted inside the 70ms
+delay — a lone delayed blip with no context. All delayed notes now go
+through toneLater(), which captures mute at schedule time: a sequence
+that starts muted stays silent however fast the unmute, while muting
+mid-sequence still silences the rest. Same fix applied to every raw
+delayed tone in the build: reload-ok, hack and roulette arpeggios,
+taunt, resonance pulse and the kill chord. Haptics unchanged (mute is
+audio only); a tier crossed while muted stays latched, no replay on
+unmute.
+
+Proof: validator 864/864, exhaustive sim 4,200 rooms / 5,278 doors /
+79,995 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
-feature overlaps 152 fallback slots (`node sim.js index.html`),
-resize-guard harness 14/14 (old build 10/14: shrink-need, coordinate-
-jump and post-resize accumulation steals reproduced), mouse-decay
+feature overlaps 150 fallback slots (`node sim.js index.html`),
+mute-guard harness 8/8 (old build reproduced the delayed-note crack
+for ut1 and ut2), resize-guard harness 14/14, mouse-decay
 harness 15/15, ut-ready-tone harness 15/15, mouse-guard harness 15/15,
 charge-read harness 18/18, pad-handoff harness 18/18. Cold-load
 scripted start title→play + 3.5s update + slash + resize-guard live

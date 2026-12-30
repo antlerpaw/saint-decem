@@ -342,7 +342,7 @@ for _n,_t in [("mouse guard stamp","MOUSE GUARD"),
  ("mouse guard aug pick type","MOUSE GUARD mouse aug pick claims keyboard"),
  ("mouse guard travel reset","MOUSE GUARD pad/touch claim resets mouse travel"),
  ("mouse guard state exposed","mouseTravel:Math.round(mouseGuard.path)"),
- ("mouse guard helper exposed","chargeTierCue,mouseGuardClaim,mouseGuardNeed,switchWeapon"),
+ ("mouse guard helper exposed","chargeTierCue,toneLater,mouseGuardClaim,mouseGuardNeed,switchWeapon"),
  ("mouse guard build id","CHARGE-READ-MOUSE-GUARD")]:
     chk(_n,_t in html)
 for _n,_t in [("ut ready tone stamp","UT READY TONE"),
@@ -358,7 +358,7 @@ for _n,_t in [("ut ready tone stamp","UT READY TONE"),
  ("ut ready tone absorb crossing","UT READY TONE absorb crossing same latched cue"),
  ("ut ready tone jump max only","essence jump past both thresholds cues max only"),
  ("ut ready tone state exposed","chargeCued:Object.keys(chargeCued)"),
- ("ut ready tone helper exposed","chargeRead,chargeTierCue,mouseGuardClaim"),
+ ("ut ready tone helper exposed","chargeRead,chargeTierCue,toneLater,mouseGuardClaim"),
  ("ut ready tone build id","MOUSE-GUARD-UT-READY-TONE")]:
     chk(_n,_t in html)
 chk("ut ready tone no old jump-skip branch","else if(_ab<8&&utAbsorbed>=8)" not in html)
@@ -388,6 +388,18 @@ for _n,_t in [("resize guard stamp","MOUSE DECAY \u00b7 RESIZE GUARD"),
 chk("resize guard quality resize keeps evidence","guardViewW!==w||guardViewH!==h" in html)
 chk("mouse guard no raw mousemove steal",'mouseMovedAt=elapsed;noteInput("keyboard")});' not in html)
 chk("charge read no misleading score heavy",'" \u00b7 HEAVY":" \u00b7 UT "' not in html and 'P.charge<.5?"' not in html)
+for _n,_t in [("mute guard stamp","RESIZE GUARD \u00b7 MUTE GUARD"),
+ ("mute guard helper","MUTE GUARD delayed notes capture mute at schedule time, unmuting inside the delay never resurrects a cue that started muted"),
+ ("mute guard mid sequence","muting mid-sequence still silences the rest via tone()"),
+ ("mute guard ut1 delayed","toneLater(1320,.1,\"square\",.045,null,70)"),
+ ("mute guard ut2 delayed","toneLater(1568,.16,\"square\",.05,null,70)"),
+ ("mute guard hack","MUTE GUARD hack arpeggio no delayed notes after unmute"),
+ ("mute guard roulette","MUTE GUARD roulette arpeggio no delayed notes after unmute"),
+ ("mute guard chord","MUTE GUARD chord no delayed notes after unmute"),
+ ("mute guard helper exposed","chargeTierCue,toneLater,mouseGuardClaim"),
+ ("mute guard build id","RESIZE-GUARD-MUTE-GUARD")]:
+    chk(_n,_t in html)
+chk("mute guard no raw delayed tone",html.count("setTimeout(()=>tone(")==1)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
