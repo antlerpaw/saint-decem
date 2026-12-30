@@ -314,6 +314,23 @@ for _n,_t in [("pad handoff stamp","PAD HANDOFF"),
     chk(_n,_t in html)
 chk("pad handoff connect no noteinput",'gamepadconnected",e=>{padIndex=e.gamepad.index;noteInput' not in html)
 chk("pad handoff no stale autopause gate",'mode==="play"&&lastInput==="gamepad")pauseGame' not in html)
+for _n,_t in [("charge read stamp","CHARGE READ"),
+ ("charge read one truth","CHARGE READ one truth for heavy UT tiers"),
+ ("charge read tap no false heavy","CHARGE READ tap release does nothing yet"),
+ ("charge read heavy window","CHARGE READ heavy window .24 to .5"),
+ ("charge read need fizzle","CHARGE READ absorb window release fizzles under 3"),
+ ("charge read lv1 ready","CHARGE READ Lv1 ready at 3"),
+ ("charge read lv2 max","CHARGE READ Lv2 max at 8"),
+ ("charge read strip hidden idle","CHARGE READ strip hidden idle"),
+ ("charge read segmented bar","CHARGE READ segmented bar left half time"),
+ ("charge read tier tick","CHARGE READ tier crossing tick"),
+ ("charge read essence cue","CHARGE READ essence tier crossing cue"),
+ ("charge read ring tiers","CHARGE READ ring colour and size by tier"),
+ ("charge read lv2 ring","CHARGE READ Lv2 max counter ring"),
+ ("charge read state exposed","chargeTier:chargeRead(P.charge,utAbsorbed,P.charging).tier"),
+ ("charge read build id","PAD-HANDOFF-CHARGE-READ")]:
+    chk(_n,_t in html)
+chk("charge read no misleading score heavy",'" \u00b7 HEAVY":" \u00b7 UT "' not in html and 'P.charge<.5?"' not in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:

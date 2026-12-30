@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat15
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat16
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -62,11 +62,21 @@ showing dead pad glyphs, auto-pause fires only when the pad was actually
 driving, and the handback target defaults to the device's real pointer
 (coarse = touch). Touch/keyboard switches repaint the prompt at once.
 
-Proof: validator 784/784, exhaustive sim 4,200 rooms / 5,278 doors /
-79,873 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+CHARGE READ (pedał charge-telegraph row): the hold itself is now readable.
+A dossier charge strip appears only while holding (no popup spam): HOLD
+before the heavy window opens at 0.24s (the HUD used to claim HEAVY from
+t=0, when releasing did nothing), HEAVY · RELEASE! inside the window,
+UT n/3 · NO RELEASE while absorbing under 3 essence (release fizzles),
+UT Lv1 n/8 · RELEASE! at 3+, UT Lv2 MAX · RELEASE! at 8. Segmented bar
+(left half hold time, right half essence), tier tick sounds + haptic on
+Lv1/Lv2 ready, and the 3D ring changes colour/size by tier (bone hold,
+gold heavy, blood no-release, bright ready, counter-ring at Lv2 max).
+
+Proof: validator 800/800, exhaustive sim 4,200 rooms / 5,278 doors /
+79,992 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
-feature overlaps 149 fallback slots (`node sim.js index.html`),
-pad-handoff harness 18/18 (old build 7/18).
+feature overlaps 150 fallback slots (`node sim.js index.html`),
+charge-read harness 18/18 (old build 0/18), pad-handoff harness 18/18.
 
 LEVELS+STYLE overhaul (Lena order: levels, collisions, movement, combat,
 then graphics; Osaka/pedał/cwel steering folded in):
