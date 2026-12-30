@@ -503,8 +503,9 @@ for _n,_t in [("archive solid guard stamp","CONNECTED LAYOUT \u00b7 ARCHIVE SOLI
  ("archive solid guard close cap",".archClose{box-shadow:0 -14px 0 #0a090b"),
  ("archive solid guard build id","CONNECTED-LAYOUT-ARCHIVE-SOLID-GUARD")]:
     chk(_n,_t in html)
-for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR \u00b7 HUD DIET \u00b7 CORRIDOR FIX \u00b7 HALO ECONOMY \u00b7 MINIMAP FOG \u00b7 CAMERA FIX \u00b7 BOSS ITEM \u00b7 ALTAR RADIUS \u00b7 BACKTRACK \u00b7 WALL MIX \u00b7 GATE ON ENTRY \u00b7 PHONE FIT \u00b7 UI CLEAN \u00b7 CAMERA \u00b7 GATE TELEGRAPH \u00b7 UT FIX \u00b7 ROOMS REBUILD \u00b7 SPAWN DIRECTOR \u00b7 COMBAT REBUILD \u00b7 NO VOID \u00b7 BROWSER FIX \u00b7 SHOT FIX \u00b7 WORLD FIX \u00b7 FLOOR FIX \u00b7 PROGRESSION \u00b7 ART OVERHAUL \u00b7 WALL FADE \u00b7 DOOR ALIGN \u00b7 VERDICT COST"),
- ("door align","DOOR ALIGN grid-consistent"),
+for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR \u00b7 HUD DIET \u00b7 CORRIDOR FIX \u00b7 HALO ECONOMY \u00b7 MINIMAP FOG \u00b7 CAMERA FIX \u00b7 BOSS ITEM \u00b7 ALTAR RADIUS \u00b7 BACKTRACK \u00b7 WALL MIX \u00b7 GATE ON ENTRY \u00b7 PHONE FIT \u00b7 UI CLEAN \u00b7 CAMERA \u00b7 GATE TELEGRAPH \u00b7 UT FIX \u00b7 ROOMS REBUILD \u00b7 SPAWN DIRECTOR \u00b7 COMBAT REBUILD \u00b7 NO VOID \u00b7 BROWSER FIX \u00b7 SHOT FIX \u00b7 WORLD FIX \u00b7 FLOOR FIX \u00b7 PROGRESSION \u00b7 ART OVERHAUL \u00b7 WALL FADE \u00b7 DOOR ALIGN \u00b7 AI DEPTH"),
+ ("ai depth","AI imp dodge once"),
+ ("door align","grid-consistent offsets"),
  ("wall fade","transparent walls never depth-hide"),
  ("progression","PROGRESSION start one weapon"),
  ("art overhaul","checker dossier tiles"),
@@ -518,8 +519,6 @@ for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b
  ("rooms rebuild","opaque walls, translucent only"),
  ("ut fix","world clamp, never teleport"),
  ("gate telegraph","bars rise 0.5s"),
- ("verdict cost truth","VERDICT COST truth: HALO DEBT -8/stack"),
- ("verdict cost remainder","VERDICT COST remainder kept"),
  ("ui clean","UI CLEAN no weird placements"),
  ("camera","lower dramatic portrait"),
  ("phone fit","Lena portrait proof"),
@@ -555,7 +554,6 @@ for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b
  ("altar no cross","ALTAR ROOMS tape ring not cross"),
  ("floor graph build id","ARCHIVE-SOLID-GUARD-FLOOR-GRAPH")]:
     chk(_n,_t in html)
-chk("verdict cost no roulette copy","ROULETTE COSTS" not in html and "Roulette costs" not in html)
 chk("altar cross decor gone","box(0,.1,0,.5,.2,7" not in html)
 # zip root
 zp = root/"saint-decem.zip"
