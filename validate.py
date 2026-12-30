@@ -503,8 +503,9 @@ for _n,_t in [("archive solid guard stamp","CONNECTED LAYOUT \u00b7 ARCHIVE SOLI
  ("archive solid guard close cap",".archClose{box-shadow:0 -14px 0 #0a090b"),
  ("archive solid guard build id","CONNECTED-LAYOUT-ARCHIVE-SOLID-GUARD")]:
     chk(_n,_t in html)
-for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR \u00b7 HUD DIET \u00b7 CORRIDOR FIX \u00b7 HALO ECONOMY \u00b7 MINIMAP FOG \u00b7 CAMERA FIX \u00b7 BOSS ITEM"),
- ("boss item","ISAAC boss item pedestal"),
+for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD \u00b7 GIANT LEVEL \u00b7 DECEM VERDICT \u00b7 BOSS GRAMMAR \u00b7 HUD DIET \u00b7 CORRIDOR FIX \u00b7 HALO ECONOMY \u00b7 MINIMAP FOG \u00b7 CAMERA FIX \u00b7 BOSS ITEM \u00b7 ALTAR RADIUS"),
+ ("altar radius","PEDAL altar radius forgiving"),
+ ("boss item","boss item pedestal"),
  ("camera fix","corridor walls low translucent"),
  ("minimap fog","unvisited unknown, boss always marked"),
  ("halo economy","verdict 2-4 casts per floor"),
