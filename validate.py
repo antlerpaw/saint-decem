@@ -612,7 +612,12 @@ chk("ui fix css brace", ".tensionRow{display:none!important;" not in html and "U
 chk("ui fix verdict compact", "#verdictBtn{flex:1 1 100%" in html and "UI FIX" in html)
 _css=html.split("</style>")[0];chk("ui fix css balanced", _css.count("{")==_css.count("}"))
 chk("branch mastery", "BRANCH MASTERY rush tension" in html)
-chk("xp bar", "XP BAR saint progression visible" in html and "v71 XP BAR</div>" in html and "level up heal halo" in html)
+chk("xp bar", "XP BAR saint progression visible" in html and "level up heal halo" in html)
+# HUD TRUTH v72: Lv duplicated in essenceLine+xpLab, mastery dots had no progress, dead tautology
+chk("hud truth stamp", "v72 HUD TRUTH</div>" in html and "HUD TRUTH -->" in html)
+chk("hud truth no lv duplicate", '"◆ "+essence+" · Lv"' not in html and "Lv lives in xpLab only" in html)
+chk("hud truth mastery progress", "function masteryNext" in html and "masteryNext(curWeapon)" in html)
+chk("hud truth no tautology", "masteryRank(curWeapon)>masteryRank(curWeapon)" not in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:

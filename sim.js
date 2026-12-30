@@ -191,7 +191,8 @@ try{
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
  if(document.getElementById('scoreLine').innerHTML.length>60)fails++;
- if(!/◆ \d+ · Lv\d+/.test(document.getElementById('essenceLine').innerHTML))fails++;
+ if(!/◆ \d+/.test(document.getElementById('essenceLine').innerHTML)||/Lv\d+/.test(document.getElementById('essenceLine').innerHTML))fails++; // HUD TRUTH Lv in xpLab only
+if(!/Lv\d+/.test(document.getElementById('xpLab').textContent))fails++;
  S.endRun(false);
  const es5=document.getElementById('endStats').innerHTML;
  if(!/BANKED \d+<br>\+ KEPT \d+ \(½ of AT-RISK \d+\)<br>= SCORE \d+/.test(es5))fails++; // FIT7 kept fraction explicit derived
