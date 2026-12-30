@@ -1200,7 +1200,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS --><div id="buildStamp">BUILD 2026-12-30 · v80 READABLE ROOMS</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE --><div id="buildStamp">BUILD 2026-12-30 · v81 VERDICT RARE</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -1481,7 +1481,7 @@ function gainXp(n,label){if(mode!=="play"&&mode!=="title")return;const mul=1+((t
   if(levelUpsPending>0&&!augDraftOpen&&pendingFloor===null&&mode==="play")openAugDraft()}}
 function masteryRank(w){const k=weaponMastery[w]||0;return k>=90?3:k>=40?2:k>=15?1:0}
 function masteryNext(w){return [15,40,90][masteryRank(w)]||null} /* HUD TRUTH mastery progress to next rank */
-function gainHalo(n){let v=n*(P?P.rouletteRate:1);roulette=clamp(roulette+v,0,100);if(roulette>=100)titheT=Math.max(titheT,.5)} /* DECEM VERDICT full halo = gold tithe double essence until spent */ /* halo from skill not vacuum */
+function gainHalo(n){let v=n*.34*(P?P.rouletteRate:1); /* VERDICT RARE halo gain third, verdict is an event */roulette=clamp(roulette+v,0,100);if(roulette>=100)titheT=Math.max(titheT,.5)} /* DECEM VERDICT full halo = gold tithe double essence until spent */ /* halo from skill not vacuum */
 function rouletteCosts(){return[100,100,100,100]} /* DECEM VERDICT flat full-halo cost */ /* ROULETTE IMPROVE resonance discount synergy */
 const META_UP=[{id:"petal",name:"PETAL VESSEL",desc:"+1 starting petal",max:2,base:25},{id:"halo",name:"HALO SEED",desc:"+5 starting halo",max:3,base:15},{id:"xp",name:"ASH MEMORY",desc:"+10% saint XP",max:3,base:20},{id:"mastery",name:"OLD HANDS",desc:"+10 mastery all weapons",max:3,base:20}];
 function metaCost(u){return u.base*(1+((store.metaUp&&store.metaUp[u.id])||0))}
@@ -2706,9 +2706,9 @@ function update(dt){gateRiseT+=dt;
   while(teachStage<stages.length&&runT>=stages[teachStage][0]){caption(stages[teachStage][1],"gold",1.6);teachStage++}}
  if(titheT>0)titheT-=dt;if(verdictT>0)verdictT-=dt;if(rouletteCd>0)rouletteCd-=dt;if(tauntCd>0)tauntCd-=dt;if(swapStrikeCd>0)swapStrikeCd-=dt;if(unleashT>0){unleashT-=dt;tension=Math.max(0,unleashT/6*100)}else if(combo<=0&&tension>0)tension=Math.max(0,tension-dt*2.2); /* tension decay unleash timer */
  if(combo<=0&&roulette>0&&!wheelOpen)roulette=unleashT>0?roulette:Math.max(0,roulette-dt*.45*(1+(P.haloDebt||0)*.6)*Math.pow(.5,P.patience||0)); /* halo leak idle decay */
- if(thornT>0){thornT-=dt;thornTick-=dt;const tr=3.2+(P.thornLv||0)*.4;
+ if(thornT>0){thornT-=dt;thornTick-=dt;const tr=5.2+(P.thornLv||0)*.6; /* VERDICT RARE thorn radius */
   if(Math.random()<dt*40){const a=elapsed*7;burst(P.x+Math.cos(a)*tr,1.4,P.z+Math.sin(a)*tr,"#c1121f",3,2,.3,.14)}
-  if(thornTick<=0){thornTick=.45;for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-P.x,e.z-P.z)<tr+e.r&&elapsed-(e.thornHitAt||-9)>.8){e.thornHitAt=elapsed;damageEnemy(e,.7+(P.thornLv||0)*.35,false,false)}}} /* thorn halo orbit */
+  if(thornTick<=0){thornTick=.45;for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-P.x,e.z-P.z)<tr+e.r&&elapsed-(e.thornHitAt||-9)>.8){e.thornHitAt=elapsed;damageEnemy(e,1.6+(P.thornLv||0)*.6,false,false)}}} /* thorn halo orbit */
  if(augDraftOpen){augDraftT-=dt;if(augDraftT<=0){closeAugDraft();if(levelUpsPending>0)levelUpsPending--;afterAugDraft();essence+=20;caption("◆+20","gold",1)}}
  gateLabelT-=dt;if(gateLabelT<=0)gateLabelT=.9;
  if(chapter==="darling"){gateT-=dt;
@@ -3615,10 +3615,10 @@ function castVerdict(){if(mode!=="play"||augDraftOpen)return;const vcost=verdict
  const i=[3,0,1][curWeapon]??3;
  showToast("DECEM VERDICT",verdictPower(),"halo spent · gold tithe was doubling essence while full",2.2);
  seed=CORE.rng_next(seed+room*131+kills);shake=.4;hitstop=Math.max(hitstop,.06);sfx.roulette();sfx.noiseBurst(.3,.1,650);
- if(i===0){thornT=6+(P.thornLv||0)*2;thornTick=0;burst(P.x,1.6,P.z,"#c1121f",50,8,.8,.18)}
- else if(i===1){slowmo=1.3+(P.secondLv||0)*.5;counterT=Math.max(counterT,1.2+(P.secondLv||0)*.3)}
- else{verdictT=5;verdictKills=0;verdictHealed=false;shake=.55;burst(P.x,1,P.z,"#d4a017",60,10,.9,.2);
-  for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-P.x,e.z-P.z)<5.2+e.r)damageEnemy(e,2+(P.verdictLv||0),true,false)}
+ if(i===0){thornT=12+(P.thornLv||0)*3;thornTick=0;shake=.6;hitstop=Math.max(hitstop,.14);burst(P.x,1.6,P.z,"#c1121f",140,14,1.2,.24);for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-P.x,e.z-P.z)<8+e.r)damageEnemy(e,3+(P.thornLv||0),true,false)} /* VERDICT RARE thorn halo room shredder */
+ else if(i===1){slowmo=3.2+(P.secondLv||0)*.8;counterT=Math.max(counterT,2.6+(P.secondLv||0)*.4);shake=.5;burst(P.x,1.6,P.z,"#cfd8ff",120,12,1.1,.22);for(const e of[...enemies])if(!e.dead&&!(e.ally>0))damageEnemy(e,3+(P.secondLv||0),true,false)} /* VERDICT RARE second hand time shatter all */
+ else{verdictT=9;verdictKills=0;verdictHealed=false;shake=.8;hitstop=Math.max(hitstop,.18);slowmo=Math.max(slowmo,.35);burst(P.x,1,P.z,"#d4a017",180,16,1.3,.26);
+  for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-P.x,e.z-P.z)<11+e.r){e.vy=Math.max(e.vy||0,6);damageEnemy(e,7+(P.verdictLv||0)*2,true,false)}} /* VERDICT RARE petal verdict room nuke launch */
  caption(verdictPower()+"!","gold",1.4)} /* DECEM VERDICT roulette replaced: earned full halo, instant in-world, no list no pause */
 function toggleWheel(){castVerdict()} /* DECEM VERDICT legacy entry now casts */
 function pickRoulette(i){if(!wheelOpen||augDraftOpen)return; /* OVERLAY GUARD no halo spend while the draft owns the screen */const cost=rouletteCosts()[i];
