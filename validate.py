@@ -609,9 +609,10 @@ chk("verdict touch ready", 'tb.classList.toggle("ready",roulette>=verdictCost())
 chk("verdict touch aug copy", "Roulette 1:" not in html and "Roulette 2:" not in html and "Roulette 4:" not in html and "Claws verdict:" in html and "VERDICT COST -5" in html)
 chk("verdict touch stamp", "VERDICT TOUCH" in html)
 chk("ui fix css brace", ".tensionRow{display:none!important;" not in html and "UI FIX unclosed tensionRow" in html)
-chk("ui fix verdict compact", "#verdictBtn{flex:1 1 100%" in html and "v69 UI FIX</div>" in html)
+chk("ui fix verdict compact", "#verdictBtn{flex:1 1 100%" in html and "UI FIX" in html)
 _css=html.split("</style>")[0];chk("ui fix css balanced", _css.count("{")==_css.count("}"))
-chk("branch mastery", "BRANCH MASTERY rush tension" in html and "v70 BRANCH MASTERY</div>" in html)
+chk("branch mastery", "BRANCH MASTERY rush tension" in html)
+chk("xp bar", "XP BAR saint progression visible" in html and "v71 XP BAR</div>" in html and "level up heal halo" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
