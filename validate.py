@@ -165,6 +165,25 @@ for _n,_t in [("death dossier killer named","DEATH DOSSIER killer named boss kin
  ("death dossier killed by stat",'"KILLED BY"'),
  ("death dossier reset",'lastHitBy="THE MACHINE";elapsed=0')]:
     chk(_n,_t in html)
+for _n,_t in [("osaka fit2 stamp","OSAKA FIT2"),("osaka fit2 archive label",'<span>ARCHIVE</span>'),
+ ("osaka fit2 archive icon unclip","#archiveBtn{display:inline-flex!important"),
+ ("osaka fit2 contrast disabled",".wheelPick:disabled,.wheelPick.cant{opacity:.82!important;filter:none!important}"),
+ ("osaka fit2 contrast essence","#essenceLine{color:var(--ui-gold)!important}"),
+ ("osaka fit2 roulette math","left"+'"+(_disc>0?" (was "'),
+ ("osaka fit2 roulette need more","MORE HALO"),
+ ("osaka fit2 roulette row need","need "+'"+Math.ceil(c[i]-roulette)+" more'),
+ ("osaka fit2 hud objective flex","#mapHead{display:flex!important"),
+ ("osaka fit2 caption lane","#caption{bottom:calc(var(--sab,0px) + 184px)!important"),
+ ("osaka fit2 wheel pile guard","body.wheelopen #announcer"),
+ ("osaka fit2 doors left right","◀ LEFT "),
+ ("osaka fit2 door objective dir",'IC("door")+" GO "+doorDir()')]:
+    chk(_n,_t in html)
+for _n,_t in [("osaka fit2 rank thresholds","C 2000 · B 4000 · A 7000 · S 10000"),
+ ("osaka fit2 score rank label",'"SCORE RANK"'),("osaka fit2 karma rank label",'"KARMA RANK"'),
+ ("osaka fit2 fresh essence","fresh essence no stale HUD"),
+ ("osaka fit2 side stats wrap","#endStats b{white-space:normal!important"),
+ ("osaka fit2 grammar deaths",'"1 death"')]:
+    chk(_n,_t in html)
 chk("boss tithe pattern", html.count('pattern:"')>=12)
 chk("boss pattern kinds all", html.count('kind:"')>=12)
 

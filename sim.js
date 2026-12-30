@@ -131,11 +131,22 @@ try{
  S.startRun(60607);S.setLevel(0);S.enterRoom(1,true);
  S.toggleWheel(); // halo 0 -> NEED toast, wheel stays closed
  if(S.state().wheelOpen)fails++;
- if(!/NEED \d+ HALO/.test(document.getElementById('stampToast').innerHTML))fails++;
+ if(!/NEED \d+ MORE HALO/.test(document.getElementById('stampToast').innerHTML))fails++;
  if(!/OSAKA FIT title one-screen/.test(html))fails++;
  if(!/#titleScr #archiveBox\{flex:1 1 auto/.test(html))fails++;
 }catch(err){console.error('osaka fit assert',err);fails++}
 
+// OSAKA FIT2 asserts: archive label, roulette math, doors L/R, rank/essence/grammar tokens
+try{
+ if(!/<span>ARCHIVE<\/span>/.test(html))fails++;
+ if(!/MORE HALO/.test(html)||!/discount/.test(html))fails++;
+ if(!/LEFT /.test(html)||!/SCORE RANK/.test(html)||!/KARMA RANK/.test(html))fails++;
+ if(/C 1800/.test(html)||!/C 2000/.test(html))fails++;
+ S.startRun(70707);S.setLevel(0);S.enterRoom(1,true);S.gainHalo(90);S.toggleWheel();
+ const wb=document.getElementById('wheelBody').innerHTML;
+ if(!/= \d+ left/.test(wb))fails++;
+ S.closeWheel();
+}catch(err){console.error('osaka fit2 assert',err);fails++}
 repairs=S.layoutRepairs();
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);

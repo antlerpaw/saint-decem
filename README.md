@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat3
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat4
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT2`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -29,8 +29,8 @@ R swap · T taunt · M mute. Touch stick + buttons, gamepad.
 
 Osaka CB9 fixes on 4D base: HUD overlap/ghost/clip lanes + teardown, stats/timer full reset (elapsed/runT), archive metadata (seed/room/score/time, legacy stamps) + cached capped render, roulette/stamp toast one-voice (no caption duplicates), short door labels, HUD/minimap write caches.
 
-Proof: validator 630/630, exhaustive sim 4,200 rooms / 5,278 doors /
-79,995 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+Proof: validator 654/654, exhaustive sim 4,200 rooms / 5,278 doors /
+~79.9k spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
 feature overlaps 152 fallback slots (`node sim.js index.html`).
 
@@ -105,3 +105,19 @@ DEATH DOSSIER: every death names its killer on the end dossier
 death count to that killer); a persisted deaths-by histogram feeds
 TOP KILLER — REVENGE PENDING in the archive. Balance proof hook:
 death-cause histogram for DAO playtest rows.
+
+OSAKA FIT2 (Osaka combat3 rows: pass title/quit/pause/archive/roulette
+words/combat; fail archive icon clip, contrast, roulette arithmetic, HUD
+truncation pile; top3 archive label, objective/roulette pile, doors):
+ARCHIVE button labelled + icon unclipped; contrast raised (disabled
+roulette rows .82 no grayscale, bright gold essence/kicker, bone small
+text); roulette arithmetic explicit (HALO n - cost = left, was/discount,
+NEED x MORE HALO with cost/have, per-row need-more, halo n/100);
+objective/mapHead flex lanes, caption moved off the vitals pile,
+announcer/caption/combo/toast hidden while roulette open; doors say
+LEFT/RIGHT explicitly and objective/case/essence show the real door
+direction, door labels cut on word boundaries.
+Death-dossier rows folded in: rank thresholds one truth (C2000/S10000),
+SCORE RANK vs KARMA RANK labelled, essence HUD forced fresh on start/
+draft, side/end stats wrap instead of clip, death grammar singular/
+plural (1 death / n deaths, TOP KILLER, PERFECT WEAVE).
