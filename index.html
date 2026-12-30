@@ -693,6 +693,25 @@ button.ghost{background:rgba(10,9,11,.85);color:var(--bone)}
 #saintMark::after{content:"✕";position:absolute;inset:0;text-align:center;line-height:32px;color:#fff;font-weight:900}
 body:not(.inrun) #hud,body:not(.inrun) #touch{display:none!important} /* 4D REWRITE safe HUD teardown no ghost HUD */
 #caption,#comboLab,#casebar{max-width:94vw;overflow:hidden;text-overflow:ellipsis} /* 4D REWRITE HUD clip guard */
+
+/* OSAKA HUD overlap ghost clip: one voice lanes, corners never collide */
+body:not(.inrun) #hud,body:not(.inrun) #touch,body:not(.inrun) #caption,body:not(.inrun) #announcer,body:not(.inrun) #cutin,body:not(.inrun) #stampToast,body:not(.inrun) #saintMark,body:not(.inrun) #wheel{display:none!important}
+#casebar{max-width:min(36vw,220px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#caseNote{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#minimap{max-width:34vw;overflow:hidden}
+#mapNext,#mapShape,#objective{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#announcer{top:calc(var(--sat,0px) + 122px);max-width:88vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stampToast{top:calc(var(--sat,0px) + 168px);max-width:min(88vw,420px);overflow:hidden;text-overflow:ellipsis}
+#combo{top:calc(var(--sat,0px) + 122px);max-width:38vw;overflow:hidden}
+#comboNum,#comboLab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#left{max-width:min(62vw,340px);overflow:hidden}
+#hp,#scoreLine,#essenceLine,#moves,#lockLab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#caption{max-width:min(92vw,560px);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#archiveBox,#pauseArchiveBox{max-height:38dvh;overflow:auto;overscroll-behavior:contain;contain:layout style}
+#archiveBox .stampRow,#pauseArchiveBox .stampRow{display:flex;gap:8px;align-items:baseline;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#archiveBox .stampRow small,#pauseArchiveBox .stampRow small{opacity:.65;font-size:10px;overflow:hidden;text-overflow:ellipsis}
+#wheel{max-height:86dvh;overflow:auto;overscroll-behavior:contain}
+@media(max-height:740px){#announcer{top:calc(var(--sat,0px) + 104px)}#stampToast{top:calc(var(--sat,0px) + 142px)}#combo{top:calc(var(--sat,0px) + 104px)}}
 </style></head><body><svg width='0' height='0' style='position:absolute' aria-hidden='true'><defs><symbol id='i-petal' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3C21 9 21 16 16 22 11 16 11 9 16 3Z'/><path d='M16 22v7M10 26c4-3 8-3 12 0'/></symbol><symbol id='i-orb' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='8'/><path d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M25 7l-3 3'/></symbol><symbol id='i-halo' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='16' cy='13' rx='12' ry='6'/><ellipse cx='16' cy='13' rx='6' ry='2.6'/></symbol><symbol id='i-thorn' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 27C12 18 20 10 27 5M12 21l-5 1 3-5M18 15l-5 1 3-5M23 10l-4 1 2-4'/></symbol><symbol id='i-hand' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M10 28V13M15 28V8M20 28V10M25 28V15M10 20c-4-1-5-6-2-8 2 2 2 5 2 8ZM8 28h19'/></symbol><symbol id='i-tithe' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='11'/><path d='M16 9v14M20 12c-1-2-7-2-7 1 0 4 8 2 8 5 0 3-7 3-8 0'/></symbol><symbol id='i-verdict' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c5 6 5 13 0 19-5-6-5-13 0-19Z'/><path d='M6 27h20M10 23l6 4 6-4'/></symbol><symbol id='i-katana' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 27L23 9M23 9l4-5-1 6M9 19l4 4M5 27l-2 2'/></symbol><symbol id='i-claw' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4c3 8 3 16-2 24M16 3c3 9 3 17-2 25M25 4c3 8 3 16-2 24'/></symbol><symbol id='i-staff' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 12v17M16 12a6 6 0 1 1 6-6M22 6l4-3'/></symbol><symbol id='i-star' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l3 8 9-3-6 7 6 7-9-3-3 8-3-8-9 3 6-7-6-7 9 3Z'/></symbol><symbol id='i-jump' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V8M8 15l8-8 8 8M7 28h18'/></symbol><symbol id='i-weave' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 22c6-13 16-15 23-6M28 16l-7-1 3-6M6 27c7-4 14-4 20 0'/></symbol><symbol id='i-door' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M9 28V6h14v22M9 28h14M19 17h.1M16 3v3'/></symbol><symbol id='i-skull' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 20a8 8 0 1 1 16 0v6H8Z'/><circle cx='12' cy='16' r='2'/><circle cx='20' cy='16' r='2'/><path d='M13 26v3M19 26v3'/></symbol><symbol id='i-pulse' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 16h7l3-8 5 16 3-8h8'/></symbol><symbol id='i-karma' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c4 6 8 9 8 15a8 8 0 1 1-16 0c0-6 4-9 8-15Z'/><path d='M16 14c2 3 4 4 4 7a4 4 0 1 1-8 0c0-3 2-4 4-7Z'/></symbol><symbol id='i-shield' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l10 4v9c0 7-4 10-10 13C10 26 6 23 6 16V7Z'/><path d='M11 16l4 4 7-8'/></symbol><symbol id='i-die' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='22' height='22' rx='4'/><circle cx='11' cy='11' r='1.8'/><circle cx='21' cy='11' r='1.8'/><circle cx='16' cy='16' r='1.8'/><circle cx='11' cy='21' r='1.8'/><circle cx='21' cy='21' r='1.8'/></symbol><symbol id='i-lock' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='10'/><circle cx='16' cy='16' r='3'/><path d='M16 2v6M16 24v6M2 16h6M24 16h6'/></symbol><symbol id='i-ash' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 27c2-8 6-13 9-20 3 7 7 12 9 20M11 27h10M13 20h6'/></symbol><symbol id='i-seed' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V15M16 15C16 9 12 6 6 6c0 6 4 9 10 9ZM16 12c0-6 4-9 10-9 0 6-4 9-10 9Z'/></symbol><symbol id='i-archive' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 10h22v17H5zM3 10l3-5h20l3 5M12 16h8'/></symbol><symbol id='i-sound' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13v6h5l8 7V6l-8 7Z'/><path d='M22 11c3 3 3 7 0 10M25 8c5 5 5 11 0 16'/></symbol><symbol id='i-up' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V6M8 13l8-8 8 8'/></symbol><symbol id='i-rose' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='13' r='7'/><path d='M16 8a5 5 0 1 1-5 5 3.5 3.5 0 1 0 3.5-3.5M16 20v9M16 25c-4 0-6-2-7-5 4 0 6 2 7 5Z'/></symbol></defs></svg>
 <canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
@@ -724,7 +743,7 @@ body:not(.inrun) #hud,body:not(.inrun) #touch{display:none!important} /* 4D REWR
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><div id="buildStamp">4D · BUILD 2026-12-30 · 4D REWRITE</div>
+ <div class="bigstamp">OPEN</div><div id="buildStamp">4D · BUILD 2026-12-30 · 4D REWRITE · OSAKA</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -994,7 +1013,7 @@ function xpNext(){return 90+saintLv*70} /* upgrade pacing slower xp */
 function gainXp(n,label){if(mode!=="play"&&mode!=="title")return;const mul=1+((typeof store!=="undefined"&&store.metaUp)?store.metaUp.xp*.10:0);saintXp+=Math.round(n*mul);
  while(saintLv<12&&saintXp>=xpNext()){saintXp-=xpNext();saintLv++;if(saintLv%2===0)levelUpsPending++;P.dmg=Math.min(2.8,P.dmg*1.02); /* milestone draft every 2 levels not every level */
   cutin("SAINT LEVEL "+saintLv,saintLv===2?"THORN HALO+ IN DRAFT":saintLv===4?"SECOND HAND+ IN DRAFT":saintLv===5?"GOLD TITHE+ IN DRAFT":saintLv===8?"PETAL VERDICT+ IN DRAFT":saintLv===10?"ROULETTE COSTS -5":"CHOOSE AN UPGRADE");
-  caption("LV "+saintLv+" ↑ DMG","gold",1.4);sfx.perfect();stamp("saint-lv"+saintLv,"Saint level "+saintLv);
+  sfx.perfect();stamp("saint-lv"+saintLv,"Saint level "+saintLv);
   if(levelUpsPending>0&&!augDraftOpen&&pendingFloor===null&&mode==="play")openAugDraft()}}
 function masteryRank(w){const k=weaponMastery[w]||0;return k>=90?3:k>=40?2:k>=15?1:0}
 function gainHalo(n){let v=n*(P?P.rouletteRate:1);if(titheT>0)v*=.5;roulette=clamp(roulette+v,0,100)} /* halo from skill not vacuum */
@@ -1082,7 +1101,8 @@ function doorDir(){if(roomType==="branch")return "LEFT ← · RIGHT →";const x
 function computeRoomDoors(){if(roomType==="branch")return branchPair();
  return[{x:doorX(),label:roomIdx>=floorRooms.length-1?"EXIT FLOOR":"NEXT ROOM"}]}
 function roomDoors(){return (roomDoorSet.length?roomDoorSet:computeRoomDoors()).map(d=>Object.assign({},d))} /* DOORS EXIST AT ENTRY frozen door set locked bars until clear no spawn clip */
-function drawMinimap(){const c=$("minimapCv");if(!c)return;const g=c.getContext("2d");
+function shortDoorLabel(x){return String(x||"DOOR").replace(" ROOM","").replace(" CORRIDOR","").slice(0,16)} /* OSAKA doors labels short no clip */
+function drawMinimap(){const sig=[level,roomIdx,doorOpen?1:0,roomKills,roomQuota,roomType,roomShape,visitedRooms.size,floorRooms.length].join("|");if(sig===mapCacheSig)return;mapCacheSig=sig; /* OSAKA archive lag minimap cache no redraw churn */const c=$("minimapCv");if(!c)return;const g=c.getContext("2d");
  /* MAP MINIMAP FIX straight route strip legible: 2x canvas, one baseline, big glyphs, no zigzag */
  const W=c.width,H=c.height,n=floorRooms.length,y=H/2+6,pad=26;
  const xs=i=>n<2?W/2:pad+i*(W-pad*2)/(n-1);
@@ -1103,7 +1123,7 @@ function drawMinimap(){const c=$("minimapCv");if(!c)return;const g=c.getContext(
  const ms=$("mapShape");if(ms)ms.textContent=roomShape;
  const o=$("objective");if(o)o.innerHTML=doorOpen?IC("door")+" GO ↑":roomType==="loot"?IC("orb")+" CHEST":roomType==="shrine"?IC("halo")+" SHRINE":roomType==="rest"?IC("petal")+" REST ♥":roomType==="shop"?IC("orb")+" SHOP $40":IC("skull")+" "+Math.min(roomKills,roomQuota)+"/"+roomQuota;
  const mn=$("mapNext");if(mn){const route=floorRooms.slice(roomIdx+1).map(r=>glyph[r]||"·").join(" "); /* ROGUELIKE FLOOR GRAPH route ahead preview seed nodes */
-  mn.textContent=(roomType==="branch"?("← "+roomDoors()[0].label+" · "+roomDoors()[1].label+" →"):doorOpen?("DOOR "+doorDir()):(roomIdx+1<n?("NEXT · "+ROOM_LABEL[floorRooms[roomIdx+1]].replace(" ROOM","").replace(" CORRIDOR","").replace(" HALL","").replace(" NODE","")):"EXIT · FLOOR CLEAR"))+(route?" · "+route:"")}}
+  mn.textContent=(roomType==="branch"&&roomDoors().length>=2?("← "+shortDoorLabel(roomDoors()[0].label)+" · "+shortDoorLabel(roomDoors()[1].label)+" →"):doorOpen?("DOOR "+doorDir()+" · "+shortDoorLabel((roomDoors()[0]||{}).label)):(roomIdx+1<n?("NEXT · "+ROOM_LABEL[floorRooms[roomIdx+1]].replace(" ROOM","").replace(" CORRIDOR","").replace(" HALL","").replace(" NODE","")):"EXIT · FLOOR CLEAR"))+(route?" · "+route:"")}}
 /* LEVELS VARIOUS SHAPES SIZES BIGGER LEVELS district arenas footprint variety wide tall compact huge pacing variety */
 const ROOM_SHAPES=["RING","PILLARS","WALLGAP","FUNNEL","LANES","CROSS","COURTYARD","DIAMOND","OCTAGON","L-SHAPE","T-SHAPE","DONUT","BRIDGE","CANYON","SPIRAL","BOWTIE","KEYHOLE","ZIGZAG","CIRCLE","TRIANGLE"];
 const SHAPE_DIMS={RING:[19,17],PILLARS:[27,16],WALLGAP:[16,27],FUNNEL:[24,19],LANES:[17,26],CROSS:[24,24],COURTYARD:[28,18],DIAMOND:[23,23],OCTAGON:[22,19],"L-SHAPE":[25,21],"T-SHAPE":[26,22],DONUT:[25,21],BRIDGE:[15,28],CANYON:[29,15],SPIRAL:[22,22],BOWTIE:[27,18],KEYHOLE:[20,26],ZIGZAG:[18,28],ALTAR:[20,20],CATHEDRAL:[22,22],VAULT:[15,15],CORRIDOR:[12,26],CIRCLE:[22,22],TRIANGLE:[24,26]};
@@ -1372,10 +1392,11 @@ function newPlayer(){return{x:0,z:4,y:0,vy:0,face:-Math.PI/2,aim:-Math.PI/2,hp:5
  fatalGuard:false,bloodclock:false,bloodCount:0,thornLv:0,secondLv:0,titheLv:0,verdictLv:0,haloDebt:0,patience:0,
  vx:0,vz:0,walk:0,tauntAnim:0,augs:{},guardMeter:100,guardBroken:0,weaveKind:"",y:0,vy:0,guarding:false,magnet:6,stepCd:1,goldVein:0,thornEcho:false,thornCrown:false,mirrorEye:false}}
 P=newPlayer();
-let lastCap="";function caption(txt,cls,hold){if(txt===lastCap&&captionT>0)return;if(cls!=="red"&&captionT>.55&&(hold||1.1)<1.3)return; /* texts spam combine visibility caption priority */if(txt.length>38)txt=txt.slice(0,37)+"…"; /* LOWER TEXT SCREEN caption cap 38 */lastCap=txt;const c=$("caption");c.textContent=txt; /* UI OVERFLOW FIX caption fits two lines */c.className=cls||"";captionT=Math.min(hold||1.1,1.25)} /* UI TEXT CUT caption dedupe short hold */
-let stampToastT=0;function stamp(id,label){if(!store.stamps[id]){store.stamps[id]=label;save();
- const t=$("stampToast");t.innerHTML="<small>✓ STAMP FILED — THANK YOU</small><b>"+label+"</b>"; /* results stamps readable */t.className="on";stampToastT=2.2;
- caption("✓ "+label,"gold",1.4);sfx.stamp();showBest()}} // stamp never silent
+let lastCap="";function caption(txt,cls,hold){if(cls!=="red"&&(stampToastT>0||cutinT>0))return; /* OSAKA one voice toast no overlap */if(txt===lastCap&&captionT>0)return;if(cls!=="red"&&captionT>.55&&(hold||1.1)<1.3)return; /* texts spam combine visibility caption priority */if(txt.length>38)txt=txt.slice(0,37)+"…"; /* LOWER TEXT SCREEN caption cap 38 */lastCap=txt;const c=$("caption");c.textContent=txt; /* UI OVERFLOW FIX caption fits two lines */c.className=cls||"";captionT=Math.min(hold||1.1,1.25)} /* UI TEXT CUT caption dedupe short hold */
+let stampToastT=0,pendingStampToast="";function showStampToast(label){const t=$("stampToast");t.innerHTML="<small>✓ STAMP FILED — THANK YOU</small><b>"+label+"</b>";t.className="on";stampToastT=2.2}
+function stamp(id,label){if(!store.stamps[id]){store.stamps[id]={l:label,seed:(typeof runSeed!=="undefined"?runSeed:0),room:(typeof room!=="undefined"?room:0),score:(typeof score!=="undefined"?score:0),t:Math.round(typeof runT!=="undefined"?runT:0)}; /* OSAKA archive metadata seed room score time */save();
+ if(cutinT>0)pendingStampToast=label;else showStampToast(label); /* OSAKA roulette toast one voice no caption duplicate */
+ sfx.stamp();showBest()}} // stamp never silent
 function burst(x,y,z,color,n,spd,life,size){for(let i=0;i<n;i++){const a=rand(0,TAU),s=rand(.3,1)*(spd||5);
  parts.push({x,y,z,vx:Math.cos(a)*s,vy:rand(1,5),vz:Math.sin(a)*s,t:0,life:rand(.4,1)*(life||.7),
  color,size:(size||.16)*rand(.6,1.5),rot:rand(0,TAU)})}
@@ -1678,7 +1699,7 @@ function spawnEnemy(kind){if(kind==="shield"&&!shieldTaught&&mode==="play"){shie
  base.speed*=1+(die-1)*.09+room*.012;if(runT<30)base.speed*=.72;enemies.push(base);roomSpawned++;return base}
 function startRoom(){timer=1200; /* whole round much longer 20 minutes then endless */level=0;levelResonance=0;levelKills=0;levelLoop=0;lastBossIdx=-1;curBoss=null;resonance=0;resonanceCount=0;resonanceIdle=0;resonanceStyle={blade:0,grace:0,greed:0};resonanceLast="";runT=0;augDraftOpen=false;endless=false;chapter="decem";breatheT=0;bankedScore=0;soulEssence=0;gates=[];gateT=0;ghostGap=TUNE.ghostStartGap;runnerSpeed=TUNE.runnerBaseSpeed;speedBoost=0;mutation=0;enemies=[];shots=[];spawnT=0;roomDamage=false;
  perfectDodges=0;P.x=0;P.z=5;P.vx=P.vz=0;
- mode="play";$("hud").style.display="block";$("touch").className="on";
+ mode="play";$("hud").style.display="block";$("touch").style.display="";$("touch").className="on";hudCache={};mapCacheSig="";
  $("titleScr").classList.add("hidden");$("draftScr").classList.add("hidden");
  $("endScr").classList.add("hidden");$("pauseScr").classList.add("hidden");
  $("caseName").textContent="F1 · R1/7";
@@ -1694,7 +1715,7 @@ let lastStartAt=-1000;function startRun(forceSeed){const now=performance.now();i
  store.meta.runs++;if(seedMode==="daily"&&!urlSeed)stamp("daily-run","Daily seed run");save();
  P=newPlayer();room=1;score=0;essence=0;combo=0;maxCombo=0;
  kills=0;runKills=0;die=1;saintLv=1;saintXp=0;levelUpsPending=0;weaponMastery=[0,0,0].map(()=>store.metaUp.mastery*10);rouletteCd=0;thornT=0;titheT=0;verdictT=0;tension=0;unleashT=0;tauntCd=0;swapStrikeCd=0;P.maxHp+=store.metaUp.petal;P.hp=P.maxHp;roulette=store.metaUp.halo*5; /* meta progression start */flowChain=0;flowT=0;essenceCollected=0;essenceSinceHeal=0;essenceSeen=false;totalPerfect=0;firstKillT=-1;rouletteCount=0;roomsCleared=0;damageTaken=0;eliteKills=0;teachStage=0;firstRoomClearT=-1;
- runStats=freshStats();orbs=[];parts=[];floaters=[]; /* 4D REWRITE stats reset one shape */lockTarget=null;counterT=0;karma=0;utAbsorbed=0;utCount=0;obliterations=0;routeHist=[];wheelOpen=false;customCombo=[0,1,0];unlockedMoves=[0,1,3];startRoom();
+ resetRunStats();orbs=[];parts=[];floaters=[]; /* OSAKA stats timer reset elapsed runT caption toast announcer */lockTarget=null;counterT=0;karma=0;utAbsorbed=0;utCount=0;obliterations=0;routeHist=[];wheelOpen=false;customCombo=[0,1,0];unlockedMoves=[0,1,3];startRoom();
  caption(seedLabel(),"gold",1.2)}
 function roomCleared(){mode="draft";
  let reward=100+room*25;
@@ -1733,7 +1754,7 @@ function pickChoice(i){if(mode!=="draft")return;audio();
 /* 4D REWRITE debt cut: dead duplicate rank removed, live definition kept */
 
 function endRun(cashed){mode="end";document.body.classList.remove("inrun"); /* 4D REWRITE HUD teardown on end */hitstop=Math.max(hitstop,cashed?.15:.55);shake=Math.max(shake,.5);
- if(!cashed)cutin("SAINT DOWN","FULL DOSSIER BELOW");$("hud").style.display="none";$("touch").className="";
+ teardownHUD();if(!cashed)cutin("SAINT DOWN","FULL DOSSIER BELOW");
  $("draftScr").classList.add("hidden");
  if(cashed)score+=flowChain*50+runRelics.length*100;
  if(!cashed)score=bankedScore+Math.floor(Math.max(0,score-bankedScore)*.5);
@@ -1757,18 +1778,20 @@ function endRun(cashed){mode="end";document.body.classList.remove("inrun"); /* 4
   stat("orb","ESSENCE",essence)+stat("archive","STAMPS",Object.keys(store.stamps).length)+stat("pulse","RESONANCE",resonanceCount)+
   stat("die","DIE",die+" "+DIE_NAMES[die])+stat("ash","ASHES EARNED","+"+ashesEarned)+stat("halo","SAINT LEVEL","Lv"+saintLv)+
   stat("katana","FIRST KILL / ROOMS / UT",(firstKillT<0?"—":firstKillT.toFixed(1)+"s")+" · "+roomsCleared+"R · UT"+utCount)+
-  stat("seed","SEED",seedLabel());
+  stat("seed","SEED",seedLabel())+stat("pulse","TIME",Math.floor(runT/60)+":"+String(Math.floor(runT%60)).padStart(2,"0"))+stat("katana","HITS / ROUTES",runStats.hits+" / "+runStats.routes)+stat("weave","PERFECT / CLANGS",runStats.perfect+" / "+runStats.clangs); /* OSAKA stats timer metadata end screen */
  $("endScr").classList.remove("hidden");sfx.stamp()}
 function freshStats(){return{hits:0,whiffs:0,routes:0,clangs:0,perfect:0,kills:0}} /* 4D REWRITE stats one shape never NaN */
+function resetRunStats(){runStats=freshStats();elapsed=0;runT=0;timer=1200;captionT=0;stampToastT=0;pendingStampToast="";announcerT=0;cutinT=0;lastCap="";lastCutin=-99;clearWatchAt=0;hudCache={};mapCacheSig="";archiveCacheSig="";for(const id of["caption","announcer","cutin","stampToast"]){const e=$(id);if(e){e.textContent="";e.className=""}}const sm=$("saintMark");if(sm)sm.style.display="none"} /* OSAKA stats reset timer ghost clear */
 let runStats=freshStats();
-function quitToTitle(){if(typeof mode!=="undefined"&&(mode==="play"||mode==="pause")){try{endRun(false)}catch(e){}}mode="title";document.body.classList.remove("inrun");$("pauseScr").classList.add("hidden");$("endScr").classList.add("hidden");$("titleScr").classList.remove("hidden");for(const k in keys)keys[k]=false;buffer=[];if(typeof P!=="undefined"&&P){P.vx=0;P.vz=0}} /* 4D REWRITE quit movement HUD teardown input clear */
+function teardownHUD(){wheelOpen=false;augDraftOpen=false;captionT=0;stampToastT=0;pendingStampToast="";announcerT=0;cutinT=0;lastCap="";for(const id of["hud","touch","caption","announcer","cutin","stampToast","saintMark","wheel"]){const e=$(id);if(e){e.style.display=(id==="hud"||id==="touch")?"none":"";if(id!=="hud"&&id!=="touch")e.className=""}}} /* OSAKA HUD ghost teardown quit end */
+function quitToTitle(){if(typeof mode!=="undefined"&&(mode==="play"||mode==="pause")){try{endRun(false)}catch(e){}}mode="title";document.body.classList.remove("inrun");teardownHUD();$("pauseScr").classList.add("hidden");$("endScr").classList.add("hidden");$("titleScr").classList.remove("hidden");for(const k in keys)keys[k]=false;buffer=[];if(typeof P!=="undefined"&&P){P.vx=0;P.vz=0}} /* 4D REWRITE quit movement HUD teardown input clear */
 function pauseGame(on){if(on&&mode==="play"){mode="pause";$("pauseScr").classList.remove("hidden")}
  else if(!on&&mode==="pause"){mode="play";$("pauseScr").classList.add("hidden")}}
 
 /* ===== update ===== */
 function update(dt){elapsed+=dt;
  if(captionT>0){captionT-=dt;if(captionT<=0)$("caption").textContent=""}
- if(stampToastT>0){stampToastT-=dt;if(stampToastT<=0)$("stampToast").className=""}
+ if(stampToastT>0){stampToastT-=dt;if(stampToastT<=0)$("stampToast").className=""} if(pendingStampToast&&cutinT<=0&&mode==="play"){showStampToast(pendingStampToast);pendingStampToast=""} /* OSAKA queued stamp toast after cutin */
  // particles/orbs/floaters always animate (title backdrop alive)
  for(const p of parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vy-=9*dt;p.rot+=dt*6;
   if(p.y<.08){p.y=.08;p.vy*=-.35}}
@@ -2005,19 +2028,19 @@ function update(dt){elapsed+=dt;
   gainKarma(100,"SETPIECE")} /* setpieces */
  checkRoomClear();checkDoors();updateHUD()}
 let padMove=null;
-let hudT=0;const rouletteFill=document.querySelector("#rouletteBar i");
+let hudT=0,hudCache={},mapCacheSig="",archiveCacheSig="";function hudSet(id,val,html){if(hudCache[id]===val)return;hudCache[id]=val;const e=$(id);if(!e)return;if(html)e.innerHTML=val;else e.textContent=val} /* OSAKA HUD lag cache no innerHTML churn */const rouletteFill=document.querySelector("#rouletteBar i");
 function updateHUD(force){const nowMs=performance.now();if(!force&&nowMs-hudT<90)return;hudT=nowMs; /* MOBILE PERF hud 11hz minimap throttle */
  $("prompt").style.opacity=runT>10?0:1;const rp=$("resPips");if(rp)rp.textContent="◆".repeat(resonance)+"◇".repeat(10-resonance);const rs=$("resStyle");if(rs)rs.textContent=resonance?resonanceName()[0]:"";const rr=$("resRow");if(rr)rr.className="resRow"+(resonance>=8?" full":"");
- $("comboNum").textContent=combo>=3?combo:"";
- $("comboLab").textContent=combo>=3?("x"+comboMul()+" · "+comboT.toFixed(1)+"s"):"";
- $("hp").innerHTML=IC("petal").repeat(Math.max(0,P.hp))+IC("petal","off").repeat(Math.max(0,P.maxHp-P.hp));
- $("scoreLine").innerHTML="★ "+score+" · "+IC("karma")+karma+" "+rank().split(" ")[0]+(P.charging?(P.charge<.5?" · HEAVY":" · UT "+utAbsorbed+"/8"):utCd>0?" · UT "+utCd.toFixed(1):"");
- $("essenceLine").innerHTML=IC("orb")+essence+" · Lv"+saintLv+" · "+IC("petal")+essenceSinceHeal+"/18"+(roomMod?" · "+ROOM_MODS[roomMod].split(" —")[0]:"")+(doorOpen?" · ↑":flowChain?" · FLOW x"+flowChain:"")+(runRelics.length?" · "+IC("archive")+runRelics.length:"")+(runCurses.length?" · "+IC("skull")+runCurses.length:"");
-  $("moves").innerHTML=IC(["katana","claw","staff"][curWeapon])+" "+"●".repeat(masteryRank(curWeapon))+"○".repeat(3-masteryRank(curWeapon))+(counterT>0?" · ✦":""); /* LOWER TEXT SCREEN weapon icons only */
- $("lockLab").innerHTML=lockTarget?IC("lock")+(lockTarget.doomed?" ✕":""):chapter==="darling"?IC("skull")+" "+ghostGap.toFixed(1):"";
+ hudSet("comboNum",combo>=3?String(combo):"");
+ hudSet("comboLab",combo>=3?("x"+comboMul()+" · "+comboT.toFixed(1)+"s"):"");
+ hudSet("hp",IC("petal").repeat(Math.max(0,P.hp))+IC("petal","off").repeat(Math.max(0,P.maxHp-P.hp)),1);
+ hudSet("scoreLine","★ "+score+" · "+IC("karma")+karma+" "+rank().split(" ")[0]+(P.charging?(P.charge<.5?" · HEAVY":" · UT "+utAbsorbed+"/8"):utCd>0?" · UT "+utCd.toFixed(1):""),1);
+ hudSet("essenceLine",IC("orb")+essence+" · Lv"+saintLv+" · "+IC("petal")+essenceSinceHeal+"/18"+(roomMod?" · "+ROOM_MODS[roomMod].split(" —")[0]:"")+(doorOpen?" · ↑":flowChain?" · FLOW x"+flowChain:"")+(runRelics.length?" · "+IC("archive")+runRelics.length:"")+(runCurses.length?" · "+IC("skull")+runCurses.length:""),1);
+  hudSet("moves",IC(["katana","claw","staff"][curWeapon])+" "+"●".repeat(masteryRank(curWeapon))+"○".repeat(3-masteryRank(curWeapon))+(counterT>0?" · ✦":""),1); /* LOWER TEXT SCREEN weapon icons only */
+ hudSet("lockLab",lockTarget?IC("lock")+(lockTarget.doomed?" ✕":""):chapter==="darling"?IC("skull")+" "+ghostGap.toFixed(1):"",1);
  if(rouletteFill)rouletteFill.style.width=roulette+"%";
  const tf=document.querySelector("#tensionBar i");if(tf)tf.style.width=tension+"%";const tn=$("tensionNum");if(tn)tn.textContent=unleashT>0?"UNLEASH "+unleashT.toFixed(0):Math.floor(tension);const tr=$("tensionRow");if(tr)tr.className="tensionRow"+(tension>=100||unleashT>0?" full":"");const hn=$("haloNum");if(hn)hn.textContent=Math.floor(roulette)+(rouletteCd>0?" ❚"+rouletteCd.toFixed(0):"");
- $("die").innerHTML=IC("die")+" <b>"+die+"</b> "+DIE_NAMES[die];drawMinimap()}
+ hudSet("die",IC("die")+" <b>"+die+"</b> "+DIE_NAMES[die],1);drawMinimap()}
 
 /* ===== render ===== */
 const BONE="#f2ead9",BLOOD="#c1121f",INK="#0a090b",GOLD="#c99700",DARK="#17181d",MID="#3a3d46",SILVER="#c9cdd6",MAG="#d6336c",TEAL="#1f8a8a"; /* WET DOSSIER palette wet stone chrome thorn rose glass */
@@ -2358,7 +2381,7 @@ sfx.cutin=function(){sfx.noiseBurst(.22,.12,500);tone(98,.25,"sawtooth",.12,49)}
 /* cut-ins + announcer (DAO copy) */
 let lastCutin=-9;function cutin(main,sub){if(elapsed-lastCutin<4&&!/LEVEL|ROULETTE|HALO|HERALD|VERDICT/.test(main))return;lastCutin=elapsed;const c=$("cutin");c.innerHTML=main+"<small>"+sub+"</small>";
  c.className="on";cutinT=.6;sfx.cutin()}
-function announce(txt){const a=$("announcer");a.textContent=txt.length>26?txt.slice(0,25)+"…":txt; /* UI OVERFLOW FIX pulse announcer fits */a.className="on";announcerT=1.15}
+function announce(txt){if(stampToastT>0)return; /* OSAKA announcer no overlap stamp toast */const a=$("announcer");a.textContent=txt.length>26?txt.slice(0,25)+"…":txt; /* UI OVERFLOW FIX pulse announcer fits */a.className="on";announcerT=1.15}
 
 /* custom combo moves (God Hand edit-your-chain) */
 /* COMBAT MAX moveset lunge knock poise finisher air slash counter dash lock step */
@@ -2550,16 +2573,16 @@ function pickRoulette(i){if(!wheelOpen)return;const cost=rouletteCosts()[i];
  seed=CORE.rng_next(seed+room*131+kills);shake=.35;hitstop=Math.max(hitstop,.05);
  sfx.roulette();sfx.noiseBurst(.3,.1,650);
  if(i===0){cutin("THORN HALO","ORBIT, DO NOT CLEAR");thornT=6+(P.thornLv||0)*2;thornTick=0;
-  caption("THORN HALO","gold",1.2);burst(P.x,1.6,P.z,"#c1121f",50,8,.8,.18)}
+  burst(P.x,1.6,P.z,"#c1121f",50,8,.8,.18)}
  else if(i===1){cutin("SECOND HAND","BORROWED, NOT STOPPED");slowmo=1.3+(P.secondLv||0)*.5;counterT=Math.max(counterT,1.2+(P.secondLv||0)*.3);
-  caption("SECOND HAND — COUNTER NOW","gold",1.4)}
+  ""}
  else if(i===2){cutin("GOLD TITHE","ESSENCE TAXED HALO");titheT=10;
-  caption("GOLD TITHE","gold",1.2)}
+  ""}
  else{cutin("PETAL VERDICT","EARN THE PETAL");verdictT=5;verdictKills=0;verdictHealed=false;shake=.55;
   burst(P.x,1,P.z,"#d4a017",60,10,.9,.2);
   for(const e of[...enemies])if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-P.x,e.z-P.z)<5.2+e.r)
    damageEnemy(e,2+(P.verdictLv||0),true,false);
-  caption("PETAL VERDICT ✕"+(P.verdictLv>0?2:3),"gold",1.4)}}
+  ""}}
 function rouletteSpin(){toggleWheel()}
 
 /* v4 keys: Tab lock, Q roulette list, 1-4 pick, W/S cycle, 4-7 combo edit in draft */
@@ -2663,12 +2686,15 @@ $("randomBtn").onclick=e=>{e.stopPropagation();seedMode="random";updateSeedLine(
 $("menuBtn").onclick=()=>{$("endScr").classList.add("hidden");$("titleScr").classList.remove("hidden");mode="title";showBest()};
 $("resumeBtn").onclick=()=>pauseGame(false);
 $("titleBtn").onclick=()=>quitToTitle();$("pauseMuteBtn").onclick=()=>$("muteBtn").click();
-$("pauseArchiveBtn").onclick=()=>{const b=$("pauseArchiveBox");b.classList.toggle("hidden");b.innerHTML="CASE ARCHIVE — stamps "+Object.keys(store.stamps||{}).length+" · ashes "+(store.ashes||0)+" · hits "+runStats.hits+" routes "+runStats.routes+" perfect "+runStats.perfect}; /* 4D REWRITE archive from pause stats */
+function stampLabel(v){return typeof v==="string"?v:(v&&v.l)||"stamp"}function stampMeta(v){return v&&typeof v==="object"?("seed "+(v.seed||0)+" · R"+(v.room||0)+" · ★"+(v.score||0)+" · "+(v.t||0)+"s"):"legacy"} /* OSAKA archive metadata legacy stamps */
+function renderArchive(b,compact){metaInit();const ids=Object.keys(store.stamps||{});const sig=[compact?1:0,store.best,store.bestRoom,store.ashes,ids.length,ids[ids.length-1]||"",store.meta.runs,store.meta.deaths,compact?runStats.hits+"/"+runStats.routes+"/"+runStats.perfect+"/"+Math.floor(runT):""].join("|");if(sig===archiveCacheSig&&b.innerHTML)return;archiveCacheSig=sig; /* OSAKA archive lag cached render cap rows */
+ const rows=ids.slice(-40).reverse().map(id=>"<span class='stampRow'>✓ "+stampLabel(store.stamps[id])+" <small>"+stampMeta(store.stamps[id])+"</small></span>").join("")||"<span class='stampRow'>— no stamps yet</span>";
+ b.innerHTML="<b>★ BEST "+store.best+" · ROOM "+(store.bestRoom||0)+" · ASHES "+store.ashes+"</b><br><small>RUNS "+store.meta.runs+" · DEATHS "+store.meta.deaths+" · STAMPS "+ids.length+(compact?" · THIS RUN hits "+runStats.hits+" routes "+runStats.routes+" perfect "+runStats.perfect+" time "+Math.floor(runT)+"s":"")+"</small><br><small>EVIDENCE LOCKER — STAMPS</small>"+rows+(ids.length>40?"<span class='stampRow'><small>+"+(ids.length-40)+" older stamps</small></span>":"")}
+$("pauseArchiveBtn").onclick=()=>{const b=$("pauseArchiveBox");b.classList.toggle("hidden");if(!b.classList.contains("hidden"))renderArchive(b,true)}; /* OSAKA archive pause metadata cached */
 addEventListener("blur",()=>{for(const k in keys)keys[k]=false;buffer=[]}); /* 4D REWRITE blur clears stuck input */
 const rb=$("restartBtn");if(rb)rb.onclick=()=>{pauseGame(false);startRun(runSeed)}; /* MENU MAKE SENSE pause resume seed no exit door */
 $("muteBtn").textContent="♪ "+(muted?"OFF":"ON");$("muteBtn").onclick=e=>{muted=!muted;try{localStorage.setItem("saint-decem-muted",muted?"1":"0")}catch(x){}e.target.textContent="♪ "+(muted?"OFF":"ON")};
-$("archiveBtn").onclick=()=>{const b=$("archiveBox");b.classList.toggle("hidden");
- metaInit();b.innerHTML="<b>★ BEST "+store.best+" · ASHES "+store.ashes+"</b><br><small>EVIDENCE LOCKER — STAMPS</small>"+(Object.values(store.stamps).map(s=>"<span class='stampRow'>✓ "+s+"</span>").join("")||"<span class='stampRow'>— no stamps yet</span>")};
+$("archiveBtn").onclick=()=>{const b=$("archiveBox");b.classList.toggle("hidden");if(!b.classList.contains("hidden"))renderArchive(b,false)}; /* OSAKA archive title metadata cached no lag */
 $("psBtn").onclick=e=>{ps480=!ps480;resize();e.target.textContent=ps480?"HD ON":"HD OFF"}; /* 480p 240p labels ditched */
 $("fxBtn").onclick=e=>{document.body.classList.toggle("fxoff");e.target.textContent="FX "+(document.body.classList.contains("fxoff")?"OFF":"ON")};
 function showBest(){$("bestLine").innerHTML=store.best?"★ "+store.best+" · ✓ "+Object.keys(store.stamps).length+" · "+IC("ash")+" "+(store.ashes||0):""}
@@ -2695,6 +2721,6 @@ function frame(now){requestAnimationFrame(frame);
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  {const mk=$("saintMark");if(mk){const pp=(typeof project==="function"&&typeof P!=="undefined"&&P)?project(P.x,1.6,P.z):null;if(pp&&(mode==="play"||mode==="pause")){mk.style.display="block";mk.style.left=Math.max(20,Math.min(innerWidth-20,pp[0]))+"px";mk.style.top=Math.max(20,Math.min(innerHeight-20,pp[1]))+"px"}else mk.style.display="none"}} /* 4D REWRITE saint visible clamped marker never lost */
  syncFloaters()}
-window.__SAINT={build:"4D-REWRITE-2026-12-30",quitToTitle,freshStats,stats:()=>({...runStats}),startRun,enterRoom,setLevel,queue,update:(dt)=>update(dt),setTouch:(x,z)=>{lastInput="touch";touchMove={x,z}},buffer:()=>buffer.map(b=>b.action),damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,gainBeat,releaseResonance,checkDoors,advanceLevel,pickAugDraft,openAugDraft,resonanceName,nextResonanceName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,roomDoors,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,selectWheel,moveWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,seedStream,seedProgression,pickAugChoices,pickBoss,BOSS_ROSTER,boss:()=>curBoss,state:()=>({mode,runSeed,seedMode,seedTier:seedProgression().tier,seedRoute:seedProgression().route,floorSeed:floorSeed(),draftCount,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,act:levelLoop+1,district:districtIdx(),bossName:curBoss?curBoss.name:null,bossRooms:floorRooms.length-1-roomIdx,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,doors:roomDoors(),timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},lastInput,aimMode,buffer:buffer.map(b=>b.action),px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,resonance,resonanceCount,resonanceStyle:{...resonanceStyle},resonanceLast,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q}))})};
+window.__SAINT={build:"4D-REWRITE-OSAKA-2026-12-30",quitToTitle,freshStats,resetRunStats,renderArchive,teardownHUD,shortDoorLabel,elapsed:()=>elapsed,runT:()=>runT,stats:()=>({...runStats}),startRun,enterRoom,setLevel,queue,update:(dt)=>update(dt),setTouch:(x,z)=>{lastInput="touch";touchMove={x,z}},buffer:()=>buffer.map(b=>b.action),damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,gainBeat,releaseResonance,checkDoors,advanceLevel,pickAugDraft,openAugDraft,resonanceName,nextResonanceName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,roomDoors,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,switchWeapon,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,renderWheel,selectWheel,moveWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,dailySeed,hashSeed,checkSynergies,seedStream,seedProgression,pickAugChoices,pickBoss,BOSS_ROSTER,boss:()=>curBoss,state:()=>({mode,runSeed,seedMode,seedTier:seedProgression().tier,seedRoute:seedProgression().route,floorSeed:floorSeed(),draftCount,score,roomsCleared,runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,act:levelLoop+1,district:districtIdx(),bossName:curBoss?curBoss.name:null,bossRooms:floorRooms.length-1-roomIdx,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,doors:roomDoors(),timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},lastInput,aimMode,buffer:buffer.map(b=>b.action),px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,resonance,resonanceCount,resonanceStyle:{...resonanceStyle},resonanceLast,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q}))})};
 requestAnimationFrame(frame);
 </script></body></html>

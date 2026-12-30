@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4drewrite
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE`
+Play: https://antlerpaw.github.io/saint-decem/?v=4dosaka
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · OSAKA`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -27,6 +27,8 @@ cash-out doors.
 Controls: WASD move · J/LMB slash · K/RMB weave · SPACE jump · Q roulette ·
 R swap · T taunt · M mute. Touch stick + buttons, gamepad.
 
-Proof: validator 524/524, exhaustive sim 4,200 rooms / 5,275 doors /
+Osaka CB9 fixes on 4D base: HUD overlap/ghost/clip lanes + teardown, stats/timer full reset (elapsed/runT), archive metadata (seed/room/score/time, legacy stamps) + cached capped render, roulette/stamp toast one-voice (no caption duplicates), short door labels, HUD/minimap write caches.
+
+Proof: validator 531/531, exhaustive sim 4,200 rooms / 5,275 doors /
 80,394 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails
 (`node sim.js index.html`).

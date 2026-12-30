@@ -88,6 +88,13 @@ chk("4d quit to title", "QUIT TO TITLE" in html and "quitToTitle" in html)
 chk("4d control truth", "control truth one truth" in html and "SPACE jump" in html)
 chk("4d old soul", "DIE AGAIN, DARLING" in html and "TEN SECONDS. SLASH. WEAVE." in html and "4 floors + boss" in html)
 chk("4d size no empty game", len(html.encode())>240000)
+chk("osaka hud overlap ghost clip", "OSAKA HUD overlap ghost clip" in html and "body:not(.inrun) #caption" in html and "teardownHUD" in html)
+chk("osaka stats timer reset", "resetRunStats" in html and "elapsed=0;runT=0;timer=1200" in html)
+chk("osaka archive metadata lag", "archive metadata seed room score time" in html and "archive lag cached render cap rows" in html and "renderArchive" in html)
+chk("osaka roulette toast one voice", "one voice toast no overlap" in html and 'caption("THORN HALO"' not in html and 'caption("GOLD TITHE"' not in html)
+chk("osaka doors labels", "shortDoorLabel" in html and "doors labels short no clip" in html)
+chk("osaka hud lag cache", "hudSet" in html and "minimap cache no redraw churn" in html)
+chk("osaka stamp", "4D REWRITE · OSAKA" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
