@@ -581,6 +581,20 @@ _node2=("let tension=0,halo=0;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));con
  "if(Math.abs(halo-37.8)>1e-9)process.exit(1);console.log('tension unleash math OK')")
 _r2=subprocess.run(["node","-e",_node2],capture_output=True,text=True)
 chk("tension unleash math "+_r2.stdout.strip(),_r2.returncode==0)
+# PEDESTAL CAPS: boss item pool used a.max (undefined on AUGS) so every aug capped at 3 and unlocks were bypassed
+chk("pedestal caps pool", "AUGS.filter(a=>(P.augs[a.id]||0)<(AUG_MAX[a.id]||3)&&saintLv>=(AUG_UNLOCK[a.id]||1))" in html)
+chk("pedestal caps no a.max", "(a.max||3)" not in html)
+chk("pedestal caps stamp", "TENSION UNLEASH \u00b7 PEDESTAL CAPS" in html)
+_m4=re.search(r"const AUG_MAX=\{[^}]*\};",html); _m5=re.search(r"const AUG_UNLOCK=\{[^}]*\};",html)
+_node3=(_m4.group(0)+_m5.group(0)+
+ "const AUGS=Object.keys(AUG_MAX).map(id=>({id}));let saintLv=1;const P={augs:{blood:1,lock:1,echo:1,combo:1,ghost:2,halo:3}};"+
+ "const pool=()=>AUGS.filter(a=>(P.augs[a.id]||0)<(AUG_MAX[a.id]||3)&&saintLv>=(AUG_UNLOCK[a.id]||1)).map(a=>a.id);"+
+ "const eq=(a,b)=>{if(a!==b){console.error(a,b);process.exit(1)}};"+
+ "let ids=pool();for(const x of['blood','lock','echo','combo','ghost','halo','thorn-halo','petal-verdict','halo-debt'])eq(ids.includes(x),false);"+
+ "eq(ids.includes('mouse'),true);saintLv=8;ids=pool();eq(ids.includes('petal-verdict'),true);eq(ids.includes('blood'),false);"+
+ "console.log('pedestal caps math OK poolLv1='+pool().length)")
+_r3=subprocess.run(["node","-e",_node3],capture_output=True,text=True)
+chk("pedestal caps math "+_r3.stdout.strip(),_r3.returncode==0)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
