@@ -503,7 +503,8 @@ for _n,_t in [("archive solid guard stamp","CONNECTED LAYOUT \u00b7 ARCHIVE SOLI
  ("archive solid guard close cap",".archClose{box-shadow:0 -14px 0 #0a090b"),
  ("archive solid guard build id","CONNECTED-LAYOUT-ARCHIVE-SOLID-GUARD")]:
     chk(_n,_t in html)
-for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH"),
+for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b7 ARCHIVE OPAQUE GUARD"),
+ ("archive opaque guard","ARCHIVE OPAQUE GUARD Osaka rows"),
  ("floor graph spine","FLOOR GRAPH spine generated per floor cycle seed"),
  ("floor graph detours","detour links"),
  ("floor graph doors","FLOOR GRAPH every link is a real door in the shared wall"),
