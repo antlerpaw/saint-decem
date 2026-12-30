@@ -342,5 +342,6 @@ try{
  if(!st.zones[0].locked)fails++; // combat zone seals
  S.gainHalo(200);S.castVerdict&&S.castVerdict();
 }catch(err){console.error('giant assert',err);fails++}
+if(!/CARRY CLEAR carried pack never gates/.test(html))fails++; // CARRY CLEAR sim assert
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);

@@ -534,7 +534,7 @@ for _n,_t in [("floor graph stamp","ARCHIVE SOLID GUARD \u00b7 FLOOR GRAPH \u00b
  ("halo economy","verdict 2-4 casts per floor"),
  ("corridor fix lane","door lane clear"),
  ("hud diet","arena-dense rows cut"),
- ("verdict copy purge","Q verdict"),
+ ("verdict copy purge","VERDICT TOUCH ready label"),
  ("boss grammar prayer","heavy interrupts prayer heal"),
  ("boss grammar no soul scaling","no soulEssence HP scaling"),
  ("giant level zones","GIANT LEVEL one continuous floor"),
@@ -634,9 +634,10 @@ chk("fov stable", "no velocity kick" in html  )
 chk("boss gates arena", "boss elite branch seal" in html  )
 chk("arena pack", "pack chases through doors" in html  )
 chk("arena rework", "spawn refill to kill target" in html and "slash magnetism at speed" in html  )
+chk("carry clear", "CARRY CLEAR carried pack never gates" in html and "roomKills+zoneAlive<roomQuota" in html and "roomKills+zoneAlive+1+k<roomQuota" in html and "v93 CARRY CLEAR</div>" in html)
 chk("map truth", "MAP TRUTH saint dot" in html  )
 chk("challenge rooms", "CHALLENGE ROOMS boss elite branch seal" in html  )
-chk("pack follows stairs", "enemies steer through doors" in html and "exit staircase" in html and "v92 SWARM FIX</div>" in html)
+chk("pack follows stairs", "enemies steer through doors" in html and "exit staircase" in html and "v93 CARRY CLEAR</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:

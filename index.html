@@ -1200,7 +1200,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX --><div id="buildStamp">BUILD 2026-12-30 · v92 SWARM FIX</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR --><div id="buildStamp">BUILD 2026-12-30 · v93 CARRY CLEAR</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -2138,7 +2138,7 @@ function enterRoom(i,announceIt,viaDoor,walkIn){if(zones.length&&zones[roomIdx]&
  spawnQueue=spawnQueue.slice(0,Math.max(0,roomQuota-roomSpawned)); /* FLOORS FIX queue never overruns quota */
  drawMinimap();updateHUD()}
 function checkRoomClear(){if(doorOpen||mode!=="play")return;
- const alive=enemies.filter(e=>!e.dead&&!(e.ally>0)).length;
+ const alive=enemies.filter(e=>!e.dead&&!(e.ally>0)&&!e.carry).length; /* CARRY CLEAR carried pack never gates zone clear, objective LEFT is truth */
  if(["loot","shrine","relic","rest","shop"].includes(roomType)){
   const zo=curOff(),altarD=Math.hypot(P.x-zo[0],P.z-zo[1]+1.5); /* GIANT LEVEL altar in world space */
   if(!lootTaken&&altarD<8&&!nodePrompted){nodePrompted=true;caption("STEP INTO THE GOLD RING ↑ — REWARD OPENS THE DOOR","gold",1.8)} /* ALTAR ROOMS prompt before the ring, no mystery cross */
@@ -2154,7 +2154,7 @@ function checkRoomClear(){if(doorOpen||mode!=="play")return;
  if(alive>0&&spawnQueue.length===0&&roomType!=="boss"){
   if(roomKills!==clearWatchKills){clearWatchKills=roomKills;clearWatchAt=elapsed}
   else if(elapsed-clearWatchAt>12){clearWatchAt=elapsed;let moved=0;
-   for(const e of enemies)if(!e.dead&&!(e.ally>0)&&Math.hypot(e.x-P.x,e.z-P.z)>7){
+   for(const e of enemies)if(!e.dead&&!(e.ally>0)&&!e.carry&&Math.hypot(e.x-P.x,e.z-P.z)>7){ /* CARRY CLEAR last-ones hunt zone enemies only */
     const a=Math.atan2(e.z-P.z,e.x-P.x),sp=(()=>{const zo3=curOff(),q=safePoint(P.x-zo3[0]+Math.cos(a)*6,P.z-zo3[1]+Math.sin(a)*6,1.4);return[q[0]+zo3[0],q[1]+zo3[1]]})();
     e.x=sp[0];e.z=sp[1];e.vx=0;e.vz=0;e.state="chase";e.stateT=0;burst(e.x,1.4,e.z,"#d4a017",18,6,.5,.14);moved++}
    if(moved)caption("LAST ONES COME TO YOU","gold",1.2)}}
@@ -2722,13 +2722,13 @@ function update(dt){gateRiseT+=dt;
  // spawn pacing: teach -> pressure -> climax, nothing after 8.5s elapsed
  spawnT-=dt;
  const cap=Math.max(8,(runT<30?11:Math.min(28, /* CRAZY FAST crowd density */12+die+Math.min(4,resonanceCount>>1)+(combo>=25?4:combo>=12?2:0)))+(roomSizeClass==="XL"?2:roomSizeClass==="S"?-2:0)); /* MUSOU crowd mowing feed density footprint readable cap */
- const alive=enemies.filter(e=>!e.dead).length;
+ const alive=enemies.filter(e=>!e.dead).length,zoneAlive=enemies.filter(e=>!e.dead&&!e.carry).length; /* CARRY CLEAR refill to zone kill target, pack only counts crowd cap */
  if(breatheT>0)breatheT-=dt;
- if(spawnT<=0&&alive<cap&&breatheT<=0&&!doorOpen&&roomKills+alive<roomQuota /* ARENA REWORK spawn refill to kill target, running through still feeds fight */&&!["loot","shrine","relic","rest","shop","boss"].includes(roomType)){spawnT=(alive<=2?.08:runT<10?.34:runT<30?.5:clamp(.48-die*.04-resonanceCount*.015,.22,.48)) /* CRAZY FAST spawn refill */*(roomSizeClass==="S"?.78:roomSizeClass==="XL"?1.14:1); /* compact rooms refill faster huge rooms breathe */
+ if(spawnT<=0&&alive<cap&&breatheT<=0&&!doorOpen&&roomKills+zoneAlive<roomQuota /* ARENA REWORK spawn refill to kill target, running through still feeds fight */&&!["loot","shrine","relic","rest","shop","boss"].includes(roomType)){spawnT=(alive<=2?.08:runT<10?.34:runT<30?.5:clamp(.48-die*.04-resonanceCount*.015,.22,.48)) /* CRAZY FAST spawn refill */*(roomSizeClass==="S"?.78:roomSizeClass==="XL"?1.14:1); /* compact rooms refill faster huge rooms breathe */
   if(chapter==="darling"&&roomType!=="runner"){const e=spawnEnemy(Math.random()<.25?"runner":"imp");
    e.x=rand(-8,8);e.z=-14;e.stream=true}
   else{choreoSpawn(spawnQueue.length?spawnQueue.shift():"imp",roomSpawned);
-   if(alive<=3)for(let k=0;k<3&&spawnQueue.length&&roomKills+alive<roomQuota;k++)choreoSpawn(spawnQueue.shift(),roomSpawned)} /* SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH squad burst when arena thins */}
+   if(alive<=3)for(let k=0;k<3&&spawnQueue.length&&roomKills+zoneAlive+1+k<roomQuota;k++) /* CARRY CLEAR burst never overshoots quota */choreoSpawn(spawnQueue.shift(),roomSpawned)} /* SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH squad burst when arena thins */}
  // VS wave surge: timed crowd ring, quota grows so room stays completable
  if(!doorOpen&&!["loot","shrine","relic","rest","shop","boss","runner"].includes(roomType)&&runT>20){waveT-=dt;
   if(waveT<=0){waveT=26;waveNum++;const wn=5+waveNum+level;roomQuota+=wn;
