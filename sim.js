@@ -386,6 +386,6 @@ if(!/TOUCH RELEASE GUARD full re-dock/.test(html)||(html.match(/releaseTouch\(\)
 if(!/STICK ANCHOR dock yields to floating/.test(html)||/left:12px!important/.test(html))fails++; // STICK ANCHOR sim assert
 if(!/CARRY CLEAR carried pack never gates/.test(html))fails++; // CARRY CLEAR sim assert
 try{S.startRun(4242);S.setLevel(0);S.enterRoom(1,true);const P=S.player();P.slashCd=0;P.chainT=0;S.slash();if(P.slashCd<.11)fails++; /* RHYTHM COMBAT recovery floor sim assert */
- if(/hold J = repeat/.test(html))fails++;}catch(e){console.error('rhythm assert',e);fails++}
+ if(/hold J = repeat/.test(html))fails++; if(!/PAD X CHARGE X slash charges/.test(html))fails++; /* PAD X CHARGE sim assert */}catch(e){console.error('rhythm assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);

@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat115
-Stamp: `BUILD 2026-12-30 · v115 RHYTHM COMBAT`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat116
+Stamp: `BUILD 2026-12-30 · v116 PAD X CHARGE`
 
 
 GIANT LEVEL + DECEM VERDICT (Lena order, research + DAO + element audit):
@@ -17,7 +17,7 @@ drop an Isaac-style reward. Roulette is replaced by DECEM VERDICT: one
 power button, full halo fires instantly in-world, the current weapon
 owns the power (Katana Petal Verdict, Claws Thorn Halo, Staff Second
 Hand), full halo doubles essence as Gold Tithe until spent, and swap
-swaps power. Tension rises on hits/kills/taunts and feeds halo; T taunts, full tension unleashes; boss pedestal obeys draft aug caps/unlocks; touch VERDICT button (was HALO) glows gold with its label when castable, mirroring the desktop ready pill (compact bottom-centre Q/C pill naming the weapon power, ready-only, outside the clipped left panel; in-world halo ring segments fill with charge and spin gold when ready, ready chime+haptic once, one cutin payoff, whiff refunds 40 halo) and discounted cost; touch VERDICT button names its weapon power (PETAL/THORN/SECOND) with matching aria, pad prompt says Y verdict and touch prompt lists VERDICT (VERDICT READ v114); verdict aug copy names its weapon (Katana/Claws/Staff), no Roulette 1/2/4; slash magnetism
+swaps power. Tension rises on hits/kills/taunts and feeds halo; T taunts, full tension unleashes; boss pedestal obeys draft aug caps/unlocks; touch VERDICT button (was HALO) glows gold with its label when castable, mirroring the desktop ready pill (compact bottom-centre Q/C pill naming the weapon power, ready-only, outside the clipped left panel; in-world halo ring segments fill with charge and spin gold when ready, ready chime+haptic once, one cutin payoff, whiff refunds 40 halo) and discounted cost; touch VERDICT button names its weapon power (PETAL/THORN/SECOND) with matching aria, pad prompt says Y verdict and touch prompt lists VERDICT (VERDICT READ v114); pad X slash now charges heavy/UT like RT/J/mouse/touch and pad charge releases only when both RT and X are up (PAD X CHARGE v116, own audit no DAO rows since v115); verdict aug copy names its weapon (Katana/Claws/Staff), no Roulette 1/2/4; slash magnetism
 and chain finisher rebuilt; no RUST/WASM text in the UI.
 
 FLOOR GRAPH (Lena order): each floor is now generated as a graph, not a
