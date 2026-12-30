@@ -2,9 +2,22 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat27
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat29
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT`
 
+
+CONNECTED LAYOUT (Lena order): rooms are no longer a northbound strip of
+isolated arenas. Each floor is one plan of adjacent room cells that turns
+west/east/north with no cell reused; doors sit in the shared wall between
+rooms, corridors join them, the next room mouth is visible through the
+corridor, and the saint enters through the same door alignment with facing
+and momentum carried. Branch halls fork west/east and the chosen room
+becomes a real layout cell before the route rejoins. The minimap is the
+2D floor plan with corridor joins and fork ghost cells. Each room is
+reworked to fit its gameplay around the entry-centre-exit route: combat
+and elite duelling bowls with cover rings, branch Y-divider fork hall,
+boss cathedral bowl with pillar ring, calm loot/shrine/rest/shop nodes
+with no hazard camp, and the runner train corridor kept straight.
 
 SECOND RUN GUARD (own restart audit, no new DAO crack): teardownHUD
 hid the HUD lane with inline display:none, which beats the .on class

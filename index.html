@@ -1098,7 +1098,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
   <div class="haloRow"><svg class="ic"><use href="#i-halo"/></svg><div class="bar" id="rouletteBar"><i style="width:0%"></i></div><span id="haloNum">0</span></div>
   <div class="resRow" id="resRow" aria-label="DECEM RESONANCE ten beats"><svg class="ic"><use href="#i-pulse"/></svg><span class="pips" id="resPips">◇◇◇◇◇◇◇◇◇◇</span><span id="resStyle"></span></div><div class="tensionRow" id="tensionRow"><span aria-label="TENSION">▲</span><div id="tensionBar"><i></i></div><span id="tensionNum">0</span></div><div class="chargeRow" id="chargeRow" style="display:none" aria-label="HEAVY UT charge state"><span id="chargeLab"></span><div id="chargeBar"><i></i></div></div><div id="moves"></div><div id="lockLab"></div><div id="coreLine"></div>
  </div>
- <div id="die" class="panel"></div><div id="minimap" class="panel" aria-label="MINIMAP route strip legible"><div id="mapHead"><span id="mapShape">RING</span><span id="objective"></span></div><canvas id="minimapCv" width="288" height="96"></canvas><div id="mapNext"></div></div>
+ <div id="die" class="panel"></div><div id="minimap" class="panel" aria-label="MINIMAP connected floor plan"><div id="mapHead"><span id="mapShape">RING</span><span id="objective"></span></div><canvas id="minimapCv" width="288" height="96"></canvas><div id="mapNext"></div></div>
  <div id="caption" aria-live="polite"></div>
  <div id="prompt" class="panel">WASD move · J slash · K weave · SPACE jump · Q roulette · M mute</div>
 </div>
@@ -1109,7 +1109,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><div id="buildStamp">4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD</div>
+ <div class="bigstamp">OPEN</div><div id="buildStamp">4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -1377,7 +1377,7 @@ function floorPlan(lv){const v=Math.floor(hash01(lv+levelLoop*5,levelLoop,555)*4
  return plans[Math.min(4,lv+levelLoop)][v]}
 function branchPair(){const opts=[{label:"LOOT ◆",choice:"loot"},{label:"ELITE ★ RISK",choice:"elite"},{label:"SHRINE ◎ CURSE",choice:"shrine"},{label:"RELIC ◆",choice:"relic"},{label:"REST ♥",choice:"rest"},{label:"SHOP $40",choice:"shop"}]; /* ROGUELIKE FLOOR GRAPH risk reward door choices rest shop nodes */
  const a=Math.floor(seedStream("branch",branchCount*2)*6);let b=Math.floor(seedStream("branch",branchCount*2+1)*6);if(b===a)b=(a+1+Math.floor(hash01(level,roomIdx,9)*5))%6;
- let lx=doorPick(-(4.4+hash01(level,roomIdx,31)*1.2),-1,4.2),rx=doorPick(4.4+hash01(level,roomIdx,37)*1.2,1,4.2);if(rx-lx<8.8){lx=doorPick(-4.5,-1,4.2);rx=doorPick(4.5,1,4.2)}return[Object.assign({x:lx},opts[a]),Object.assign({x:rx},opts[b])]} /* multiple doors separation funnel gap */ /* DOORS VARY branch corridors left right placement no wall clip */
+ return[makeDoor("W",doorPickSide("W",(hash01(level,roomIdx,31)*2-1)*4),opts[a]),makeDoor("E",doorPickSide("E",(hash01(level,roomIdx,37)*2-1)*4),opts[b])]} /* CONNECTED LAYOUT branch fork west east doors in side walls, chosen room joins layout */
 function metaInit(){if(typeof store==="undefined")return;store.ashes=store.ashes||0;store.meta=Object.assign({runs:0,deaths:0,cashes:0,relics:0,curses:0,synergies:0,dailyBest:{},seedBest:{},deathsBy:{},lastRun:null},store.meta||{});store.metaUp=Object.assign({petal:0,halo:0,xp:0,mastery:0},store.metaUp||{})}
 /* PROGRESSION saint XP levels weapon mastery meta ashes shop roulette upgrades */
 let saintLv=1,saintXp=0,levelUpsPending=0,weaponMastery=[0,0,0],rouletteCd=0,thornT=0,thornTick=0,titheT=0,verdictT=0,verdictKills=0,verdictHealed=false;
@@ -1436,7 +1436,7 @@ const LEVELS=[
 let level=0,levelResonance=0,levelKills=0,levelLoop=0;const ACT_FLOORS=5;function districtIdx(){return (levelLoop+level)%5} /* ENDLESS ACT district rotation all five districts cycle */
 /* WHOLE ROGUELIKE LEVELS: floor -> rooms/corridors/doors -> branch loot|elite -> elite -> boss -> aug -> next floor */
 let roomMod=0,flowT=0,flowChain=0; /* GAMEPLAY LEVEL PERFECT room geometry variety spawn choreography enemy pacing reinforcement elite enrage boss adds aug balance caps first10s metrics */ /* FLOW INTEGRATION seamless levels dopamine preserved */const ROOM_MODS=["","GOLD RUSH — DOUBLE ESSENCE","THORN STORM — FASTER IMPS","QUIET TAPE — SLOWER, RICHER","HALO RAIN — HALO DRIPS IN"];
-let floorRooms=["combat","combat","branch","combat","elite","boss"],roomIdx=0,roomType="combat",
+let floorRooms=["combat","combat","branch","combat","elite","boss"],floorLayout=[],pendingEntryPos=0,roomIdx=0,roomType="combat",
 roomQuota=6,roomSpawned=0,roomKills=0,doorOpen=false,roomDoorSet=[],lootTaken=false,pendingFloor=null,doorLatch="",floorClearLatch="",visitedRooms=new Set([0]),spawnQueue=[],roomShape="RING",roomSizeClass="M",roomArea=1300,roomPace="FLOW",bossDown=false,clearWatchAt=0,clearWatchKills=-1;
 const ROOM_LABEL={combat:"COMBAT ROOM",branch:"BRANCH HALL",loot:"LOOT ROOM",elite:"ELITE ROOM",boss:"BOSS ROOM",runner:"RUNNER CORRIDOR",shrine:"SHRINE ROOM",relic:"RELIC VAULT",rest:"REST NODE",shop:"SHOP NODE"};
 const BOSS_ROSTER=[ /* BOSS ROSTER rotation distinct patterns names models telegraphs no repeat immediately */
@@ -1456,11 +1456,66 @@ let lastBossIdx=-1,curBoss=null;
 function pickBoss(){let idx=Math.floor(seedStream("boss",levelLoop*7+1)*BOSS_ROSTER.length)%BOSS_ROSTER.length;
  if(idx===lastBossIdx)idx=(idx+1+Math.floor(seedStream("boss2",levelLoop*7+3)*(BOSS_ROSTER.length-1)))%BOSS_ROSTER.length;
  lastBossIdx=idx;curBoss=BOSS_ROSTER[idx];return curBoss} /* BOSS ROSTER seed cycle pick no immediate repeat */
-function doorClear(x,depth){depth=depth||9;const L=LV(); /* MULTIPLE DOORS CLIP WALLS FIX full approach lane vs obstacles voids walls */
- if(Math.abs(x)>L.bx-2.7)return false;
- for(const b of L.obstacles){const ox=Math.abs(x-b[0])<2.3+b[2]/2,oz=(b[1]+b[3]/2>-L.bz-1)&&(b[1]-b[3]/2<-L.bz+depth);
-  if(ox&&oz)return false}
- return pointInRoom(x,-L.bz+2.2,2.1)}
+/* CONNECTED LAYOUT rooms are cells in one floor plan, doors sit in the shared wall, corridors and entry arches join them */
+const DIRV={N:[0,-1],E:[1,0],W:[-1,0],S:[0,1]},DIR_OPP={N:"S",S:"N",E:"W",W:"E"},DIR_ANGLE={N:-Math.PI/2,E:0,W:Math.PI,S:Math.PI/2};
+function layoutNode(i){return floorLayout[i]||{gx:0,gy:-i,dir:"N"}}
+function entryHeading(){return layoutNode(roomIdx).dir||"N"}
+function entrySide(){return DIR_OPP[entryHeading()]}
+function exitDir(){if(roomType==="branch")return "W/E";const n=floorLayout[roomIdx+1];return n?n.dir:"N"}
+function buildFloorLayout(fromIdx){ /* CONNECTED LAYOUT deterministic snake plan, no cell reused, branch suffix rejoins north */
+ if(!floorLayout.length||fromIdx===0)floorLayout=[{gx:0,gy:0,dir:"N"}];
+ const start=Math.max(1,fromIdx||1);floorLayout.length=Math.min(floorLayout.length,start);
+ const occupied=new Set(floorLayout.map(n=>n.gx+","+n.gy));
+ for(let i=start;i<floorRooms.length;i++){
+  const prev=floorLayout[i-1],prevType=floorRooms[i-1],type=floorRooms[i];
+  let dirs;
+  if(prevType==="branch"||prevType==="runner"||type==="runner")dirs=["N"];
+  else{
+   const h=hash01(level+levelLoop*5,i*17+floorRooms.length,4242),turn=h<.42?(h<.21?"W":"E"):null;
+   dirs=turn?[turn,"N",turn==="W"?"E":"W"]:["N",h<.71?"E":"W",h<.71?"W":"E"];
+   if(prev.dir==="E")dirs=dirs.filter(d=>d!=="W");if(prev.dir==="W")dirs=dirs.filter(d=>d!=="E");
+   if(i>=2&&floorLayout[i-1].dir===floorLayout[i-2].dir&&floorLayout[i-1].dir!=="N")dirs=["N",...dirs.filter(d=>d!=="N")];
+  }
+  let chosen="N";
+  for(const d of dirs){const gx=prev.gx+DIRV[d][0],gy=prev.gy+DIRV[d][1];if(!occupied.has(gx+","+gy)){chosen=d;break}}
+  const node={gx:prev.gx+DIRV[chosen][0],gy:prev.gy+DIRV[chosen][1],dir:chosen};
+  floorLayout.push(node);occupied.add(node.gx+","+node.gy);
+ }
+ return floorLayout}
+function insertBranchRoom(choice,side){ /* CONNECTED LAYOUT chosen fork room becomes a real layout cell, suffix translated or rebuilt */
+ const at=roomIdx+1,branch=layoutNode(roomIdx),dx=DIRV[side][0];
+ floorRooms.splice(at,0,choice);
+ const suffix=floorLayout.slice(at).map(n=>({gx:n.gx+dx,gy:n.gy,dir:n.dir}));
+ floorLayout.splice(at,0,{gx:branch.gx+dx,gy:branch.gy,dir:side});
+ for(let j=0;j<suffix.length;j++)floorLayout[at+1+j]=suffix[j];
+ const seen=new Set();let collision=false;
+ for(const n of floorLayout){const k=n.gx+","+n.gy;if(seen.has(k))collision=true;seen.add(k)}
+ if(collision)buildFloorLayout(at+1);
+ visitedRooms=new Set([...visitedRooms].map(i=>i>=at?i+1:i));
+ return floorLayout}
+function doorWallPoint(side,pos){const L=LV();return side==="N"?[pos,-L.bz-1]:side==="S"?[pos,L.bz+1]:side==="E"?[L.bx+1,pos]:[-L.bx-1,pos]}
+function doorApproach(d){const L=LV();return d.side==="N"?[d.pos,-L.bz+2.6]:d.side==="S"?[d.pos,L.bz-2.6]:d.side==="E"?[L.bx-2.6,d.pos]:[-L.bx+2.6,d.pos]}
+function entryPoint(){const L=LV(),side=entrySide(),pos=clamp(pendingEntryPos||0,side==="N"||side==="S"?-L.bx+2.6:-L.bz+2.6,side==="N"||side==="S"?L.bx-2.6:L.bz-2.6);
+ return side==="S"?[pos,L.bz-2.6]:side==="N"?[pos,-L.bz+2.6]:side==="E"?[L.bx-2.6,pos]:[-L.bx+2.6,pos]} /* CONNECTED LAYOUT entry point matches corridor you walked through */
+function entryDoor(){const side=entrySide(),pos=clamp(pendingEntryPos||0,-99,99),pt=doorWallPoint(side,pos);return{side,pos,x:pt[0],z:pt[1],label:"ENTRY",entry:true}}
+function makeDoor(side,pos,extra){const pt=doorWallPoint(side,pos);return Object.assign({side,pos,x:pt[0],z:pt[1]},extra||{})}
+function doorClearSide(side,pos,depth){depth=depth||9;const L=LV(); /* CONNECTED LAYOUT full approach lane on the shared wall */
+ if(side==="N"||side==="S"){if(Math.abs(pos)>L.bx-2.7)return false}
+ else if(Math.abs(pos)>L.bz-2.7)return false;
+ for(const b of L.obstacles){
+  let hit=false;
+  if(side==="N")hit=Math.abs(pos-b[0])<2.3+b[2]/2&&(b[1]+b[3]/2>-L.bz-1)&&(b[1]-b[3]/2<-L.bz+depth);
+  else if(side==="S")hit=Math.abs(pos-b[0])<2.3+b[2]/2&&(b[1]-b[3]/2<L.bz+1)&&(b[1]+b[3]/2>L.bz-depth);
+  else if(side==="E")hit=Math.abs(pos-b[1])<2.3+b[3]/2&&(b[0]-b[2]/2<L.bx+1)&&(b[0]+b[2]/2>L.bx-depth);
+  else hit=Math.abs(pos-b[1])<2.3+b[3]/2&&(b[0]+b[2]/2>-L.bx-1)&&(b[0]-b[2]/2<-L.bx+depth);
+  if(hit)return false}
+ const ap=doorApproach({side,pos});return pointInRoom(ap[0],ap[1],2.1)}
+function doorClear(x,depth){return doorClearSide("N",x,depth)} /* MULTIPLE DOORS CLIP WALLS FIX full approach lane vs obstacles voids walls */
+function doorPickSide(side,want,depth){const L=LV(),maxP=Math.max(3.4,(side==="N"||side==="S"?L.bx:L.bz)-2.7); /* CONNECTED LAYOUT clear slot scan on any wall */
+ const cands=[clamp(want,-maxP,maxP),0,-want];
+ for(let d=.5;d<=maxP*2;d+=.5)cands.push(clamp(want+d,-maxP,maxP),clamp(want-d,-maxP,maxP));
+ for(const c of cands){const pos=Math.round(c*2)/2;if(Math.abs(pos)<=maxP&&doorClearSide(side,pos,depth))return pos}
+ return clamp(Math.round(want*2)/2,-maxP,maxP)}
 function doorPick(want,side,depth){const L=LV(),maxX=Math.max(3.4,L.bx-2.7); /* DOORS left right placement scan clear slot */
  const lo=side<0?-maxX:side>0?3.4:-maxX,hi=side<0?-3.4:side>0?maxX:maxX;
  const cands=[clamp(want,lo,hi)];
@@ -1468,32 +1523,44 @@ function doorPick(want,side,depth){const L=LV(),maxX=Math.max(3.4,L.bx-2.7); /* 
  if(side===0)cands.push(0,-want);
  for(const c of cands){const x=Math.round(c*2)/2;if(x>=lo&&x<=hi&&doorClear(x,depth))return x}
  return clamp(Math.round(want*2)/2,lo,hi)}
-function doorX(){const L=LV();if(roomType==="runner"||roomType==="boss")return doorPick(0,0);
+function doorPosFor(side){const L=LV();if(roomType==="runner"||roomType==="boss")return doorPickSide(side,0);
  const lim=["TRIANGLE","CIRCLE","KEYHOLE","L-SHAPE","T-SHAPE","CROSS"].includes(roomShape)?.26:.46;
- return doorPick((hash01(level,roomIdx,777)*2-1)*L.bx*lim,0)} /* DOORS VARY seeded door locations corridors apex safe no clip */
-function doorDir(){if(roomType==="branch")return "◀ LEFT · RIGHT ▶";const x=roomDoorSet.length?roomDoorSet[0].x:doorX();return x<-2.5?"◀ NORTH":x>2.5?"NORTH ▶":"NORTH ↑"} /* OSAKA FIT3 doors short dir no truncation */
+ const span=(side==="N"||side==="S"?L.bx:L.bz)*lim;
+ return doorPickSide(side,(hash01(level,roomIdx,777)*2-1)*span)} /* DOORS VARY seeded door locations corridors apex safe no clip */
+function doorX(){const d=roomDoorSet[0];return d?(d.side==="N"||d.side==="S"?d.pos:d.x):doorPosFor("N")}
+function doorDir(){if(roomType==="branch")return "◀ WEST · EAST ▶";const side=roomDoorSet.length?roomDoorSet[0].side:exitDir();
+ return side==="E"?"EAST ▶":side==="W"?"◀ WEST":"NORTH ↑"} /* OSAKA FIT3 doors short dir no truncation CONNECTED LAYOUT exit wall named */
 function computeRoomDoors(){if(roomType==="branch")return branchPair();
- return[{x:doorX(),label:roomIdx>=floorRooms.length-1?"EXIT FLOOR":"NEXT ROOM"}]}
+ const side=exitDir();return[makeDoor(side,doorPosFor(side),{label:roomIdx>=floorRooms.length-1?"EXIT FLOOR":"NEXT ROOM",next:floorRooms[roomIdx+1]||"floor"})]}
 function roomDoors(){return (roomDoorSet.length?roomDoorSet:computeRoomDoors()).map(d=>Object.assign({},d))} /* DOORS EXIST AT ENTRY frozen door set locked bars until clear no spawn clip */
 function shortDoorLabel(x){const s=String(x||"DOOR").replace(" ROOM","").replace(" CORRIDOR","");return s.length<=16?s:s.slice(0,16).replace(/\s+\S*$/,"")||s.slice(0,16)} /* OSAKA doors labels short no clip */
-function drawMinimap(){const sig=[level,levelLoop,roomIdx,doorOpen?1:0,roomKills,roomQuota,roomType,roomShape,visitedRooms.size,floorRooms.length,roomDoorSet.map(d=>d.x+":"+d.label).join(","),floorRooms[roomIdx+1]||""].join("|") /* OSAKA FIT3 minimap door sig no stale objective */;if(sig===mapCacheSig)return;mapCacheSig=sig; /* OSAKA archive lag minimap cache no redraw churn */const c=$("minimapCv");if(!c)return;const g=c.getContext("2d");
- /* MAP MINIMAP FIX straight route strip legible: 2x canvas, one baseline, big glyphs, no zigzag */
- const W=c.width,H=c.height,n=floorRooms.length,y=H/2+6,pad=26;
- const xs=i=>n<2?W/2:pad+i*(W-pad*2)/(n-1);
- g.clearRect(0,0,W,H);g.lineCap="round";
- for(let i=1;i<n;i++){g.strokeStyle=i<=roomIdx?"#c1121f":"rgba(242,234,217,.28)";g.lineWidth=6;
-  g.beginPath();g.moveTo(xs(i-1),y);g.lineTo(xs(i),y);g.stroke()}
+function drawMinimap(){const sig=[level,levelLoop,roomIdx,doorOpen?1:0,roomKills,roomQuota,roomType,roomShape,visitedRooms.size,floorRooms.length,floorLayout.map(n=>n.gx+","+n.gy).join(";"),roomDoorSet.map(d=>d.side+d.pos+":"+d.label).join(","),floorRooms[roomIdx+1]||""].join("|") /* OSAKA FIT3 minimap door sig no stale objective CONNECTED LAYOUT plan sig */;if(sig===mapCacheSig)return;mapCacheSig=sig; /* OSAKA archive lag minimap cache no redraw churn */const c=$("minimapCv");if(!c)return;const g=c.getContext("2d");
+ /* CONNECTED LAYOUT minimap is the floor plan: rooms as cells, corridors as joins, branch fork ghost cells west/east */
+ if(floorLayout.length<floorRooms.length)buildFloorLayout(0);
+ const W=c.width,H=c.height,n=floorRooms.length;
  const glyph={combat:"✕",branch:"?",loot:"●",elite:"★",boss:"☠",runner:"≫",shrine:"◎",relic:"◆",rest:"♥",shop:"$"};
- for(let i=0;i<n;i++){const x=xs(i),dims=SHAPE_DIMS[shapeAt(level,i,floorRooms[i])]||[20,20];
-  const nw=clamp(dims[0]*1.35,27,38),nh=clamp(dims[1]*1.35,27,38); /* minimap footprint sizes route strip */
-  const cur=i===roomIdx,done=!cur&&visitedRooms.has(i);
-  if(cur){g.fillStyle="#f2ead9";g.beginPath();g.moveTo(x-8,y-nh/2-15);g.lineTo(x+8,y-nh/2-15);g.lineTo(x,y-nh/2-5);g.closePath();g.fill()}
-  g.fillStyle=cur?"#d4a017":done?"#c1121f":"#241a20";
-  g.strokeStyle=cur?"#f2ead9":done?"rgba(242,234,217,.75)":"rgba(242,234,217,.45)";g.lineWidth=cur?5:3;
-  if(g.roundRect){g.beginPath();g.roundRect(x-nw/2,y-nh/2,nw,nh,9);g.fill();g.stroke()}
+ const cells=floorLayout.slice(0,n).map((nd,i)=>({gx:nd.gx,gy:nd.gy,i,ghost:false}));
+ const bi=floorRooms.indexOf("branch",roomIdx);
+ if(bi>=0&&floorLayout[bi]){cells.push({gx:floorLayout[bi].gx-1,gy:floorLayout[bi].gy,i:bi,ghost:true});cells.push({gx:floorLayout[bi].gx+1,gy:floorLayout[bi].gy,i:bi,ghost:true})}
+ const minX=Math.min(...cells.map(q=>q.gx)),maxX=Math.max(...cells.map(q=>q.gx)),minY=Math.min(...cells.map(q=>q.gy)),maxY=Math.max(...cells.map(q=>q.gy));
+ const cell=Math.min(38,(W-24)/Math.max(1,maxX-minX+1),(H-16)/Math.max(1,maxY-minY+1));
+ const ox=(W-cell*(maxX-minX+1))/2,oy=(H-cell*(maxY-minY+1))/2;
+ const px=q=>ox+(q.gx-minX+.5)*cell,py=q=>oy+(q.gy-minY+.5)*cell;
+ g.clearRect(0,0,W,H);g.lineCap="round";
+ for(let i=1;i<n;i++){const a=cells[i-1],b=cells[i];g.strokeStyle=i<=roomIdx?"#c1121f":"rgba(242,234,217,.34)";g.lineWidth=Math.max(4,cell*.18);
+  g.beginPath();g.moveTo(px(a),py(a));g.lineTo(px(b),py(b));g.stroke()}
+ if(bi>=0&&floorLayout[bi]){g.strokeStyle="rgba(212,160,23,.55)";g.lineWidth=3;if(g.setLineDash)g.setLineDash([5,5]);
+  for(const q of cells.filter(q=>q.ghost)){g.beginPath();g.moveTo(px(cells[bi]),py(cells[bi]));g.lineTo(px(q),py(q));g.stroke()}
+  if(g.setLineDash)g.setLineDash([])}
+ for(const q of cells){const x=px(q),y=py(q),dims=q.ghost?[16,16]:(SHAPE_DIMS[shapeAt(level,q.i,floorRooms[q.i])]||[20,20]);
+  const nw=clamp(cell*.92,15,36),nh=clamp(cell*.92,15,36); /* minimap footprint sizes connected plan cells */
+  const cur=!q.ghost&&q.i===roomIdx,done=!q.ghost&&!cur&&visitedRooms.has(q.i);
+  g.fillStyle=q.ghost?"rgba(36,26,32,.55)":cur?"#d4a017":done?"#c1121f":"#241a20";
+  g.strokeStyle=q.ghost?"rgba(212,160,23,.7)":cur?"#f2ead9":done?"rgba(242,234,217,.75)":"rgba(242,234,217,.45)";g.lineWidth=cur?4:2.5;
+  if(g.roundRect){g.beginPath();g.roundRect(x-nw/2,y-nh/2,nw,nh,6);g.fill();g.stroke()}
   else{g.fillRect(x-nw/2,y-nh/2,nw,nh);g.strokeRect(x-nw/2,y-nh/2,nw,nh)}
-  g.fillStyle=cur?"#0d0a0c":"#f2ead9";g.font="900 21px monospace";g.textAlign="center";g.textBaseline="middle";
-  g.fillText(done?"✓":(glyph[floorRooms[i]]||"✕"),x,y+1)}
+  g.fillStyle=cur?"#0d0a0c":"#f2ead9";g.font="900 "+Math.max(13,Math.min(20,cell*.55))+"px monospace";g.textAlign="center";g.textBaseline="middle";
+  g.fillText(q.ghost?"?":done?"✓":(glyph[floorRooms[q.i]]||"✕"),x,y+1)}
  const ms=$("mapShape");if(ms)ms.textContent=roomShape;
  const o=$("objective");if(o)o.innerHTML=doorOpen?(roomType==="branch"?IC("door")+" CHOOSE DOOR":IC("door")+" GO "+doorDir()):roomType==="loot"?IC("orb")+" OPEN CHEST":roomType==="shrine"?IC("halo")+" TAKE SHRINE":roomType==="rest"?IC("petal")+" REST ♥":roomType==="shop"?IC("orb")+" SHOP $40":roomType==="boss"?IC("skull")+" SLAY THE BOSS":IC("skull")+" SLASH "+Math.max(0,roomQuota-roomKills)+" LEFT"; /* OSAKA FIT7 objective verb remaining plain no fraction pile */
  const mn=$("mapNext");if(mn){const _ra=floorRooms.slice(roomIdx+1);const route=_ra.slice(0,4).map(r=>glyph[r]||"·").join(" ")+(_ra.length>4?" …":""); /* OSAKA FIT3 mapNext route capped no pile */ /* ROGUELIKE FLOOR GRAPH route ahead preview seed nodes */
@@ -1518,7 +1585,7 @@ function shapeAt(lv,idx,type){ /* seeded deck no repeats alternating size and as
 function pointInRoom(x,z,m){const L=LV();if(Math.abs(x)>L.bx-m||Math.abs(z)>L.bz-m)return false;
  for(const b of L.obstacles)if(Math.abs(x-b[0])<b[2]/2+m&&Math.abs(z-b[1])<b[3]/2+m)return false;return true}
 function safePoint(x,z,m){const L=LV();m=m||1.2;x=clamp(x,-L.bx+m,L.bx-m);z=clamp(z,-L.bz+m,L.bz-m);
- for(const hz of hazards){const hd=Math.hypot(x-hz.x,z-hz.z);if(hd<hz.r+m){const a=Math.atan2(z-hz.z,x-hz.x)||0;x=hz.x+Math.cos(a)*(hz.r+m);z=hz.z+Math.sin(a)*(hz.r+m)}} /* safePoint hazard pushout */ const ax=0,az=L.bz-4,ox=x,oz=z;for(let i=0;i<24&&!pointInRoom(x,z,m);i++){x+=(ax-x)*.22;z+=(az-z)*.22}
+ for(const hz of hazards){const hd=Math.hypot(x-hz.x,z-hz.z);if(hd<hz.r+m){const a=Math.atan2(z-hz.z,x-hz.x)||0;x=hz.x+Math.cos(a)*(hz.r+m);z=hz.z+Math.sin(a)*(hz.r+m)}} /* safePoint hazard pushout */ const _ep=entryPoint(),ax=_ep[0],az=_ep[1],ox=x,oz=z; /* CONNECTED LAYOUT safe anchor is the entry corridor */for(let i=0;i<24&&!pointInRoom(x,z,m);i++){x+=(ax-x)*.22;z+=(az-z)*.22}
  if(!pointInRoom(x,z,m)){let best=null,bd=1e18; /* EVERY ROOM COMPLETABLE safePoint guaranteed grid fallback */
   for(const mm of[m,.6]){for(let gz=-L.bz+mm;gz<=L.bz-mm;gz+=1)for(let gx=-L.bx+mm;gx<=L.bx-mm;gx+=1)
    if(pointInRoom(gx,gz,mm)&&!hazards.some(hz=>Math.hypot(gx-hz.x,gz-hz.z)<hz.r+.7)){const d=(gx-ox)*(gx-ox)+(gz-oz)*(gz-oz);if(d<bd){bd=d;best=[gx,gz]}}
@@ -1531,10 +1598,10 @@ let layoutAuditCache=null,layoutRepairs=0;
 function rectClear(x,z,hw,hd,pad){const L=LV();pad=pad||0;
  if(Math.abs(x)+hw>L.bx-pad||Math.abs(z)+hd>L.bz-pad)return false;
  for(const b of L.obstacles)if(Math.abs(x-b[0])<hw+b[2]/2+pad&&Math.abs(z-b[1])<hd+b[3]/2+pad)return false;return true}
-function doorLaneDist(x,z){let d=1e9;for(const dr of roomDoorSet)d=Math.min(d,Math.hypot(x-dr.x,z-(-LV().bz+3.2)));return d}
+function doorLaneDist(x,z){let d=1e9;for(const dr of roomDoorSet){const ap=doorApproach(dr);d=Math.min(d,Math.hypot(x-ap[0],z-ap[1]))}return d} /* CONNECTED LAYOUT door approach on any wall */
 function featureClear(x,z,r,avoid){const L=LV();
  if(!pointInRoom(x,z,r))return false;
- if(Math.hypot(x-0,z-(L.bz-2.6))<5.2)return false; /* spawn apron clear gate separation spawn clearance */
+ {const ep=entryPoint();if(Math.hypot(x-ep[0],z-ep[1])<5.2)return false} /* spawn apron clear gate separation spawn clearance CONNECTED LAYOUT entry apron */
  if(roomDoorSet.length&&doorLaneDist(x,z)<4.6)return false; /* door approach clear */
  for(const a of(avoid||[]))if(Math.hypot(x-a.x,z-a.z)<r+(a.r||1.2)+1.1)return false;
  return true}
@@ -1551,7 +1618,7 @@ function reachGrid(){const L=LV(),step=1.25,xs=[],zs=[];
  const free=zs.map(z=>xs.map(x=>pointInRoom(x,z,.62)));
  const near=(x,z)=>{let bi=0,bj=0,bd=1e18;for(let j=0;j<zs.length;j++)for(let i=0;i<xs.length;i++){
    if(!free[j][i])continue;const d=(xs[i]-x)**2+(zs[j]-z)**2;if(d<bd){bd=d;bi=i;bj=j}}return[bi,bj]};
- const start=near(0,L.bz-2.6),seen=new Set([start[1]*1000+start[0]]),q=[start];
+ const _ep=entryPoint(),start=near(_ep[0],_ep[1]), /* CONNECTED LAYOUT reachability starts at entry door */seen=new Set([start[1]*1000+start[0]]),q=[start];
  while(q.length){const[i,j]=q.pop();
   for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]]){const ni=i+di,nj=j+dj;
    if(ni<0||nj<0||ni>=xs.length||nj>=zs.length||!free[nj][ni])continue;
@@ -1566,20 +1633,20 @@ function layoutAudit(){if(layoutAuditCache)return layoutAuditCache;const L=LV(),
   if(Math.abs(f.x-b[0])<f.r*.55+b[2]/2&&Math.abs(f.z-b[1])<f.r*.55+b[3]/2)overlaps++;
  let gateMin=1e9;for(let i=0;i<L.gates.length;i++)for(let j=i+1;j<L.gates.length;j++)
   gateMin=Math.min(gateMin,Math.hypot(L.gates[i][0]-L.gates[j][0],L.gates[i][1]-L.gates[j][1]));
- const doorsOk=roomDoorSet.every(d=>rg.can(d.x,-L.bz+2.6)&&doorClear(d.x,4.2));
+ const doorsOk=roomDoorSet.every(d=>{const ap=doorApproach(d);return rg.can(ap[0],ap[1])&&doorClearSide(d.side,d.pos,4.2)}); /* CONNECTED LAYOUT every exit reachable from entry */
  const alcOk=subRooms.every(a=>rg.can(a.x,a.z)&&pointInRoom(a.x,a.z,1.2));
  const secOk=!secret||rg.can(secret.x,secret.z);
  const gatesOk=L.gates.every(g=>rg.can(g[0],g[1])&&pointInRoom(g[0],g[1],1.2));
  layoutAuditCache={shape:roomShape,type:roomType,area:roomArea,obstacles:L.obstacles.length,
   features:feats.length,overlaps,gateMinSep:Math.round(gateMin*10)/10,doors:roomDoorSet.length,
   doorsOk,alcovesOk:alcOk,secretOk:secOk,gatesOk,reachableCells:rg.cells,repairs:layoutRepairs,
-  spawnClear:feats.every(f=>Math.hypot(f.x,f.z-(L.bz-2.6))>4.4),
+  spawnClear:feats.every(f=>{const ep=entryPoint();return Math.hypot(f.x-ep[0],f.z-ep[1])>4.4}),
   ok:doorsOk&&alcOk&&secOk&&gatesOk,fails:(doorsOk?0:1)+(alcOk?0:1)+(secOk?0:1)+(gatesOk?0:1)};
  return layoutAuditCache}
 function ensureReachable(){ /* layout repair: shrink blocking mass, relocate stranded features */
  layoutRepairs=0;const L=LV();
  for(let iter=0;iter<14;iter++){const rg=reachGrid();
-  if(roomDoorSet.every(d=>rg.can(d.x,-L.bz+2.6)))break;
+  if(roomDoorSet.every(d=>{const ap=doorApproach(d);return rg.can(ap[0],ap[1])}))break; /* CONNECTED LAYOUT repair until exits reachable */
   let bestB=null,bestCells=rg.cells;
   for(const b of L.obstacles){const ow=b[2],od=b[3];
    if(ow>=od)b[2]=Math.max(1.2,ow*.8);else b[3]=Math.max(1.2,od*.8);
@@ -1624,13 +1691,15 @@ function roomGeometry(){const L=LV();platforms=[];hazards=[];roomProps=[];subRoo
   else if(roomShape==="TRIANGLE")L.obstacles=[V(-.78*x,-.72*z,x*.46,z*.56),V(.78*x,-.72*z,x*.46,z*.56),V(-.92*x,-.28*z,x*.18,z*.4),V(.92*x,-.28*z,x*.18,z*.4),B(0,.42*z,3.4,3.4,1.9),B(-.45*x,.62*z,2.2,2.2,1.7),B(.45*x,.62*z,2.2,2.2,1.7)]; /* TRIANGLE footprint apex north */
   else if(roomShape==="ZIGZAG")L.obstacles=[B(-.3*x,-.66*z,x*1.05,1.3,2),B(.3*x,-.33*z,x*1.05,1.3,2),B(-.3*x,0,x*1.05,1.3,2),B(.3*x,.33*z,x*1.05,1.3,2),B(-.3*x,.66*z,x*1.05,1.3,2)];
   else L.obstacles=[B(0,-.2*z,4,4,2.1),B(-.5*x,-.52*z,2.2,2.2,1.8),B(.5*x,-.52*z,2.2,2.2,1.8),B(-.5*x,.4*z,2.2,2.2,1.8),B(.5*x,.4*z,2.2,2.2,1.8),B(0,.58*z,6,1.5,1.6)]}
+ {const ex=exitDir(); /* CONNECTED LAYOUT room footprint fits travel: east/west and fork rooms run wide, north rooms run deep */
+  if((ex==="E"||ex==="W"||roomType==="branch")&&L.bz>L.bx){const t=L.bx;L.bx=L.bz;L.bz=t;L.obstacles=L.obstacles.map(b=>[b[1],b[0],b[3],b[2],b[4],b[5]])}}
  const voidArea=L.obstacles.filter(b=>b[5]==="void").reduce((a,b)=>a+b[2]*b[3],0);
  roomArea=Math.round(L.bx*L.bz*4-voidArea);
  roomSizeClass=roomArea<1350?"S":roomArea<1650?"M":roomArea<2000?"L":"XL";
  roomPace=roomSizeClass==="S"?"INTENSE":roomSizeClass==="M"?"FLOW":roomSizeClass==="L"?"SWEEP":"EPIC"; /* fun pacing compact intense huge epic */
  {const cand=[[-L.bx+2.5,-L.bz+2.5],[L.bx-2.5,-L.bz+2.5],[-L.bx+2.5,0],[L.bx-2.5,0],[0,-L.bz+2.5],[-L.bx+2.5,L.bz-5],[L.bx-2.5,L.bz-5],[-L.bx*.45,-L.bz+2.5],[L.bx*.45,-L.bz+2.5],[-L.bx+2.5,-L.bz*.45],[L.bx-2.5,-L.bz*.45],[0,-L.bz*.5]]
    .map(g=>safePoint(g[0],g[1],1.7));L.gates=[];
-  for(const g of cand){if(Math.hypot(g[0],g[1]-(L.bz-2.6))<7)continue;
+  for(const g of cand){const ep=entryPoint();if(Math.hypot(g[0]-ep[0],g[1]-ep[1])<7)continue; /* CONNECTED LAYOUT spawn gates never camp entry */
    if(L.gates.some(o=>Math.hypot(o[0]-g[0],o[1]-g[1])<5))continue;
    L.gates.push(g);if(L.gates.length>=8)break}
   if(L.gates.length<4)L.gates=cand.slice(0,4)} /* LEVELS gates separated spawn-safe clear */}
@@ -1668,7 +1737,56 @@ function choreoSpawn(kind,idx){const e=spawnEnemy(kind),L=LV(),pat=(roomIdx+leve
    e.x=P.x+Math.cos(a)*6.5;e.z=P.z+Math.sin(a)*6.5} /* spawns never on saint fairness */
   for(let k=0;k<8;k++){const near=enemies.find(o=>!o.dead&&Math.hypot(o.x-e.x,o.z-e.z)<2.1);
    if(!near)break;e.x+=e.x<near.x?-2.2:2.2;e.z-=1.4} /* spawn separation no stacked pack */
-  const sp=safePoint(e.x,e.z,(e.r||.6)+.55);e.x=sp[0];e.z=sp[1]}return e}
+  let sp=safePoint(e.x,e.z,(e.r||.6)+.55);e.x=sp[0];e.z=sp[1];
+  if(!first3&&Math.hypot(e.x-P.x,e.z-P.z)<5){let best=null,bd=-1; /* CONNECTED LAYOUT spawn clear after safePoint, entry side never camped */
+   for(let k=0;k<8;k++){const a=k/8*Math.PI*2,q=safePoint(P.x+Math.cos(a)*7,P.z+Math.sin(a)*7,(e.r||.6)+.55),d=Math.hypot(q[0]-P.x,q[1]-P.z);
+    if(d>bd){bd=d;best=q}}
+   if(best){e.x=best[0];e.z=best[1]}}}return e}
+function segDist(px,pz,ax,az,bx,bz){const vx=bx-ax,vz=bz-az,t=clamp(((px-ax)*vx+(pz-az)*vz)/Math.max(1,vx*vx+vz*vz),0,1);return Math.hypot(px-(ax+vx*t),pz-(az+vz*t))}
+function fitRoomGameplay(){ /* CONNECTED LAYOUT each room reworked to fit its gameplay: route lane entry-centre-exit stays readable, cover serves the verb */
+ const L=LV(),ep=entryPoint(),exits=roomDoorSet.map(d=>doorApproach(d));
+ const route=[[ep[0],ep[1],0,0],...exits.map(q=>[0,0,q[0],q[1]])];
+ const routeDist=(x,z)=>Math.min(...route.map(r=>segDist(x,z,r[0],r[1],r[2],r[3])));
+ const centerClear={boss:7.5,elite:6,combat:4.6,branch:4.2,runner:3,loot:3.4,relic:3.4,shrine:3.8,rest:3.2,shop:3.4}[roomType]||4.5;
+ // Shape mass that blocks the connected route is cut back; the room verb owns the floor, not the footprint stamp.
+ L.obstacles=L.obstacles.filter(b=>{
+  const rad=Math.max(b[2],b[3])*.42;
+  if(roomType!=="runner"&&Math.hypot(b[0],b[1])<centerClear&&b[5]==="void")return false;
+  return routeDist(b[0],b[1])>rad+2.35});
+ const B=(x,z,w,d,h)=>[x,z,w,d,h||1.9];
+ const add=(x,z,w,d,h)=>{
+  if(Math.abs(x)+w/2>L.bx-.6||Math.abs(z)+d/2>L.bz-.6)return;
+  if(routeDist(x,z)<Math.max(w,d)*.5+2.5)return;
+  if(Math.hypot(x,z)<centerClear)return;
+  if(L.obstacles.some(b=>Math.abs(x-b[0])<w/2+b[2]/2+1.1&&Math.abs(z-b[1])<d/2+b[3]/2+1.1))return;
+  L.obstacles.push(B(x,z,w,d,h))};
+ const qx=L.bx*.58,qz=L.bz*.58;
+ if(roomType==="combat"||roomType==="elite"){ /* duelling bowl: open centre for slash/weave, cover ring for snipers/shields, flank lanes */
+  for(const sx of[-1,1])for(const sz of[-1,1])add(sx*qx,sz*qz,2.4,2.4,roomType==="elite"?2.2:1.8);
+  add(-L.bx*.34,0,1.5,5.5,1.7);add(L.bx*.34,0,1.5,5.5,1.7);
+  if(roomType==="elite"){add(0,-L.bz*.68,6,1.5,1.8);add(-L.bx*.72,0,1.6,6,2.1);add(L.bx*.72,0,1.6,6,2.1)}}
+ else if(roomType==="branch"){ /* fork hall: Y divider splits west/east choice lanes, shrine blocks frame each door */
+  L.obstacles.push(B(0,-L.bz*.46,1.7,L.bz*.72,2.3));
+  add(-L.bx*.55,-L.bz*.55,2.4,2.4,1.8);add(L.bx*.55,-L.bz*.55,2.4,2.4,1.8);
+  add(-L.bx*.55,L.bz*.52,2.2,2.2,1.6);add(L.bx*.55,L.bz*.52,2.2,2.2,1.6)}
+ else if(roomType==="boss"){ /* cathedral bowl: boss owns centre, pillar ring breaks bullet patterns without hiding the saint */
+  for(let i=0;i<6;i++){const a=i/6*Math.PI*2+.5;add(Math.cos(a)*L.bx*.62,Math.sin(a)*L.bz*.62,2.3,2.3,2.3)}
+  add(-L.bx*.3,-L.bz*.74,5,1.5,1.7);add(L.bx*.3,-L.bz*.74,5,1.5,1.7)}
+ else if(["loot","relic","shrine","rest","shop"].includes(roomType)){ /* node rooms: calm centre ritual, corner pillars, no combat clutter in the lane */
+  for(const sx of[-1,1])for(const sz of[-1,1])add(sx*L.bx*.62,sz*L.bz*.62,1.9,1.9,1.8);
+  if(roomType==="shop"){add(-L.bx*.52,0,3.6,1.4,1.5);add(L.bx*.52,0,3.6,1.4,1.5)}
+  if(roomType==="rest"){add(-L.bx*.52,L.bz*.3,4.2,1.3,1.2);add(L.bx*.52,L.bz*.3,4.2,1.3,1.2)}
+  if(roomType==="shrine"||roomType==="relic"){add(0,-L.bz*.66,5.5,1.4,1.7)}}
+ // Spawn gates serve the room: far from entry, flanking the exit half, never in the route lane.
+ const cand=[[-L.bx+2.5,-L.bz+2.5],[L.bx-2.5,-L.bz+2.5],[-L.bx+2.5,0],[L.bx-2.5,0],[0,-L.bz+2.5],[-L.bx+2.5,L.bz-2.5],[L.bx-2.5,L.bz-2.5],[-L.bx*.45,-L.bz+2.5],[L.bx*.45,-L.bz+2.5],[-L.bx+2.5,-L.bz*.45],[L.bx-2.5,-L.bz*.45],[0,L.bz-2.5]]
+  .map(g=>safePoint(g[0],g[1],1.7)).sort((a,b)=>Math.hypot(b[0]-ep[0],b[1]-ep[1])-Math.hypot(a[0]-ep[0],a[1]-ep[1]));
+ L.gates=[];
+ for(const g of cand){if(Math.hypot(g[0]-ep[0],g[1]-ep[1])<8)continue;
+  if(routeDist(g[0],g[1])<2.2)continue;
+  if(L.gates.some(o=>Math.hypot(o[0]-g[0],o[1]-g[1])<5))continue;
+  L.gates.push(g);if(L.gates.length>=8)break}
+ if(L.gates.length<4)L.gates=cand.slice(0,4);
+ layoutAuditCache=null;return L.obstacles.length}
 function buildRoomFeatures(){const L=LV(),h=(k)=>hash01(level*7+roomIdx,k*13+5);
  const pw=clamp(L.bx*.34,5,8.5),pd=clamp(L.bz*.34,5,8.5),avoid=[];
  platforms=[[-.68,-.3,.9],[.68,.14,1.5],[0,-.72,2.1],[(h(20)<.5?-1:1)*.64,.68,1.2]].map(q=>{
@@ -1699,6 +1817,10 @@ function buildRoomFeatures(){const L=LV(),h=(k)=>hash01(level*7+roomIdx,k*13+5);
   roomProps=[{x:-L.bx*.82,z:-L.bz*.55,kind:"barrel",hp:1,used:false},{x:L.bx*.82,z:-L.bz*.18,kind:"barrel",hp:1,used:false},
    {x:-L.bx*.82,z:L.bz*.32,kind:"statue",hp:1,used:false}]
    .map(pr=>{const sp=placeFeature(pr.x,pr.z,1,rav);pr.x=sp[0];pr.z=sp[1];pr.r=1;rav.push(pr);return pr})}
+ if(roomType==="rest"||roomType==="shop"){hazards=[];platforms=platforms.slice(0,1)} /* CONNECTED LAYOUT calm nodes no hazard camp */
+ else if(["loot","relic","shrine"].includes(roomType)){hazards=hazards.slice(0,1);platforms=platforms.slice(0,2)}
+ else if(roomType==="branch"){hazards=hazards.slice(0,1)}
+ else if(roomType==="boss"){hazards=hazards.slice(0,2)}
  layoutAuditCache=null}
 function groundYAt(x,z){let g=0;for(const pf of platforms)if(Math.abs(x-pf.x)<pf.w/2&&Math.abs(z-pf.z)<pf.d/2)g=Math.max(g,pf.h);return g}
 function karmaRank(){return karma>=9000?"MASTER NINJA":karma>=5500?"GREATER SAINT":karma>=3200?"HEAD SAINT":karma>=1700?"SAINT":karma>=800?"ACOLYTE":"DUST"} /* karma rank */
@@ -1764,8 +1886,10 @@ function hitProp(pr){if(pr.used)return;pr.used=true;
 
 function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.add(i);roomsEntered++;room=roomsEntered; /* OSAKA FIT4 room truth death archive stamp never stale R1 */
  roomKills=0;roomSpawned=0;waveT=26;waveNum=0;doorOpen=false; /* VS wave surge timer per room */doorLatch="";lootTaken=false;bossDown=false;clearWatchAt=elapsed;clearWatchKills=0;roomDamage=false;enemies=enemies.filter(e=>e.ally>0);shots=[];gates=[];
- chapter=roomType==="runner"?"darling":"decem";roomDoorSet=[];roomGeometry();roomDoorSet=computeRoomDoors();buildRoomFeatures();ensureReachable();const L=LV(); /* DOORS EXIST AT ENTRY freeze before first frame layout audit repair */
- P.x=clamp(P.x*.35,-3,3);P.z=L.bz-2.6;{const sp=safePoint(P.x,P.z,.7);P.x=sp[0];P.z=sp[1]}P.vx*=.4;P.vz=Math.min(P.vz,-8);P.face=P.aim=-Math.PI/2;camTX=P.x*.72;camTZ=P.z*.72-2.2; /* seamless transition momentum carry camera glide no snap saint never lost spawn safe */
+ chapter=roomType==="runner"?"darling":"decem";if(floorLayout.length<floorRooms.length)buildFloorLayout(0);roomDoorSet=[];roomGeometry();roomDoorSet=computeRoomDoors();fitRoomGameplay();buildRoomFeatures();ensureReachable();const L=LV(); /* DOORS EXIST AT ENTRY freeze before first frame layout audit repair CONNECTED LAYOUT fit room to gameplay */
+ {const ep=entryPoint(),hd=entryHeading(),dv=DIRV[hd],sp=safePoint(ep[0],ep[1],.7);P.x=sp[0];P.z=sp[1];
+  const carry=Math.max(8,Math.hypot(P.vx,P.vz)*.55);P.vx=dv[0]*carry;P.vz=dv[1]*carry;P.face=P.aim=DIR_ANGLE[hd];
+  camTX=P.x*.72+dv[0]*2.2;camTZ=P.z*.72+dv[1]*2.2} /* CONNECTED LAYOUT enter through the shared door, momentum and facing carry into the next room seamless transition momentum carry */
  if(combo>0)comboT=Math.max(comboT,2.6); /* combo carry across rooms */
  for(const o of orbs){o.x=P.x+rand(-2.5,2.5);o.z=P.z+rand(-3,1);o.t=Math.min(o.t,.25)} /* essence carry vacuum continues */
  flowT=Math.max(flowT,.9);burst(P.x,1.4,P.z,"#d4a017",22,6,.6,.15)
@@ -1780,16 +1904,16 @@ function enterRoom(i,announceIt){roomIdx=i;roomType=floorRooms[i];visitedRooms.a
  if(roomType==="runner"){gates=[.42,.08,-.28,-.62].map((f,i)=>({z:L.bz*f,gap:[-.38,.34,-.3,.28][i]*L.bx,passed:false}));ghostGap=TUNE.ghostStartGap} /* TRAIN CORRIDOR fixed gates full width */
  if(roomMod)caption("ROOM MODIFIER — "+ROOM_MODS[roomMod],"gold",1.8);
  $("caseName").textContent=(levelLoop?"CYCLE "+(levelLoop+1)+" · ":"")+"FLOOR "+(level+1)+"/5 · ROOM "+(roomIdx+1)+"/"+floorRooms.length+(floorRooms.length-1-roomIdx>0?" · BOSS IN "+(floorRooms.length-1-roomIdx):" · BOSS"); /* OSAKA FIT6 progression plain floor room boss */ /* ENDLESS ACT portrait act floor boss distance minimal */ /* MAP MINIMAP FIX no truncation shape lives in mapHead */
- typeCase(L.sub+" · "+(roomType==="loot"?"LOOT: GOLD = SCORE+COMBO+HALO+PETAL":roomType==="boss"?"BOSS: FILE IT, DOOR OPENS":"CLEAR ROOM → DOOR OPENS NORTH"));
+ typeCase(L.sub+" · "+(roomType==="loot"?"LOOT: GOLD = SCORE+COMBO+HALO+PETAL":roomType==="boss"?"BOSS: FILE IT, DOOR OPENS":"CLEAR ROOM → DOOR OPENS "+doorDir()));
  if(announceIt!==false){if(roomType==="elite"||roomType==="boss")cutin("ROOM "+(roomIdx+1)+" — "+ROOM_LABEL[roomType],"FLOOR "+(level+1)+" · "+L.name); /* no cutin flow kill normal rooms */
-  caption(roomType==="runner"?"DARLING TRAIN — RUN ↑":roomType==="loot"?"LOOT ROOM ↑":roomType==="shrine"?"SHRINE ◎":roomType==="relic"?"RELIC VAULT ↑":roomType==="rest"?"REST ♥":roomType==="shop"?"SHOP $40":roomType==="branch"?"BRANCH HALL":"CLEAR → DOOR ↑","gold",1.4);sfx.door()}
+  caption(roomType==="runner"?"DARLING TRAIN — RUN ↑":roomType==="loot"?"LOOT ROOM":roomType==="shrine"?"SHRINE ◎":roomType==="relic"?"RELIC VAULT":roomType==="rest"?"REST ♥":roomType==="shop"?"SHOP $40":roomType==="branch"?"BRANCH HALL — WEST / EAST":"CLEAR → GO "+doorDir(),"gold",1.4);sfx.door()}
  if(["loot","shrine","relic","rest","shop"].includes(roomType)){for(let k=0;k<16;k++)spawnOrb(rand(-1.5,1.5),rand(-2.5,-.5),2);
   floater(0,3,-1.5,roomType==="shrine"?"SHRINE":roomType==="relic"?"RELIC":roomType==="rest"?"REST ♥":roomType==="shop"?"SHOP $40":"GOLD CHEST","#d4a017")}
- else if(roomType==="boss"){const b=spawnEnemy(level===ACT_FLOORS-1?"boss":"brute");b.x=0;b.z=-11;{const sp=safePoint(b.x,b.z,1.6);b.x=sp[0];b.z=sp[1]}b.elite=true;b.floorBoss=level<ACT_FLOORS-1;
+ else if(roomType==="boss"){const b=spawnEnemy(level===ACT_FLOORS-1?"boss":"brute");{const dv=DIRV[entryHeading()];b.x=dv[0]*Math.min(10,L.bx-4);b.z=dv[1]*Math.min(10,L.bz-4)} /* CONNECTED LAYOUT boss waits across the bowl from entry */{const sp=safePoint(b.x,b.z,1.6);b.x=sp[0];b.z=sp[1]}b.elite=true;b.floorBoss=level<ACT_FLOORS-1;
   if(level===ACT_FLOORS-1){const def=pickBoss();b.bossDef=def;b.hp=b.maxHp=Math.round((TUNE.heraldHP+Math.min(30,soulEssence)+levelLoop*15)*def.hpMul);b.speed=def.speed;slowmo=Math.max(slowmo,.8);cutin(def.name,def.line+" · CYCLE "+(levelLoop+1))}
   else{b.hp=b.maxHp=18+level*6;caption("FLOOR BOSS — BREAK IT, VACUUM THE FOUNTAIN","red",1.6)}
   for(const[ek,ex]of[["shield",-4],["sniper",4]]){const ee=choreoSpawn(ek,ex<0?1:2);ee.x=ex;const sp=safePoint(ee.x,ee.z,1.4);ee.x=sp[0];ee.z=sp[1]}choreoSpawn("runner",3)} /* EVERY ROOM COMPLETABLE escort spawns safe no pillar clip */
- else if(roomType==="elite"){const b=spawnEnemy(level>=2||levelLoop>=1?"bell":"officer"); /* MUSOU officer guards elite room */b.x=0;b.z=-10;{const sp=safePoint(b.x,b.z,1.6);b.x=sp[0];b.z=sp[1]}b.elite=true;b.hp=b.maxHp=(level>=2||levelLoop>=1?16:13)+level*4+levelLoop*3;
+ else if(roomType==="elite"){const b=spawnEnemy(level>=2||levelLoop>=1?"bell":"officer"); /* MUSOU officer guards elite room */{const dv=DIRV[entryHeading()];b.x=dv[0]*Math.min(9,L.bx-4);b.z=dv[1]*Math.min(9,L.bz-4)} /* CONNECTED LAYOUT officer across the bowl */{const sp=safePoint(b.x,b.z,1.6);b.x=sp[0];b.z=sp[1]}b.elite=true;b.hp=b.maxHp=(level>=2||levelLoop>=1?16:13)+level*4+levelLoop*3;
   caption("ELITE — ESCORT FIRST OR BURST THE BIG ONE","red",1.6);
   for(const[ek,ex]of[["shield",-3.5],["sniper",3.5]]){const ee=choreoSpawn(ek,ex<0?1:2);ee.x=ex;const sp=safePoint(ee.x,ee.z,1.4);ee.x=sp[0];ee.z=sp[1]}choreoSpawn("runner",3)} /* EVERY ROOM COMPLETABLE escort spawns safe */
  if(!["loot","shrine","relic","rest","shop","boss"].includes(roomType))for(const sr of subRooms){
@@ -1823,14 +1947,18 @@ function checkRoomClear(){if(doorOpen||mode!=="play")return;
  if(roomQuota>0&&((roomType==="boss"&&bossDown)||(roomType==="runner"&&roomKills>=roomQuota)||(alive===0&&(roomSpawned>=roomQuota||roomKills>=roomQuota||spawnQueue.length===0)))){doorOpen=true;roomsCleared++;if(firstRoomClearT<0)firstRoomClearT=runT;
   addScore(CORE.clear_bonus(level,roomIdx,roomDamage?0:1),P.x,P.z,"ROOM CLEAR");bankedScore=score; /* OSAKA FIT4 banked includes clear bonus */gainXp(roomDamage?12:18,"ROOM");stamp("room"+level+"-"+roomIdx,"Room clear floor "+(level+1));
   caption(roomType==="branch"?"CLEAR — CHOOSE ◀ LEFT / RIGHT ▶" /* OSAKA FIT7 caption short door labels mapNext only */:"CLEAR — GO "+doorDir(),"gold",1.6); /* OSAKA FIT3 doors one voice no caption cutin pile */sfx.door();sfx.stamp();
-  {const td=roomDoors().reduce((a,d)=>Math.abs(d.x-P.x)<Math.abs(a.x-P.x)?d:a,roomDoors()[0]);for(let k=0;k<10;k++)spawnOrb(P.x+(td.x-P.x)*k/9,P.z-2-k*1.15,1)} /* door dopamine essence trail to nearest frozen door */
+  {const td=roomDoors().reduce((a,d)=>{const ap=doorApproach(d),bp=doorApproach(a);return Math.hypot(ap[0]-P.x,ap[1]-P.z)<Math.hypot(bp[0]-P.x,bp[1]-P.z)?d:a},roomDoors()[0]),tp=doorApproach(td);for(let k=0;k<10;k++)spawnOrb(P.x+(tp[0]-P.x)*k/9,P.z+(tp[1]-P.z)*k/9,1)} /* door dopamine essence trail to nearest frozen door CONNECTED LAYOUT trail follows corridor */
   if(combo>0)comboT=Math.max(comboT,3);flowT=Math.max(flowT,1.2);drawMinimap()}}
 function checkDoors(){if(!doorOpen||augDraftOpen||pendingFloor!==null)return;const latchKey=levelLoop+":"+level+":"+roomIdx+":"+floorRooms.length;if(doorLatch===latchKey)return;const L=LV(); /* DOOR FIX ONCE latch no repeat trigger */
- for(const d of roomDoors())if(P.z<-L.bz+1.9&&Math.abs(P.x-d.x)<1.85){doorLatch=latchKey;doorOpen=false; /* DOORS NO CLIP trigger inside gap only DOOR FIX ONCE consume before rewards */
+ for(const d of roomDoors()){
+  const inside=d.side==="N"?(P.z<-L.bz+1.9&&Math.abs(P.x-d.pos)<1.85):d.side==="S"?(P.z>L.bz-1.9&&Math.abs(P.x-d.pos)<1.85):d.side==="E"?(P.x>L.bx-1.9&&Math.abs(P.z-d.pos)<1.85):(P.x<-L.bx+1.9&&Math.abs(P.z-d.pos)<1.85);
+  if(!inside)continue;
+  doorLatch=latchKey;doorOpen=false; /* DOORS NO CLIP trigger inside gap only DOOR FIX ONCE consume before rewards CONNECTED LAYOUT trigger in shared-wall gap */
   flowChain++;const fb=100+combo*10+flowChain*25;addScore(fb,P.x,P.z,"FLOW x"+flowChain); /* door dopamine flow bonus */
   gainHalo(1);if(combo>0)comboT=Math.max(comboT,3);
   burst(P.x,1.8,P.z,"#d4a017",36,8,.8,.17);sfx.perfect();floater(P.x,3.6,P.z,"FLOW x"+flowChain+" — CHAIN CARRIED","#ffdf3d");
-  if(d.choice){floorRooms.splice(roomIdx+1,0,d.choice);branchCount++;caption("BRANCH CHOSEN — "+d.label,"gold",1.4);stamp("branch-"+d.choice,"Branch "+d.label)}
+  pendingEntryPos=d.pos; /* CONNECTED LAYOUT corridor alignment carries through the wall */
+  if(d.choice){insertBranchRoom(d.choice,d.side);branchCount++;caption("BRANCH CHOSEN — "+d.label,"gold",1.4);stamp("branch-"+d.choice,"Branch "+d.label)}
   if(roomIdx>=floorRooms.length-1){advanceLevel();return}
   enterRoom(roomIdx+1);return}}
 function LV(){return LEVELS[districtIdx()]}
@@ -1852,7 +1980,7 @@ function losBlocked(x1,z1,x2,z2){const d=Math.hypot(x2-x1,z2-z1),n=Math.max(1,Ma
  for(let i=1;i<n;i++){const x=x1+(x2-x1)*i/n,z=z1+(z2-z1)*i/n;
   for(const b of LV().obstacles)if((b[5]==="void"||(b[4]||0)>1.15)&&Math.abs(x-b[0])<b[2]/2+.08&&Math.abs(z-b[1])<b[3]/2+.08)return true}return false}
 function setLevel(i,announceIt){level=((i%ACT_FLOORS)+ACT_FLOORS)%ACT_FLOORS;levelResonance=0;levelKills=0;mutation=level;pendingFloor=null;
- floorRooms=floorPlan(level);
+ floorRooms=floorPlan(level);floorLayout=[];buildFloorLayout(0);pendingEntryPos=0; /* CONNECTED LAYOUT one plan per floor */
  visitedRooms=new Set();const L=LV();
  if(announceIt){cutin("ACT "+(levelLoop+1)+" · FLOOR "+(level+1)+"/5"+(level===ACT_FLOORS-1?" ☠ BOSS":"")+" — "+L.name,L.sub+" · ☠ "+floorRooms.length+" ROOMS · DIE "+die); /* ROGUELIKE FLOOR GRAPH escalating floors loop die */
   caption("ACT "+(levelLoop+1)+" · F"+(level+1)+"/5","gold",1.4);sfx.door()}
@@ -2671,23 +2799,40 @@ function drawArena(t){const L=LV();
   box(b[0],oh+.11,b[1],b[2]+.3,.22,b[3]+.3,0,BONE);box(b[0],oh+.24,b[1],b[2]+.34,.07,b[3]+.34,0,BLOOD); /* dossier obstacle paper top blood edge */
   box(b[0],oh+.38,b[1],.3,.3,.3,t*1.5,BONE)}
  // ROOM WALLS + DOORS + CORRIDORS: whole level, not an arena
- {const doors=roomDoors(); /* DOORS EXIST AT ENTRY same gaps frames corridors locked or open no spawn clip corridor follows door */
+ {const doors=roomDoors(),entry=entryDoor(),openings=[...doors,entry]; /* DOORS EXIST AT ENTRY same gaps frames corridors locked or open no spawn clip corridor follows door CONNECTED LAYOUT entry arch joins previous room */
   const wallH=3.0;
-  // north wall segments leaving door gaps
-  let segs=[[-L.bx-1,L.bx+1]];
-  for(const d of doors){const out=[];for(const s of segs){if(d.x-2.05>s[0])out.push([s[0],d.x-2.05]);if(d.x+2.05<s[1])out.push([d.x+2.05,s[1]])}segs=out} /* DOORS NO CLIP gap flush corridor */
-  for(const s of segs)if(s[1]>s[0])box((s[0]+s[1])/2,wallH/2,-L.bz-1,s[1]-s[0],wallH,.7,0,MID);
-  box(0,.35,L.bz+1,L.bx*2+2,.7,.7,0,MID); // south entrance sill, camera never blocked
-  box(-L.bx-1,.9,0,.7,1.8,L.bz*2+2,0,MID);box(L.bx+1,.9,0,.7,1.8,L.bz*2+2,0,MID);box(-L.bx-1,1.95,0,.9,.3,L.bz*2+2,0,SILVER);box(L.bx+1,1.95,0,.9,.3,L.bz*2+2,0,SILVER);
-  for(const d of doors){ // corridor beyond door + frame + locked bars / open glow
-   box(d.x,-.4,-L.bz-5,4.6,.8,8,0,L.floor);
-   box(d.x-2.35,wallH/2,-L.bz-5,.6,wallH,8,0,MID);box(d.x+2.35,wallH/2,-L.bz-5,.6,wallH,8,0,MID);
-   box(d.x-1.92,2,-L.bz-1,.34,4,.56,0,BONE);box(d.x+1.92,2,-L.bz-1,.34,4,.56,0,BONE);box(d.x-1.92,2,-L.bz-.68,.38,4,.12,0,BLOOD);box(d.x+1.92,2,-L.bz-.68,.38,4,.12,0,BLOOD); /* door paper frame blood edge */ /* door posts inside gap no wall clip */
-   box(d.x,4.15,-L.bz-1,3.7,.45,.55,0,doorOpen?GOLD:BLOOD);
-   box(d.x,3.4,-L.bz-1,.34,3.6,.34,0,doorOpen?GOLD:BLOOD); // objective marker light pillar
-   box(d.x,5.6+Math.sin(t*4)*.35,-L.bz-1,.85,.85,.85,t*2.4,doorOpen?GOLD:BLOOD,0,.78); // objective marker diamond
-   if(doorOpen){for(let i=0;i<5;i++)box(d.x,0.25+i*.02,-L.bz-1.6-i*1.1,3.2,.12,.8,0,GOLD)}
-   else{for(let i=-2;i<=2;i++)box(d.x+i*.68,1.7,-L.bz-1,.16,3.4,.16,0,BLOOD);box(d.x,1.7,-L.bz-.8,3.4,.3,.14,0,BLOOD,0,.62);box(d.x,1.7,-L.bz-.8,3.4,.3,.14,0,BLOOD,0,-.62)} /* locked door red X */}
+  const segsFor=(side,half)=>{let segs=[[-half-1,half+1]];
+   for(const d of openings.filter(o=>o.side===side)){const out=[];for(const sg of segs){if(d.pos-2.05>sg[0])out.push([sg[0],d.pos-2.05]);if(d.pos+2.05<sg[1])out.push([d.pos+2.05,sg[1]])}segs=out}
+   return segs.filter(sg=>sg[1]>sg[0])}; /* DOORS NO CLIP gap flush corridor */
+  for(const sg of segsFor("N",L.bx))box((sg[0]+sg[1])/2,wallH/2,-L.bz-1,sg[1]-sg[0],wallH,.7,0,MID);
+  for(const sg of segsFor("S",L.bx))box((sg[0]+sg[1])/2,.35,L.bz+1,sg[1]-sg[0],.7,.7,0,MID); // south sill low, camera never blocked
+  for(const side of["W","E"]){const x=side==="W"?-L.bx-1:L.bx+1;
+   for(const sg of segsFor(side,L.bz)){box(x,.9,(sg[0]+sg[1])/2,.7,1.8,sg[1]-sg[0],0,MID);box(x,1.95,(sg[0]+sg[1])/2,.9,.3,sg[1]-sg[0],0,SILVER)}}
+  const drawJoin=(d,isEntry)=>{
+   const nv=DIRV[d.side],tv=[-nv[1],nv[0]],cx=d.x,cz=d.z,horiz=d.side==="N"||d.side==="S";
+   const ccx=cx+nv[0]*4.2,ccz=cz+nv[1]*4.2;
+   box(ccx,-.4,ccz,horiz?4.6:8.4,.8,horiz?8.4:4.6,0,L.floor); /* CONNECTED LAYOUT corridor floor joins the two rooms */
+   for(const ts of[-1,1])box(ccx+tv[0]*2.35*ts,wallH/2,ccz+tv[1]*2.35*ts,horiz?.6:8.4,wallH,horiz?8.4:.6,0,MID);
+   const mx=cx+nv[0]*10.5,mz=cz+nv[1]*10.5;
+   box(mx,-.45,mz,horiz?11:7,.7,horiz?7:11,0,L.floor); /* CONNECTED LAYOUT next room mouth visible through corridor */
+   box(mx+nv[0]*3.5,1.5,mz+nv[1]*3.5,horiz?11:.7,3,horiz?.7:11,0,"#1c1f27");
+   for(const ts of[-1,1])box(mx+tv[0]*5.5*ts,1.5,mz+tv[1]*5.5*ts,horiz?.7:7,3,horiz?7:.7,0,"#1c1f27");
+   for(const ts of[-1,1]){
+    box(cx+tv[0]*1.92*ts,2,cz+tv[1]*1.92*ts,horiz?.34:.56,4,horiz?.56:.34,0,BONE);
+    box(cx+tv[0]*1.92*ts-nv[0]*.32,2,cz+tv[1]*1.92*ts-nv[1]*.32,horiz?.38:.12,4,horiz?.12:.38,0,BLOOD)} /* door paper frame blood edge */ /* door posts inside gap no wall clip */
+   box(cx,4.15,cz,horiz?3.7:.55,.45,horiz?.55:3.7,0,isEntry?BONE:doorOpen?GOLD:BLOOD);
+   if(!isEntry){
+    box(cx,3.4,cz,.34,3.6,.34,0,doorOpen?GOLD:BLOOD); // objective marker light pillar
+    box(cx,5.6+Math.sin(t*4)*.35,cz,.85,.85,.85,t*2.4,doorOpen?GOLD:BLOOD,0,.78); // objective marker diamond
+    box(mx,2.6+Math.sin(t*3)*.25,mz,.7,.7,.7,t*2,doorOpen?GOLD:BLOOD,0,.78);
+    if(doorOpen){for(let i=0;i<5;i++)box(cx+nv[0]*(1.6+i*1.1),0.25+i*.02,cz+nv[1]*(1.6+i*1.1),horiz?3.2:.8,.12,horiz?.8:3.2,0,GOLD)}
+    else{for(let i=-2;i<=2;i++)box(cx+tv[0]*i*.68,1.7,cz+tv[1]*i*.68,.16,3.4,.16,0,BLOOD);
+     if(horiz){box(cx,1.7,cz-nv[1]*.2,3.4,.3,.14,0,BLOOD,0,.62);box(cx,1.7,cz-nv[1]*.2,3.4,.3,.14,0,BLOOD,0,-.62)}
+     else{box(cx-nv[0]*.2,1.7,cz,.14,.3,3.4,0,BLOOD,.62);box(cx-nv[0]*.2,1.7,cz,.14,.3,3.4,0,BLOOD,-.62)}} /* locked door red X */}
+   else{for(let i=-2;i<=2;i++)box(cx+tv[0]*i*.68,1.55,cz+tv[1]*i*.68,.14,3.1,.14,0,BONE);
+    box(cx,3.35,cz,horiz?3.4:.4,.32,horiz?.4:3.4,0,BLOOD)}}; /* CONNECTED LAYOUT entry gate sealed behind saint, previous room still visible */
+  for(const d of doors)drawJoin(d,false);
+  drawJoin(entry,true);
   if(roomType==="loot"&&!lootTaken){box(0,.65,-1.5,2,1.3,1.4,0,"#5c0a13");box(0,1.45,-1.5,2.2,.35,1.6,0,GOLD);
    box(0,2.1,-1.5,.6,.6,.6,t*2,GOLD)}}
  for(const pf of platforms){box(pf.x,pf.h/2,pf.z,pf.w,pf.h,pf.d,0,"#262a33");box(pf.x,pf.h+.08,pf.z,pf.w+.3,.16,pf.d+.3,0,BONE);box(pf.x,pf.h+.18,pf.z,pf.w+.36,.07,pf.d+.36,0,GOLD);for(const sx of[-1,1])for(const sz of[-1,1])box(pf.x+sx*(pf.w/2-.3),pf.h/2,pf.z+sz*(pf.d/2-.3),.28,pf.h,.28,0,INK); /* platform bone gold supports */
@@ -3386,6 +3531,6 @@ function frame(now){requestAnimationFrame(frame);
  render(elapsed); // game-time render: slow-mo/hitstop never desync animation
  {const mk=$("saintMark");if(mk){const pp=(typeof project==="function"&&typeof P!=="undefined"&&P)?project(P.x,1.6,P.z):null;if(pp&&mode==="play") /* OSAKA paused ghost saint marker play only */{mk.style.display="block";mk.style.left=Math.max(42,Math.min(innerWidth-42,pp[0]))+"px";mk.style.top=Math.max(42,Math.min(innerHeight-96,pp[1]))+"px" /* OSAKA FIT8 saint beacon label never clipped */;mk.dataset.edge=(pp[0]<34||pp[0]>innerWidth-34||pp[1]<34||pp[1]>innerHeight-64)?"1":"" /* OSAKA FIT6 saint beacon labelled never lost edge clamp */}else mk.style.display="none"}} /* 4D REWRITE saint visible clamped marker never lost */
  syncFloaters()}
-window.__SAINT={build:"4D-REWRITE-UI-COMBAT-OSAKA-FIT8-WAKE-LOCK-FOCUS-GUARD-WAKE-RETRY-PAD-GUARD-CHARGE-OWNER-2026-12-30-PAD-HANDOFF-CHARGE-READ-MOUSE-GUARD-UT-READY-TONE-MOUSE-DECAY-RESIZE-GUARD-MUTE-GUARD-SHOP-DRAFT-GUARD-BOSS-ECHO-GUARD-TYPEWRITER-GUARD-QUEUE-GUARD-OVERLAY-GUARD-SECOND-RUN-GUARD-PAUSE-TYPE-GUARD",quitToTitle,pauseGame,freshStats,resetRunStats,renderArchive,teardownHUD,refreshTitleCounts,showBest,updateHUD,shortDoorLabel,elapsed:()=>elapsed,runT:()=>runT,stats:()=>({...runStats}),startRun,enterRoom,setLevel,queue,update:(dt)=>update(dt),setTouch:(x,z)=>{noteInput("touch");touchMove={x,z}},buffer:()=>buffer.map(b=>b.action),damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,gainBeat,releaseResonance,checkDoors,advanceLevel,pickAugDraft,openAugDraft,resonanceName,nextResonanceName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,roomDoors,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,chargeRead,chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,typeCase,cancelTypeCase,mouseGuardClaim,mouseGuardNeed,switchWeapon,mouseGuardViewport,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,cycleLock,renderWheel,selectWheel,moveWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,layoutAudit:()=>layoutAuditCache,layoutRepairs:()=>layoutRepairs,collide,moveActor,losBlocked,bulletPattern,styleRank,gainStyle,routeEffect,style:()=>({pts:stylePts,rank:styleRank(),route:[...routeHist]}),shots:()=>shots,dailySeed,hashSeed,checkSynergies,seedStream,seedProgression,pickAugChoices,pickBoss,BOSS_ROSTER,boss:()=>curBoss,state:()=>({mode,pauseWhy:($("pauseWhy")||{}).textContent||"",wakeRetries:wakeLockRetries,wakeHeld:!!wakeLockSentinel,padIndex,padLost,chargeSrc,lastNonPad,padDrove,mouseTravel:Math.round(mouseGuard.path),mouseNeed:mouseGuardNeed(),mouseStale:mouseGuardStale,shopDraftPending,bossEchoPending:!!bossEchoPending,caseTyping:!!caseTypeTimer,caseTypePending:!!caseTypePending,caseTypeIdx:caseTypePending?caseTypePending.i:-1,chargeTier:chargeRead(P.charge,utAbsorbed,P.charging).tier,chargeReady:chargeRead(P.charge,utAbsorbed,P.charging).ready,chargeCued:Object.keys(chargeCued),runSeed,seedMode,seedTier:seedProgression().tier,seedRoute:seedProgression().route,floorSeed:floorSeed(),draftCount,score,bankedScore,room,roomsEntered,runKills,roomsCleared, /* OSAKA FIT4 state room banked kills */runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],roomType,roomIdx,level,levelLoop,act:levelLoop+1,district:districtIdx(),bossName:curBoss?curBoss.name:null,bossRooms:floorRooms.length-1-roomIdx,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,doors:roomDoors(),timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,augDraftOpen,lockKind:lockTarget?lockTarget.kind:null,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},lastInput,aimMode,buffer:buffer.map(b=>b.action),px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,resonance,resonanceCount,resonanceStyle:{...resonanceStyle},resonanceLast,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q})),gatesList:LV().gates.map(g=>[...g]),layout:layoutAuditCache,layoutRepairs,shots:shots.length,graze:grazeCount,grazeChain,stylePts,styleRank:styleRank(),waveNum,magnetT,officerCount,auto:{orbit:P.autoOrbit,fan:P.autoFan,nova:P.autoNova}})};
+window.__SAINT={build:"4D-REWRITE-UI-COMBAT-OSAKA-FIT8-WAKE-LOCK-FOCUS-GUARD-WAKE-RETRY-PAD-GUARD-CHARGE-OWNER-2026-12-30-PAD-HANDOFF-CHARGE-READ-MOUSE-GUARD-UT-READY-TONE-MOUSE-DECAY-RESIZE-GUARD-MUTE-GUARD-SHOP-DRAFT-GUARD-BOSS-ECHO-GUARD-TYPEWRITER-GUARD-QUEUE-GUARD-OVERLAY-GUARD-SECOND-RUN-GUARD-PAUSE-TYPE-GUARD-CONNECTED-LAYOUT",quitToTitle,pauseGame,freshStats,resetRunStats,renderArchive,teardownHUD,refreshTitleCounts,showBest,updateHUD,shortDoorLabel,elapsed:()=>elapsed,runT:()=>runT,stats:()=>({...runStats}),startRun,enterRoom,setLevel,queue,update:(dt)=>update(dt),setTouch:(x,z)=>{noteInput("touch");touchMove={x,z}},buffer:()=>buffer.map(b=>b.action),damageEnemy,spawnEnemy,enemies:()=>enemies,player:()=>P,gainBeat,releaseResonance,checkDoors,advanceLevel,pickAugDraft,openAugDraft,resonanceName,nextResonanceName,slash,heavyStrike,doorX,doorDir,doorClear,doorPick,roomDoors,drawMinimap,spawnOrb,endRun,throwShuriken,jumpSaint,releaseUT,chargeRead,chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,typeCase,cancelTypeCase,mouseGuardClaim,mouseGuardNeed,switchWeapon,mouseGuardViewport,WEAPONS,hitProp,groundYAt,karmaRank,gainXp,gainHalo,buyMeta,rouletteCosts,toggleWheel,closeWheel,pickRoulette,cycleLock,renderWheel,selectWheel,moveWheel,confirmWheel,saintTaunt,gainTension,drawWeaponModel,grantAug:id=>{const a=AUGS.find(x=>x.id===id);if(a){P.augs[id]=(P.augs[id]||0)+1;a.apply();checkSynergies()}return runSynergies},grantRelic,applyShrine,floorPlan,branchPair,buildFloorLayout,insertBranchRoom,entryPoint,entryDoor,doorApproach,fitRoomGameplay,shapeAt,ROOM_SHAPES,SHAPE_DIMS,pointInRoom,safePoint,layoutAudit:()=>layoutAuditCache,layoutRepairs:()=>layoutRepairs,collide,moveActor,losBlocked,bulletPattern,styleRank,gainStyle,routeEffect,style:()=>({pts:stylePts,rank:styleRank(),route:[...routeHist]}),shots:()=>shots,dailySeed,hashSeed,checkSynergies,seedStream,seedProgression,pickAugChoices,pickBoss,BOSS_ROSTER,boss:()=>curBoss,state:()=>({mode,pauseWhy:($("pauseWhy")||{}).textContent||"",wakeRetries:wakeLockRetries,wakeHeld:!!wakeLockSentinel,padIndex,padLost,chargeSrc,lastNonPad,padDrove,mouseTravel:Math.round(mouseGuard.path),mouseNeed:mouseGuardNeed(),mouseStale:mouseGuardStale,shopDraftPending,bossEchoPending:!!bossEchoPending,caseTyping:!!caseTypeTimer,caseTypePending:!!caseTypePending,caseTypeIdx:caseTypePending?caseTypePending.i:-1,chargeTier:chargeRead(P.charge,utAbsorbed,P.charging).tier,chargeReady:chargeRead(P.charge,utAbsorbed,P.charging).ready,chargeCued:Object.keys(chargeCued),runSeed,seedMode,seedTier:seedProgression().tier,seedRoute:seedProgression().route,floorSeed:floorSeed(),draftCount,score,bankedScore,room,roomsEntered,runKills,roomsCleared, /* OSAKA FIT4 state room banked kills */runRelics:runRelics.map(r=>r.id),runCurses:runCurses.map(c=>c.id),runBlessings:runBlessings.map(b=>b.id),runSynergies:[...runSynergies],floorRooms:[...floorRooms],floorLayout:floorLayout.map(n=>({...n})),entryHeading:entryHeading(),entrySide:entrySide(),exitDir:exitDir(),roomType,roomIdx,level,levelLoop,act:levelLoop+1,district:districtIdx(),bossName:curBoss?curBoss.name:null,bossRooms:floorRooms.length-1-roomIdx,roomQuota,roomSpawned,roomKills,bossDown,pendingFloor,doorOpen,doors:roomDoors(),timer,runT,ashes:store.ashes,meta:store.meta,enemies:enemies.length,combo,karma,karmaRank:karmaRank(),utAbsorbed,utCount,obliterations,platforms:platforms.length,hazards:hazards.length,props:roomProps.filter(x=>!x.used).length,secretFound:secret?secret.found:false,weapon:WEAPONS[curWeapon].name,weaponSwitches,setpieceName,roulette,rouletteCd,wheelOpen,wheelSel,wheelLast,augDraftOpen,lockKind:lockTarget?lockTarget.kind:null,tension,unleashT,tauntCd,swapStrikeCd,saintLv,saintXp,xpNext:xpNext(),weaponMastery:[...weaponMastery],metaUp:store.metaUp,bx:LV().bx,bz:LV().bz,roomShape,roomSizeClass,roomArea,roomPace,shapeAt,obstacles:LV().obstacles.map(b=>[...b]),platformsList:platforms.map(q=>({...q})),hazardsList:hazards.map(q=>({...q})),propsList:roomProps.map(q=>({...q})),secretPos:secret?{x:secret.x,z:secret.z}:null,enemyKinds:enemies.map(e=>e.kind),thornT,titheT,verdictT,playerY:P.y,viewAspect,portraitMix,qualityScale,frameEma,canvasW:cv.width,canvasH:cv.height,touchMove:{...touchMove},lastInput,aimMode,buffer:buffer.map(b=>b.action),px:P.x,pz:P.z,gates:gates.map(g=>({...g})),ghostGap,chapter,utCd,lastAttack,resonance,resonanceCount,resonanceStyle:{...resonanceStyle},resonanceLast,orbs:orbs.length,spawnQueue:spawnQueue.length,doorX:doorX(),subRooms:subRooms.map(q=>({...q})),gatesList:LV().gates.map(g=>[...g]),layout:layoutAuditCache,layoutRepairs,shots:shots.length,graze:grazeCount,grazeChain,stylePts,styleRank:styleRank(),waveNum,magnetT,officerCount,auto:{orbit:P.autoOrbit,fan:P.autoFan,nova:P.autoNova}})};
 requestAnimationFrame(frame);
 </script></body></html>

@@ -266,6 +266,59 @@ try{
  for(let i=0;i<240;i++)S.update(1/60); // enemies path/detour, no crash/stuck-state
  const st8=S.state();if(!st8||st8.mode==='title')fails++;
 }catch(err){console.error('osaka fit8 assert',err);fails++}
+
+// CONNECTED LAYOUT asserts: one floor plan, adjacent cells, spatial doors, branch fork joins layout, entry continuity
+try{
+ let turns=0,sideExits=0;
+ for(let floor=0;floor<5;floor++){
+  S.startRun(20261230+floor);S.setLevel(floor);
+  const st=S.state(),lay=st.floorLayout;
+  if(lay.length!==st.floorRooms.length)fails++;
+  const seen=new Set();
+  for(let i=0;i<lay.length;i++){
+   const k=lay[i].gx+','+lay[i].gy;if(seen.has(k))fails++;seen.add(k);
+   if(i>0){
+    if(Math.abs(lay[i].gx-lay[i-1].gx)+Math.abs(lay[i].gy-lay[i-1].gy)!==1)fails++;
+    if(lay[i].dir==='E'||lay[i].dir==='W'){turns++;sideExits++}
+    const want=lay[i].dir==='N'?[0,-1]:lay[i].dir==='E'?[1,0]:[-1,0];
+    if(lay[i].gx-lay[i-1].gx!==want[0]||lay[i].gy-lay[i-1].gy!==want[1])fails++;
+   }
+   S.enterRoom(i,true);
+   const s2=S.state(),doors=S.roomDoors();
+   if(s2.roomType==='branch'){
+    if(doors.length!==2||doors[0].side!=='W'||doors[1].side!=='E')fails++;
+   }else if(i<lay.length-1){
+    if(doors.length!==1||doors[0].side!==lay[i+1].dir)fails++;
+   }
+   const ep=S.entryPoint();
+   if(Math.hypot(s2.px-ep[0],s2.pz-ep[1])>3.5)fails++;
+   if(!s2.layout||!s2.layout.ok)layoutFails++;
+  }
+ }
+ if(turns<3||sideExits<3)fails++; // plan actually turns, not a north strip
+ // Branch fork: chosen west room becomes layout cell, suffix stays adjacent, entry comes through east wall heading west
+ S.startRun(777001);S.setLevel(0);
+ let bi=S.state().floorRooms.indexOf('branch');
+ S.enterRoom(bi,true);
+ const before=S.state().floorLayout.map(n=>({...n}));
+ S.insertBranchRoom('loot','W');
+ let st=S.state();
+ if(st.floorRooms[bi+1]!=='loot')fails++;
+ if(st.floorLayout[bi+1].gx!==before[bi].gx-1||st.floorLayout[bi+1].gy!==before[bi].gy||st.floorLayout[bi+1].dir!=='W')fails++;
+ for(let i=1;i<st.floorLayout.length;i++)
+  if(Math.abs(st.floorLayout[i].gx-st.floorLayout[i-1].gx)+Math.abs(st.floorLayout[i].gy-st.floorLayout[i-1].gy)!==1)fails++;
+ S.enterRoom(bi+1,true);st=S.state();
+ if(st.entryHeading!=='W'||st.entrySide!=='E')fails++;
+ if(st.px<st.bx-4.5)fails++; // entered from east wall
+ // Loot node fits gameplay: calm centre, clear it, walk north corridor into next room from south
+ const pl=S.player();pl.x=0;pl.z=-1.5;S.update(1/30);
+ if(!S.state().doorOpen)fails++;
+ const door=S.roomDoors()[0],ap=S.doorApproach(door);
+ pl.x=ap[0];pl.z=door.side==='N'?-st.bz+1.2:ap[1];S.checkDoors();
+ st=S.state();
+ if(st.roomIdx!==bi+2)fails++;
+ if(st.entryHeading!=='N'||st.pz<st.bz-4.5)fails++;
+}catch(err){console.error('connected layout assert',err);fails++}
 repairs=S.layoutRepairs();
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
