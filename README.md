@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat67
-Stamp: `BUILD 2026-12-30 · v67 TIMER CASEBAR`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat68
+Stamp: `BUILD 2026-12-30 · v68 VERDICT TOUCH`
 
 
 GIANT LEVEL + DECEM VERDICT (Lena order, research + DAO + element audit):
@@ -17,7 +17,7 @@ drop an Isaac-style reward. Roulette is replaced by DECEM VERDICT: one
 power button, full halo fires instantly in-world, the current weapon
 owns the power (Katana Petal Verdict, Claws Thorn Halo, Staff Second
 Hand), full halo doubles essence as Gold Tithe until spent, and swap
-swaps power. Tension rises on hits/kills/taunts and feeds halo; T taunts, full tension unleashes; boss pedestal obeys draft aug caps/unlocks; slash magnetism
+swaps power. Tension rises on hits/kills/taunts and feeds halo; T taunts, full tension unleashes; boss pedestal obeys draft aug caps/unlocks; touch VERDICT button (was HALO) glows gold with its label when castable, mirroring the desktop ready button and discounted cost; verdict aug copy names its weapon (Katana/Claws/Staff), no Roulette 1/2/4; slash magnetism
 and chain finisher rebuilt; no RUST/WASM text in the UI.
 
 FLOOR GRAPH (Lena order): each floor is now generated as a graph, not a
@@ -108,7 +108,7 @@ rank — last live definitions kept), 12 bosses with named patterns
 tomorrow/broken hour...), 4 floors + boss floor endless cycles, no
 cash-out doors.
 
-Controls: WASD move · J/LMB slash · K/RMB weave · SPACE jump · Q roulette ·
+Controls: WASD move · J/LMB slash · K/RMB weave · SPACE jump · Q/C verdict ·
 R swap · T taunt · M mute. Touch stick + buttons, gamepad.
 
 Osaka CB9 fixes on 4D base: HUD overlap/ghost/clip lanes + teardown, stats/timer full reset (elapsed/runT), archive metadata (seed/room/score/time, legacy stamps) + cached capped render, roulette/stamp toast one-voice (no caption duplicates), short door labels, HUD/minimap write caches.

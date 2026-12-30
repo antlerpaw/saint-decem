@@ -602,7 +602,12 @@ chk("big update verdict button", 'id="verdictBtn"' in html and "castVerdict()}; 
 chk("big update art declutter", 'pf.d+.36,0,"#3a3442") /* BIG UPDATE platform dark top' in html and "i%5===0?trim" in html)
 chk("officer aura ring", "OFFICER AURA ring shows buff radius" in html and "windup token diamond" in html)
 chk("officer aura stamp", "OFFICER AURA" in html)
-chk("timer casebar", "TIMER CASEBAR clock always readable" in html and "v67 TIMER CASEBAR</div>" in html)
+chk("timer casebar", "TIMER CASEBAR clock always readable" in html)
+# VERDICT TOUCH v68: touch button said HALO but cast VERDICT, no ready state on phone; aug copy said Roulette 1/2/4
+chk("verdict touch label", 'data-t="roulette" aria-label="Cast DECEM VERDICT"' in html and "<span>VERDICT</span>" in html and 'aria-label="HALO"' not in html)
+chk("verdict touch ready", 'tb.classList.toggle("ready",roulette>=verdictCost())' in html and '.tbtn[data-t="roulette"].ready' in html)
+chk("verdict touch aug copy", "Roulette 1:" not in html and "Roulette 2:" not in html and "Roulette 4:" not in html and "Claws verdict:" in html and "VERDICT COST -5" in html)
+chk("verdict touch stamp", "v68 VERDICT TOUCH</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
