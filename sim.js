@@ -379,6 +379,7 @@ try{ // BOSS EXIT KEEP sim assert: kill boss, leave, return -> bossDown restored
   if(!S.state().bossDown)fails++;
   if(S.gateLocked(bi,{target:-1}))fails++}
 }catch(err){console.error('boss exit keep assert',err);fails++}
+if(!/PAD DRAFT GUARD draft owns D-pad/.test(html)||!/PAD DRAFT GUARD A confirms/.test(html)||/padSel=\(padSel\+3\)%4/.test(html))fails++; // PAD DRAFT sim assert
 if(!/KEY RELEASE GUARD one focus-loss release/.test(html)||(html.match(/releaseKeys\(\)/g)||[]).length<3||!/document\.hidden\)\{releaseKeys\(\);cancelCharge\(\);releaseTouch\(\)\}/.test(html))fails++; // KEY RELEASE sim assert
 if(!/TOUCH RELEASE GUARD full re-dock/.test(html)||(html.match(/releaseTouch\(\)/g)||[]).length<7)fails++; // TOUCH RELEASE sim assert
 if(!/STICK ANCHOR dock yields to floating/.test(html)||/left:12px!important/.test(html))fails++; // STICK ANCHOR sim assert

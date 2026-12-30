@@ -1235,7 +1235,7 @@ html,body{width:100%!important;max-width:100%!important;overflow:hidden!importan
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE --><div id="buildStamp">BUILD 2026-12-30 · v106 LEVEL CHOICE</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT --><div id="buildStamp">BUILD 2026-12-30 · v107 PAD DRAFT</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -2392,17 +2392,18 @@ function pollPad(dt){const g=pad();if(!g)return null;
  if(b(7)){noteInput("gamepad");if(mode==="play"){startCharge("pad");queue("slash")}}
  if(g.buttons[7]&&!g.buttons[7].pressed&&chargeSrc==="pad")releaseCharge("pad") /* CHARGE OWNER idle RT never steals keyboard mouse touch charge */
  if(b(6))queue("dodge");                  // LT weave
- if(b(0)){if(wheelOpen)confirmWheel();else if(mode==="play")jumpSaint();else if(mode==="draft")pickChoice(padSel);
+ if(b(0)){if(wheelOpen)confirmWheel();else if(augDraftOpen)pickAugDraft(padSel>=draftChoices.length?-1:padSel);else if(mode==="play")jumpSaint();else if(mode==="draft")pickChoice(padSel>=draftChoices.length?-1:padSel); /* PAD DRAFT GUARD A confirms the highlighted choice in both drafts, skip slot maps to -1, never jumps through a level-up choice */
   else if(mode==="title"||mode==="end")startRun()}
  if(b(3))toggleWheel();                   // Y roulette list
  if(b(4))cycleLock();                     // LB lock-on
  padGuard=!!(g.buttons[12]&&g.buttons[12].pressed); // D-pad up guard hold
  if(wheelOpen){if(b(12)||b(14))moveWheel(-1);if(b(13)||b(15))moveWheel(1)} /* old list gamepad cycle A confirm */
- if(b(2))queue("slash"); if(b(15)&&!wheelOpen)throwShuriken(); if(b(14)&&!wheelOpen)saintTaunt(); // X slash, D-right shuriken
+ if(b(2))queue("slash"); const draftNav=mode==="draft"||augDraftOpen; /* PAD DRAFT GUARD draft owns D-pad before shuriken/taunt consume the edge */
+ if(draftNav){const slots=draftChoices.length+1;if(b(14))padSel=(padSel+slots-1)%slots;if(b(15))padSel=(padSel+1)%slots;highlightChoices();highlightAugDraft()} /* PAD DRAFT GUARD one D-pad nav for room draft and level-up draft, skip is the last slot */
+ else{if(b(15)&&!wheelOpen)throwShuriken();if(b(14)&&!wheelOpen)saintTaunt()} // X slash, D-right shuriken
  if(b(1))queue("dodge"); if(b(5))switchWeapon(); // B weave RB weapon
  if(b(9)){if(mode==="play")pauseGame(true);else if(mode==="pause")pauseGame(false)} // Start
- if(mode==="draft"){
-  if(b(14))padSel=(padSel+3)%4; if(b(15))padSel=(padSel+1)%4; highlightChoices()} /* draft skip gamepad fourth slot */
+ /* PAD DRAFT GUARD dead second D-pad read removed: padPressed edge was already consumed above */
  updatePrompt();return mv}
 /* MOBILE COMBAT ABSOLUTE floating thumb stick rescaled deadzone curve multitouch */
 let touchMove={x:0,z:0};let releaseTouch=()=>{touchMove={x:0,z:0}}; /* TOUCH RELEASE GUARD one release path, stick block installs the full re-dock */
@@ -2702,6 +2703,7 @@ function renderChoices(){const box=$("choices");box.innerHTML="";
  {const b=document.createElement("button");b.className="choice skipChoice"; /* AMAZING GAME draft skip with teeth decline pays essence halo */
   b.innerHTML='<div class="key">0</div>'+IC("orb")+'<h3>SKIP</h3><div class="rare">LEAN BUILD</div><p>+18 ◆ · +6 halo</p>';
   b.onclick=()=>pickChoice(-1);box.appendChild(b)}highlightChoices()}
+function highlightAugDraft(){document.querySelectorAll("#augDraft .augPick").forEach((el,i)=>{el.style.outline=(lastInput==="gamepad"&&i===padSel)?"3px solid #d4a017":""})} /* PAD DRAFT GUARD level-up choices show the pad cursor like room draft */
 function highlightChoices(){[...$("choices").children].forEach((el,i)=>{
  el.style.outline=(lastInput==="gamepad"&&i===padSel)?"3px solid #d4a017":""})}
 function pickChoice(i){if(mode!=="draft")return;audio();
@@ -3741,14 +3743,14 @@ function cancelShopDraft(){shopDraftPending=false;if(shopDraftTimer){clearTimeou
 function scheduleBossEcho(e,kind){bossEchoPending={e,kind};if(bossEchoTimer)clearTimeout(bossEchoTimer);bossEchoTimer=setTimeout(bossEchoFire,420)} /* BOSS ECHO GUARD phase3 echo is pending state, not a bare timer: pause or draft defers it instead of silently eating it, a dead or departed boss cancels it, it never fires from a stale boss into a new room or run */
 function bossEchoFire(){bossEchoTimer=null;const q=bossEchoPending;if(!q)return;if(mode==="pause"||mode==="draft"||augDraftOpen){bossEchoTimer=setTimeout(bossEchoFire,250);return} /* BOSS ECHO GUARD pause and draft defer the echo, never drop it */bossEchoPending=null;if(mode!=="play"||q.e.dead||!enemies.includes(q.e))return; /* BOSS ECHO GUARD stale boss never fires into a new room or run */bulletPattern(q.e,q.kind)}
 function cancelBossEcho(){bossEchoPending=null;if(bossEchoTimer){clearTimeout(bossEchoTimer);bossEchoTimer=null}} /* BOSS ECHO GUARD cancel on teardown and new run */
-function openAugDraft(){if(augDraftOpen)return; /* BULLET-TIME DRAFT UPGRADE SPAM FIX draft opens once */ if(wheelOpen){wheelOpen=false;document.body.classList.remove("wheelopen");$("wheel").className="panel"} /* OVERLAY GUARD level-up draft closes the roulette unspent, one overlay owns bullet-time and the Digit keys */ draftChoices=pickAugChoices();if(!draftChoices.length){caption("MAXED ↑","gold",1.2);afterAugDraft();return} /* FLOORS FIX no empty draft softlock */ augDraftOpen=true;augDraftT=pendingFloor!==null?15:12; /* LEVEL CHOICE time to actually choose */
+function openAugDraft(){if(augDraftOpen)return; /* BULLET-TIME DRAFT UPGRADE SPAM FIX draft opens once */ if(wheelOpen){wheelOpen=false;document.body.classList.remove("wheelopen");$("wheel").className="panel"} /* OVERLAY GUARD level-up draft closes the roulette unspent, one overlay owns bullet-time and the Digit keys */ draftChoices=pickAugChoices();if(!draftChoices.length){caption("MAXED ↑","gold",1.2);afterAugDraft();return} /* FLOORS FIX no empty draft softlock */ augDraftOpen=true;padSel=0;augDraftT=pendingFloor!==null?15:12; /* LEVEL CHOICE time to actually choose */ /* PAD DRAFT GUARD pad cursor starts on first choice every level */
  const el=$("augDraft");
  el.innerHTML="<h2>⬆ CHOOSE 1</h2>"+
   draftChoices.map((a,i)=>"<button class='augPick' data-aug='"+i+"'>"+IC(augIcon(a.id))+"<span><b>"+a.name+"</b><small>"+a.desc+"</small></span><span class='cost'>"+a.rare+((P.augs[a.id]||0)?" x"+P.augs[a.id]:"")+synergyHint(a)+"</span></button>").join("")+
   "<button class='augPick' data-aug='-1'>"+IC("orb")+"<span><b>SKIP</b><small>+18 ◆ · +6 halo</small></span><span class='cost'>0</span></button>"; /* AMAZING GAME synergy preview duo hint aug draft skip */
  el.querySelectorAll("[data-aug]").forEach(b=>b.addEventListener("pointerdown",e=>{
   e.preventDefault();e.stopPropagation();noteInput(e.pointerType==="touch"?"touch":"keyboard");pickAugDraft(+b.dataset.aug)})); /* MOUSE GUARD mouse aug pick claims keyboard, not touch prompts */ /* MOBILE PORTRAIT draft tap picks */
- el.className="panel on";sfx.hack()}
+ el.className="panel on";highlightAugDraft();sfx.hack()} /* PAD DRAFT GUARD cursor visible from open when pad drove last */
 function closeAugDraft(){augDraftOpen=false;$("augDraft").className="panel"}
 function pickAugDraft(i){if(!augDraftOpen)return;
  if(i<0){essence+=18;gainHalo(6);closeAugDraft();if(levelUpsPending>0)levelUpsPending--;
