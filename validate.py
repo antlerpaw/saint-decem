@@ -470,6 +470,19 @@ for _n,_t in [("second run guard stamp","OVERLAY GUARD \u00b7 SECOND RUN GUARD")
  ("second run guard build id","OVERLAY-GUARD-SECOND-RUN-GUARD")]:
     chk(_n,_t in html)
 chk("second run guard no inline none teardown",'e.style.display="none"' not in html)
+for _n,_t in [("pause type guard stamp","SECOND RUN GUARD \u00b7 PAUSE TYPE GUARD"),
+ ("pause type guard pending state","PAUSE TYPE GUARD pending case note survives pause, frozen mid-word"),
+ ("pause type guard freeze","PAUSE TYPE GUARD pause freezes the typer mid-word"),
+ ("pause type guard resume exact","PAUSE TYPE GUARD resume re-arms the frozen note from the exact character"),
+ ("pause type guard filed while paused","PAUSE TYPE GUARD a note filed while paused waits frozen for resume"),
+ ("pause type guard pause site","PAUSE TYPE GUARD manual, blur, pad and context-lost pause all freeze the case note"),
+ ("pause type guard resume site","PAUSE TYPE GUARD frozen case note resumes typing after unpause"),
+ ("pause type guard exposed","quitToTitle,pauseGame,"),
+ ("pause type guard state exposed","caseTypePending:!!caseTypePending,caseTypeIdx:"),
+ ("pause type guard build id","SECOND-RUN-GUARD-PAUSE-TYPE-GUARD")]:
+    chk(_n,_t in html)
+chk("pause type guard freeze site",'buffer=[];freezeTypeCase();' in html)
+chk("pause type guard resume call",'resumeTypeCase() /* PAUSE TYPE GUARD' in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
