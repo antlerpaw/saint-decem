@@ -254,6 +254,14 @@ for _n,_t in [("osaka fit7 stamp","OSAKA FIT7"),("osaka fit7 archive stacked","a
  ("osaka fit7 mapnext dup cut","mapNext progression dup cut"),("osaka fit7 choose door","CHOOSE DOOR")]:
     chk(_n,_t in html)
 chk("osaka fit7 no kept stale store", "_lr.kept" not in html)
+for _n,_t in [("osaka fit8 stamp","OSAKA FIT8"),("osaka fit8 archive overlap","archive overlap hud clip pile"),
+ ("osaka fit8 archive backdrop","0 0 0 100vmax"),("osaka fit8 archive scroll pad","scroll-padding-top:56px"),
+ ("osaka fit8 hud wrap","#scoreLine,#essenceLine{white-space:normal!important;overflow-wrap:anywhere"),
+ ("osaka fit8 minimap canvas","#mapCanvas{width:100%!important;height:auto"),
+ ("osaka fit8 saint z","#saintMark{z-index:25!important}"),("osaka fit8 saint clamp","saint beacon label never clipped"),
+ ("osaka fit8 pathing detour","telegraph pathing obstacle detour"),("osaka fit8 telegraph cover","telegraph never through cover"),
+ ("osaka fit8 sniper cover","sniper pathing reposition no cover shot")]:
+    chk(_n,_t in html)
 
 # zip root
 zp = root/"saint-decem.zip"

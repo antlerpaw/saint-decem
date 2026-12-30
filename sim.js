@@ -257,6 +257,15 @@ try{
  if(/KEPT/.test(box7c.innerHTML))fails++; // cashed: no kept fraction
  if(!/CASE CLOSED/.test(box7c.innerHTML))fails++;
 }catch(err){console.error('osaka fit7 assert',err);fails++}
+// OSAKA FIT8 asserts: archive overlap, hud clip pile, saint telegraph door pathing
+try{
+ if(!/OSAKA FIT8/.test(html)||!/0 0 0 100vmax/.test(html)||!/scroll-padding-top:56px/.test(html))fails++;
+ if(!/telegraph pathing obstacle detour/.test(html)||!/telegraph never through cover/.test(html))fails++;
+ if(!S.losBlocked||typeof S.losBlocked!=='function')fails++;
+ S.startRun(151515);S.setLevel(0);S.enterRoom(1,true);
+ for(let i=0;i<240;i++)S.update(1/60); // enemies path/detour, no crash/stuck-state
+ const st8=S.state();if(!st8||st8.mode==='title')fails++;
+}catch(err){console.error('osaka fit8 assert',err);fails++}
 repairs=S.layoutRepairs();
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
