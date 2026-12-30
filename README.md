@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4dmusou
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · LEVELS+STYLE+MUSOU`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -29,7 +29,7 @@ R swap · T taunt · M mute. Touch stick + buttons, gamepad.
 
 Osaka CB9 fixes on 4D base: HUD overlap/ghost/clip lanes + teardown, stats/timer full reset (elapsed/runT), archive metadata (seed/room/score/time, legacy stamps) + cached capped render, roulette/stamp toast one-voice (no caption duplicates), short door labels, HUD/minimap write caches.
 
-Proof: validator 586/586, exhaustive sim 4,200 rooms / 5,275 doors /
+Proof: validator 618/618, exhaustive sim 4,200 rooms / 5,275 doors /
 80,394 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
 feature overlaps 152 fallback slots (`node sim.js index.html`).
@@ -66,3 +66,26 @@ mowing milestones + combo-fed density, VS auto arms build (orbit blades
 start, fan stars + rose nova augs), timed wave surges with officers,
 officer magnet flood vacuum, essence XP gems feeding saint levels.
 Portrait readable: bullet white cores, pattern cap, one-voice captions.
+
+UI+COMBAT overhaul (Lena: UI messed up + combat overhaul; cwel HUD/hitstop/
+lock/dodge/windup, pedał slash weight/weave cancel/clang/PULSE/momentum/
+hook big HUD small, Osaka lanes/timer/HP/souls/menus/captions/telegraph):
+- UI: one-truth final lane layer over CSS debt. Dark ink panels, bone text
+  (light-paper/bone-text contrast bug killed), tape strip removed from HUD
+  panels, clip-path off. Case TL (floor/room + time + souls), minimap TR,
+  announcer/combo split lanes, stamp below them, vitals BL (HP/halo/PULSE
+  resonance), caption above touch, prompt desktop only, touch labels on,
+  menus scroll with dark cards + paper choices, ghost HUD hidden in menus.
+  Lane geometry overlap audit portrait 390x844 + desktop 1280x720: 0 overlaps
+  (ui-combat-render-proof.png, geometry render, not a phone screenshot).
+- Combat: style rank D-SS from variety/routes/perfect/graze/swap/clang,
+  12 hit-confirmed routes with effects (sky/break/rush/grave/halo/weave),
+  repeat-move damage falloff, hit-confirm cancel .55, weave/jump/swap/
+  shuriken cancels keep chain+momentum, air-slash hang, finisher step-in
+  weight, armor light-chip vs brute/boss/officer, hurt halves combo/style
+  (not zero), feint/windup fairness, attack-token budget.
+- Bosses/enemies: every boss pattern+kind (wall/cross/ring/fan/spiral),
+  0.65s pattern warn before fire, phase-3 second pattern, nova slower.
+  Touhou cross + wall-with-gap graze lanes, graze chain feeds PULSE.
+  Musou officer down staggers crowd + magnet; VS auto-arms boss falloff
+  so slash stays king.

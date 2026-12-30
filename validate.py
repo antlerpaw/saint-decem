@@ -94,7 +94,7 @@ chk("osaka archive metadata lag", "archive metadata seed room score time" in htm
 chk("osaka roulette toast one voice", "one voice toast no overlap" in html and 'caption("THORN HALO"' not in html and 'caption("GOLD TITHE"' not in html)
 chk("osaka doors labels", "shortDoorLabel" in html and "doors labels short no clip" in html)
 chk("osaka hud lag cache", "hudSet" in html and "minimap cache no redraw churn" in html)
-chk("levels style stamp", "4D REWRITE · LEVELS+STYLE+MUSOU" in html)
+chk("levels style stamp", "4D REWRITE · LEVELS+STYLE+MUSOU" in html or "4D REWRITE · UI+COMBAT" in html)
 
 # LEVELS+STYLE overhaul (Lena order levels collisions movement combat graphics + Osaka rerow)
 for _n,_t in [("layout audit repair","layoutAudit"),("layout reachability","ensureReachable"),("layout door lane clear","door approach clear"),
@@ -126,6 +126,29 @@ for _n,_t in [("musou officer","MUSOU officer captain"),("musou aura","MUSOU off
  ("vs nova","auto rose nova ring"),("vs waves","VS wave surge"),("vs magnet","magnet flood vacuum"),
  ("vs xp gems","VS essence xp gems")]:
     chk(_n,_t in html)
+
+# UI+COMBAT overhaul (Lena UI messed up + combat overhaul, cwel/pedal steer)
+for _n,_t in [("ui fix lanes","UI FIX LENA one truth lanes"),("ui hook big hud small","hook big HUD small"),
+ ("ui panel contrast","--ui-ink"),("ui no tape hud",".panel::before,.choice::before{display:none"),
+ ("ui announcer lane","#announcer{position:fixed!important;left:50%"),
+ ("ui caption lane","#caption{position:absolute!important"),
+ ("ui ghost menus","body.menu #augDraft"),("ui portrait caption","bottom:calc(var(--sab,0px) + 316px)"),
+ ("ui touch labels",".tbtn span{display:block!important"),
+ ("combat style rank","COMBAT OVERHAUL style rank"),("combat routes 12","COMBAT OVERHAUL 12 routes hit-confirmed"),
+ ("combat route effects","COMBAT OVERHAUL route effects"),("combat variety","variety beats spam"),
+ ("combat cancel","hit-confirm cancel weave jump swap"),("combat air hang","air slash hang"),
+ ("combat armor","armor light chip"),("combat hurt fair","hurt halves combo"),
+ ("combat boss warn","boss pattern telegraph warn"),("combat boss kinds","boss distinct pattern kind"),
+ ("combat touhou cross wall","TOUHOU cross lanes"),("combat graze pulse","graze chain feeds PULSE"),
+ ("combat musou officer break","officer down crowd breaks"),("combat vs falloff","auto orbit boss falloff"),
+ ("cwel hitstop","CWEL hitstop tiers"),("cwel lock hud","CWEL lock target readable"),
+ ("cwel windup","CWEL windup readable"),("pedal slash weight","PEDAL slash weight"),
+ ("pedal weave cancel","PEDAL weave cancel"),("pedal clang","PEDAL clang feedback")]:
+    chk(_n,_t in html)
+chk("ui combat stamp","4D REWRITE · UI+COMBAT" in html)
+chk("boss tithe pattern", html.count('pattern:"')>=12)
+chk("boss pattern kinds all", html.count('kind:"')>=12)
+
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
