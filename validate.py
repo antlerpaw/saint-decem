@@ -230,7 +230,7 @@ for _n,_t in [("osaka fit5 stamp","OSAKA FIT5"),("osaka fit5 archive labels","ar
  ("osaka fit5 hud short score","hud short score line no pile"),
  ("osaka fit5 hud short essence","hud short essence line labels"),
  ("osaka fit5 doors left right","CHOOSE A DOOR"),
- ("osaka fit5 gates sealed","SEALED · BOSS"),
+ ("osaka fit5 gates sealed","FLOW · "),
  ("osaka fit5 stamp labels","archive stamp labels"),
  ("osaka fit5 ashes total","ashes progression total")]:
     chk(_n,_t in html)
@@ -251,7 +251,7 @@ for _n,_t in [("osaka fit7 stamp","OSAKA FIT7"),("osaka fit7 archive stacked","a
  ("osaka fit7 kept if dead","KEPT IF DEAD"),("osaka fit7 cashed no kept","cashed no kept fraction"),
  ("osaka fit7 door stacked","doorChoice"),("osaka fit7 caption short","junction choice caption"),
  ("osaka fit7 objective verb","objective altar verb"),("osaka fit7 difficulty die","difficulty plain die in casebar"),
- ("osaka fit7 mapnext dup cut","SEALED · BOSS"),("osaka fit7 choose door","CHOOSE DOOR")]:
+ ("osaka fit7 mapnext dup cut","MAP TRUTH flow objective"),("osaka fit7 choose door","CHOOSE DOOR")]:
     chk(_n,_t in html)
 chk("osaka fit7 no kept stale store", "_lr.kept" not in html)
 for _n,_t in [("osaka fit8 stamp","OSAKA FIT8"),("osaka fit8 archive overlap","archive overlap hud clip pile"),
@@ -634,7 +634,7 @@ chk("fov stable", "no velocity kick" in html  )
 chk("boss gates arena", "only boss rooms seal" in html  )
 chk("arena pack", "pack chases through doors" in html  )
 chk("arena rework", "spawn refill to kill target" in html and "slash magnetism at speed" in html  )
-chk("map truth", "MAP TRUTH saint dot" in html and "v86 MAP TRUTH</div>" in html)
+chk("map truth", "MAP TRUTH saint dot" in html and "v87 VALIDATOR FLOW</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
