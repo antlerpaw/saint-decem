@@ -607,7 +607,10 @@ chk("timer casebar", "TIMER CASEBAR clock always readable" in html)
 chk("verdict touch label", 'data-t="roulette" aria-label="Cast DECEM VERDICT"' in html and "<span>VERDICT</span>" in html and 'aria-label="HALO"' not in html)
 chk("verdict touch ready", 'tb.classList.toggle("ready",roulette>=verdictCost())' in html and '.tbtn[data-t="roulette"].ready' in html)
 chk("verdict touch aug copy", "Roulette 1:" not in html and "Roulette 2:" not in html and "Roulette 4:" not in html and "Claws verdict:" in html and "VERDICT COST -5" in html)
-chk("verdict touch stamp", "v68 VERDICT TOUCH</div>" in html)
+chk("verdict touch stamp", "VERDICT TOUCH" in html)
+chk("ui fix css brace", ".tensionRow{display:none!important;" not in html and "UI FIX unclosed tensionRow" in html)
+chk("ui fix verdict compact", "#verdictBtn{flex:1 1 100%" in html and "v69 UI FIX</div>" in html)
+_css=html.split("</style>")[0];chk("ui fix css balanced", _css.count("{")==_css.count("}"))
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
