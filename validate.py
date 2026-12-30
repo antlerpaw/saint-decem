@@ -342,7 +342,7 @@ for _n,_t in [("mouse guard stamp","MOUSE GUARD"),
  ("mouse guard aug pick type","MOUSE GUARD mouse aug pick claims keyboard"),
  ("mouse guard travel reset","MOUSE GUARD pad/touch claim resets mouse travel"),
  ("mouse guard state exposed","mouseTravel:Math.round(mouseGuard.path)"),
- ("mouse guard helper exposed","chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,mouseGuardClaim,mouseGuardNeed,switchWeapon"),
+ ("mouse guard helper exposed","chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,mouseGuardClaim,mouseGuardNeed,switchWeapon"),
  ("mouse guard build id","CHARGE-READ-MOUSE-GUARD")]:
     chk(_n,_t in html)
 for _n,_t in [("ut ready tone stamp","UT READY TONE"),
@@ -358,7 +358,7 @@ for _n,_t in [("ut ready tone stamp","UT READY TONE"),
  ("ut ready tone absorb crossing","UT READY TONE absorb crossing same latched cue"),
  ("ut ready tone jump max only","essence jump past both thresholds cues max only"),
  ("ut ready tone state exposed","chargeCued:Object.keys(chargeCued)"),
- ("ut ready tone helper exposed","chargeRead,chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,mouseGuardClaim"),
+ ("ut ready tone helper exposed","chargeRead,chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,mouseGuardClaim"),
  ("ut ready tone build id","MOUSE-GUARD-UT-READY-TONE")]:
     chk(_n,_t in html)
 chk("ut ready tone no old jump-skip branch","else if(_ab<8&&utAbsorbed>=8)" not in html)
@@ -409,12 +409,26 @@ for _n,_t in [("shop draft guard stamp","MUTE GUARD \u00b7 SHOP DRAFT GUARD"),
  ("shop draft guard resume rearm","SHOP DRAFT GUARD deferred paid draft opens after resume"),
  ("shop draft guard teardown cancel","SHOP DRAFT GUARD teardown cancels pending paid draft"),
  ("shop draft guard new run cancel","SHOP DRAFT GUARD new run never inherits a paid draft"),
- ("shop draft guard exposed","toneLater,scheduleShopDraft,cancelShopDraft,mouseGuardClaim"),
+ ("shop draft guard exposed","toneLater,scheduleShopDraft,cancelShopDraft,scheduleBossEcho,cancelBossEcho,mouseGuardClaim"),
  ("shop draft guard state exposed","shopDraftPending,"),
  ("shop draft guard build id","MUTE-GUARD-SHOP-DRAFT-GUARD")]:
     chk(_n,_t in html)
 chk("shop draft guard floor draft waits","SHOP DRAFT GUARD floor draft screen first, paid draft waits" in html)
 chk("shop draft guard no bare timer", "setTimeout(()=>openAugDraft()" not in html)
+for _n,_t in [("boss echo guard stamp","SHOP DRAFT GUARD \u00b7 BOSS ECHO GUARD"),
+ ("boss echo guard pending state","BOSS ECHO GUARD phase3 echo is pending state, not a bare timer"),
+ ("boss echo guard pause defers","pause or draft defers it instead of silently eating it"),
+ ("boss echo guard stale boss","it never fires from a stale boss into a new room or run"),
+ ("boss echo guard boss site","scheduleBossEcho(e,def.kind===\"fan\"?\"ring\":\"fan\")"),
+ ("boss echo guard defer retry","BOSS ECHO GUARD pause and draft defer the echo, never drop it"),
+ ("boss echo guard membership check","!enemies.includes(q.e)"),
+ ("boss echo guard teardown cancel","BOSS ECHO GUARD teardown cancels pending echo"),
+ ("boss echo guard new run cancel","BOSS ECHO GUARD new run never inherits an echo"),
+ ("boss echo guard exposed","scheduleBossEcho,cancelBossEcho,mouseGuardClaim"),
+ ("boss echo guard state exposed","bossEchoPending:!!bossEchoPending,"),
+ ("boss echo guard build id","SHOP-DRAFT-GUARD-BOSS-ECHO-GUARD")]:
+    chk(_n,_t in html)
+chk("boss echo guard no bare timer","setTimeout(()=>{if(!e.dead" not in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
