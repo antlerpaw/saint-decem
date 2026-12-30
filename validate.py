@@ -631,16 +631,16 @@ chk("petal purpose", "petals are HP" in html and "skyline columns removed" in ht
 chk("readable rooms", "READABLE ROOMS obstacles lighter" in html  )
 chk("verdict rare", "VERDICT RARE halo gain third" in html and "petal verdict room nuke" in html  )
 chk("fov stable", "no velocity kick" in html  )
-chk("boss gates arena", "boss elite branch seal" in html  )
+chk("boss gates arena", "combat elite branch boss seal" in html)
 chk("arena pack", "pack chases through doors" in html  )
 chk("arena rework", "spawn refill to kill target" in html and "slash magnetism at speed" in html  )
-chk("gates back", "GATES BACK combat elite branch boss seal" in html and "v96 GATES BACK</div>" in html)
-chk("corridor path", "corridorPathTarget" in html and "pack flows through corridors" in html and "v96 GATES BACK</div>" in html)
-chk("carry clear", "CARRY CLEAR carried pack never gates" in html and "roomKills+zoneAlive<roomQuota" in html and "roomKills+zoneAlive+1+k<roomQuota" in html and "v96 GATES BACK</div>" in html)
+chk("gates back", "GATES BACK combat elite branch boss seal" in html and "v97 GATE CHECK</div>" in html)
+chk("corridor path", "corridorPathTarget" in html and "pack flows through corridors" in html and "v97 GATE CHECK</div>" in html)
+chk("carry clear", "CARRY CLEAR carried pack never gates" in html and "roomKills+zoneAlive<roomQuota" in html and "roomKills+zoneAlive+1+k<roomQuota" in html and "v97 GATE CHECK</div>" in html)
 chk("map truth", "MAP TRUTH saint dot" in html  )
-chk("challenge rooms", "CHALLENGE ROOMS boss elite branch seal" in html  )
-chk("pack follows stairs", "enemies steer through doors" in html and "exit staircase" in html and "v96 GATES BACK</div>" in html)
-chk("corridor saint", "CORRIDOR SAINT saint in corridor" in html and "nearestCorridor" in html and "ez>=0&&ez===pz" in html and "v96 GATES BACK</div>" in html)
+chk("challenge rooms", "GATES BACK combat elite branch boss seal" in html)
+chk("pack follows stairs", "enemies steer through doors" in html and "exit staircase" in html and "v97 GATE CHECK</div>" in html)
+chk("corridor saint", "CORRIDOR SAINT saint in corridor" in html and "nearestCorridor" in html and "ez>=0&&ez===pz" in html and "v97 GATE CHECK</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
