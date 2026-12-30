@@ -374,6 +374,18 @@ for _n,_t in [("mouse decay stamp","MOUSE DECAY"),
     chk(_n,_t in html)
 chk("mouse decay no fixed anchor window","now-mouseGuard.at>1.5" not in html and "mouseGuard.ax" not in html)
 chk("mouse decay no absolute thresholds",">=64||mouseGuard.path>=160" not in html)
+for _n,_t in [("resize guard stamp","MOUSE DECAY \u00b7 RESIZE GUARD"),
+ ("resize guard geometry track","RESIZE GUARD last viewport geometry, stale flag set only on real inner size change"),
+ ("resize guard viewport helper","RESIZE GUARD viewport change marks mouse evidence stale, quality-only resize same size keeps it"),
+ ("resize guard all resize paths","RESIZE GUARD every resize path orientation visualViewport quality reports geometry"),
+ ("resize guard drop stale samples","RESIZE GUARD pre-resize samples are old-viewport coordinates and old need, dropped before judging"),
+ ("resize guard aim stale","RESIZE GUARD mouse aim position is old-viewport geometry after resize, no aim until fresh mousemove"),
+ ("resize guard slash kb only","RESIZE GUARD stale mouse geometry counts as keyboard-only for slash assist"),
+ ("resize guard helper exposed","mouseGuardNeed,switchWeapon,mouseGuardViewport"),
+ ("resize guard state exposed","mouseStale:mouseGuardStale"),
+ ("resize guard build id","MOUSE-DECAY-RESIZE-GUARD")]:
+    chk(_n,_t in html)
+chk("resize guard quality resize keeps evidence","guardViewW!==w||guardViewH!==h" in html)
 chk("mouse guard no raw mousemove steal",'mouseMovedAt=elapsed;noteInput("keyboard")});' not in html)
 chk("charge read no misleading score heavy",'" \u00b7 HEAVY":" \u00b7 UT "' not in html and 'P.charge<.5?"' not in html)
 # zip root

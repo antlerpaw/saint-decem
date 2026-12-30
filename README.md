@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat19
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat20
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -112,14 +112,31 @@ sweep on a small / hi-dpi low-sensitivity setup claims without two
 moves; desktop 720p+ keeps the old 64px. Pad/touch claims clear the
 trailing samples; hover-under-pad and modifier-only no-steal kept.
 
-Proof: validator 842/842, exhaustive sim 4,200 rooms / 5,278 doors /
-79,847 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+RESIZE GUARD (queued pedał resize-in-creep crack): mouse-claim evidence
+is viewport geometry, and a resize/orientation/visualViewport change
+mid-creep used to keep judging pre-resize samples — shrinking the
+viewport dropped the claim need (64→36) so old displacement suddenly
+counted, and old-viewport coordinates compared against new-viewport
+ones read as phantom travel, either stealing pad/touch prompts on the
+next tiny move. Now resize() reports geometry through one helper: a
+real inner-size change marks mouse evidence stale and the next claim
+check drops the pre-resize samples before judging; mouse aim also
+stops trusting the old-viewport position (slash assist treats it as
+keyboard-only) until a fresh mousemove. Adaptive-quality and HD-toggle
+resize() calls at the same size keep legitimate evidence untouched.
+Deliberate sweep, click, held-button drag and owner movement after a
+resize claim exactly as before.
+
+Proof: validator 853/853, exhaustive sim 4,200 rooms / 5,277 doors /
+80,238 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
-feature overlaps 147 fallback slots (`node sim.js index.html`),
-mouse-decay harness 15/15 (old build: slow creep stole at t=1.40s,
-no viewport need), ut-ready-tone harness 15/15,
-mouse-guard harness 15/15 (old build 10/15), charge-read harness 18/18,
-pad-handoff harness 18/18.
+feature overlaps 152 fallback slots (`node sim.js index.html`),
+resize-guard harness 14/14 (old build 10/14: shrink-need, coordinate-
+jump and post-resize accumulation steals reproduced), mouse-decay
+harness 15/15, ut-ready-tone harness 15/15, mouse-guard harness 15/15,
+charge-read harness 18/18, pad-handoff harness 18/18. Cold-load
+scripted start title→play + 3.5s update + slash + resize-guard live
+check pass headless (DOM stubs, WebGL fallback, no render proof).
 
 LEVELS+STYLE overhaul (Lena order: levels, collisions, movement, combat,
 then graphics; Osaka/pedał/cwel steering folded in):
