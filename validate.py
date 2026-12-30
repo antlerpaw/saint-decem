@@ -342,7 +342,7 @@ for _n,_t in [("mouse guard stamp","MOUSE GUARD"),
  ("mouse guard aug pick type","MOUSE GUARD mouse aug pick claims keyboard"),
  ("mouse guard travel reset","MOUSE GUARD pad/touch claim resets mouse travel"),
  ("mouse guard state exposed","mouseTravel:Math.round(mouseGuard.path)"),
- ("mouse guard helper exposed","chargeTierCue,toneLater,mouseGuardClaim,mouseGuardNeed,switchWeapon"),
+ ("mouse guard helper exposed","chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,mouseGuardClaim,mouseGuardNeed,switchWeapon"),
  ("mouse guard build id","CHARGE-READ-MOUSE-GUARD")]:
     chk(_n,_t in html)
 for _n,_t in [("ut ready tone stamp","UT READY TONE"),
@@ -358,7 +358,7 @@ for _n,_t in [("ut ready tone stamp","UT READY TONE"),
  ("ut ready tone absorb crossing","UT READY TONE absorb crossing same latched cue"),
  ("ut ready tone jump max only","essence jump past both thresholds cues max only"),
  ("ut ready tone state exposed","chargeCued:Object.keys(chargeCued)"),
- ("ut ready tone helper exposed","chargeRead,chargeTierCue,toneLater,mouseGuardClaim"),
+ ("ut ready tone helper exposed","chargeRead,chargeTierCue,toneLater,scheduleShopDraft,cancelShopDraft,mouseGuardClaim"),
  ("ut ready tone build id","MOUSE-GUARD-UT-READY-TONE")]:
     chk(_n,_t in html)
 chk("ut ready tone no old jump-skip branch","else if(_ab<8&&utAbsorbed>=8)" not in html)
@@ -396,10 +396,25 @@ for _n,_t in [("mute guard stamp","RESIZE GUARD \u00b7 MUTE GUARD"),
  ("mute guard hack","MUTE GUARD hack arpeggio no delayed notes after unmute"),
  ("mute guard roulette","MUTE GUARD roulette arpeggio no delayed notes after unmute"),
  ("mute guard chord","MUTE GUARD chord no delayed notes after unmute"),
- ("mute guard helper exposed","chargeTierCue,toneLater,mouseGuardClaim"),
+ ("mute guard helper exposed","chargeTierCue,toneLater,scheduleShopDraft"),
  ("mute guard build id","RESIZE-GUARD-MUTE-GUARD")]:
     chk(_n,_t in html)
 chk("mute guard no raw delayed tone",html.count("setTimeout(()=>tone(")==1)
+for _n,_t in [("shop draft guard stamp","MUTE GUARD \u00b7 SHOP DRAFT GUARD"),
+ ("shop draft guard pending state","SHOP DRAFT GUARD paid draft is pending state, not a bare timer"),
+ ("shop draft guard pause defers","pause defers it to resume"),
+ ("shop draft guard cancel paths","quit death or new run cancels it"),
+ ("shop draft guard queue behind","already open draft queues behind it"),
+ ("shop draft guard shop site","scheduleShopDraft() /* SHOP DRAFT GUARD paid draft pending, not bare timer */"),
+ ("shop draft guard resume rearm","SHOP DRAFT GUARD deferred paid draft opens after resume"),
+ ("shop draft guard teardown cancel","SHOP DRAFT GUARD teardown cancels pending paid draft"),
+ ("shop draft guard new run cancel","SHOP DRAFT GUARD new run never inherits a paid draft"),
+ ("shop draft guard exposed","toneLater,scheduleShopDraft,cancelShopDraft,mouseGuardClaim"),
+ ("shop draft guard state exposed","shopDraftPending,"),
+ ("shop draft guard build id","MUTE-GUARD-SHOP-DRAFT-GUARD")]:
+    chk(_n,_t in html)
+chk("shop draft guard floor draft waits","SHOP DRAFT GUARD floor draft screen first, paid draft waits" in html)
+chk("shop draft guard no bare timer", "setTimeout(()=>openAugDraft()" not in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
