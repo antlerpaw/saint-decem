@@ -631,7 +631,8 @@ chk("petal purpose", "petals are HP" in html and "skyline columns removed" in ht
 chk("readable rooms", "READABLE ROOMS obstacles lighter" in html  )
 chk("verdict rare", "VERDICT RARE halo gain third" in html and "petal verdict room nuke" in html  )
 chk("fov stable", "no velocity kick" in html  )
-chk("boss gates arena", "only boss rooms seal" in html and "v83 BOSS GATES ARENA</div>" in html)
+chk("boss gates arena", "only boss rooms seal" in html  )
+chk("arena pack", "pack chases through doors" in html and "v84 ARENA PACK</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
