@@ -595,6 +595,11 @@ _node3=(_m4.group(0)+_m5.group(0)+
  "console.log('pedestal caps math OK poolLv1='+pool().length)")
 _r3=subprocess.run(["node","-e",_node3],capture_output=True,text=True)
 chk("pedestal caps math "+_r3.stdout.strip(),_r3.returncode==0)
+# BIG UPDATE v65 stamp diet caption diet verdict button art declutter
+chk("big update stamp short", "v65 BIG UPDATE</div>" in html and "PEDESTAL CAPS \u00b7 BIG UPDATE -->" in html)
+chk("big update caption diet", 'caption("BOSS ITEM \u2014 "+a.name' in html and 'caption("BOSS ITEM PEDESTAL' in html)
+chk("big update verdict button", 'id="verdictBtn"' in html and "castVerdict()}; /* BIG UPDATE desktop verdict button */" in html and "VERDICT READY" in html)
+chk("big update art declutter", 'pf.d+.36,0,"#3a3442") /* BIG UPDATE platform dark top' in html and "i%5===0?trim" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
