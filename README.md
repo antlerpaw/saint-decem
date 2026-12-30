@@ -2,9 +2,21 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat26
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat27
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD`
 
+
+SECOND RUN GUARD (own restart audit, no new DAO crack): teardownHUD
+hid the HUD lane with inline display:none, which beats the .on class
+rules — so after the first death or quit, the roulette panel, aug
+draft, caption, announcer, cutin and toast stayed invisible in every
+later run until reload, while bullet-time and the Digit keys still
+worked blind (proven in the sim harness: run 2 wheel/draft open in
+state, panels inline-hidden). Teardown now clears inline display and
+lets the body menu / not-inrun rules hide the lane on end and title
+screens. Same family: dying with the roulette open left body.wheelopen
+stuck, hiding caption/announcer/combo/toast; teardown and new run
+both drop it.
 
 OVERLAY GUARD (own overlay audit, no new DAO crack): the halo roulette
 and the level-up aug draft are both bullet-time overlays, but nothing

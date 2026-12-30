@@ -463,6 +463,13 @@ chk("overlay guard lock site",'function cycleLock(){if(mode!=="play")return;' in
 chk("overlay guard pick site",'function pickRoulette(i){if(!wheelOpen||augDraftOpen)return;' in html)
 chk("overlay guard exposed","pickRoulette,cycleLock," in html and "augDraftOpen,lockKind:" in html)
 chk("queue guard gate site",'function queue(a){if(mode!=="play")return;' in html)
+for _n,_t in [("second run guard stamp","OVERLAY GUARD \u00b7 SECOND RUN GUARD"),
+ ("second run guard inline clear","SECOND RUN GUARD teardown clears inline display instead of setting none"),
+ ("second run guard wheelopen teardown","SECOND RUN GUARD dying with the roulette open left body.wheelopen stuck"),
+ ("second run guard wheelopen new run","SECOND RUN GUARD a new run never inherits the roulette-open body class"),
+ ("second run guard build id","OVERLAY-GUARD-SECOND-RUN-GUARD")]:
+    chk(_n,_t in html)
+chk("second run guard no inline none teardown",'e.style.display="none"' not in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
