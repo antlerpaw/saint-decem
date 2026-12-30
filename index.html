@@ -1200,7 +1200,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV --><div id="buildStamp">BUILD 2026-12-30 · v78 SPEED FOV</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE --><div id="buildStamp">BUILD 2026-12-30 · v79 PETAL PURPOSE</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -2996,7 +2996,7 @@ function updateHUD(force){if(force)cancelTypeCase(); /* TYPEWRITER GUARD forced 
  $("prompt").style.opacity=runT>10?0:1;if(!caseTypeTimer)hudSet("caseNote","◷ "+Math.floor(runT/60)+":"+String(Math.floor(runT%60)).padStart(2,"0")+" · DIE "+die+" "+DIE_NAMES[die]); /* OSAKA FIT7 difficulty plain die in casebar timer lane */ /* TYPEWRITER GUARD timer lane yields while the case note types, no 11Hz vs 55Hz flicker fight */const rp=$("resPips");if(rp)rp.textContent="◆".repeat(resonance)+"◇".repeat(10-resonance);const rs=$("resStyle");if(rs)rs.textContent=resonance?resonanceName()[0]:"";const rr=$("resRow");if(rr)rr.className="resRow"+(resonance>=8?" full":"");
  hudSet("comboNum",combo>=3?String(combo):"");
  hudSet("comboLab",combo>=3?((styleRank()?styleRank()+" · ":"")+"x"+comboMul()+" · "+comboT.toFixed(1)+"s"):""); /* UI FIX combo style rank small HUD */
- hudSet("hp",IC("petal").repeat(Math.max(0,P.hp))+IC("petal","off").repeat(Math.max(0,P.maxHp-P.hp)),1);
+ hudSet("hp","PETALS "+IC("petal").repeat(Math.max(0,P.hp))+IC("petal","off").repeat(Math.max(0,P.maxHp-P.hp))+" "+P.hp+"/"+P.maxHp+(P.hp<P.maxHp?" ◆"+Math.min(18,essenceSinceHeal)+"/18":""),1); /* PETAL PURPOSE petals are HP, essence 18 heals one */
  hudSet("scoreLine","★ "+score+" · RANK "+rank().split(" ")[0]+(!P.charging&&utCd>0?" · UT "+utCd.toFixed(1):""),1); /* OSAKA FIT5 hud short score line no pile + CHARGE READ charge strip owns hold state no misleading HEAVY from t0 */
  const _cr=chargeRead(P.charge,utAbsorbed,P.charging),_crow=$("chargeRow");if(_crow){_crow.style.visibility=P.charging?"visible":"hidden";_crow.className="chargeRow "+_cr.tier;hudSet("chargeLab",_cr.label);const _cf=document.querySelector("#chargeBar i");if(_cf)_cf.style.width=_cr.fill+"%"} /* CHARGE READ strip hidden idle label tier colour segmented fill */
  hudSet("essenceLine","◆ "+essence+ /* HUD TRUTH Lv lives in xpLab only, no duplicate */(flowChain?" · FLOW x"+flowChain:""),1); /* OSAKA FIT5 hud short essence line labels no icon pile */ /* OSAKA FIT6 hud essence one line relic curse in archive */
@@ -3135,24 +3135,19 @@ function drawZoneBody(t,isActive){const L=LV();
  if(districtIdx()===4){for(let i=0;i<=12;i++){const a=Math.PI*i/12; // cathedral rose window
     box(Math.cos(a)*6,7+Math.sin(a)*5,-14.5,1,1,.7,0,i%2?GOLD:BLOOD,0,a)}
    box(0,1.4,-11,4.6,.5,1.2,0,BONE);box(0,3.2,-11.6,.35,3.4,.35,0,GOLD);box(0,3.9,-11.6,1.7,.35,.35,0,GOLD)}
- if(isActive)for(let i=0;i<26;i++){const a=i/26*TAU,h=5+((i*37)%11);
-  box(Math.cos(a)*30,h/2-1,Math.sin(a)*30,4.5,h,4.5,-a,i%3?"#120d11":"#1e141b");
-  if(i%4===0)box(Math.cos(a)*29.6,h*.62,Math.sin(a)*29.6,.5,.7,.5,-a,GOLD)} // lit windows
+ /* PETAL PURPOSE skyline columns removed, never obscure doors corridors */
  if(chapter==="darling"){const L=LV(); /* TRAIN CORRIDOR rails ties carriage posts scaled to room */
   box(-2.3,.09,0,.32,.14,L.bz*2,0,SILVER);box(2.3,.09,0,.32,.14,L.bz*2,0,SILVER);
   box(-2.3,.16,0,.14,.08,L.bz*2,0,BONE);box(2.3,.16,0,.14,.08,L.bz*2,0,BONE);
   for(let zz=-L.bz+2;zz<L.bz-1;zz+=3.4)box(0,.05,zz,6.4,.07,.55,0,"#24262d");
   for(let i=0;i<12;i++){const zz=-L.bz+3+i*(L.bz*2-6)/11;
    box(-L.bx-.9,4.4,zz,2.2,1.4,2.4,0,BONE);box(L.bx+.9,4.8,zz,2.2,1.4,2.4,0,"#cfd8ff");
-   box(-L.bx+.45,2.4,zz,.55,4.8,.55,0,MID);box(L.bx-.45,2.4,zz,.55,4.8,.55,0,MID);
+   /* PETAL PURPOSE train columns removed */
    box(0,5.15,zz,L.bx*2,.32,.4,0,"#5c1620")}}
  // rose arch behind arena
  if(isActive)for(let i=0;i<=12;i++){const a=Math.PI*i/12;
   box(Math.cos(a)*12,Math.sin(a)*8.5,-14.5,1.15,1.15,.8,0,i%2?BLOOD:"#8f0f1d",0,a)}
- // falling petals ambient
- if(isActive)for(let i=0;i<10;i++){const px=((i*53)%28)-14+Math.sin(t*.7+i)*1.2,
-   py=9-((t*.55+i*.83)%9),pz=((i*31)%24)-13;
-  box(px,py,pz,.22,.05,.15,t+i,i%3?BLOOD:BONE,t*.8,i)}
+ /* PETAL PURPOSE ambient petals removed, petals are HP only */
 }
 function drawWeaponModel(t,bob,swing,hx,hz,ba){ /* WEAPON MODELS katana long blade tsuba claws twin triple staff pole halo ring bell */
  const glow=slowmo>0||unleashT>0?GOLD:"#ffffff";
