@@ -270,9 +270,16 @@ for _n,_t in [("focus guard stamp","FOCUS GUARD"),("focus guard pause why el",'i
  ("focus guard tab hidden autopause","AUTO-PAUSED — TAB HIDDEN"),
  ("focus guard roulette covered","even roulette open"),
  ("focus guard state exposed","pauseWhy:"),
- ("focus guard build id","WAKE-LOCK-FOCUS-GUARD-2026-12-30")]:
+ ("focus guard build id","WAKE-LOCK-FOCUS-GUARD-WAKE-RETRY")]:
     chk(_n,_t in html)
 chk("focus guard no wheel exception",'mode==="play"&&!wheelOpen)pauseGame' not in html)
+for _n,_t in [("wake retry stamp","WAKE RETRY"),("wake retry system release","WAKE RETRY system release mid-play re-acquires"),
+ ("wake retry backoff","[1000,3000,9000][wakeLockRetries]"),("wake retry cap","wakeLockRetries<3"),
+ ("wake retry own release no retry","WAKE RETRY own release sentinel already null no retry"),
+ ("wake retry held resets","WAKE RETRY held sentinel resets backoff"),
+ ("wake retry state exposed","wakeRetries:wakeLockRetries"),
+ ("wake retry build id","WAKE-RETRY-2026-12-30")]:
+    chk(_n,_t in html)
 
 # zip root
 zp = root/"saint-decem.zip"
