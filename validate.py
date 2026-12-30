@@ -633,7 +633,8 @@ chk("verdict rare", "VERDICT RARE halo gain third" in html and "petal verdict ro
 chk("fov stable", "no velocity kick" in html  )
 chk("boss gates arena", "only boss rooms seal" in html  )
 chk("arena pack", "pack chases through doors" in html  )
-chk("arena rework", "spawn refill to kill target" in html and "slash magnetism at speed" in html and "v85 ARENA REWORK</div>" in html)
+chk("arena rework", "spawn refill to kill target" in html and "slash magnetism at speed" in html  )
+chk("map truth", "MAP TRUTH saint dot" in html and "v86 MAP TRUTH</div>" in html)
 # zip root
 zp = root/"saint-decem.zip"
 with zipfile.ZipFile(zp,"w",zipfile.ZIP_DEFLATED) as z:
