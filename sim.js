@@ -368,6 +368,17 @@ try{ // FEATURE WORLD sim assert: secret in a nonzero-offset zone is found stand
   found=S.state().secretFound}
  if(!found)fails++;
 }catch(err){console.error('feature world assert',err);fails++}
+try{ // BOSS EXIT KEEP sim assert: kill boss, leave, return -> bossDown restored, exit gate open
+ S.startRun(313131);S.setLevel(0);
+ const bi=S.bossNodeIdx();S.enterRoom(bi,true);
+ const boss=S.enemies().find(e=>e.boss&&!e.dead);
+ if(!boss)fails++;else{S.damageEnemy(boss,99999,true,true);
+  for(let t=0;t<10;t++)S.update(1/30);
+  if(!S.state().bossDown)fails++;
+  S.enterRoom(0,true);S.enterRoom(bi,true);
+  if(!S.state().bossDown)fails++;
+  if(S.gateLocked(bi,{target:-1}))fails++}
+}catch(err){console.error('boss exit keep assert',err);fails++}
 if(!/CARRY CLEAR carried pack never gates/.test(html))fails++; // CARRY CLEAR sim assert
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
