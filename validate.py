@@ -332,7 +332,7 @@ for _n,_t in [("charge read stamp","CHARGE READ"),
     chk(_n,_t in html)
 for _n,_t in [("mouse guard stamp","MOUSE GUARD"),
  ("mouse guard deliberate only","MOUSE GUARD deliberate mouse only"),
- ("mouse guard thresholds","64px displacement or 160px path in 1.5s"),
+ ("mouse guard thresholds","displacement need or 2.5x path inside trailing .75s"),
  ("mouse guard nudge no aim freshness","MOUSE GUARD position tracked, ownership and aim freshness only on deliberate claim"),
  ("mouse guard click instant","MOUSE GUARD deliberate click claims at once in menus and play"),
  ("mouse guard stray mouseup","MOUSE GUARD stray mouseup never refreshes mouse aim"),
@@ -342,7 +342,7 @@ for _n,_t in [("mouse guard stamp","MOUSE GUARD"),
  ("mouse guard aug pick type","MOUSE GUARD mouse aug pick claims keyboard"),
  ("mouse guard travel reset","MOUSE GUARD pad/touch claim resets mouse travel"),
  ("mouse guard state exposed","mouseTravel:Math.round(mouseGuard.path)"),
- ("mouse guard helper exposed","chargeTierCue,mouseGuardClaim,switchWeapon"),
+ ("mouse guard helper exposed","chargeTierCue,mouseGuardClaim,mouseGuardNeed,switchWeapon"),
  ("mouse guard build id","CHARGE-READ-MOUSE-GUARD")]:
     chk(_n,_t in html)
 for _n,_t in [("ut ready tone stamp","UT READY TONE"),
@@ -362,6 +362,18 @@ for _n,_t in [("ut ready tone stamp","UT READY TONE"),
  ("ut ready tone build id","MOUSE-GUARD-UT-READY-TONE")]:
     chk(_n,_t in html)
 chk("ut ready tone no old jump-skip branch","else if(_ab<8&&utAbsorbed>=8)" not in html)
+for _n,_t in [("mouse decay stamp","MOUSE DECAY"),
+ ("mouse decay trailing samples","MOUSE DECAY trailing samples only, stale mouse evidence decays out"),
+ ("mouse decay viewport need","MOUSE DECAY viewport scaled claim need, 36px floor small screens to 64px cap desktop"),
+ ("mouse decay velocity claim","MOUSE DECAY sustained velocity"),
+ ("mouse decay expiry","MOUSE DECAY samples older than .75s expire, 63px every 1.4s slow-steal"),
+ ("mouse decay polling cap","MOUSE DECAY high polling cap"),
+ ("mouse decay reset clears samples","MOUSE DECAY clears trailing samples"),
+ ("mouse decay need exposed state","mouseNeed:mouseGuardNeed()"),
+ ("mouse decay build id","UT-READY-TONE-MOUSE-DECAY")]:
+    chk(_n,_t in html)
+chk("mouse decay no fixed anchor window","now-mouseGuard.at>1.5" not in html and "mouseGuard.ax" not in html)
+chk("mouse decay no absolute thresholds",">=64||mouseGuard.path>=160" not in html)
 chk("mouse guard no raw mousemove steal",'mouseMovedAt=elapsed;noteInput("keyboard")});' not in html)
 chk("charge read no misleading score heavy",'" \u00b7 HEAVY":" \u00b7 UT "' not in html and 'P.charge<.5?"' not in html)
 # zip root

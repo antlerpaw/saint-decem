@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat18
-Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat19
+Stamp: `4D · BUILD 2026-12-30 · 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY`
 
 Lena order 2026-12-30: restore the old good SAINT DECEM 4D, rewrite it from
 scratch with no debt, swarm it more awesome. Base truth = archive tag
@@ -98,11 +98,26 @@ hold, no spam on hold/repeat crossing, jump-to-max cues max only, mute
 respected inside tone(). Cancel/release fizzle audited: no tone added
 (cancel is blur/unplug, fizzle already floaters) — same-class only.
 
-Proof: validator 831/831, exhaustive sim 4,200 rooms / 5,278 doors /
-80,114 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
+MOUSE DECAY (queued pedał slow-steal crack + pedał 8211200511 viewport
+row): mouse-claim evidence now decays. The old fixed 1.5s anchor window
+let slow creep accumulate until it crossed 64px displacement / 160px
+path and stole pad prompts. Now only a trailing 0.75s window counts:
+samples older than that expire, so 63px bursts every 1.4s and slow
+creep can never accumulate across bursts, while a deliberate sweep
+(displacement need, or 2.5x path for fast wiggles, inside 0.75s),
+click and held-button drag still claim instantly, and owner movement
+is unchanged. The displacement need also scales with the viewport
+(9% of the smaller side, 36px floor to 64px cap) so a deliberate
+sweep on a small / hi-dpi low-sensitivity setup claims without two
+moves; desktop 720p+ keeps the old 64px. Pad/touch claims clear the
+trailing samples; hover-under-pad and modifier-only no-steal kept.
+
+Proof: validator 842/842, exhaustive sim 4,200 rooms / 5,278 doors /
+79,847 spawns / 120 boss picks / 23 shapes / 12 bosses / 0 fails,
 layoutFails 0, min gate separation 5.2, min spawn clearance 6.09,
-feature overlaps 151 fallback slots (`node sim.js index.html`),
-ut-ready-tone harness 15/15 (old build: no latched helper, jump-skip),
+feature overlaps 147 fallback slots (`node sim.js index.html`),
+mouse-decay harness 15/15 (old build: slow creep stole at t=1.40s,
+no viewport need), ut-ready-tone harness 15/15,
 mouse-guard harness 15/15 (old build 10/15), charge-read harness 18/18,
 pad-handoff harness 18/18.
 
