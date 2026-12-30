@@ -119,16 +119,16 @@ try{
 // OSAKA FIT asserts: roulette toast feedback pick + need, title/archive css tokens in html
 try{
  S.startRun(60606);S.setLevel(0);S.enterRoom(1,true);
- S.gainHalo(200);S.toggleWheel(); // DECEM VERDICT casts instantly, no wheel
- const toast=document.getElementById('stampToast');
+ S.gainHalo(400);S.toggleWheel(); // VERDICT SYSTEM gain x.34, 400 fills halo // DECEM VERDICT casts instantly, no wheel
+ const cut=document.getElementById('cutin');
  if(S.state().wheelOpen)fails++;
- if(S.state().roulette!==0)fails++;
- if(!/DECEM VERDICT/.test(toast.innerHTML))fails++;
- if(toast.className!=='on')fails++;
+ if(S.state().roulette!==40)fails++; // VERDICT SYSTEM whiff refund 40 in empty room
+ if(!/PETAL VERDICT|THORN HALO|SECOND HAND/.test(cut.innerHTML))fails++; // VERDICT SYSTEM one cutin payoff
+ if(cut.className!=='on')fails++;
  S.startRun(60607);S.setLevel(0);S.enterRoom(1,true);
  S.toggleWheel(); // halo 0 -> NEED toast, wheel stays closed
  if(S.state().wheelOpen)fails++;
- if(!/NEED \d+ HALO/.test(document.getElementById('stampToast').innerHTML))fails++;
+ if(!/NEED \d+ HALO/.test(document.getElementById('caption').textContent||document.getElementById('caption').innerHTML))fails++; // VERDICT SYSTEM need caption
  if(!/OSAKA FIT title one-screen/.test(html))fails++;
  if(!/#titleScr #archiveBox\{flex:1 1 auto/.test(html))fails++;
 }catch(err){console.error('osaka fit assert',err);fails++}

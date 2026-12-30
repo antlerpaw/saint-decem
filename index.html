@@ -1269,7 +1269,7 @@ body:has(#augDraft.on) #verdictBtn.ready,body:has(#draftScr.on) #verdictBtn.read
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT · KEY DRAFT · HUD DEBLOAT · VERDICT RETURN · VERDICT SYSTEM --><div id="buildStamp">BUILD 2026-12-30 · v111 VERDICT SYSTEM</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT · KEY DRAFT · HUD DEBLOAT · VERDICT RETURN · VERDICT SYSTEM · ROOM REDESIGN --><div id="buildStamp">BUILD 2026-12-30 · v112 ROOM REDESIGN</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -1393,8 +1393,8 @@ function proj2(x,y,z){const m=VP,v=[x,y,z,1],o=[0,0,0,0];
  if(o[3]<=0.1)return null;return[(o[0]/o[3]*.5+.5)*cv2.width,(-o[1]/o[3]*.5+.5)*cv2.height,cv2.height/o[3]]}
 function draw(m,x,y,z,sx,sy,sz,ry,color,rx,rz){
  if(Math.abs(x-camPos[0])>62||z-camPos[2]>26||camPos[2]-z>78)return; /* MOBILE PERF distance cull */
- let fadeA=.96; /* CAMERA FADE objects front camera transparent */
- if(typeof P!=="undefined"&&P&&mode==="play"&&sy>1.6&&sz<7&&sx<14&&z>P.z+.6 /* FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH fade walls only never floor slab */&&z<camPos[2]-.5&&
+ let fadeA=.96; /* CAMERA FADE objects front camera transparent */ /* ROOM REDESIGN wide foreground trim lintel gate panels fade depth-safe, actors never fade */
+ if(typeof P!=="undefined"&&P&&mode==="play"&&sy>.24&&sz<7&&sx>2.2&&sx<40&&z>P.z+.6 /* FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH fade walls only never floor slab */&&z<camPos[2]-.5&&
   Math.abs(x-P.x)<sx/2+2.2&&Math.hypot(x-P.x,z-P.z)>1.4)
   fadeA=.06+.16*clamp((z-P.z-.6)/8,0,1); /* ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH opaque walls, translucent only in front of camera */
  if(window.__ms){const a=window.__ms;x=a[0]+(x-a[0])*a[2];z=a[1]+(z-a[1])*a[2];y*=a[2]*.9;sx*=a[2];sy*=a[2]*.9;sz*=a[2]} // CAMERA FAR MODELS SHORTER saint squash Y
@@ -3151,12 +3151,12 @@ function drawZoneBody(t,isActive){const L=LV();
   blob(b[0],b[1],Math.max(b[2],b[3])*.55);
   const oh=Math.min(b[4],1.45); /* low props never block models */
   box(b[0],oh/2,b[1],b[2],oh,b[3],0,"#4a4250"); /* READABLE ROOMS obstacles lighter, cover not void */
-  box(b[0],oh+.11,b[1],b[2]+.3,.22,b[3]+.3,0,BONE);box(b[0],oh+.24,b[1],b[2]+.34,.07,b[3]+.34,0,BLOOD); /* dossier obstacle paper top blood edge */
+  box(b[0],oh+.11,b[1],b[2]+.3,.22,b[3]+.3,0,BONE);box(b[0],oh+.24,b[1],b[2]*.82,.07,b[3]*.82,0,"#3a3442");box(b[0],oh+.29,b[1],b[2]*.82,.05,.22,0,BLOOD);box(b[0],oh+.29,b[1],.22,.05,b[3]*.82,0,BLOOD); /* ROOM REDESIGN obstacle bone rim dark top blood cross, no flat red slab */
   box(b[0],oh+.38,b[1],.3,.3,.3,t*1.5,BONE)}
  // ROOM WALLS + DOORS + CORRIDORS: whole level, not an arena
  {const doors=roomDoors(),openings=doors; /* DOORS EXIST AT ENTRY same gaps frames corridors locked or open no spawn clip corridor follows door CONNECTED LAYOUT entry arch joins previous room */
   const wallH=3.2; /* ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH opaque walls chunked so only foreground chunk fades */
-  const trim={combat:"#7a1220",elite:"#ffdf3d",boss:"#7a1220", /* ART TONE trim dark */runner:TEAL,loot:GOLD,shrine:GOLD,relic:MAG,rest:TEAL,shop:GOLD,branch:SILVER}[roomType]||BONE;
+  const trim={combat:"#7a1220",elite:"#ffdf3d",boss:"#7a1220", /* ART TONE trim dark */runner:BONE,loot:GOLD,shrine:GOLD,relic:BLOOD,rest:BONE,shop:GOLD,branch:SILVER}[roomType]||BONE;
   const chunkWall=(x,z,len,horiz)=>{const n=Math.max(1,Math.ceil(len/4));for(let i=0;i<n;i++){const f=(i+.5)/n-.5;
     box(x+(horiz?f*len:0),wallH/2,z+(horiz?0:f*len),horiz?len/n+.06:.8,wallH,horiz?.8:len/n+.06,0,"#26232b");
     box(x+(horiz?f*len:0),wallH+.14,z+(horiz?0:f*len),horiz?len/n+.1:1,.28,horiz?1:len/n+.1,0,trim);box(x+(horiz?f*len:0),1.1,z+(horiz?0:f*len),horiz?len/n+.08:.86,.16,horiz?.86:len/n+.08,0,"#3a3442")}}; /* ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH wall panel stripe */
@@ -3176,7 +3176,7 @@ function drawZoneBody(t,isActive){const L=LV();
    for(const ts of[-1,1]){
     box(cx+tv[0]*3.1*ts,2,cz+tv[1]*3.1*ts,horiz?.34:.56,4,horiz?.56:.34,0,BONE);
     box(cx+tv[0]*3.1*ts-nv[0]*.32,2,cz+tv[1]*3.1*ts-nv[1]*.32,horiz?.38:.12,4,horiz?.12:.38,0,BLOOD)} /* door paper frame blood edge */ /* door posts inside gap no wall clip */
-   box(cx,4.15,cz,horiz?6:.55,.45,horiz?.55:6,0,isEntry?BONE:doorOpen?GOLD:BLOOD);
+   box(cx,4.15,cz,horiz?5.2:.4,.28,horiz?.4:5.2,0,BONE);box(cx,3.95,cz,horiz?5.2:.44,.12,horiz?.44:5.2,0,isEntry?BLOOD:doorOpen?GOLD:BLOOD); /* ROOM REDESIGN door lintel bone dossier trim state strip, no gold bar occluder */
    if(!isEntry){
     box(cx,3.4,cz,.34,3.6,.34,0,doorOpen?GOLD:BLOOD); // objective marker light pillar
     box(cx,5.6+Math.sin(t*4)*.35,cz,.85,.85,.85,t*2.4,doorOpen?GOLD:BLOOD,0,.78); // objective marker diamond
@@ -3417,9 +3417,11 @@ function render(t){
    box(lockTarget.x+Math.cos(a)*1.6,2.9+lockTarget.y,lockTarget.z+Math.sin(a)*1.6,.55,.16,.2,-a,"#ffdf3d")}
  // posters removed: one clean 3D view, readability first
  for(const gt of gates){const hw=LV().bx+1; /* TRAIN CORRIDOR gate spans full width no walk around */
-  box((gt.gap-1.7-hw)/2,1.6,gt.z,Math.max(.1,(gt.gap-1.7)+hw),3.2,.35,0,gt.passed?"#5c0a13":BLOOD);
-  box((gt.gap+1.7+hw)/2,1.6,gt.z,Math.max(.1,hw-(gt.gap+1.7)),3.2,.35,0,gt.passed?"#5c0a13":BLOOD);
-  box(gt.gap,3.5,gt.z,3.2,.4,.4,0,GOLD)}
+  const gw1=Math.max(.1,(gt.gap-1.7)+hw),gw2=Math.max(.1,hw-(gt.gap+1.7)),gc=gt.passed?"#241a20":"#1c1820";
+  box((gt.gap-1.7-hw)/2,1.45,gt.z,gw1,2.9,.35,0,gc);box((gt.gap+1.7+hw)/2,1.45,gt.z,gw2,2.9,.35,0,gc);
+  box((gt.gap-1.7-hw)/2,3.0,gt.z,gw1,.22,.42,0,gt.passed?BONE:BLOOD);box((gt.gap+1.7+hw)/2,3.0,gt.z,gw2,.22,.42,0,gt.passed?BONE:BLOOD);
+  box(gt.gap-1.85,1.6,gt.z,.3,3.2,.45,0,BONE);box(gt.gap+1.85,1.6,gt.z,.3,3.2,.45,0,BONE);
+  box(gt.gap,3.35,gt.z,3.4,.26,.4,0,BONE);box(gt.gap,3.16,gt.z,3.4,.12,.44,0,gt.passed?GOLD:BLOOD)} /* ROOM REDESIGN runner gate ink dossier panels blood trim bone gap posts, never giant red slab */
  if(chapter==="darling"){const gz=Math.min(LV().bz-1.2,P.z+Math.min(11,ghostGap)),gs=clamp(1.6-ghostGap*.05,.7,1.5);
   box(P.x,1.5*gs,gz,.9*gs,2.4*gs,.18,0,BONE);box(P.x,3*gs,gz,.6*gs,.6*gs,.18,0,BONE);
   box(P.x,2.5*gs,gz-.1,1.3*gs,.35*gs,.2,0,BLOOD)} // darling ghost silhouette, timer made visible
@@ -3707,7 +3709,7 @@ function closeWheel(){if(!wheelOpen)return;wheelOpen=false;document.body.classLi
 function verdictPower(){return["PETAL VERDICT","THORN HALO","SECOND HAND"][curWeapon]||"PETAL VERDICT"} /* DECEM VERDICT weapon owns the power, swap swaps power */
 function verdictCost(){return Math.max(70,100-8*(P.haloDebt||0)-(saintLv>=10?5:0)-((styleRank()==="SS"||styleRank()==="S")?20:0))} /* VERDICT COST debt level style discounts, remainder kept · STYLE VERDICT · TENSION UNLEASH styleRank() called, S/SS -20 real */
 function castVerdict(){if(mode!=="play"||augDraftOpen)return;const vcost=verdictCost();
- if(roulette<vcost){caption(verdictPower()+" — NEED "+Math.ceil(vcost-roulette)+" HALO","gold",1.1);return} /* VERDICT SYSTEM not-ready one caption, no toast pile */
+ if(roulette<vcost){cutinT=0;captionT=0;caption(verdictPower()+" — NEED "+Math.ceil(vcost-roulette)+" HALO","gold",1.1);return} /* VERDICT SYSTEM not-ready one caption, no toast pile */
  roulette-=vcost;rouletteCd=0;rouletteCount++;verdictReadyWas=false;
  const i=[3,0,1][curWeapon]??3;
  seed=CORE.rng_next(seed+room*131+kills);sfx.roulette();sfx.noiseBurst(.3,.1,650);if(navigator.vibrate)navigator.vibrate([25,40,60]);
