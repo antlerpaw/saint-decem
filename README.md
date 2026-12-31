@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat130
-Stamp: `BUILD 2026-12-31 · v130 SLIM REDESIGN`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat131
+Stamp: `BUILD 2026-12-31 · v131 TRUE MODEL REMAKE`
 
 
 GIANT LEVEL + DECEM VERDICT (Lena order, research + DAO + element audit):
@@ -393,3 +393,5 @@ casebar, mapNext progression dup cut.
 ROOM TEMPLATES v129: cathedral floor templates per room type (combat duelling ring, elite double gold ring, boss rose seal, branch fork, runner chevrons, loot/shrine/relic/rest/shop sigils) plus five district corner motifs; flat inlays and corner shrines only, tall decor guarded out of door lanes.
 
 SLIM REDESIGN v130 (Lena simpler smaller slimmer stylish, inspirations Dir En Grey/Shinya roses, Deus Ex, Ninja Gaiden, Synthetik, Silver Case, Morrowind, God Hand, musou, Touhou, Vampire Survivors, Isaac): slim duelist saint small mask thin halo long thin blade, small slim marionette enemies one motif each, slim tall bosses, sparse rooms thin lines small medallions/props/altar, slim dossier UI, popups dead, red arch gone. Room templates slimmed included.
+
+TRUE MODEL REMAKE v131 (Lena correction: slimming old model was not redesign): all models remade from scratch geometry, old saint/enemy/boss/prop functions deleted. New main visual-kei drummer-duelist long legs platform boots cropped jacket asymmetric skirt panel rose hair ornament drumstick-katana pair. Enemies new body plans: rose hound quadruped, stilt walker, bell crab, mirror kite, needle dancer, lantern head, gate brute, standard bearer. Bosses 12 slim tall distinct silhouettes. Props drum tom/metronome/rose stem lamp, torii doors noren strips, slim gates/altar/corridor. UI slim, popups/arch dead.
