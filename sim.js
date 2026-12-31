@@ -388,5 +388,20 @@ if(!/CARRY CLEAR carried pack never gates/.test(html))fails++; // CARRY CLEAR si
 try{S.startRun(4242);S.setLevel(0);S.enterRoom(1,true);const P=S.player();P.slashCd=0;P.chainT=0;S.slash();if(P.slashCd<.11)fails++; /* RHYTHM COMBAT recovery floor sim assert */
  if(/hold J = repeat/.test(html))fails++; if(!/PAD X CHARGE X slash charges/.test(html))fails++; if(!/KEY CHARGE BOTH-UP J and Z both slash-charge/.test(html))fails++; if(!/!keys\.KeyJ&&!keys\.KeyZ/.test(html))fails++; /* PAD X CHARGE sim assert */
  if(!/CHARGE KEEP redundant second slash press/.test(html))fails++; if(!/function startCharge\(src\)\{if\(P\.charging\)return;/.test(html))fails++; S.startCharge('keyboard');P.charge=.8;S.startCharge('mouse');if(P.charge!==.8||S.state().chargeSrc!=='keyboard')fails++; S.releaseCharge('mouse');if(!P.charging||P.charge!==.8)fails++; S.releaseCharge('keyboard');if(P.charging)fails++; /* CHARGE KEEP sim assert second press preserves charge+owner, non-owner release ignored */ if(!/OSAKA READ P pauses in play/.test(html)||!/id="pauseObjective"/.test(html)||!/!actorDraw/.test(html))fails++; /* OSAKA READ sim assert P pause objective debris fade present */}catch(e){console.error('rhythm assert',e);fails++}
+try{ // RHYTHM BUFFER v146 sim assert: buffered tap chain, hold no auto, weave cancel, move cap
+ const fresh=()=>{S.startRun(12345);S.setLevel(0);S.enterRoom(1,true);const q=S.player();q.hp=99;return q};
+ let P=fresh();S.queue('slash');S.update(1/60);S.queue('slash');for(let t=0;t<30;t++)S.update(1/60);
+ if(P.chain!==2)fails++; // buffered second tap fires after katana recovery .20 > old .15 buffer
+ P=fresh();P.slashCd=.3;P.chain=1;P.chainT=1;S.queue('slash');for(let t=0;t<40;t++)S.update(1/60);
+ if(P.chain!==2)fails++; // staff-length recovery .30 buffered tap still fires
+ P=fresh();S.queue('slash');S.startCharge('keyboard');for(let t=0;t<30;t++)S.update(1/60);
+ if(P.chain!==1||!P.charging)fails++; // hold = one slash + charge, never auto-repeat
+ P=fresh();S.queue('slash');S.update(1/60);S.queue('dodge');S.update(1/60);
+ if(P.slashCd>.031||P.dodgeT<=0)fails++; // weave cancels slash recovery
+ const spd=sl=>{P=fresh();if(sl){S.queue('slash');S.update(1/60)}S.setTouch(1,0);for(let t=0;t<10;t++)S.update(1/60);return Math.hypot(P.vx,P.vz)};
+ if(!(spd(true)<spd(false)*.85))fails++; // move capped in recovery
+ P=fresh();P.slashCd=.9;P.chain=0;S.queue('slash');for(let t=0;t<40;t++)S.update(1/60);
+ if(P.chain!==0||S.buffer().length)fails++; // buffer capped, never stale
+}catch(e){console.error('rhythm buffer assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
