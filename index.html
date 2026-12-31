@@ -1344,7 +1344,7 @@ button{border-radius:2px 8px 2px 8px!important;padding:7px 14px!important;font-s
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT · KEY DRAFT · HUD DEBLOAT · VERDICT RETURN · VERDICT SYSTEM · ROOM REDESIGN · VISUAL DOSSIER · RHYTHM COMBAT · PAD X CHARGE · KEY CHARGE BOTH-UP · CHARGE KEEP · OSAKA READ · ARCHIVE OPAQUE · CHARGE BIG READ · OSAKA MAP READ · CORRIDOR WALLS · GRAPHICS REMAKE · ANIMATION READ · BOSS MODELS · COMPLETE REDESIGN · ROOM TEMPLATES · TRUE MODEL REMAKE · READABILITY v132 --><div id="buildStamp">BUILD 2026-12-31 · v132 READABILITY</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT · KEY DRAFT · HUD DEBLOAT · VERDICT RETURN · VERDICT SYSTEM · ROOM REDESIGN · VISUAL DOSSIER · RHYTHM COMBAT · PAD X CHARGE · KEY CHARGE BOTH-UP · CHARGE KEEP · OSAKA READ · ARCHIVE OPAQUE · CHARGE BIG READ · OSAKA MAP READ · CORRIDOR WALLS · GRAPHICS REMAKE · ANIMATION READ · BOSS MODELS · COMPLETE REDESIGN · ROOM TEMPLATES · TRUE MODEL REMAKE · READABILITY v132 --><div id="buildStamp">BUILD 2026-12-31 · v133 DOSSIER PARTICLES</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -2416,9 +2416,12 @@ function showStampToast(label){showToast("STAMP SAVED",label,"",2.2)} /* OSAKA t
 function stamp(id,label){if(store.stamps[id]&&typeof store.stamps[id]==="object"){const _s=store.stamps[id];if(score>_s.score){_s.score=score;_s.room=room;_s.t=Math.round(runT);save()}} /* OSAKA FIT4 stamp meta refresh no stale */if(!store.stamps[id]){store.stamps[id]={l:label,seed:(typeof runSeed!=="undefined"?runSeed:0),room:(typeof room!=="undefined"?room:0),score:(typeof score!=="undefined"?score:0),t:Math.round(typeof runT!=="undefined"?runT:0)}; /* OSAKA archive metadata seed room score time */save();
  if(typeof mode!=="undefined"&&mode!=="play")pendingStampToast="";else if(cutinT>0)pendingStampToast=label;else showStampToast(label); /* OSAKA stamp toast only in play no stale queue */ /* OSAKA roulette toast one voice no caption duplicate */
  sfx.stamp();refreshTitleCounts()}} // stamp never silent OSAKA FIT3 stamp refresh counts
-function burst(x,y,z,color,n,spd,life,size){n=Math.max(3,Math.round(n*.5));size=(size||.16)*.55;for(let i=0;i<n;i++) /* TRUE MODEL REMAKE v131 fewer smaller particles less clutter */{const a=rand(0,TAU),s=rand(.3,1)*(spd||5);
- parts.push({x,y,z,vx:Math.cos(a)*s,vy:rand(1,5),vz:Math.sin(a)*s,t:0,life:rand(.4,1)*(life||.7),
- color,size:(size||.16)*rand(.6,1.5),rot:rand(0,TAU)})}
+function burst(x,y,z,color,n,spd,life,size){n=Math.max(3,Math.round(n*.5));size=(size||.16)*.55; /* DOSSIER PARTICLES v133 petal paper spark ink shapes by colour, never cubes */
+ const shape=/c1121f|ff2233|6e0d18|5c0a13/i.test(color)?"petal":/d4a017|ffdf3d|c99700/i.test(color)?"spark":/f2ead9|efe3c8|e8dcc0|ffffff/i.test(color)?"paper":"ink";
+ for(let i=0;i<n;i++){const a=rand(0,TAU),s=rand(.3,1)*(spd||5);
+ parts.push({x,y,z,vx:Math.cos(a)*s,vy:rand(1,5),vz:Math.sin(a)*s,t:0,life:rand(.4,1)*(life||.7)*(shape==="petal"?1.35:1),
+ color,shape,spin:rand(4,11)*(Math.random()<.5?-1:1),ph:rand(0,TAU),
+ size:(size||.16)*rand(.6,1.5),rot:rand(0,TAU)})}
  const partCap=Math.round(130*qualityScale);if(parts.length>partCap)parts.splice(0,parts.length-partCap)} // readability cap, player never lost
 function floater(x,y,z,txt,color){return; /* POPUPS KILLED v128 floaters removed, bursts only */txt=String(txt);if(/^(\d+|CRIT |HIT x|CLANG|BLOCKED|FEINT|BASH|LEAP|RETREAT|TRIPPED|LAUNCHED|SLAMMED|STAGGERED|INTERRUPTED|WALL SPLAT|BACKSTAB|COUNTER DASH|SWAP STRIKE|UT ESSENCE|UT HIT|SHURIKEN|WHIFF|EXPOSED|HIGH GROUND|GUARDED|FLOW x|DOOMED|GHOST PASSED|PERFECT GATE|NEAR MISS|KILL —|SHIELD ◆|DECEM KATANA|THORN CLAWS|HALO STAFF|KARMA \+|HEAVY|LOW SWEEP|HIGH CUT|THORN JAB|HALO UPPERCUT|DECEM RUSH|PETAL BREAKER|CROWN KICK|SHIELD BREAK|GUARD BREAK)/.test(txt)||/ FINISHER$/.test(txt))return; /* NO ATTACK POPUP FLOATERS visual burst hitstop only */ txt=txt.replace("DOOMED — SLASH TO OBLITERATE","✕").replace("KILL — ESSENCE FOUNTAIN","+ESSENCE").replace("DOOMED — SLASH TO OBLITERATE","DOOMED ✕").replace("UT NEEDS 3 ESSENCE — ","UT ").replace(/ FINISHER$/," ✦").replace(" — CHAIN CARRIED","").replace("HEAVY — CROWN FALLS","HEAVY").replace("LOW SWEEP — TRIP","LOW SWEEP").replace("HIGH CUT — LAUNCH","HIGH CUT");if(txt.length>24)txt=txt.slice(0,23)+"…";const dup=floaters.find(f=>f.txt===txt&&f.t<.6);if(dup){dup.t=0;dup.x=x;dup.y=y;dup.z=z;return}const num=txt.match(/^\+(\d+)(.*)$/);if(num){const agg=floaters.find(f=>f.agg===num[2]&&f.t<.7);if(agg){agg.val+=+num[1];agg.txt="+"+agg.val+agg.agg;agg.t=0;agg.x=x;agg.z=z;return}}if(floaters.length>=4)floaters.shift(); /* LOWER TEXT SCREEN floater cap 4 */const lane=floaters.length;floaters.push({x,y:y+lane*.55,z,txt,color:color||"#f2ead9",t:0,lane,agg:num?num[2]:null,val:num?+num[1]:0})} /* UI OVERFLOW FIX floater lanes clamp aggregate shorten dedupe floater cap dedupe */
 
@@ -2883,8 +2886,13 @@ function update(dt){gateRiseT+=dt;
  if(captionT>0){captionT-=dt;if(captionT<=0)$("caption").textContent=""}
  if(stampToastT>0){stampToastT-=dt;if(stampToastT<=0)$("stampToast").className=""} if(pendingStampToast&&cutinT<=0&&mode==="play"){showStampToast(pendingStampToast);pendingStampToast=""} /* OSAKA queued stamp toast after cutin */
  // particles/orbs/floaters always animate (title backdrop alive)
- for(const p of parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vy-=9*dt;p.rot+=dt*6;
-  if(p.y<.08){p.y=.08;p.vy*=-.35}}
+ for(const p of parts){p.t+=dt; /* DOSSIER PARTICLES v133 petal flutter paper tumble spark streak physics */
+  if(p.shape==="petal"){p.vy=Math.max(p.vy-3.2*dt,-1.15);p.vx*=(1-1.6*dt);p.vz*=(1-1.6*dt);
+   p.x+=(p.vx+Math.sin(p.t*9+p.ph)*1.5)*dt;p.z+=(p.vz+Math.cos(p.t*7.3+p.ph)*1.5)*dt;p.y+=p.vy*dt;p.rot+=dt*(p.spin||6)*.55}
+  else if(p.shape==="paper"){p.vy=Math.max(p.vy-5*dt,-2.4);p.vx*=(1-2.2*dt);p.vz*=(1-2.2*dt);
+   p.x+=p.vx*dt;p.z+=p.vz*dt;p.y+=p.vy*dt;p.rot+=dt*(p.spin||7)}
+  else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vy-=11*dt;p.rot+=dt*(p.spin||9)}
+  if(p.y<.07){p.y=.07;p.vy*=-.22;p.vx*=.6;p.vz*=.6}}
  parts=parts.filter(p=>p.t<p.life);
  for(const f of floaters){f.t+=dt;f.y+=dt*1.4}floaters=floaters.filter(f=>f.t<.9);
  if(mode!=="play")return;
@@ -3426,8 +3434,9 @@ function drawSaint(t){window.__ms=[P.x,P.z,1.62]; /* READABILITY v132 saint bigg
   S(st*.5+.1,side*.17,.14,.52,.28,.3,inv?GOLD:"#141017");
   S(st*.5+.34,side*.17,.1,.2,.16,.3,GOLD)}
  // asymmetric skirt/coat panel skirt panel sway: one long blood panel left-back, short bone flap right
- S(-.34-spd,-.34,1.02,.42,1.45,.09,BLOOD,.32+spd,-.22);
- S(-.42-spd,-.34,.42,.5,.55,.09,"#6e0d18",.45+spd,-.3);
+ const sway=Math.sin(t*7+P.walk*1.7)*(.06+spd*.35); /* ANIMATION POLISH v133 saint coat hair sway speed */
+ S(-.34-spd,-.34,1.02,.42,1.45,.09,BLOOD,.32+spd,-.22+sway);
+ S(-.42-spd,-.34,.42,.5,.55,.09,"#6e0d18",.45+spd,-.3+sway*1.6);
  S(-.22, .34,1.28,.45,.72,.09,BONE,.25,.2);
  // cropped jacket: bone torso, open blood shirt V, gold zipper line, belt
  S(-.42,0,1.98,.12,1.05,.95,"#ffffff",lean);S(0,0,1.95,.62,.92,.84,inv?GOLD:"#ffffff",lean);S(.05,.52,2.34,.42,.22,.42,GOLD,0,.25);S(.05,-.52,2.34,.42,.22,.42,GOLD,0,-.25); /* READABILITY v132 saint brightest white outfit gold shoulders */S(-.32,0,2.0,.1,.72,.62,BONE,lean);S(-.38,0,2.05,.07,.4,.4,BLOOD,lean,.78);
@@ -3443,13 +3452,14 @@ function drawSaint(t){window.__ms=[P.x,P.z,1.62]; /* READABILITY v132 saint bigg
  S(.04,0,2.66,.52,.62,.58,"#ffe3c2"); /* READABILITY v132 saint face read */
  S(.31,.13,2.72,.08,.13,.13,INK);S(.31,-.15,2.72,.08,.13,.13,INK);S(.32,0,2.52,.08,.08,.22,"#c1121f");
  S(-.02,.18,3.12,.56,.48,.48,"#ff2233",0,.35);S(.16,-.16,3.02,.52,.36,.44,HAIR,0,-.3);S(.08,.26,3.24,.26,.34,.24,"#ff2233",0,.6);S(.08,-.24,3.2,.26,.3,.24,HAIR,0,-.55); /* READABILITY v132 saint teased red hair big read */
- S(-.36,.04,2.98,.34,.5,.44,HAIR_D,.3);S(-.24,-.44,2.62,.22,.72,.22,"#ff2233",0,-.14);S(-.24,.44,2.72,.2,.58,.2,HAIR,0,.14);S(-.46,0,1.95,.1,.95,.78,"#ffffff",lean);S(-.52,0,2.3,.08,.18,.6,GOLD,lean); /* READABILITY v132 saint back white coat gold trim hair not mass */
+ S(-.36,.04,2.98,.34,.5,.44,HAIR_D,.3);S(-.24,-.44,2.62,.22,.72,.22,"#ff2233",sway*.7,-.14+sway);S(-.24,.44,2.72,.2,.58,.2,HAIR,-sway*.5,.14-sway); /* ANIMATION POLISH v133 side locks swing */S(-.46,0,1.95,.1,.95,.78,"#ffffff",lean);S(-.52,0,2.3,.08,.18,.6,GOLD,lean); /* READABILITY v132 saint back white coat gold trim hair not mass */
  S(.02,.42,2.9,.3,.3,.3,BLOOD,0,.78);S(.02,.42,2.9,.16,.16,.16,GOLD,0,.78); /* rose hair ornament */
  const hx=P.x+cf*.48-sf*.62,hz=P.z+sf*.48+cf*.62; /* READABILITY v132 sword attached hand arm pose */ S(.34,.62,1.72,.22,.22,.22,"#ffe3c2",swing*.55);S(.18,.6,1.95,.55,.2,.2,"#ffffff",0,0);S(.42,.62,1.78,.3,.16,.16,GOLD,swing*.55); /* READABILITY v132 sword arm visible shoulder to hand */
+ if(Math.hypot(P.vx,P.vz)>17)for(let i=1;i<=3;i++){const gx=P.x-P.vx*.028*i,gz=P.z-P.vz*.028*i;box(gx,1.85+bob,gz,.5-i*.09,.95-i*.14,.72-i*.1,-P.face,i%2?BLOOD:BONE,lean)} /* ANIMATION POLISH v133 dash afterimage coat panels */
  const ba=P.face+swing;
  drawWeaponModel(t,bob,swing,hx,hz,ba);
  if(P.slashAnim>0){const sp=1-P.slashAnim/.22;for(let i=0;i<7;i++){const ta=P.face+swing-i*.14*(swing>0?1:-1),tr=2.35-i*.15; /* ANIMATION READ v126 saint slash trail arc petals follow swing */
-  box(P.x+Math.cos(ta)*tr,1.95+bob+Math.sin(sp*Math.PI)*.5-i*.07,P.z+Math.sin(ta)*tr,.7-i*.06,.08,.34,-ta,i%2?BLOOD:GOLD,0,.55)}}
+  box(P.x+Math.cos(ta)*tr,1.95+bob+Math.sin(sp*Math.PI)*.5-i*.07,P.z+Math.sin(ta)*tr,.85-i*.07,.045,.3,-ta,i%2?BLOOD:GOLD,0,.55) /* ANIMATION POLISH v133 slash trail petal blades */}}
  if(P.guarding)for(let i=0;i<6;i++){const a=P.face-.85+i/3;
    box(P.x+Math.cos(a)*1.35,1.75+bob,P.z+Math.sin(a)*1.35,.42,1.9,.1,-a,i%2?BONE:GOLD,0,.3)}
  if(counterT>0)for(let i=0;i<8;i++){const a=i/8*TAU+t*9;
@@ -3468,7 +3478,8 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
  const bob=(Math.abs(Math.sin(e.walk))*(.08+Math.min(spd,8)*.018)-wind*.18+lunge*.14)*s; /* ANIMATION READ v126 enemy walk bob stride speed-scaled */
  const F=flash?"#ffffff":null;
  const body=F||(e.ally>0?GOLD:e.officer?"#8a6d1f":e.boss?((e.bossDef||{}).color||"#c1121f"):e.bell?"#c99700":e.mirror?"#efe3c8":e.lancer?"#f2ead9":e.brute?"#2b2433":e.shield?"#6b5a7a":e.runner?"#c99700":e.sniper?"#efe3c8":"#4a2438" /* READABILITY v132 enemy role colors not red cube mass */); /* GRAPHICS REMAKE enemies ink plum saint brightest enemy role bodies lifted no teal */
- blob(e.x,e.z,.46*s);draw(OCT,e.x,3.35*s+e.y+Math.sin(t*5+e.walk)*.12,e.z,.3,.42,.3,t*3,e.ally>0?GOLD:"#ffdf3d"); /* READABILITY v132 enemy marker diamond not red cube */
+ blob(e.x,e.z,.46*s);if(e.boss&&!e.dead)for(let i=0;i<14;i++){const a=i/14*TAU+t*1.6;box(e.x+Math.cos(a)*2.35*s,.12,e.z+Math.sin(a)*2.35*s,.62,.09,.24,-a,i%2?GOLD:BLOOD,0,.5)} /* BOSS SEAL RING v133 rotating gold seal boss read at distance */
+ draw(OCT,e.x,3.35*s+e.y+Math.sin(t*5+e.walk)*.12,e.z,.3,.42,.3,t*3,e.ally>0?GOLD:"#ffdf3d"); /* READABILITY v132 enemy marker diamond not red cube */
  if(e.doomed){box(e.x,3.9*s+e.y,e.z,.95,.18,.18,t*4,"#ff2233",0,.78);box(e.x,3.9*s+e.y,e.z,.18,.95,.18,t*4,"#ff2233")}
  if(e.state==="windup")for(let i=0;i<8;i++){const a=i/8*TAU+t*7;
   box(e.x+Math.cos(a)*1.35*s,.16,e.z+Math.sin(a)*1.35*s,.42,.13,.42,-a,e.stateT<P.perfectWin?GOLD:BLOOD)}
@@ -3480,7 +3491,7 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
   for(const side of[-1,1]){const st=Math.sin(e.walk)*side;E(st*.28*s,side*.15*s,.72*s,.16*s,1.35*s,.2*s,INK,st*.6)}
   E(0,0,1.72*s,.46*s,.72*s,.6*s,body,-wind*.3);E(.25*s,0,1.8*s,.09*s,.5*s,.3*s,PAPER);
   E(0,0,2.38*s,.4*s,.46*s,.42*s,F||"#f0cfa8");eye(.22*s,.1*s,2.42*s);eye(.22*s,-.1*s,2.42*s);
-  E(-.42*s,-.3*s,2.5*s,.12*s,3.4*s,.12*s,"#8a5a2b");E(-.42*s,-.3*s,3.55*s,.1*s,1.15*s,.95*s,BLOOD,0,.12);
+  E(-.42*s,-.3*s,2.5*s,.12*s,3.4*s,.12*s,"#8a5a2b");E(-.42*s,-.3*s,3.55*s,.1*s,1.15*s,.95*s,BLOOD,Math.sin(t*3.2+e.walk)*.14,.12+Math.sin(t*2.6+e.walk)*.1); /* ANIMATION POLISH v133 standard banner wave */
   E(-.42*s,-.3*s,3.55*s,.12*s,.5*s,.5*s,GOLD,0,.78);E(.3*s,.48*s,1.25*s,.5*s,.5*s,.5*s,PAPER,0,.78);
   E(.25*s,.42*s,1.95*s,.15*s,.7*s,.15*s,body,.5)}
  else if(e.brute){ /* gate brute: two door-panel shoulders, low wide stance, bell knuckles */
@@ -3502,7 +3513,7 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
   E(.55*s,0,1.05*s,.3*s,.5*s,.6*s,INK);eye(.72*s,.18*s,1.12*s);eye(.72*s,-.18*s,1.12*s);
   for(const side of[-1,1])for(let i=-1;i<=1;i++){const st=Math.sin(e.walk+i)*.2;
    E(i*.45*s+st,side*.95*s,.42*s,.12*s,.95*s,.12*s,INK,0,side*.65)}
-  E(.95*s,.55*s,.75*s,.5*s,.55*s,.5*s,BLOOD,wind*-.7);E(.95*s,-.55*s,.75*s,.38*s,.42*s,.38*s,GOLD)}
+  E(.95*s,.55*s,.75*s,.5*s,.55*s,.5*s,BLOOD,wind*-.7+Math.sin(t*5+e.walk)*.22); /* ANIMATION POLISH v133 bell clapper swing */E(.95*s,-.55*s,.75*s,.38*s,.42*s,.38*s,GOLD)}
  else if(e.mirror){ /* mirror kite: floating diamond sail, tail ribbons, no body */
   const fy=1.85*s+Math.sin(t*3+e.walk)*.16*s;
   E(0,0,fy,.14*s,1.9*s,1.25*s,F||PAPER,0,.12);E(.1*s,0,fy,.08*s,1.45*s,.18*s,BLOOD,0,.62);E(.1*s,0,fy,.08*s,1.45*s,.18*s,INK,0,-.62);
@@ -3513,7 +3524,7 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
   for(const side of[-1,1]){const st=Math.sin(e.walk*1.6)*side;E(st*.36*s,side*.14*s,.62*s,.14*s,1.2*s,.18*s,INK,st*.8)}
   E(0,0,1.28*s,.62*s,.85*s,.62*s,BLOOD,0,.78);E(0,0,1.78*s,.4*s,.55*s,.48*s,body,-wind*.3+lunge*.35);
   E(.05*s,0,2.32*s,.36*s,.42*s,.38*s,F||"#f0cfa8");eye(.24*s,0,2.36*s);
-  for(const side of[-1,1])E(-.75*s,side*.62*s,1.95*s,1.55*s,.09*s,.3*s,side<0?GOLD:BLOOD,.5,side*.55)}
+  for(const side of[-1,1])E(-.75*s,side*.62*s,1.95*s,1.55*s,.09*s,.3*s,side<0?GOLD:BLOOD,.5+Math.sin(t*8+e.walk*2+side)*.28,side*.55+Math.sin(t*6.4+side*2)*.18)} /* ANIMATION POLISH v133 needle dancer streamers flutter */
  else if(e.sniper){ /* lantern head: floating paper lantern, tripod stilts, long needle */
   for(const side of[-1,0,1])E(-.25*s,side*.6*s,.85*s,.12*s,1.8*s,.12*s,BONE,0,side*.42);
   const fy=2.55*s+Math.sin(t*2.4+e.walk)*.1*s;
@@ -3527,7 +3538,7 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
   E(.92*s,0,1.12*s,.55*s,.48*s,.5*s,F||"#5c0a13");E(1.28*s,0,1.02*s,.34*s,.28*s,.3*s,INK);
   eye(1.05*s,.2*s,1.24*s);eye(1.05*s,-.2*s,1.24*s);
   for(let i=0;i<6;i++){const a=i/6*TAU;E(.62*s,Math.cos(a)*.46*s,1.3*s+Math.sin(a)*.46*s,.22*s,.34*s,.22*s,i%2?GOLD:BLOOD,0,.5)}
-  E(-1.05*s,0,1.35*s,.95*s,.1*s,.14*s,GOLD,.65);E(-1.5*s,0,1.72*s,.34*s,.34*s,.34*s,BLOOD,0,.78)}
+  const wag=Math.sin(t*9+e.walk*2.4)*.4;E(-1.05*s,0,1.35*s,.95*s,.1*s,.14*s,GOLD,.65,wag);E(-1.5*s,wag*.5*s,1.72*s,.34*s,.34*s,.34*s,BLOOD,0,.78+wag*.6)} /* ANIMATION POLISH v133 rose hound tail wag */
  if(e.shield){const sf=(e.shieldHp||1)/(e.shieldMax||3); /* SHIELDED FUN cracked shield visual pips */
   box(e.x+Math.cos(e.face)*.95*s,1.25*s+e.y,e.z+Math.sin(e.face)*.95*s,
    .16,(1.15+sf)*s,(.85+sf*.75)*s,-e.face,sf>.66?"#c9b18a":sf>.33?"#8a7a68":"#7a3a3a");
@@ -3628,7 +3639,13 @@ function render(t){
  if(mode==="play"&&P.autoOrbit>0){const blades=1+P.autoOrbit,rr=2.6+.25*P.autoOrbit; /* VS auto orbit blades draw */
   for(let i=0;i<blades;i++){const a=elapsed*3.4+i/blades*TAU;
    box(P.x+Math.cos(a)*rr,1.45,P.z+Math.sin(a)*rr,1.05,.12,.3,-a,GOLD,0,.5)}}
- for(const p of parts){if(Math.hypot(p.x-camPos[0],p.z-camPos[2])<5)continue;const ps=Math.min(p.size,.1);box(p.x,p.y,p.z,ps,ps*.55,ps,p.rot,p.color,p.rot,p.rot*1.3)} /* SWARM FIX particles never giant cubes at camera */
+ for(const p of parts){if(Math.hypot(p.x-camPos[0],p.z-camPos[2])<4.2)continue; /* DOSSIER PARTICLES v133 thin petal paper spark draw shrink end of life */
+  const lf=clamp(1-p.t/p.life,0,1),ps=Math.min(p.size,.11)*(0.45+0.55*Math.min(1,lf*3));
+  if(p.shape==="petal"){box(p.x,p.y,p.z,ps*3.4,ps*.32,ps*1.7,p.rot,p.color,Math.sin(p.t*9+p.ph)*.9,p.rot*.7);
+   box(p.x,p.y+.015,p.z,ps*1.7,ps*.36,ps*.8,p.rot+.5,"#ff5a68",Math.sin(p.t*9+p.ph)*.9,p.rot*.7)}
+  else if(p.shape==="paper"){box(p.x,p.y,p.z,ps*3.0,ps*.26,ps*2.1,p.rot,p.color,p.rot*1.2,p.rot*.8)}
+  else if(p.shape==="spark"){draw(OCT,p.x,p.y,p.z,ps*1.1,ps*2.6,ps*1.1,p.rot,p.color)}
+  else{box(p.x,p.y,p.z,ps*2.2,ps*.4,ps*1.2,p.rot,p.color,p.rot,p.rot*1.3)}} /* SWARM FIX particles never giant cubes at camera */
  if(lockTarget&&mode==="play")for(let i=0;i<4;i++){const a=i/4*TAU-t*5;
    box(lockTarget.x+Math.cos(a)*1.6,2.9+lockTarget.y,lockTarget.z+Math.sin(a)*1.6,.55,.16,.2,-a,"#ffdf3d")}
  // posters removed: one clean 3D view, readability first

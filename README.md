@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat132
-Stamp: `BUILD 2026-12-31 · v132 READABILITY`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat133
+Stamp: `BUILD 2026-12-31 · v133 DOSSIER PARTICLES`
 
 
 GIANT LEVEL + DECEM VERDICT (Lena order, research + DAO + element audit):
@@ -397,3 +397,5 @@ SLIM REDESIGN v130 (Lena simpler smaller slimmer stylish, inspirations Dir En Gr
 TRUE MODEL REMAKE v131 (Lena correction: slimming old model was not redesign): all models remade from scratch geometry, old saint/enemy/boss/prop functions deleted. New main visual-kei drummer-duelist long legs platform boots cropped jacket asymmetric skirt panel rose hair ornament drumstick-katana pair. Enemies new body plans: rose hound quadruped, stilt walker, bell crab, mirror kite, needle dancer, lantern head, gate brute, standard bearer. Bosses 12 slim tall distinct silhouettes. Props drum tom/metronome/rose stem lamp, torii doors noren strips, slim gates/altar/corridor. UI slim, popups/arch dead.
 
 READABILITY v132 (Osaka v131 exact row): saint biggest brightest white outfit gold shoulders, face/teased-red hair read, sword grip attached to hand/arm; enemies bigger distinct role colors/shapes not red cube mass, diamond markers; debris low/small foreground fade wider, corridor slim walls no clip; objective persists room2+ (no cache skip), minimap larger readable, archive opaque solid. Popups/red arch stay dead.
+
+DOSSIER PARTICLES v133 (graphics remake slice 5): particles are dossier shapes by colour — blood = fluttering rose petals, bone = tumbling paper shards, gold = spark diamonds, other = ink shards; thin elongated draw, shrink at end of life, never cubes. Saint coat/hair sway + dash afterimage panels, slash trail petal blades; enemy idle motion (banner wave, bell clapper, dancer streamers, hound tail wag); boss rotating gold seal ring readable across giant rooms.
