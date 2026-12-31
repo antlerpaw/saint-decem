@@ -1307,7 +1307,7 @@ body.mapoff #minimap{display:none!important}
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT · KEY DRAFT · HUD DEBLOAT · VERDICT RETURN · VERDICT SYSTEM · ROOM REDESIGN · VISUAL DOSSIER · RHYTHM COMBAT · PAD X CHARGE · KEY CHARGE BOTH-UP · CHARGE KEEP · OSAKA READ · ARCHIVE OPAQUE · CHARGE BIG READ · OSAKA MAP READ · CORRIDOR WALLS · GRAPHICS REMAKE · ANIMATION READ --><div id="buildStamp">BUILD 2026-12-31 · v126 ANIMATION READ</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT · KEY DRAFT · HUD DEBLOAT · VERDICT RETURN · VERDICT SYSTEM · ROOM REDESIGN · VISUAL DOSSIER · RHYTHM COMBAT · PAD X CHARGE · KEY CHARGE BOTH-UP · CHARGE KEEP · OSAKA READ · ARCHIVE OPAQUE · CHARGE BIG READ · OSAKA MAP READ · CORRIDOR WALLS · GRAPHICS REMAKE · ANIMATION READ · BOSS MODELS --><div id="buildStamp">BUILD 2026-12-31 · v127 BOSS MODELS</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -3450,8 +3450,6 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
   box(e.x-Math.sin(e.face)*.8*s,4*s+e.y,e.z+Math.cos(e.face)*.8*s,.55*s,.55*s,.55*s,t*3,GOLD)} // censer pole + orb
  if(e.brute&&!e.boss)for(const side of[-1,1])box(e.x-Math.sin(e.face)*side*.78*s,1.75*s+e.y+bob,
    e.z+Math.cos(e.face)*side*.78*s,.62*s,.62*s,.62*s,-e.face,"#5c0a13"); // brute shoulders
- if(e.boss)for(let i=-2;i<=2;i++)box(e.x-Math.sin(e.face)*i*.34,2.75*s+e.y+bob,
-   e.z+Math.cos(e.face)*i*.34,.24,.85,.24,-e.face,(e.bossDef||{}).color||GOLD,0,i*.18); // boss roster crown color model
  if(e.shield){const sf=(e.shieldHp||1)/(e.shieldMax||3); /* SHIELDED FUN cracked shield visual pips */
   box(e.x+Math.cos(e.face)*.95*s,1.25*s+e.y,e.z+Math.sin(e.face)*.95*s,
    .18,(1.2+sf)*s,(.9+sf*.8)*s,-e.face,sf>.66?"#c9b18a":sf>.33?"#8a7a68":"#7a3a3a");
@@ -3463,10 +3461,51 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
  if(e.brute&&e.hp<e.maxHp*.5)for(let i=0;i<3;i++)box(e.x+Math.cos(e.face)*.62*s,1.2*s+e.y+i*.5*s,
    e.z+Math.sin(e.face)*.62*s,.1,1.1*s,.16,-e.face,"#ffdf3d",0,.6-i*.5); // reliquary cracks
  if(e.boss){for(const side of[-1,1])box(e.x-Math.cos(e.face)*.55-Math.sin(e.face)*side*.75,1.25*s+e.y,e.z-Math.sin(e.face)*.55+Math.cos(e.face)*side*.75,.75,2.1*s,.16,-e.face,side<0?INK:BLOOD,.22,side*.2); /* GRAPHICS REMAKE boss mantle coat tails */
-  box(e.x,2.35*s+e.y+bob,e.z,1.35*s,.34*s,1.1*s,-e.face,GOLD); /* GRAPHICS REMAKE boss gold collar */
-  for(let i=0;i<10;i++){if(i===3)continue;const a=i/10*TAU+t*.7; /* boss broken clock halo gap hands */
-   box(e.x+Math.cos(a)*1.9,3.9+e.y+Math.sin(a)*.55,e.z+Math.sin(a)*1.9,.55,.18,.3,-a,(e.bossDef||{}).color||GOLD)}
-  box(e.x,3.9+e.y,e.z,.16,1.1,.16,0,BONE,0,t*2);box(e.x+.35,3.9+e.y,e.z,.7,.14,.14,0,BLOOD)}
+  box(e.x,2.32*s+e.y+bob,e.z,1.02*s,.26*s,.92*s,-e.face,GOLD); /* GRAPHICS REMAKE boss gold collar */
+  /* BOSS MODELS v127 twelve distinct silhouettes props no recolour-only: local fwd/side frame, hand code boxes only */
+  const bid=(e.bossDef||{}).id||"herald",cf=Math.cos(e.face),sf=Math.sin(e.face),bc=(e.bossDef||{}).color||GOLD;
+  const B=(fo,so,y,sx,sy,sz,c,rx,rz)=>box(e.x+cf*fo-sf*so,y+e.y+bob,e.z+sf*fo+cf*so,sx,sy,sz,-e.face,c,rx||0,rz||0);
+  if(bid==="herald"){ /* BOSS MODELS v127 herald envelope wings gold seal */
+   for(const side of[-1,1]){B(-.5,side*1.45,2.35*s,.14,1.45*s,1.45*s,PAPER,0,side*.55);B(-.5,side*1.45,2.35*s,.18,.24,1.8*s,BLOOD,0,side*.55)}
+   B(.55,0,1.6*s,.2,.8,.8,GOLD,0,.78)}
+  else if(bid==="thorn-mother"){ /* BOSS MODELS v127 thorn-mother root skirt rose crown */
+   for(let i=0;i<9;i++){const a=i/9*TAU;box(e.x+Math.cos(a)*1.35*s,.55,e.z+Math.sin(a)*1.35*s,.3,1.5*s,.3,-a,i%2?BLOOD:INK,.55,0)}
+   for(let i=0;i<6;i++){const a=i/6*TAU+t*.4;box(e.x+Math.cos(a)*.75,3.05*s+e.y+bob+Math.sin(a)*.2,e.z+Math.sin(a)*.75,.6,.34,.6,-a,"#ff2233",0,.4)}}
+  else if(bid==="bell-widow"){ /* BOSS MODELS v127 bell-widow giant bell veil clapper */
+   B(0,0,2.78*s,1.45*s,.95*s,1.45*s,GOLD);B(0,0,2.28*s,1.75*s,.28,1.75*s,"#7a5c10");B(.2,0,1.95*s,.42,.6,.42,BLOOD);
+   for(const side of[-1,1])B(-.45,side*.95,1.7*s,.14,2.3*s,.95*s,INK,.15,side*.12)}
+  else if(bid==="mirror-saint"){ /* BOSS MODELS v127 mirror-saint tall mirror cracked twin frame */
+   B(.75,0,1.75*s,.14,2.55*s,1.35*s,PAPER);B(.85,0,1.75*s,.1,2.25*s,.22,BLOOD,0,.62);B(.85,0,1.75*s,.1,2.25*s,.22,INK,0,-.62);
+   B(-.7,.85,2.6*s,.12,1.8*s,1.0*s,BONE,0,.2)}
+  else if(bid==="gold-tithe"){ /* BOSS MODELS v127 gold-tithe scale pans coin stacks */
+   B(0,0,2.88*s,.22,.22,3.1*s,GOLD);
+   for(const side of[-1,1]){B(0,side*1.55,2.25*s,.9,.16,.9,GOLD);for(let i=0;i<3;i++)B(0,side*1.55,2.42*s+i*.24,.62-i*.12,.2,.62-i*.12,"#ffdf3d")}}
+  else if(bid==="conductor"){ /* BOSS MODELS v127 conductor cap rails lantern */
+   B(0,0,2.62*s,1.15*s,.42,1.15*s,INK);B(.62,0,2.45*s,.55,.12,1.05*s,GOLD);
+   for(const side of[-1,1]){B(0,side*1.0,2.05*s,1.9*s,.14,.14,BONE);B(0,side*1.0,1.8*s,1.9*s,.14,.14,BLOOD)}
+   B(.95,.95,1.5*s,.5,.72,.5,"#ffdf3d",0,.2)}
+  else if(bid==="tenth-saint"){ /* BOSS MODELS v127 tenth-saint ten petal halo */
+   for(let i=0;i<10;i++){const a=i/10*TAU+t*.55;box(e.x+Math.cos(a)*1.7,2.72*s+e.y+Math.sin(a*2)*.18,e.z+Math.sin(a)*1.7,.85,.14,.42,-a,i%2?BLOOD:PAPER,0,.45)}}
+  else if(bid==="darling-static"){ /* BOSS MODELS v127 darling-static antenna halftone bars */
+   for(let i=-2;i<=2;i++){const j=Math.sin(t*17+i*2.7)*.22;B(-.3,i*.62,(3.3+Math.abs(i)*-.28)*s+j,.16,(1.5-Math.abs(i)*.22)*s,.16,i%2?BONE:INK,0,j)}
+   for(let i=0;i<7;i++)B(.68,(i-3)*.34,1.35*s+Math.sin(t*23+i)*.14,.12,.3,.24,i%2?BLOOD:BONE)}
+  else if(bid==="rose-executioner"){ /* BOSS MODELS v127 rose-executioner guillotine frame blade */
+   for(const side of[-1,1])B(-.25,side*1.1,2.15*s,.3,2.7*s,.3,INK);
+   B(-.25,0,3.55*s,.34,.34,2.5,GOLD);B(-.25,0,3.18*s,.16,.7,2.0,BONE,0,.14);B(-.25,0,2.82*s,.18,.22,2.0,"#ff2233")}
+  else if(bid==="morrow-saint"){ /* BOSS MODELS v127 morrow-saint tomorrow door frame hands */
+   for(const side of[-1,1])B(-1.0,side*1.2,1.95*s,.26,3.0*s,.26,PAPER);
+   B(-1.0,0,3.5*s,.3,.4,2.7,GOLD);B(.72,0,2.75*s,.14,1.25,.14,BONE,0,-.9);B(.72,0,2.75*s,.14,.95,.14,BLOOD,0,.5)}
+  else if(bid==="broken-clock"){ /* BOSS MODELS v127 broken-clock broken clock halo pendulum hands */
+   for(let i=0;i<10;i++){if(i===3)continue;const a=i/10*TAU+t*.7;
+    box(e.x+Math.cos(a)*1.9,2.72*s+e.y+Math.sin(a)*.55,e.z+Math.sin(a)*1.9,.55,.18,.3,-a,bc)}
+   box(e.x,2.72*s+e.y,e.z,.16,1.1,.16,0,BONE,0,t*2);box(e.x+.35,2.72*s+e.y,e.z,.7,.14,.14,0,BLOOD);
+   B(.68,Math.sin(t*2.2)*.55,1.15*s,.14,1.5,.14,GOLD,0,Math.sin(t*2.2)*.5);B(.68,Math.sin(t*2.2)*1.05,.42,.55,.55,.55,BLOOD,0,.78)}
+  else if(bid==="herald-ledger"){ /* BOSS MODELS v127 herald-ledger giant ledger stamp */
+   B(-.85,0,1.9*s,.42,2.15*s,1.75*s,BLOOD);B(-.6,0,1.9*s,.14,1.9*s,1.5*s,PAPER);
+   for(let i=0;i<4;i++)B(-.5,0,(1.25+i*.45)*s,.1,.14,1.25,INK);
+   B(.85,.9,2.2*s,.72,.9,.72,GOLD,0,.3);B(.85,.9,1.62*s,.95,.22,.95,BLOOD)}
+  else{for(let i=-2;i<=2;i++)B(0,i*.34,2.75*s,.24,.85,.24,bc,0,i*.18)} /* BOSS MODELS v127 fallback crown unknown id */
+ }
  if(e.officer&&!(e.ally>0)&&!e.dead){for(let i=0;i<18;i++){const a=i/18*TAU+t*.8;box(e.x+Math.cos(a)*7.5,.09,e.z+Math.sin(a)*7.5,.8,.08,.28,-a,i%3?"#5c0a13":GOLD)}} /* OFFICER AURA ring shows buff radius, kill officer first */
  // telegraph: red ring + pillar of light
  if(e.state==="windup"&&!(e.ally>0)){const la=e.lockA!==undefined?e.lockA:e.face,ll=e.bash?5.6:4.4; /* locked lane telegraph */
