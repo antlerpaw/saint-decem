@@ -187,11 +187,11 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/SEALED · BOSS/.test(mn5))fails++;
+ if(!S.state().doorOpen&&!/FLOW · BOSS \d+ ◆|SEALED/.test(mn5))fails++; // VERDICT READ v138 minimap flow assert current design
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
  if(document.getElementById('scoreLine').innerHTML.length>60)fails++;
- if(!/◆ \d+ · Lv\d+/.test(document.getElementById('essenceLine').innerHTML))fails++;
+ if(!/^◆ \d+$/.test(document.getElementById('essenceLine').innerHTML))fails++; // VERDICT READ v138 essence hud diet assert
  S.endRun(false);
  const es5=document.getElementById('endStats').innerHTML;
  if(!/BANKED \d+<br>\+ KEPT \d+ \(½ of AT-RISK \d+\)<br>= SCORE \d+/.test(es5))fails++; // FIT7 kept fraction explicit derived
@@ -229,7 +229,7 @@ try{
  if(/_lr\.kept/.test(html))fails++; // stale stored kept never displayed
  S.startRun(131313);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();S.updateHUD(true);
  const obj=document.getElementById('objective').innerHTML;
- if(!/SLASH \d+ LEFT|SLAY THE BOSS|CHOOSE DOOR|GO /.test(obj))fails++; // objective verb+remaining
+ if(!/SLASH \d+ OR RUN|SLASH \d+ LEFT|SLAY THE BOSS|CHOOSE DOOR|GO /.test(obj))fails++; // objective verb+remaining VERDICT READ v138
  if(/\d+\/\d+/.test(obj))fails++; // no fraction pile objective
  const cn7=document.getElementById('caseNote').textContent;
  if(!/DIE \d+/.test(cn7))fails++; // difficulty plain
