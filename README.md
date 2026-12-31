@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat142
-Stamp: `BUILD 2026-12-31 · v142 FEATURE CLEAR`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat143
+Stamp: `BUILD 2026-12-31 · v143 SOLID GRIP`
 
 
 GIANT LEVEL + DECEM VERDICT (Lena order, research + DAO + element audit):
@@ -399,3 +399,6 @@ TRUE MODEL REMAKE v131 (Lena correction: slimming old model was not redesign): a
 READABILITY v132 (Osaka v131 exact row): saint biggest brightest white outfit gold shoulders, face/teased-red hair read, sword grip attached to hand/arm; enemies bigger distinct role colors/shapes not red cube mass, diamond markers; debris low/small foreground fade wider, corridor slim walls no clip; objective persists room2+ (no cache skip), minimap larger readable, archive opaque solid. Popups/red arch stay dead.
 
 DOSSIER PARTICLES v133 (graphics remake slice 5): particles are dossier shapes by colour — blood = fluttering rose petals, bone = tumbling paper shards, gold = spark diamonds, other = ink shards; thin elongated draw, shrink at end of life, never cubes. Saint coat/hair sway + dash afterimage panels, slash trail petal blades; enemy idle motion (banner wave, bell clapper, dancer streamers, hound tail wag); boss rotating gold seal ring readable across giant rooms.
+
+
+v143 SOLID GRIP: Osaka v142 fails fixed — solid arm/hand/grip/guard, enemy palette + slim corner frames, saint scale smaller/lower clear, archive objective content + objective/minimap no overlap.
