@@ -413,5 +413,29 @@ try{ // RHYTHM BUFFER v146 sim assert: buffered tap chain, hold no auto, weave c
  P=fresh();P.slashCd=.9;P.chain=0;S.queue('slash');for(let t=0;t<40;t++)S.update(1/60);
  if(P.chain!==0||S.buffer().length)fails++; // buffer capped, never stale
 }catch(e){console.error('rhythm buffer assert',e);fails++}
+try{ // PACK FLOW v148 sim assert: full loop — sealed gate blocks saint, clear opens, corridor walk enters next zone, carried pack crosses gate and arrives
+ const walkTo=(tx,tz,max)=>{const P=S.player();P.hp=99999;let t=0;while(t<max){const dx=tx-P.x,dz=tz-P.z,d=Math.hypot(dx,dz);if(d<1.2)break;S.setTouch(dx/d,dz/d);S.update(1/60);t+=1/60;if(S.state().augDraftOpen)S.pickAugDraft(0)}S.setTouch(0,0);return t};
+ S.startRun(12345);S.setLevel(0);
+ const door0=S.roomDoors().find(d=>d.target>=0),zo0=S.zoneOff(0);
+ if(!S.gateLocked(0,door0))fails++; // combat seals on entry
+ walkTo(zo0[0]+door0.x*1.4,zo0[1]+door0.z,4);
+ if(S.state().roomIdx!==0||S.zoneAt(S.player().x,S.player().z)!==0)fails++; // sealed gate holds saint
+ let g=0;while(!S.state().doorOpen&&g++<40){for(const e of [...S.enemies()])if(!e.dead&&!(e.ally>0))S.damageEnemy(e,99999,true,true);for(let i=0;i<15;i++)S.update(1/60);if(S.state().augDraftOpen)S.pickAugDraft(0)}
+ if(!S.state().doorOpen||S.gateLocked(0,door0))fails++; // clear opens gate
+ const tzo=S.zoneOff(door0.target);walkTo(zo0[0]+door0.x,zo0[1]+door0.z,10);walkTo(tzo[0],tzo[1],10);
+ if(S.state().roomIdx!==door0.target)fails++; // corridor walk enters next zone
+ // runner pack: leave alive, saint moves on, pack must flow through corridor+gate and arrive
+ S.startRun(12345);S.setLevel(0);const ri=S.state().floorRooms.indexOf('runner');
+ if(ri<0)fails++;else{S.enterRoom(ri,true);const P=S.player();P.hp=99999;
+  for(let i=0;i<120;i++)S.update(1/60);
+  const nx=S.roomDoors().filter(d=>d.target>=0&&!d.back)[0],rzo=S.zoneOff(ri),nzo=S.zoneOff(nx.target);
+  walkTo(rzo[0]+nx.x,rzo[1]+nx.z,10);walkTo(nzo[0],nzo[1],10);
+  const carry=S.enemies().filter(e=>e.carry&&!e.dead);
+  if(!carry.length)fails++;
+  let arrived=false;for(let sec=0;sec<10&&!arrived;sec++){for(let i=0;i<60;i++)S.update(1/60);
+   arrived=carry.some(e=>!e.dead&&Math.hypot(e.x-P.x,e.z-P.z)<8)}
+  if(!arrived)fails++; // PACK FLOW v148 carried pack arrives, never camps in corridor
+ }
+}catch(e){console.error('pack flow assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
