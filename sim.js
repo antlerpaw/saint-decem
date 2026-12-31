@@ -124,11 +124,21 @@ try{
  if(S.state().wheelOpen)fails++;
  if(S.state().roulette!==40)fails++; // VERDICT SYSTEM whiff refund 40 in empty room
  if(!/PETAL VERDICT|THORN HALO|SECOND HAND/.test(cut.innerHTML))fails++; // VERDICT SYSTEM one cutin payoff
- if(cut.className!=='on')fails++;
+ if(!/VERDICT WHIFF/.test(document.getElementById('caption').textContent))fails++; // VERDICT RANGE v147 whiff caption replaces cutin, refund readable
+ if(cut.className==='on')fails++; // VERDICT RANGE v147 no stuck cutin over whiff caption
  S.startRun(60607);S.setLevel(0);S.enterRoom(1,true);
  S.toggleWheel(); // halo 0 -> NEED toast, wheel stays closed
  if(S.state().wheelOpen)fails++;
  if(!/NEED \d+ HALO/.test(document.getElementById('caption').textContent||document.getElementById('caption').innerHTML))fails++; // VERDICT SYSTEM need caption
+ // VERDICT RANGE v147: staff verdict must not damage across the giant floor
+ S.startRun(60608);S.setLevel(3);S.enterRoom(1,true);S.enemies().length=0;
+ const farE=S.spawnEnemy('brute');farE.x=S.player().x+120;farE.z=S.player().z-120;farE.hp=farE.maxHp=50;
+ S.switchWeapon();S.switchWeapon(); // katana->claws->staff (level 3 unlocks all)
+ if(S.verdictPower()!=='SECOND HAND')fails++;
+ S.gainHalo(400);S.castVerdict();
+ if(farE.hp!==50)fails++; // no cross-floor damage through gates
+ if(S.state().roulette!==40)fails++; // staff whiff refunds like the others
+ S.switchWeapon();S.setLevel(0); // VERDICT RANGE v147 restore katana/floor for later asserts
  if(!/OSAKA FIT title one-screen/.test(html))fails++;
  if(!/#titleScr #archiveBox\{flex:1 1 auto/.test(html))fails++;
 }catch(err){console.error('osaka fit assert',err);fails++}
