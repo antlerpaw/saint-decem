@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat149
-Stamp: `BUILD 2026-12-31 · v149 EXIT MARK`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat150
+Stamp: `BUILD 2026-12-31 · v150 BOSS TELEGRAPH`
 
 
 GIANT LEVEL + DECEM VERDICT (Lena order, research + DAO + element audit):
@@ -405,4 +405,4 @@ v145 ALIGN WRAP: Osaka v142 fails fixed — solid arm/hand/grip/guard, enemy pal
 
 v145 ALIGN WRAP: Osaka v144 fails fixed — 4way hand/blade alignment facing-frame shoulder/elbow, shrink palm/fingers/guard/hilt wrap visible, charge aim aligned, archive content header, opaque HUD.
 
-v149 EXIT MARK: P1 rhythm retest found buffered tap-chain dead on keyboard/mouse/pad — input buffer 0.15s expired before katana recovery 0.20s (staff 0.30s), so the second tap never fired. Buffer now lives until the verb's own cooldown + grace (slash cap 0.42s, weave cap 0.34s), never stale. Hold still one slash + charge, no auto-repeat; weave cancels recovery; move capped in recovery. Sim asserts lock all five.
+v150 BOSS TELEGRAPH: P1 rhythm retest found buffered tap-chain dead on keyboard/mouse/pad — input buffer 0.15s expired before katana recovery 0.20s (staff 0.30s), so the second tap never fired. Buffer now lives until the verb's own cooldown + grace (slash cap 0.42s, weave cap 0.34s), never stale. Hold still one slash + charge, no auto-repeat; weave cancels recovery; move capped in recovery. Sim asserts lock all five.

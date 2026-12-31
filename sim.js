@@ -446,5 +446,30 @@ try{ // EXIT MARK v149 sim assert: sealed objective names exit barred, hurt read
  if(!/EXIT MARK v149 damage read petals left hurt flash/.test(html))fails++;
  if(!/body\.mapoff #minimapCv/.test(html))fails++;
 }catch(e){console.error('exit mark assert',e);fails++}
+try{ // BOSS TELEGRAPH v150 sim assert: phase1 timer debt clamped, warn locks aim+kind, pure pattern no nova ring, echo telegraphed, stairs after kill
+ S.startRun(12345);S.setLevel(0);const bi=S.bossNodeIdx();S.enterRoom(bi,true);
+ const P=S.player();P.hp=99999;const b=S.enemies().find(e=>e.boss);
+ if(!b)fails++;else{
+  b.hp=b.maxHp*.95;b.x=P.x+8;b.z=P.z;
+  for(let i=0;i<480;i++){S.update(1/60);if(S.state().augDraftOpen)S.pickAugDraft(0)}
+  if(b.novaT<2.1)fails++; // phase1 debt clamped, no instant phase2 fire
+  b.hp=b.maxHp*.5;b.novaT=.7;b.novaWarn=false;
+  let warnAt=null,fireAt=null;const s0=S.shots().length;
+  for(let t=0;t<2.5;t+=1/60){if(warnAt!==null&&fireAt===null)P.z-=12/60;S.update(1/60);
+   if(b.novaWarn&&warnAt===null){warnAt=t;if(b.novaAim===undefined||!b.novaKind)fails++}
+   if(S.shots().length>s0){fireAt=t;break}if(S.state().augDraftOpen)S.pickAugDraft(0)}
+  if(warnAt===null||fireAt===null||fireAt-warnAt<.55)fails++; // full warn lead even strafing
+  const ns=S.shots().slice(s0);
+  if(!ns.length||ns.some(x=>x.pattern==="nova"))fails++; // pure named pattern, gap real
+  if(ns.some(x=>x.pattern!==b.novaKind))fails++;
+  // echo telegraph state
+  S.scheduleBossEcho(b,"fan");if(!b.echoWarn||b.echoKind!=="fan"||b.echoAim===undefined)fails++;
+  S.cancelBossEcho();if(b.echoWarn)fails++;
+  // stairs after kill still live
+  S.damageEnemy(b,99999,true,true);
+  for(let i=0;i<30;i++){S.update(1/60);if(S.state().augDraftOpen)S.pickAugDraft(0)}
+  if(!S.state().bossDown||!S.state().doorOpen)fails++;
+ }
+}catch(e){console.error('boss telegraph assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
