@@ -683,6 +683,10 @@ with zipfile.ZipFile(zp) as z:
     chk("zip root index", z.namelist()[0]=="index.html")
     chk("zip hash match", hashlib.sha256(z.read("index.html")).hexdigest()
         == hashlib.sha256((root/"index.html").read_bytes()).hexdigest())
+    _stamp = re.search(r'id="buildStamp">BUILD [^<]*?v(\d+) ', html)
+    _zreadme = z.read("README.md").decode()
+    chk("zip readme play link stamp", bool(_stamp) and ("?v=4duicombat"+_stamp.group(1)) in _zreadme
+        and _zreadme == (root/"README.md").read_text())
 fails=[n for n,ok in checks if not ok]
 for n,ok in checks: print(("PASS " if ok else "FAIL ")+n)
 print(f"{len(checks)-len(fails)}/{len(checks)} PASS")
