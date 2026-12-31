@@ -1304,7 +1304,7 @@ body.mapoff #minimap{display:none!important}
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT · KEY DRAFT · HUD DEBLOAT · VERDICT RETURN · VERDICT SYSTEM · ROOM REDESIGN · VISUAL DOSSIER · RHYTHM COMBAT · PAD X CHARGE · KEY CHARGE BOTH-UP · CHARGE KEEP · OSAKA READ · ARCHIVE OPAQUE · CHARGE BIG READ · OSAKA MAP READ · CORRIDOR WALLS --><div id="buildStamp">BUILD 2026-12-31 · v124 CORRIDOR WALLS</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT · KEY DRAFT · HUD DEBLOAT · VERDICT RETURN · VERDICT SYSTEM · ROOM REDESIGN · VISUAL DOSSIER · RHYTHM COMBAT · PAD X CHARGE · KEY CHARGE BOTH-UP · CHARGE KEEP · OSAKA READ · ARCHIVE OPAQUE · CHARGE BIG READ · OSAKA MAP READ · CORRIDOR WALLS · GRAPHICS REMAKE --><div id="buildStamp">BUILD 2026-12-31 · v125 GRAPHICS REMAKE</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -1379,8 +1379,12 @@ if(window.visualViewport)visualViewport.addEventListener("resize",resize);
 const VS=["attribute vec3 p;","attribute vec3 c;","uniform mat4 m;","varying vec3 v;",
 "void main(){","v=c;","gl_Position=m*vec4(p,1.0);","}"].join("\n");
 const FS=["precision mediump float;","varying vec3 v;","uniform vec3 tint;","uniform float fog;",
-"uniform float alpha;","void main(){","vec3 col=v*tint;","col=mix(col,vec3(0.05,0.04,0.05),fog);",
-"col=col*(1.0-fog*0.35)+vec3(0.02,0.01,0.015)*fog;","float ht=step(0.5,fract((gl_FragCoord.x+gl_FragCoord.y)*0.07));col*=0.94+0.10*ht*fog;","col=mix(col,vec3(0.30,0.03,0.05),fog*fog*0.35);", /* DOSSIER PRAYER halftone fog blood vignette */"gl_FragColor=vec4(col,alpha);","}"].join("\n");
+"uniform float alpha;","void main(){","float lum=v.r;","vec3 col=tint*(0.30+0.80*lum);", /* GRAPHICS REMAKE v125 warm key cool shadow split-tone dossier lighting, top faces bone-lit sides ink */
+"col=mix(col*vec3(0.82,0.78,0.95),col*vec3(1.10,1.02,0.88),smoothstep(0.30,1.05,lum));",
+"col+=tint*pow(max(lum-0.85,0.0),2.0)*0.55;", /* GRAPHICS REMAKE top-face sheen bevel read */
+"float ht=step(0.5,fract((gl_FragCoord.x+gl_FragCoord.y)*0.07));col*=0.96+0.07*ht*(0.35+fog);",
+"col=mix(col,vec3(0.045,0.03,0.04),fog*0.82);","col=mix(col,vec3(0.24,0.025,0.04),fog*fog*0.42);", /* DOSSIER PRAYER halftone fog blood vignette */ /* GRAPHICS REMAKE blood fog vignette halftone */
+"gl_FragColor=vec4(col,alpha);","}"].join("\n");
 let prog=null,aP=-1,aC=-1,uM=null,uT=null,uF=null,uA=null;
 function sh(t,src){const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);
  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){shaderLog+=(t===gl.VERTEX_SHADER?"VS: ":"FS: ")+(gl.getShaderInfoLog(o)||"compile failed")+" ";return null}return o}
@@ -1401,8 +1405,8 @@ function mesh(verts){if(!glOK)return{buf:null,n:0};
 function quad(v,a,b,c,d,s){v.push(...a,s,...b,s,...c,s,...a,s,...c,s,...d,s)}
 const cubeV=[];{const A=[-.5,-.5,-.5],B=[.5,-.5,-.5],C=[.5,.5,-.5],D=[-.5,.5,-.5],
 E=[-.5,-.5,.5],F=[.5,-.5,.5],G=[.5,.5,.5],H=[-.5,.5,.5];
-quad(cubeV,E,F,G,H,1);quad(cubeV,B,A,D,C,.55);quad(cubeV,F,B,C,G,.78);quad(cubeV,A,E,H,D,.66);
-quad(cubeV,H,G,C,D,1.12);quad(cubeV,A,B,F,E,.35)}
+quad(cubeV,E,F,G,H,1.02);quad(cubeV,B,A,D,C,.42);quad(cubeV,F,B,C,G,.72);quad(cubeV,A,E,H,D,.58);
+quad(cubeV,H,G,C,D,1.22);quad(cubeV,A,B,F,E,.26)} /* GRAPHICS REMAKE bevel face contrast top brightest */
 const CUBE=mesh(cubeV);
 const pyrV=[];{const a=[-.5,0,-.5],b=[.5,0,-.5],c=[.5,0,.5],d=[-.5,0,.5],t=[0,1,0];
 pyrV.push(...d,.9,...c,.9,...t,.9, ...c,.65,...b,.65,...t,.65, ...b,.5,...a,.5,...t,.5, ...a,.78,...d,.78,...t,.78,
@@ -1642,14 +1646,14 @@ const ROOM_LABEL={combat:"COMBAT ROOM",branch:"BRANCH HALL",loot:"LOOT ROOM",eli
 const BOSS_ROSTER=[ /* BOSS ROSTER rotation distinct patterns names models telegraphs no repeat immediately */
  {id:"herald",pattern:"ENVELOPES",kind:"wall",name:"DARLING HERALD",adds:"shield",nova:12,novaSpeed:9,speed:4.2,hpMul:1,color:"#d4a017",heal:.25,line:"FILE THE HERALD"},
  {id:"thorn-mother",pattern:"ROOTS",kind:"cross",name:"THORN MOTHER",adds:"imp",nova:16,novaSpeed:7.5,speed:3.6,hpMul:1.15,color:"#ff2233",heal:.2,line:"CUT THE ROOTS"},
- {id:"bell-widow",pattern:"TOLL",kind:"ring",name:"BELL WIDOW",adds:"sniper",nova:8,novaSpeed:11,speed:3.4,hpMul:.9,color:"#cfd8ff",heal:.3,line:"SILENCE THE BELL"},
+ {id:"bell-widow",pattern:"TOLL",kind:"ring",name:"BELL WIDOW",adds:"sniper",nova:8,novaSpeed:11,speed:3.4,hpMul:.9,color:"#e8dcc0",heal:.3,line:"SILENCE THE BELL"},
  {id:"mirror-saint",pattern:"REFLECTION",kind:"fan",name:"MIRROR SAINT",adds:"mirror",nova:10,novaSpeed:10,speed:4.8,hpMul:.85,color:"#f2ead9",heal:.18,line:"BREAK YOUR FACE"},
  {id:"gold-tithe",pattern:"TITHE",kind:"spiral",name:"GOLD TITHE",adds:"runner",nova:14,novaSpeed:8.5,speed:4,hpMul:1.05,color:"#ffdf3d",heal:.22,line:"REFUSE THE TAX"},
- {id:"conductor",pattern:"RAILS",kind:"wall",name:"TRAIN CONDUCTOR",adds:"lancer",nova:6,novaSpeed:13,speed:5.2,hpMul:.95,color:"#ff7a1a",heal:.15,line:"MISS THE TRAIN"},
+ {id:"conductor",pattern:"RAILS",kind:"wall",name:"TRAIN CONDUCTOR",adds:"lancer",nova:6,novaSpeed:13,speed:5.2,hpMul:.95,color:"#c99700",heal:.15,line:"MISS THE TRAIN"},
  {id:"tenth-saint",pattern:"TEN PETALS",kind:"ring",name:"TENTH SAINT",adds:"mirror",nova:10,novaSpeed:9,speed:4.4,hpMul:1.1,color:"#f2ead9",heal:.2,line:"TEN PETALS. TEN SECONDS."},
  {id:"darling-static",pattern:"STATIC",kind:"spiral",name:"DARLING STATIC",adds:"sniper",nova:20,novaSpeed:6.5,speed:4.6,hpMul:.9,color:"#f2ead9",heal:.12,line:"HALFTONE NOISE TIMER"},
  {id:"rose-executioner",pattern:"PETAL GUILLOTINE",kind:"fan",name:"ROSE EXECUTIONER",adds:"lancer",nova:12,novaSpeed:10,speed:4.5,hpMul:1.08,color:"#ff2233",heal:.2,line:"KNEEL FOR THE ROSE"},
- {id:"morrow-saint",pattern:"BORROWED TOMORROW",kind:"cross",name:"MORROW SAINT",adds:"mirror",nova:14,novaSpeed:8,speed:4.1,hpMul:1.02,color:"#bfefff",heal:.24,line:"TOMORROW IS MINE"},
+ {id:"morrow-saint",pattern:"BORROWED TOMORROW",kind:"cross",name:"MORROW SAINT",adds:"mirror",nova:14,novaSpeed:8,speed:4.1,hpMul:1.02,color:"#f2ead9",heal:.24,line:"TOMORROW IS MINE"},
  {id:"broken-clock",pattern:"BROKEN HOUR",kind:"ring",name:"BROKEN CLOCK",adds:"bell",nova:10,novaSpeed:9,speed:3.8,hpMul:1.18,color:"#d4a017",heal:.26,line:"THE HOUR IS BROKEN"},
  {id:"herald-ledger",pattern:"STAMPS",kind:"wall",name:"HERALD LEDGER",adds:"shield",nova:8,novaSpeed:8,speed:3.5,hpMul:1.2,color:"#c1121f",heal:.3,line:"BOOK OF STAMPS"}];
 let lastBossIdx=-1,curBoss=null;
@@ -2570,7 +2574,7 @@ function gainBeat(style,n){if(mode!=="play")return;resonanceIdle=0;resonanceStyl
 function loseBeats(n){resonance=Math.max(0,resonance-n);const k=resonanceName().toLowerCase();resonanceStyle[k]=Math.max(0,(resonanceStyle[k]||0)-n)}
 function releaseResonance(){const style=resonanceName();resonance=0;resonanceStyle={blade:0,grace:0,greed:0};resonanceCount++;levelResonance++;resonanceLast=style;
  seed=CORE.rng_next(seed+resonanceCount*977);tone(58,.22,"sine",.16,42);toneLater(87,.2,"sine",.12,58,120);
- burst(P.x,1.8,P.z,style==="GRACE"?"#cfd8ff":style==="GREED"?"#d4a017":"#ff2233",56,9,.9,.19);shake=Math.max(shake,.32);hitstop=Math.max(hitstop,.055);
+ burst(P.x,1.8,P.z,style==="GRACE"?"#e8dcc0":style==="GREED"?"#d4a017":"#ff2233",56,9,.9,.19);shake=Math.max(shake,.32);hitstop=Math.max(hitstop,.055);
  if(navigator.vibrate)navigator.vibrate(24); /* MOBILE IMPROVEMENTS resonance haptic */
  const goldRing=(n,r)=>{for(let i=0;i<n;i++){const a=i/n*TAU;spawnOrb(P.x+Math.cos(a)*r,P.z+Math.sin(a)*r,2) /* WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH gold ring orbs at saint */}};
  if(doorOpen){flowT=Math.max(flowT,1.6);if(combo>0)comboT=Math.max(comboT,3);for(let i=0;i<7;i++)spawnOrb(P.x+(i%3-1)*.9,P.z-2-i*1.1,1);caption("RESONANCE ↑","gold",1)}
@@ -3024,10 +3028,10 @@ function update(dt){gateRiseT+=dt;
     if(Math.abs(e.x-P.x)<2.2){addScore(25,e.x,e.z,"NEAR MISS");speedBoost=Math.min(4,speedBoost+.4)}}}continue} /* stream enemy single move no chase double-step */
   if(e.staggerT>0){e.staggerT-=dt;e.state="recover";e.stateT=Math.max(e.stateT,.12)} /* enemy reactions stagger */
   else if(e.state==="chase"&&!(e.hitT>0)){ /* smarter enemies flank feint retreat roles separation */
-    if(P.y>1.2&&(e.runner||e.lancer)&&!e.air&&d<6&&Math.random()<dt*.8){e.air=true;e.vy=8.5;e.vx=dx/d*9;e.vz=dz/d*9;floater(e.x,2.8,e.z,"LEAP","#cfd8ff")} /* enemy AI leap platform */
+    if(P.y>1.2&&(e.runner||e.lancer)&&!e.air&&d<6&&Math.random()<dt*.8){e.air=true;e.vy=8.5;e.vx=dx/d*9;e.vz=dz/d*9;floater(e.x,2.8,e.z,"LEAP","#e8dcc0")} /* enemy AI leap platform */
    if(e.retreatT>0)e.retreatT-=dt;
    const lowHp=e.hp<e.maxHp*.3&&!e.brute&&!e.boss&&!(e.ally>0);
-   if(lowHp&&e.retreatT<=0&&Math.random()<dt*.8){e.retreatT=rand(1.2,2);floater(e.x,2.6,e.z,"RETREAT","#cfd8ff")}
+   if(lowHp&&e.retreatT<=0&&Math.random()<dt*.8){e.retreatT=rand(1.2,2);floater(e.x,2.6,e.z,"RETREAT","#e8dcc0")}
    let gx=tx+Math.cos(e.slot||0)*Math.min(2.2,d*.25),gz=tz+Math.sin(e.slot||0)*Math.min(2.2,d*.25); /* AI surround slots pack ring not single file */
    if(e.shield&&!(e.ally>0)){let ally=null,bd=1e9;for(const o of enemies)if(o!==e&&!o.dead&&(o.sniper||o.brute)&&!(o.ally>0)){const dd=dist2(e.x,e.z,o.x,o.z);if(dd<bd){bd=dd;ally=o}}
     if(ally){gx=(ally.x+tx)/2;gz=(ally.z+tz)/2}} /* shield role bodyguard sniper brute */
@@ -3146,6 +3150,9 @@ function updateHUD(force){if(force)cancelTypeCase(); /* TYPEWRITER GUARD forced 
 const BONE="#f2ead9",BLOOD="#c1121f",INK="#0a090b",GOLD="#c99700",DARK="#17181d",MID="#3a3d46",SILVER="#c9cdd6",MAG="#c1121f",TEAL="#f2ead9"; /* WET DOSSIER palette wet stone chrome thorn rose glass */
 let drawOX=0,drawOZ=0;function box(x,y,z,sx,sy,sz,ry,c,rx,rz){draw(CUBE,x+drawOX,y,z+drawOZ,sx,sy,sz,ry||0,c,rx||0,rz||0)} /* GIANT LEVEL zone draw offset */
 function blob(x,z,r){box(x,.03,z,r*2,.05,r*2,0,"#000000")}
+const PAPER="#efe3c8",COAT="#f7efdb",HAIR="#e0112b",HAIR_D="#8f0f1d",WALL="#332c3a",WALL_L="#4a4054",FLOOR_D="#17141c",RUG="#380a12"; /* GRAPHICS REMAKE v125 dossier materials black bone blood gold hand code only */
+function trimBox(x,y,z,sx,sy,sz,ry,c,edge){box(x,y,z,sx,sy,sz,ry,c);box(x,y+sy/2+.03,z,sx+.1,.07,sz+.1,ry,edge||BONE)} /* GRAPHICS REMAKE layered bevel trim */
+function petalRing(cx,cz,r,y,n,c1,c2,rot){for(let i=0;i<n;i++){const a=i/n*TAU+(rot||0);box(cx+Math.cos(a)*r,y,cz+Math.sin(a)*r,.62,.09,.34,-a,i%2?c1:c2,0,.18)}} /* GRAPHICS REMAKE prayer petal ring */
 function drawArena(t){ /* GIANT LEVEL draw every zone near camera in one world: neighbours visible through mouths */
  if(!zones.length){drawZoneBody(t,true);return}
  const keep={roomIdx,roomType,doorOpen,lootTaken,chapter,roomShape,roomDoorSet,platforms,hazards,roomProps,subRooms,secret,bx:LV().bx,bz:LV().bz,obstacles:LV().obstacles,gates:LV().gates};
@@ -3179,7 +3186,10 @@ function drawArena(t){ /* GIANT LEVEL draw every zone near camera in one world: 
 function drawZoneBody(t,isActive){const L=LV();
  box(0,-.55,0,L.bx*2+7,1,L.bz*2+7,0,L.floor); // level floor palette
  box(0,.04,-L.bz-1,L.bx*2+2,.12,.5,0,"#d4a017");box(0,.04,L.bz+1,L.bx*2+2,.12,.5,0,"#d4a017");box(-L.bx-1,.04,0,.5,.12,L.bz*2+2,0,"#d4a017");box(L.bx+1,.04,0,.5,.12,L.bz*2+2,0,"#d4a017"); /* ROOM READ gold floor outline neighbour rooms read as rooms */
- for(let gx=-Math.floor(L.bx/4)*4;gx<=L.bx;gx+=4)for(let gz=-Math.floor(L.bz/4)*4;gz<=L.bz;gz+=4)if(((gx+gz)/4)%2===0)box(gx+2,.015,gz+2,3.9,.04,3.9,0,"#1b1820"); /* ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH checker dossier tiles */
+ for(let gx=-Math.floor(L.bx/4)*4;gx<=L.bx;gx+=4)for(let gz=-Math.floor(L.bz/4)*4;gz<=L.bz;gz+=4)if(((gx+gz)/4)%2===0)box(gx+2,.015,gz+2,3.9,.04,3.9,0,"#241e2c"); /* GRAPHICS REMAKE checker dossier tiles lifted from void */
+ {const rw=Math.min(L.bx,L.bz)*1.15;box(0,.045,0,rw*2,.05,rw*1.5,0,RUG);box(0,.07,0,rw*2-.7,.04,rw*1.5-.7,0,"#2a1620"); /* GRAPHICS REMAKE prayer rug blood field ink centre */
+  for(const q of[-1,1]){box(q*(rw-.18),.09,0,.16,.05,rw*1.5-.4,0,GOLD);box(0,.09,q*(rw*.75-.18),rw*2-.4,.05,.16,0,GOLD)}
+  petalRing(0,0,rw*.62,.1,10,BLOOD,GOLD,t*.05);box(0,.1,0,2.4,.06,.42,.78,BONE);box(0,.1,0,2.4,.06,.42,-.78,BONE)} /* GRAPHICS REMAKE rug gold border petal ring bone X */
  for(let gx=-Math.floor(L.bx/4)*4;gx<=L.bx;gx+=4)box(gx,.02,0,.09,.05,L.bz*2,0,gx===0?"#5c1620":"#2c2833");
  for(let gz=-Math.floor(L.bz/4)*4;gz<=L.bz;gz+=4)box(0,.02,gz,L.bx*2,.05,.09,0,gz===0?"#5c1620":"#24262d"); /* dossier grid full footprint */
  // bounds frame: map edge is readable
@@ -3190,16 +3200,22 @@ function drawZoneBody(t,isActive){const L=LV();
    box(b[0],2.92,b[1],b[2]+.25,.24,b[3]+.25,0,"#5c1620");box(b[0],3.1,b[1],Math.max(b[2],b[3])*.8,.12,.34,.78,BLOOD);box(b[0],3.1,b[1],Math.max(b[2],b[3])*.8,.12,.34,-.78,BLOOD);continue} /* void ink red X */ /* void footprint mass cut corners */
   blob(b[0],b[1],Math.max(b[2],b[3])*.55);
   const oh=Math.min(b[4],1.45); /* low props never block models */
-  box(b[0],oh/2,b[1],b[2],oh,b[3],0,"#4a4250"); /* READABLE ROOMS obstacles lighter, cover not void */
+  box(b[0],oh/2,b[1],b[2],oh,b[3],0,WALL_L);box(b[0],oh*.42,b[1]+b[3]/2+.03,b[2]*.86,oh*.5,.07,0,"#5d5069"); /* READABLE ROOMS obstacles lighter, cover not void */ /* GRAPHICS REMAKE obstacle panelled front bevel */
   box(b[0],oh+.11,b[1],b[2]+.3,.22,b[3]+.3,0,BONE);box(b[0],oh+.24,b[1],b[2]*.82,.07,b[3]*.82,0,"#3a3442");box(b[0],oh+.29,b[1],b[2]*.82,.05,.22,0,BLOOD);box(b[0],oh+.29,b[1],.22,.05,b[3]*.82,0,BLOOD); /* ROOM REDESIGN obstacle bone rim dark top blood cross, no flat red slab */
-  box(b[0],oh+.38,b[1],.3,.3,.3,t*1.5,BONE)}
+  for(const qx of[-1,1])for(const qz of[-1,1])box(b[0]+qx*(b[2]/2-.12),oh+.3,b[1]+qz*(b[3]/2-.12),.2,.34,.2,0,GOLD); /* GRAPHICS REMAKE obstacle gold corner studs */
+  box(b[0],oh+.42,b[1],.34,.34,.34,t*1.5,PAPER)}
  // ROOM WALLS + DOORS + CORRIDORS: whole level, not an arena
  {const doors=roomDoors(),openings=doors; /* DOORS EXIST AT ENTRY same gaps frames corridors locked or open no spawn clip corridor follows door CONNECTED LAYOUT entry arch joins previous room */
   const wallH=3.2; /* ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH opaque walls chunked so only foreground chunk fades */
-  const trim={combat:"#7a1220",elite:"#ffdf3d",boss:"#7a1220", /* ART TONE trim dark */runner:BONE,loot:GOLD,shrine:GOLD,relic:BLOOD,rest:BONE,shop:GOLD,branch:SILVER}[roomType]||BONE;
+  const trim={combat:"#5c0a13",elite:"#c99700",boss:"#5c0a13", /* ART TONE trim dark */runner:BONE,loot:GOLD,shrine:GOLD,relic:BLOOD,rest:BONE,shop:GOLD,branch:SILVER}[roomType]||BONE;
   const chunkWall=(x,z,len,horiz)=>{const n=Math.max(1,Math.ceil(len/4));for(let i=0;i<n;i++){const f=(i+.5)/n-.5;
-    box(x+(horiz?f*len:0),wallH/2,z+(horiz?0:f*len),horiz?len/n+.06:.8,wallH,horiz?.8:len/n+.06,0,"#26232b");
-    box(x+(horiz?f*len:0),wallH+.14,z+(horiz?0:f*len),horiz?len/n+.1:1,.28,horiz?1:len/n+.1,0,trim);box(x+(horiz?f*len:0),1.1,z+(horiz?0:f*len),horiz?len/n+.08:.86,.16,horiz?.86:len/n+.08,0,"#3a3442")}}; /* ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH wall panel stripe */
+    const wx=x+(horiz?f*len:0),wz=z+(horiz?0:f*len),seg=len/n;
+    box(wx,wallH/2,wz,horiz?seg+.06:.8,wallH,horiz?.8:seg+.06,0,WALL); /* GRAPHICS REMAKE panelled dossier walls */
+    box(wx,wallH*.58,wz,horiz?seg*.72:.88,wallH*.52,horiz?.88:seg*.72,0,WALL_L); /* GRAPHICS REMAKE inset wall panel */
+    box(wx,wallH+.1,wz,horiz?seg+.06:.92,.18,horiz?.92:seg+.06,0,trim);
+    box(wx,.32,wz,horiz?seg+.08:.9,.34,horiz?.9:seg+.08,0,"#17131d"); /* GRAPHICS REMAKE wall skirting ink */
+    box(wx,1.1,wz,horiz?seg+.08:.9,.14,horiz?.9:seg+.08,0,PAPER);
+    box(wx,2.55,wz,.3,.3,.3,.78,trim)}}; /* GRAPHICS REMAKE wall diamond stud per panel */
   const segsFor=(side,half)=>{let segs=[[-half-1,half+1]];
    for(const d of openings.filter(o=>o.side===side)){const out=[];for(const sg of segs){if(d.pos-4.4>sg[0])out.push([sg[0],d.pos-4.4]);if(d.pos+4.4<sg[1])out.push([d.pos+4.4,sg[1]])}segs=out}
    return segs.filter(sg=>sg[1]>sg[0])}; /* DOORS NO CLIP gap flush corridor */
@@ -3207,7 +3223,7 @@ function drawZoneBody(t,isActive){const L=LV();
   for(const sg of segsFor("S",L.bx))chunkWall((sg[0]+sg[1])/2,L.bz+1,sg[1]-sg[0],true); /* ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH south wall opaque, fades in front of camera */
   for(const side of["W","E"]){const x=side==="W"?-L.bx-1:L.bx+1;
    for(const sg of segsFor(side,L.bz))chunkWall(x,(sg[0]+sg[1])/2,sg[1]-sg[0],false)}
-  for(const cx of[-L.bx-1,L.bx+1])for(const cz of[-L.bz-1,L.bz+1]){box(cx,1.7,cz,1.1,3.4,1.1,0,"#3a3442");box(cx,3.55,cz,1.3,.3,1.3,0,trim) /* READABLE ROOMS corner pillars shorter lighter */} /* ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH corner pillars per-type trim */
+  for(const cx of[-L.bx-1,L.bx+1])for(const cz of[-L.bz-1,L.bz+1]){box(cx,.3,cz,1.45,.6,1.45,0,"#17131d");box(cx,1.9,cz,1.05,2.7,1.05,0,WALL_L);box(cx,1.9,cz,.72,2.7,.72,.78,"#5d5069");box(cx,3.4,cz,1.35,.32,1.35,0,PAPER);box(cx,3.68,cz,.55,.55,.55,.78,trim) /* GRAPHICS REMAKE corner pillars base shaft capital diamond */} /* ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH corner pillars per-type trim */
   {const R=Math.min(L.bx,L.bz)*.42;for(let i=0;i<20;i++){const a=i/20*TAU;box(Math.cos(a)*R,.07,Math.sin(a)*R,.7,.1,.7,-a,i%5===0?trim:"#2c2833") /* BIG UPDATE emblem sparse trim */} /* ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH centre emblem ring per room type */
    box(0,.08,0,2.6,.1,.5,.78,trim);box(0,.08,0,2.6,.1,.5,-.78,trim)}
   const drawJoin=(d,isEntry)=>{
@@ -3216,11 +3232,13 @@ function drawZoneBody(t,isActive){const L=LV();
    for(const ts of[-1,1]){
     box(cx+tv[0]*3.1*ts,2,cz+tv[1]*3.1*ts,horiz?.34:.56,4,horiz?.56:.34,0,BONE);
     box(cx+tv[0]*3.1*ts-nv[0]*.32,2,cz+tv[1]*3.1*ts-nv[1]*.32,horiz?.38:.12,4,horiz?.12:.38,0,BLOOD)} /* door paper frame blood edge */ /* door posts inside gap no wall clip */
-   box(cx,4.15,cz,horiz?5.2:.4,.28,horiz?.4:5.2,0,BONE);box(cx,3.95,cz,horiz?5.2:.44,.12,horiz?.44:5.2,0,isEntry?BLOOD:doorOpen?GOLD:BLOOD); /* ROOM REDESIGN door lintel bone dossier trim state strip, no gold bar occluder */
+   box(cx,4.15,cz,horiz?5.2:.4,.28,horiz?.4:5.2,0,PAPER);box(cx,3.95,cz,horiz?5.2:.44,.12,horiz?.44:5.2,0,isEntry?BLOOD:doorOpen?GOLD:BLOOD); /* ROOM REDESIGN door lintel bone dossier trim state strip, no gold bar occluder */
+   box(cx,4.48,cz,.62,.62,.62,.78,isEntry?BLOOD:doorOpen?GOLD:BLOOD);box(cx,.09,cz,horiz?5.6:1.2,.1,horiz?1.2:5.6,0,"#2a1620");box(cx,.14,cz,horiz?4.4:.5,.08,horiz?.5:4.4,0,GOLD); /* GRAPHICS REMAKE door keystone diamond threshold rug strip */
    if(!isEntry){
     box(cx,3.4,cz,.34,3.6,.34,0,doorOpen?GOLD:BLOOD); // objective marker light pillar
     box(cx,5.6+Math.sin(t*4)*.35,cz,.6,.6,.6,t*2.4,doorOpen?GOLD:BLOOD,0,.78); // objective marker diamond /* CORRIDOR WALLS marker never huge foreground cube */
-    box(mx,2.6+Math.sin(t*3)*.25,mz,.45,.45,.45,t*2,doorOpen?GOLD:BLOOD,0,.78); /* CORRIDOR WALLS corridor marker small, fades between camera and saint */if(d.target===-1){for(let st2=0;st2<6;st2++)box(cx+nv[0]*(1+st2*.9),.25+st2*.32,cz+nv[1]*(1+st2*.9),horiz?4.6:.9,.32,horiz?.9:4.6,0,st2%2?BONE:GOLD)} /* STAIRS exit staircase steps */
+    box(mx,2.6+Math.sin(t*3)*.25,mz,.45,.45,.45,t*2,doorOpen?GOLD:BLOOD,0,.78); /* CORRIDOR WALLS corridor marker small, fades between camera and saint */if(d.target===-1){for(let st2=0;st2<6;st2++){box(cx+nv[0]*(1+st2*.9),.25+st2*.32,cz+nv[1]*(1+st2*.9),horiz?4.6:.9,.32,horiz?.9:4.6,0,st2%2?PAPER:WALL_L);box(cx+nv[0]*(1+st2*.9),.44+st2*.32,cz+nv[1]*(1+st2*.9),horiz?4.7:1,.08,horiz?1:4.7,0,st2===5?GOLD:BLOOD)} /* GRAPHICS REMAKE stairs bone treads blood nosing gold top */
+     for(const ts of[-1,1])box(cx+tv[0]*2.5*ts+nv[0]*3,1.8,cz+tv[1]*2.5*ts+nv[1]*3,.3,3.6,.3,0,PAPER)} /* STAIRS exit staircase steps */
     if(doorOpen){for(let i=0;i<5;i++)box(cx+nv[0]*(1.6+i*1.1),0.25+i*.02,cz+nv[1]*(1.6+i*1.1),horiz?3.2:.8,.12,horiz?.8:3.2,0,GOLD)}
     else if(isActive){const gh=3.4*Math.min(1,gateRiseT/.5);for(let i=-2;i<=2;i++)box(cx+tv[0]*i*.68,gh/2,cz+tv[1]*i*.68,.16,gh,.16,0,BLOOD); /* GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH rise */ /* GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH red gate appears only when you enter the room */
      if(horiz){box(cx,1.7,cz-nv[1]*.2,3.4,.3,.14,0,BLOOD,0,.62);box(cx,1.7,cz-nv[1]*.2,3.4,.3,.14,0,BLOOD,0,-.62)}
@@ -3237,13 +3255,13 @@ function drawZoneBody(t,isActive){const L=LV();
    box(0,5.1+Math.sin(t*3.4)*.3,-1.5,.8,.8,.8,t*2.2,GOLD,0,.85); /* altar beacon diamond */
    const ep=entryPoint();
    for(let i=1;i<7;i++){const f=i/7;box(ep[0]*(1-f),.12,ep[1]*(1-f)+(-1.5)*f,.85,.1,.85,0,i%2?GOLD:BONE)} /* altar path dashes entry to ring */
-   if(roomType==="loot"){box(0,.65,-1.5,2.2,1.3,1.5,0,"#5c0a13");box(0,1.5,-1.5,2.4,.4,1.7,0,GOLD);box(0,2.2,-1.5,.65,.65,.65,t*2,GOLD)}
-   else if(roomType==="shrine"){box(0,.5,-1.5,2.6,1,1.6,0,BONE);box(0,1.7,-1.5,.35,2.4,.35,0,BLOOD);
+   if(roomType==="loot"){trimBox(0,.65,-1.5,2.2,1.3,1.5,0,"#5c0a13",GOLD);box(0,1.5,-1.5,2.4,.4,1.7,0,GOLD);box(0,.65,-.72,1.7,.8,.08,0,PAPER) /* GRAPHICS REMAKE altar layered pedestal paper face */;box(0,2.2,-1.5,.65,.65,.65,t*2,GOLD)}
+   else if(roomType==="shrine"){trimBox(0,.5,-1.5,2.6,1,1.6,0,PAPER,BLOOD);box(0,1.7,-1.5,.35,2.4,.35,0,BLOOD);
     for(let i=0;i<8;i++){const a=i/8*TAU;box(Math.cos(a)*1.15,3.1,-1.5+Math.sin(a)*.4,.42,.42,.42,-a,i%2?BLOOD:GOLD)}}
-   else if(roomType==="relic"){box(0,1.1,-1.5,1.1,2.2,1.1,0,"#262a33");box(0,2.45,-1.5,1.5,.3,1.5,0,BONE);box(0,3.2+Math.sin(t*2.6)*.2,-1.5,.7,.95,.7,t*1.8,BLOOD,0,.9)}
+   else if(roomType==="relic"){trimBox(0,1.1,-1.5,1.1,2.2,1.1,0,WALL_L,PAPER);box(0,2.45,-1.5,1.5,.3,1.5,0,BONE);box(0,3.2+Math.sin(t*2.6)*.2,-1.5,.7,.95,.7,t*1.8,BLOOD,0,.9)}
    else if(roomType==="rest"){box(0,.45,-1.5,3.2,.9,1.9,0,"#5c0a13");box(0,1.05,-1.5,3.4,.3,2.1,0,BONE);
     box(-.55,1.9,-1.5,.75,.75,.75,.6,BLOOD);box(.55,1.9,-1.5,.75,.75,.75,-.6,BLOOD);box(0,1.55,-1.5,.7,.7,.7,.78,BLOOD)}
-   else{box(0,.8,-1.5,3.4,1.6,1.5,0,"#262a33");box(0,1.75,-1.5,3.6,.3,1.7,0,GOLD);
+   else{trimBox(0,.8,-1.5,3.4,1.6,1.5,0,WALL_L,GOLD);box(0,1.75,-1.5,3.6,.3,1.7,0,GOLD);
     for(const cx of[-1.1,0,1.1])box(cx,2.25,-1.5,.55,.55,.55,t*2+cx,GOLD)}}}
  for(const pf of platforms){box(pf.x,pf.h/2,pf.z,pf.w,pf.h,pf.d,0,"#262a33");box(pf.x,pf.h+.08,pf.z,pf.w+.3,.16,pf.d+.3,0,BONE);box(pf.x,pf.h+.18,pf.z,pf.w+.36,.07,pf.d+.36,0,"#3a3442") /* BIG UPDATE platform dark top, gold only saint/altar */;/* READABLE ROOMS platform dark supports removed */ /* platform bone gold supports */
   box(pf.x,pf.h+.4,pf.z,.26,.26,.26,t*2,BONE)} /* BIG UPDATE platform marker bone small */
@@ -3251,9 +3269,9 @@ function drawZoneBody(t,isActive){const L=LV();
   for(let i=0;i<12;i++){const a=i/12*TAU;box(hz.x+Math.cos(a)*hz.r,.35,hz.z+Math.sin(a)*hz.r,.28,on?1.1:.35,.28,-a,on?"#ff2233":MID,0,.4)}
   box(hz.x,.07,hz.z,hz.r*1.5,.1,hz.r*1.5,t*.4,on?"#5c0a13":"#24262d")} /* hazards draw */
  for(const pr of roomProps)if(!pr.used){
-  if(pr.kind==="barrel"){box(pr.x,.75,pr.z,1.1,1.5,1.1,0,"#8f0f1d");box(pr.x,1.6,pr.z,1.25,.25,1.25,0,BONE)}
-  else if(pr.kind==="statue"){box(pr.x,1,pr.z,.8,2,.8,0,BONE);box(pr.x,2.4,pr.z,.55,.55,.55,t*2,GOLD)}
-  else{box(pr.x,1.8,pr.z,.25,3.6,.25,0,MID);box(pr.x,3.4,pr.z,1.1,1,1.1,t,GOLD)}} /* interactive props draw */
+  if(pr.kind==="barrel"){box(pr.x,.35,pr.z,1.15,.7,1.15,0,"#5c0a13");box(pr.x,1.05,pr.z,1.3,.75,1.3,.78,"#8f0f1d");box(pr.x,1.55,pr.z,1.1,.35,1.1,0,PAPER);box(pr.x,1.82,pr.z,.5,.5,.5,t*2,GOLD)} /* GRAPHICS REMAKE barrel banded octagon paper lid */
+  else if(pr.kind==="statue"){box(pr.x,.3,pr.z,1.3,.6,1.3,0,WALL);box(pr.x,1.35,pr.z,.75,1.6,.75,0,PAPER);box(pr.x,1.35,pr.z,.5,1.6,.5,.78,BLOOD);box(pr.x,2.5,pr.z,.6,.6,.6,t*2,GOLD);petalRing(pr.x,pr.z,1.15,.08,8,BLOOD,GOLD,t*.3)} /* GRAPHICS REMAKE statue plinth paper saint blood sash petal ring */
+  else{box(pr.x,1.8,pr.z,.25,3.6,.25,0,WALL_L);box(pr.x,3.35,pr.z,1.05,.95,1.05,t,GOLD);box(pr.x,3.35,pr.z,.6,.6,.6,t*1.7,PAPER);petalRing(pr.x,pr.z,1.3,.08,10,GOLD,BLOOD,-t*.3)}} /* GRAPHICS REMAKE censer pole gold cage paper core */ /* interactive props draw */
  if(secret&&!secret.found)box(secret.x,1+Math.sin(t*3)*.2,secret.z,.35,.35,.35,t*2,"#7d0d18"); /* secret faint glint */
  for(const sr of subRooms){box(sr.x,.06,sr.z,5.4,.1,5.4,0,"#1c1f27"); /* SUBROOMS alcove floor arch */
   box(sr.x-sr.side*2.7,1.7,sr.z-2.7,.4,3.4,.4,0,MID);box(sr.x-sr.side*2.7,1.7,sr.z+2.7,.4,3.4,.4,0,MID);
@@ -3278,7 +3296,7 @@ function drawZoneBody(t,isActive){const L=LV();
   box(-2.3,.16,0,.14,.08,L.bz*2,0,BONE);box(2.3,.16,0,.14,.08,L.bz*2,0,BONE);
   for(let zz=-L.bz+2;zz<L.bz-1;zz+=3.4)box(0,.05,zz,6.4,.07,.55,0,"#24262d");
   for(let i=0;i<12;i++){const zz=-L.bz+3+i*(L.bz*2-6)/11;
-   box(-L.bx-.9,4.4,zz,2.2,1.4,2.4,0,BONE);box(L.bx+.9,4.8,zz,2.2,1.4,2.4,0,"#cfd8ff");
+   box(-L.bx-.9,4.4,zz,2.2,1.4,2.4,0,BONE);box(L.bx+.9,4.8,zz,2.2,1.4,2.4,0,"#e8dcc0");
    /* PETAL PURPOSE train columns removed */
    box(0,5.15,zz,L.bx*2,.32,.4,0,"#5c1620")}}
  // rose arch behind arena
@@ -3323,15 +3341,21 @@ function drawSaint(t){window.__ms=[P.x,P.z,1.32];const bob=Math.abs(Math.sin(P.w
  // legs
  box(P.x-Math.sin(P.face)*.24,.5+bob,P.z+Math.cos(P.face)*.24,.34,1,.34,-P.face,INK,Math.sin(P.walk)*.7);
  box(P.x+Math.sin(P.face)*.24,.5+bob,P.z-Math.cos(P.face)*.24,.34,1,.34,-P.face,INK,-Math.sin(P.walk)*.7);
- box(P.x,1.7+bob,P.z,1.2,1.55,.75,-P.face,body,lean);box(P.x+Math.cos(P.face)*.44,1.85+bob,P.z+Math.sin(P.face)*.44,.3,.3,.3,t*6,"#ffffff");box(P.x+Math.cos(P.face)*.5,1.85+bob,P.z+Math.sin(P.face)*.5,.16,.16,.16,t*6,BLOOD); /* TOUHOU saint core hitbox bright */            // torso prism
- box(P.x,1.15+bob,P.z,1.05,.5,.7,-P.face,BLOOD);                  // sash
- box(P.x,2.85+bob,P.z,.8,.85,.8,-P.face,"#e8c39a");             // head
+ for(const side of[-1,1])box(P.x+Math.cos(P.face)*.18-Math.sin(P.face)*side*.24,.14+bob*.4,P.z+Math.sin(P.face)*.18+Math.cos(P.face)*side*.24,.62,.24,.36,-P.face,BLOOD); /* GRAPHICS REMAKE blood boots read feet */
+ box(P.x,1.7+bob,P.z,1.2,1.55,.75,-P.face,inv?GOLD:COAT,lean); /* GRAPHICS REMAKE saint bone coat brightest */
+ box(P.x+Math.cos(P.face)*.4,1.72+bob,P.z+Math.sin(P.face)*.4,.14,1.3,.5,-P.face,INK); /* GRAPHICS REMAKE coat ink placket */
+ box(P.x+Math.cos(P.face)*.48,2.18+bob,P.z+Math.sin(P.face)*.48,.16,.34,.34,-P.face,BLOOD,0,.78); /* GRAPHICS REMAKE petal brooch */
+ box(P.x,2.42+bob,P.z,.95,.34,.8,-P.face,PAPER); /* GRAPHICS REMAKE paper collar */
+ box(P.x+Math.cos(P.face)*.44,1.85+bob,P.z+Math.sin(P.face)*.44,.3,.3,.3,t*6,"#ffffff");box(P.x+Math.cos(P.face)*.5,1.85+bob,P.z+Math.sin(P.face)*.5,.16,.16,.16,t*6,BLOOD); /* TOUHOU saint core hitbox bright */
+ box(P.x,1.15+bob,P.z,1.08,.5,.74,-P.face,BLOOD);box(P.x,1.15+bob,P.z,1.14,.14,.8,-P.face,GOLD); /* GRAPHICS REMAKE sash gold buckle line */
+ box(P.x,2.85+bob,P.z,.8,.85,.8,-P.face,"#f0d0aa");             // head
  box(P.x+Math.cos(P.face)*.46,2.9+bob,P.z+Math.sin(P.face)*.46,.22,.3,.62,-P.face,"#0d0a0c"); // face visor FRONT
  box(P.x+Math.cos(P.face)*.58,2.95+bob,P.z+Math.sin(P.face)*.58,.12,.12,.12,-P.face,"#ffdf3d"); // eye light front
- box(P.x,3.38+bob,P.z,1,.4,1,-P.face,BLOOD);                  // teased red hair
- for(let i=-2;i<=2;i++)box(P.x-Math.cos(P.face)*.55-Math.sin(P.face)*i*.22,3.55+bob+Math.abs(i)*.08,
-   P.z-Math.sin(P.face)*.55+Math.cos(P.face)*i*.22,.28,.95,.28,-P.face,BLOOD,0,.55); // hair spikes BACK
- box(P.x-Math.sin(P.face)*.72,2.25+bob,P.z+Math.cos(P.face)*.72,.55,.55,.55,-P.face,GOLD); // gold shoulder pad side
+ box(P.x,3.4+bob,P.z,1.08,.46,1.08,-P.face,HAIR);box(P.x-Math.cos(P.face)*.18,3.68+bob,P.z-Math.sin(P.face)*.18,.85,.4,.85,-P.face,HAIR_D); /* GRAPHICS REMAKE teased red hair two-tone volume */
+ for(let i=-2;i<=2;i++)box(P.x-Math.cos(P.face)*.55-Math.sin(P.face)*i*.24,3.62+bob+Math.abs(i)*.1,
+   P.z-Math.sin(P.face)*.55+Math.cos(P.face)*i*.24,.3,1.15,.3,-P.face,i%2?HAIR:HAIR_D,0,.55); // GRAPHICS REMAKE hair spikes BACK taller two-tone
+ for(const side of[-1,1])box(P.x-Math.sin(P.face)*side*.52,3.05+bob,P.z+Math.cos(P.face)*side*.52,.26,.95,.26,-P.face,HAIR,0,side*.16); /* GRAPHICS REMAKE hair side locks frame face */
+ for(const side of[-1,1]){box(P.x-Math.sin(P.face)*side*.74,2.32+bob,P.z+Math.cos(P.face)*side*.74,.58,.42,.58,-P.face,GOLD);box(P.x-Math.sin(P.face)*side*.74,2.08+bob,P.z+Math.cos(P.face)*side*.74,.5,.22,.5,-P.face,BLOOD)} /* GRAPHICS REMAKE twin gold pauldrons blood undertrim */
  box(P.x-Math.cos(P.face)*.3,3.3+bob,P.z-Math.sin(P.face)*.3,.3,.75,.3,-P.face,BLOOD,0,.4);
  // broken halo
  for(let i=0;i<7;i++){if(i===3)continue;const a=i/7*TAU+t*1.4;
@@ -3362,13 +3386,17 @@ function drawSaint(t){window.__ms=[P.x,P.z,1.32];const bob=Math.abs(Math.sin(P.w
 function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smooth positions (no jump)
  const s=(e.boss?1.9:e.brute?1.5:e.runner?.95:1.15)*1.42; // MODELS SHORTER enemies 1.42 was 1.78 // VISIBILITY FIX enemies 2x bright silhouettes // peak silhouette scale // 12fps enemies, player smooth
  const bob=Math.abs(Math.sin(e.walk))*.12*s,flash=e.flash>0;
- const body=flash?"#ffffff":e.ally>0?GOLD:e.officer?"#5c0a13":e.boss?((e.bossDef||{}).color||"#c1121f"):e.bell?"#6e5410":e.mirror?"#454b63":e.lancer?"#7a2d10":e.brute?"#4d0d18":e.shield?"#3d2438":"#33101f"; /* enemies ink plum saint brightest */
+ const body=flash?"#ffffff":e.ally>0?GOLD:e.officer?"#6e0d18":e.boss?((e.bossDef||{}).color||"#c1121f"):e.bell?"#7a5c10":e.mirror?"#5a5266":e.lancer?"#7a2d10":e.brute?"#57101c":e.shield?"#46304a":e.runner?"#3d2438":"#421426"; /* GRAPHICS REMAKE enemies ink plum saint brightest enemy role bodies lifted no teal */
  blob(e.x,e.z,.7*s);box(e.x,3.35*s+e.y+Math.sin(t*5+e.walk)*.18,e.z,.42,.42,.42,t*3,e.ally>0?GOLD:"#ff2233",0,.78); // enemy objective marker
  if(e.doomed){box(e.x,4.1*s+e.y,e.z,1.1,.22,.22,t*4,"#ff2233",0,.78);box(e.x,4.1*s+e.y,e.z,.22,1.1,.22,t*4,"#ff2233")} /* doomed obliteration marker */
  if(e.state==="windup")for(let i=0;i<8;i++){const a=i/8*TAU+t*7; // gold telegraph ring, readable under pressure
   box(e.x+Math.cos(a)*1.5*s,.18,e.z+Math.sin(a)*1.5*s,.5,.16,.5,-a,e.stateT<P.perfectWin?GOLD:BLOOD)}
  box(e.x,.98*s+e.y+bob,e.z,.88*s,1.62*s,.66*s,-e.face,body,e.state==="windup"?.45:.12); /* WET DOSSIER tall symbol silhouettes readable 32px thick thorns */
+ box(e.x,.55*s+e.y+bob,e.z,1.02*s,.7*s,.8*s,-e.face,flash?"#fff":"#241a20"); /* GRAPHICS REMAKE enemy skirt ink base silhouette */
+ box(e.x+Math.cos(e.face)*.36*s,1.25*s+e.y+bob,e.z+Math.sin(e.face)*.36*s,.1*s,.95*s,.52*s,-e.face,flash?"#fff":PAPER); /* GRAPHICS REMAKE enemy paper chest plate */
+ for(const side of[-1,1])box(e.x-Math.sin(e.face)*side*.3*s,.28*s+e.y,e.z+Math.cos(e.face)*side*.3*s,.3*s,.56*s,.3*s,-e.face,"#17131d",Math.sin(e.walk)*side*.5); /* GRAPHICS REMAKE enemy legs stride */
  box(e.x,1.85*s+e.y+bob,e.z,.66*s,.62*s,.66*s,-e.face,flash?"#fff":"#e9dfc9");
+ box(e.x,2.2*s+e.y+bob,e.z,.72*s,.16*s,.72*s,-e.face,e.boss?GOLD:BLOOD); /* GRAPHICS REMAKE enemy mask brow band boss gold */
  box(e.x+Math.cos(e.face)*.35*s,1.95*s+e.y+bob,e.z+Math.sin(e.face)*.35*s,.12*s,.2*s,.62*s,-e.face,INK); /* bone mask black eye band */
  box(e.x+Math.cos(e.face)*.36*s,.98*s+e.y+bob,e.z+Math.sin(e.face)*.36*s,.1*s,1.25*s,.2*s,-e.face,INK,0,.6);
  box(e.x+Math.cos(e.face)*.36*s,.98*s+e.y+bob,e.z+Math.sin(e.face)*.36*s,.1*s,1.25*s,.2*s,-e.face,INK,0,-.6); /* black tape X torso */
@@ -3390,7 +3418,11 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
  if(e.officer){box(e.x-Math.sin(e.face)*.7*s,2.6*s+e.y,e.z+Math.cos(e.face)*.7*s,.14*s,3.4*s,.14*s,-e.face,INK);
   box(e.x-Math.sin(e.face)*.7*s+Math.cos(e.face)*.55*s,3.9*s+e.y,e.z+Math.cos(e.face)*.7*s+Math.sin(e.face)*.55*s,1.15*s,.8*s,.1*s,-e.face,BLOOD);
   box(e.x,2.42*s+e.y+bob,e.z,.95*s,.34*s,.95*s,-e.face,GOLD)} /* MUSOU officer banner hat gold */
- if(e.kind==="imp")box(e.x-Math.cos(e.face)*.75*s,.65*s+e.y,e.z-Math.sin(e.face)*.75*s,1.25*s,.16*s,.16*s,-e.face,BLOOD,0,.5); // thorn tail
+ if(e.kind==="imp"){box(e.x-Math.cos(e.face)*.75*s,.65*s+e.y,e.z-Math.sin(e.face)*.75*s,1.25*s,.16*s,.16*s,-e.face,BLOOD,0,.5); /* thorn tail */
+  for(const side of[-1,1])box(e.x-Math.sin(e.face)*side*.55*s,2.05*s+e.y+bob,e.z+Math.cos(e.face)*side*.55*s,.18*s,.7*s,.18*s,-e.face,BLOOD,0,side*.7)} /* GRAPHICS REMAKE imp blood ear horns */
+ if(e.lancer){box(e.x+Math.cos(e.face)*1.15*s,1.55*s+e.y,e.z+Math.sin(e.face)*1.15*s,2.3*s,.13*s,.13*s,-e.face,PAPER);box(e.x+Math.cos(e.face)*2.35*s,1.55*s+e.y,e.z+Math.sin(e.face)*2.35*s,.55*s,.2*s,.2*s,-e.face,GOLD,0,.78)} /* GRAPHICS REMAKE lancer long paper lance gold tip */
+ if(e.bell){box(e.x,2.65*s+e.y+bob,e.z,.85*s,.75*s,.85*s,-e.face,GOLD);box(e.x,2.18*s+e.y+bob,e.z,1.05*s,.2*s,1.05*s,-e.face,"#7a5c10")} /* GRAPHICS REMAKE bell gold bell head */
+ if(e.mirror){box(e.x+Math.cos(e.face)*.55*s,1.55*s+e.y+bob,e.z+Math.sin(e.face)*.55*s,.12*s,1.5*s,1.05*s,-e.face,PAPER);box(e.x+Math.cos(e.face)*.62*s,1.55*s+e.y+bob,e.z+Math.sin(e.face)*.62*s,.08*s,1.1*s,.16*s,-e.face,BLOOD,0,.6)} /* GRAPHICS REMAKE mirror paper mirror blood crack */
  if(e.runner){box(e.x-Math.cos(e.face)*.8*s,1.75*s+e.y,e.z-Math.sin(e.face)*.8*s,1.5*s,.28*s,.5*s,-e.face,GOLD,0,.35);
   box(e.x,2.25*s+e.y+bob,e.z,.95*s,.22*s,.95*s,-e.face,INK)} // runner scarf + cap
  if(e.sniper){box(e.x,2.35*s+e.y+bob,e.z,1.25*s,.18*s,1.25*s,-e.face,INK);
@@ -3410,7 +3442,9 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
    for(let i=0;i<7;i++)box(e.x+Math.cos(e.face)*(1.4+i*ll/7),.12,e.z+Math.sin(e.face)*(1.4+i*ll/7),ll/7,.08,.34,-e.face,i%2?GOLD:"#5c0a13")}}
  if(e.brute&&e.hp<e.maxHp*.5)for(let i=0;i<3;i++)box(e.x+Math.cos(e.face)*.62*s,1.2*s+e.y+i*.5*s,
    e.z+Math.sin(e.face)*.62*s,.1,1.1*s,.16,-e.face,"#ffdf3d",0,.6-i*.5); // reliquary cracks
- if(e.boss){for(let i=0;i<10;i++){if(i===3)continue;const a=i/10*TAU+t*.7; /* boss broken clock halo gap hands */
+ if(e.boss){for(const side of[-1,1])box(e.x-Math.cos(e.face)*.55-Math.sin(e.face)*side*.75,1.25*s+e.y,e.z-Math.sin(e.face)*.55+Math.cos(e.face)*side*.75,.75,2.1*s,.16,-e.face,side<0?INK:BLOOD,.22,side*.2); /* GRAPHICS REMAKE boss mantle coat tails */
+  box(e.x,2.35*s+e.y+bob,e.z,1.35*s,.34*s,1.1*s,-e.face,GOLD); /* GRAPHICS REMAKE boss gold collar */
+  for(let i=0;i<10;i++){if(i===3)continue;const a=i/10*TAU+t*.7; /* boss broken clock halo gap hands */
    box(e.x+Math.cos(a)*1.9,3.9+e.y+Math.sin(a)*.55,e.z+Math.sin(a)*1.9,.55,.18,.3,-a,(e.bossDef||{}).color||GOLD)}
   box(e.x,3.9+e.y,e.z,.16,1.1,.16,0,BONE,0,t*2);box(e.x+.35,3.9+e.y,e.z,.7,.14,.14,0,BLOOD)}
  if(e.officer&&!(e.ally>0)&&!e.dead){for(let i=0;i<18;i++){const a=i/18*TAU+t*.8;box(e.x+Math.cos(a)*7.5,.09,e.z+Math.sin(a)*7.5,.8,.08,.28,-a,i%3?"#5c0a13":GOLD)}} /* OFFICER AURA ring shows buff radius, kill officer first */
@@ -3427,7 +3461,7 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
   box(e.x,3.05*s+e.y,e.z,w,.16,.1,0,"#000000");
   box(e.x-(w-w*f)/2,3.06*s+e.y,e.z,w*f,.13,.11,0,e.ally>0?GOLD:BLOOD)}window.__jitter=false}
 function render(t){
- if(glOK){gl.clearColor(slowmo>0?.10:.06,slowmo>0?.07:.04,.07,.82);
+ if(glOK){gl.clearColor(slowmo>0?.11:.055,slowmo>0?.075:.032,.05,.9) /* GRAPHICS REMAKE ink blood clear */;
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
  else{ctx2.globalAlpha=.88;ctx2.fillStyle=slowmo>0?"#1a1208":"#141016";
   ctx2.fillRect(0,0,cv2.width,cv2.height);ctx2.globalAlpha=1}
@@ -3679,7 +3713,7 @@ function slash(){if(P.slashCd>0||P.guardBroken>0)return;
     damageEnemy(e,dmg*1.6,false,crit);
     for(const o of[...enemies])if(o!==e&&!o.dead&&Math.hypot(o.x-e.x,o.z-e.z)<2.6)
      damageEnemy(o,dmg*.7,false,false);
-   }else{damageEnemy(e,dmg*(e.air?1.4:1),move.launch||atkKind==="HIGH"||branch==="LAUNCHER",crit);if(e.air)e.vy=Math.max(e.vy||0,3.2); /* COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH juggle air damage refresh */if(atkKind==="LOW"&&!e.boss&&!e.brute){e.staggerT=Math.max(e.staggerT||0,.9);e.state="recover";e.stateT=Math.max(e.stateT,.7);floater(e.x,2.6,e.z,"TRIPPED","#cfd8ff")}}}} /* ATTACKS low trip high launch */
+   }else{damageEnemy(e,dmg*(e.air?1.4:1),move.launch||atkKind==="HIGH"||branch==="LAUNCHER",crit);if(e.air)e.vy=Math.max(e.vy||0,3.2); /* COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH juggle air damage refresh */if(atkKind==="LOW"&&!e.boss&&!e.brute){e.staggerT=Math.max(e.staggerT||0,.9);e.state="recover";e.stateT=Math.max(e.stateT,.7);floater(e.x,2.6,e.z,"TRIPPED","#e8dcc0")}}}} /* ATTACKS low trip high launch */
  {const pzo=curOff();for(const pr of roomProps)if(!pr.used&&Math.hypot(pr.x+pzo[0]-P.x,pr.z+pzo[1]-P.z)<P.range+1.1&&Math.abs(angDiff(Math.atan2(pr.z+pzo[1]-P.z,pr.x+pzo[0]-P.x),P.aim))<P.arc/2)hitProp(pr)} /* FEATURE WORLD interactive props slash world */
  const arcN=curWeapon===1?26:curWeapon===2?22:18,arcR=curWeapon===2?P.range*1.08:P.range*.88; /* weapon arc graphics claws double staff ring katana clean */
  for(let i=0;i<arcN;i++){const a=P.aim-P.arc/2+P.arc*i/(arcN-1)+(curWeapon===1?(i%2?.16:-.16):0),r=arcR*(curWeapon===1?.78+(i%3)*.14:1);
