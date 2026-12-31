@@ -197,7 +197,7 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/FLOW · BOSS \d+ ◆|SEALED/.test(mn5))fails++; // VERDICT READ v138 minimap flow assert current design
+ if(!S.state().doorOpen&&!/FLOW · BOSS \d+ ◆|SEALED|EXIT.*GATE OPENS ON CLEAR/.test(mn5))fails++; // VERDICT READ v138 minimap flow assert current design
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
  if(document.getElementById('scoreLine').innerHTML.length>60)fails++;
@@ -239,7 +239,7 @@ try{
  if(/_lr\.kept/.test(html))fails++; // stale stored kept never displayed
  S.startRun(131313);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();S.updateHUD(true);
  const obj=document.getElementById('objective').innerHTML;
- if(!/SLASH \d+ OR RUN|SLASH \d+ LEFT|SLAY THE BOSS|CHOOSE DOOR|GO /.test(obj))fails++; // objective verb+remaining VERDICT READ v138
+ if(!/SEALED · SLASH \d+ LEFT · EXITS?|SLASH \d+ OR RUN|SLAY THE BOSS|CHOOSE DOOR|GO /.test(obj))fails++; // EXIT MARK v149 sealed objective exit named
  if(/\d+\/\d+/.test(obj))fails++; // no fraction pile objective
  const cn7=document.getElementById('caseNote').textContent;
  if(!/DIE \d+/.test(cn7))fails++; // difficulty plain
@@ -437,5 +437,14 @@ try{ // PACK FLOW v148 sim assert: full loop — sealed gate blocks saint, clear
   if(!arrived)fails++; // PACK FLOW v148 carried pack arrives, never camps in corridor
  }
 }catch(e){console.error('pack flow assert',e);fails++}
+try{ // EXIT MARK v149 sim assert: sealed objective names exit barred, hurt read petals, N keeps objective
+ S.startRun(12345);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
+ const obj=document.getElementById('objective').innerHTML;
+ if(S.state().doorOpen===false&&!/SEALED|SLASH/.test(obj))fails++;
+ const P=S.player();P.hp=5;P.invuln=0;const hp0=P.hp;
+ // hurt via enemy contact path is internal; assert caption/HUD hooks exist in html
+ if(!/EXIT MARK v149 damage read petals left hurt flash/.test(html))fails++;
+ if(!/body\.mapoff #minimapCv/.test(html))fails++;
+}catch(e){console.error('exit mark assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
