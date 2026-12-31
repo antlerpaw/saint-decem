@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat129
-Stamp: `BUILD 2026-12-31 · v129 ROOM TEMPLATES`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat130
+Stamp: `BUILD 2026-12-31 · v130 SLIM REDESIGN`
 
 
 GIANT LEVEL + DECEM VERDICT (Lena order, research + DAO + element audit):
@@ -391,3 +391,5 @@ verb+remaining (SLASH n LEFT / SLAY THE BOSS), difficulty DIE n plain in
 casebar, mapNext progression dup cut.
 
 ROOM TEMPLATES v129: cathedral floor templates per room type (combat duelling ring, elite double gold ring, boss rose seal, branch fork, runner chevrons, loot/shrine/relic/rest/shop sigils) plus five district corner motifs; flat inlays and corner shrines only, tall decor guarded out of door lanes.
+
+SLIM REDESIGN v130 (Lena simpler smaller slimmer stylish, inspirations Dir En Grey/Shinya roses, Deus Ex, Ninja Gaiden, Synthetik, Silver Case, Morrowind, God Hand, musou, Touhou, Vampire Survivors, Isaac): slim duelist saint small mask thin halo long thin blade, small slim marionette enemies one motif each, slim tall bosses, sparse rooms thin lines small medallions/props/altar, slim dossier UI, popups dead, red arch gone. Room templates slimmed included.
