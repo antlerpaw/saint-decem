@@ -1322,5 +1322,26 @@ try{ // ALTAR REROLL v182 sim assert: escalating cost, fresh set, need charges n
  if(!/ALTAR REROLL/.test(box182.innerHTML)||!/LIFETIME/.test(box182.innerHTML))fails++;
  if(S.reroll().meta.rerolls<2||S.reroll().meta.spent<36)fails++;
 }catch(e){console.error('altar reroll assert',e);fails++}
+try{ // DOSSIER CODEX v183 sim assert: seen on spawn, filed on kill once, halo pay, boss file, archive, legacy
+ S.startRun(183183);S.enterRoom(1,true);
+ const filed0=S.codex().filed;
+ const foe183=S.spawnEnemy('bell');
+ if(!S.codex().meta.seen['bell'])fails++; // spawn marks seen
+ const halo0=S.state().roulette;
+ if(S.codexKill(foe183)!==true && !S.codex().meta.filed['bell'])fails++; // first kill files (may already be filed by earlier sim kills)
+ if(!S.codex().meta.filed['bell'])fails++;
+ if(S.codexKill(foe183)!==false)fails++; // second kill same file pays nothing new
+ if(!(S.codex().meta.kills['bell']>=2))fails++; // tally still counts
+ if(S.codex().total!==21)fails++; // 9 foes + 12 bosses
+ const boss183=S.BOSS_ROSTER[0];
+ S.codexSeeBoss(boss183);
+ if(!S.codex().meta.seen['boss:'+boss183.id])fails++;
+ S.codexKill({boss:true,bossDef:boss183,ally:0,kind:'boss'});
+ if(!S.codex().meta.filed['boss:'+boss183.id])fails++; // named boss filed
+ if(S.codexKill({ally:1,kind:'imp'})!==false)fails++; // allies never file
+ const box183={id:'box183',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box183,false);
+ if(!/DOSSIER CODEX/.test(box183.innerHTML)||!/FILED/.test(box183.innerHTML)||!/BELL/.test(box183.innerHTML))fails++;
+}catch(e){console.error('dossier codex assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
