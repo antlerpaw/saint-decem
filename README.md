@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat152
-Stamp: `BUILD 2027-01-01 · v152 SLAB FADE`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat153
+Stamp: `BUILD 2027-01-01 · v153 NO CAGES`
+
+NO CAGES v153: Lena — why are there boxes around the enemies. Enemy outline frame/corner ticks, enemy ground tick ring, boss seal ring, saint ink edge strips and saint ground tick ring deleted entirely. Enemies/saint/boss read by model, palette, shadow, legs/feet only; no box cage, no debug outline. Validator asserts frame code absent. Osaka v153 exact row + real-phone owed.
 
 SLAB FADE + TRUE OCCLUSION + FONT v152: Lena rendering correction — disappearance radius was far too big. Broad foreground cull (south edge, |x|<30) and radius fades (+6.5 segment, south |x|<9..14 caps, orb/particle south culls, enemy leg cull) removed; a box now ghosts to .14 ONLY when the camera-to-saint segment actually intersects its rotated footprint between camera and saint AND its top crosses the camera-to-feet sightline (walls below the sightline stay opaque), slab ghosts only for an enemy directly behind its footprint, orbs/debris alpha only in the saint column. World beside the route stays visible. Fonts changed: Didot/Bodoni/Palatino display serif, Arial Narrow condensed HUD, ui-monospace numbers (system stacks, zero external fonts), consistent title/HUD/archive/objective. Plus slab/grip: Osaka v151 fails — black slab occluded legs/route/enemies, grip fingers unreadable, blade through hand. Slab-sized boxes now fade to .16 when between camera and a living enemy (saint-only cull was not enough), platform/obstacle/void tops lifted from black to dossier plum with bone inlay stripes, saint legs get bone shin stripes. Grip: blood-red hilt so pale fingers read, palm shrunk, four bigger fingers with ink separators + blood nails, guard moved clear and blade root starts past the hand. Osaka v152 exact row + real-phone owed.
 PAD PROMPTS v151: contextual prompt truth (draft/pause/title/end name their own verbs, combat prompt never lies over a menu), Start starts a run from title/end, A/B resume pause, Back toggles map like N, left stick flick navigates both drafts one step per recentre, D-pad guard/shuriken/taunt finally prompted on title and in play. Fake-pad probe verified; real controller still owed.
