@@ -990,8 +990,10 @@ try{ // MUTATOR DRAFT v175 sim assert: deterministic distinct offers, refuse bas
  const scoreR=S.state().score;S.addScore(1000);
  if(Math.abs((S.state().score-scoreR)-scoreGainBase*1.5)>2)fails++;
  // thin veil weave cd + guard break cost
- S.forceMutator('thin-veil');P.dodgeCd=0;P.dodgeT=0;S.dodge();
- if(!(P.dodgeCd>0&&P.dodgeCd<.22*.7))fails++;
+ S.startRun(175179);S.enterRoom(1,true);const P3=S.player();P3.stepCd=1;S.enemies().length=0;S.shots().length=0; // staging: fresh saint, no pack, deterministic weave
+ S.forceMutator(null);P3.dodgeCd=0;P3.dodgeT=0;S.dodge();const dodgeBase=P3.dodgeCd;
+ S.forceMutator('thin-veil');P3.dodgeCd=0;P3.dodgeT=0;S.dodge();
+ if(!(P3.dodgeCd>0&&dodgeBase>0&&P3.dodgeCd<dodgeBase*.7))fails++; // ratio vs baseline, stepCd augs vary absolute
  // heavy bell bounty reward: force then re-roll board on fresh floor key
  S.startRun(175177);S.setLevel(1);const rewBase=S.bounty().reward;
  S.forceMutator('heavy-bell');S.setLevel(2); // different floor clears forced rule; re-force for its key then check guardian hp via elite zone
@@ -1020,5 +1022,72 @@ try{ // MUTATOR DRAFT v175 sim assert: deterministic distinct offers, refuse bas
  Object.assign(S.state().meta.mutator,savedM);
  S.forceMutator(null);
 }catch(e){console.error('mutator assert',e);fails++}
+try{ // NEMESIS DEBT v176 sim assert: death records killer, floor1 spawn marked tougher, settle pays once, deepen, descend keeps owed, boss debt, archive legacy, no-debt baseline
+ S.setVow(0);S.forceMutator(null);
+ const dieTo=(src)=>{const P=S.player();src.hp=src.maxHp=99999;P.hp=999;P.maxHp=Math.max(P.maxHp,5);P.invuln=0;P.guarding=false;for(let t=0;t<420&&S.state().runT<12;t++){P.hp=999;S.update(1/30)}P.hp=1;P.invuln=0;P.guarding=false;S.hurtPlayer(src)}; // staging: pack must not kill saint during first-hit guard wait
+ // no-debt baseline: clear owed, fresh run floor1 zone has no nemesis
+ S.forceNemesis(null);S.startRun(176176);S.enterRoom(1,true);
+ if(S.nemesis().run||S.enemies().some(e=>e.nemesis))fails++;
+ // death by brute records killer with deterministic name
+ const brute=S.spawnEnemy('brute');dieTo(brute);
+ let owed=S.nemesis().meta.owed;
+ if(!owed||owed.kind!=='brute'||owed.times!==1||!/THE BRUTE$/.test(owed.name))fails++;
+ const debtName=owed.name;
+ if(S.nemesisName('brute',S.state().meta.deaths)!==debtName&&S.nemesisName('brute',S.state().meta.deaths+1)!==debtName)fails++; // name deterministic from kind+deaths
+ // next run: exactly one nemesis in first combat/elite zone, tougher, taught mapNext
+ S.startRun(176177);
+ const zone=S.nemesis().run.zone>=0?S.nemesis().run.zone:S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');
+ S.enterRoom(zone,true);S.drawMinimap();
+ const nems=S.enemies().filter(e=>e.nemesis&&!e.dead);
+ if(nems.length!==1||nems[0].kind!=='brute')fails++;
+ const plain=S.spawnEnemy('brute');
+ if(!(nems[0].maxHp>plain.maxHp*1.4&&nems[0].speed>plain.speed*1.05))fails++; // tougher hp and speed
+ const mnN=document.getElementById('mapNext').textContent;
+ if(!/SETTLE THE DEBT/.test(mnN)||mnN.indexOf(debtName)<0)fails++;
+ // re-entry never duplicates
+ S.enterRoom(zone+1<S.state().floorRooms.length?zone+1:0,true);S.enterRoom(zone,true);
+ if(S.enemies().filter(e=>e.nemesis&&!e.dead).length!==1)fails++;
+ // settle pays once: essence delta equals pay, second settle 0, owed cleared
+ const nem=S.enemies().find(e=>e.nemesis&&!e.dead);
+ const ess0=S.state().essence,settled0=S.nemesis().meta.settled;
+ nem.hp=.01;S.damageEnemy(nem,999,false,false);
+ if(S.nemesis().meta.owed||S.nemesis().meta.settled!==settled0+1||S.nemesis().run.state!=='settled')fails++;
+ if(S.state().essence-ess0<30)fails++; // essence paid (orbs may add more later, direct pay is 30)
+ if(S.nemesisSettle(nem)!==0)fails++; // no double pay
+ // deepen: owe imp, die to the nemesis imp, times 2, pay grows
+ S.forceNemesis({kind:'imp',name:S.nemesisName('imp',7),floor:1,cycle:1,times:1,boss:false});
+ S.startRun(176178);const z2=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(z2,true);
+ const impNem=S.enemies().find(e=>e.nemesis&&!e.dead);
+ if(!impNem||impNem.kind!=='imp')fails++;
+ dieTo(impNem);
+ owed=S.nemesis().meta.owed;
+ if(!owed||owed.kind!=='imp'||owed.times!==2)fails++;
+ S.startRun(176179);if(S.nemesis().pay.essence!==45||S.nemesis().pay.score!==900)fails++; // deeper pay
+ // descend without settling: debt stays owed, does not follow mid-run
+ const z3=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(z3,true);
+ if(!S.enemies().some(e=>e.nemesis&&!e.dead))fails++;
+ S.advanceLevel();if(S.state().augDraftOpen)S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ if(S.state().level!==1||S.nemesis().run.state!=='left'||!S.nemesis().meta.owed||S.nemesis().meta.owed.times!==2)fails++;
+ S.enterRoom(1,true);if(S.enemies().some(e=>e.nemesis&&!e.dead))fails++; // not following on floor 2
+ // die to something else replaces debt
+ const lancer=S.spawnEnemy('lancer');dieTo(lancer);
+ owed=S.nemesis().meta.owed;
+ if(!owed||owed.kind!=='lancer'||owed.times!==1)fails++;
+ // boss debt: recorded by name, no floor1 spawn, settles by felling any boss
+ S.forceNemesis({kind:'boss',name:'DARLING HERALD',floor:5,cycle:1,times:1,boss:true});
+ S.startRun(176180);S.enterRoom(1,true);S.drawMinimap();
+ if(S.enemies().some(e=>e.nemesis))fails++;
+ if(!/FELL A BOSS/.test(document.getElementById('mapNext').textContent))fails++;
+ const boss=S.spawnEnemy('boss');boss.hp=.01;S.damageEnemy(boss,9999,false,false);
+ if(S.nemesis().meta.owed||S.nemesis().run.state!=='settled')fails++;
+ // archive + legacy
+ const nbox={id:'nembox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(nbox,false);if(!/NEMESIS/.test(nbox.innerHTML)||!/OWED: NONE/.test(nbox.innerHTML)||!/SETTLED \d+ LIFETIME/.test(nbox.innerHTML))fails++;
+ const nestedN=S.state().meta.nemesis;for(const k of Object.keys(nestedN))delete nestedN[k];
+ const nbox2={id:'nemlegacy',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(nbox2,false);
+ if(S.state().meta.nemesis.settled!==0||!/NEMESIS/.test(nbox2.innerHTML))fails++;
+ S.forceNemesis(null);
+}catch(e){console.error('nemesis assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
