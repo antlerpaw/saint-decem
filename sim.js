@@ -759,6 +759,24 @@ try{ // SWAP VARIANTS v170 sim assert: incoming shape per weapon, whiff keeps cd
  S.renderArchive(box,false);if(!/SWAP STRIKES/.test(box.innerHTML)||!/PETAL DRAW/.test(box.innerHTML))fails++;
  S.setWeapon(0);S.setLevel(0);
 }catch(e){console.error('swap variants assert',e);fails++}
+try{ // DECEM DEPTH v173 sim assert: floor/cycle hp spd quota pool court mercy ladders, floor1 baseline
+ S.setVow(0);S.startRun(173173);
+ const impHp=()=>{const e=S.spawnEnemy('imp');const h=e.maxHp;e.dead=true;return h};
+ S.setLevel(0);S.enterRoom(1,true);const h1=impHp(),q1=S.state().depth.quota;
+ if(S.state().depth.tier!==0||S.state().depth.court!==null||Math.abs(S.state().depth.hp-1.18)>.001||S.state().depth.mercy!==18)fails++;
+ S.setLevel(4);S.enterRoom(1,true);const h5=impHp();
+ if(!(h5>h1*1.5)||S.state().depth.pool.includes('officer'))fails++; // floor5 much tougher, no officers cycle1 pool
+ S.setLoop(1);S.setLevel(0);S.enterRoom(1,true);const hc2=impHp();
+ if(S.state().depth.court!=='HUNGER COURT'||!(hc2>h5)||S.state().depth.mercy!==30||!S.state().depth.pool.includes('officer'))fails++;
+ if(!(S.state().depth.quota>q1))fails++;
+ S.setLoop(2);S.setLevel(0);S.enterRoom(1,true);
+ if(S.state().depth.court!=='THORN COURT'||!(impHp()>hc2))fails++;
+ const shots0=S.state().shots;const br=S.spawnEnemy('brute');S.killEnemy(br);
+ if(!(S.state().shots>=shots0+8))fails++; // thorn court death ring
+ S.setLoop(3);S.setLevel(0);S.enterRoom(1,true);
+ if(S.state().depth.court!=='BELL COURT'||!(S.state().depth.spd>1.3))fails++;
+ S.setLoop(0);S.setLevel(0);
+}catch(e){console.error('decem depth assert',e);fails++}
 try{ // VOW HEAT v165 sim assert: baseline exact, heat difficulty, pay math, archive best
  const guardAt=v=>{S.setVow(v);S.startRun(165165);S.setLevel(0);S.enterRoom(S.state().floorRooms.indexOf('elite'),true);return S.enemies().find(e=>e.elite&&!e.boss)};
  const g0=guardAt(0),hp0=g0.maxHp,sp0=g0.speed;

@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat172
-Stamp: `BUILD 2027-01-01 · v172 PIT FLOORS`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat173
+Stamp: `BUILD 2027-01-01 · v173 DECEM DEPTH`
+
+DECEM DEPTH v173 (Lena: too easy): floors and repeat loops now climb one difficulty ladder. Foe hp x1.18 floor1, x1.94 floor5, x2.24 cycle2 floor1, x3.30 cycle3 (cap x4.2); speed x1.12 floor5, x1.20 cycle2, x1.35 cycle3 (cap x1.45). Composition hardens: brutes join floor3 pools/squads, officers join cycle2 packs, affixed mini-elite brutes/bells from floor3, deep elite rooms get a second anchor, boss adds and boss hp/speed/pattern cadence scale per cycle, quotas climb (combat +8/cycle, branch +5, elite +7), fifth attack token and tighter windups from cycle2, crowd cap and wave surges grow, mercy hearts cost more each cycle, score pays +25%/cycle. Repeat loops rotate a Court mutator taught at cycle start: HUNGER (foes faster, mercy dearer), THORN (elite/brute deaths burst gapped thorn rings), BELL (officer/sniper/boss patterns faster). Archive DECEM DEPTH line names tier/court/multipliers. Floor1 cycle1 baseline unchanged, no new HUD/popup/cage. Osaka v173 exact row + real-phone owed.
 
 PIT FLOORS v172 (Lena: "Turn those X floors in the rooms into either pits or just change the room shape"): the void floor cutouts that define CROSS/DIAMOND/OCTAGON/L/T/DONUT/BRIDGE/BOWTIE/KEYHOLE/CIRCLE/TRIANGLE rooms are now recessed stepped pits — rim trim, depth shadow, bone/gold studs at the bottom — instead of raised slabs stamped with a red X. Footprint, collision and room shape are unchanged, so routes, gates and enemy pathing keep their truth; the pit is a chasm nobody enters. The centre floor emblem X became a rose diamond, the district corner X inlay became parallel dossier bars, and obstacle-top crosses became a single blood stripe with a gold diamond. No X floor markings remain. Osaka exact row + real-phone owed.
 
