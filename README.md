@@ -2,8 +2,8 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat160
-Stamp: `BUILD 2027-01-01 · v160 SOUTH SIGHTLINE`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat161
+Stamp: `BUILD 2027-01-01 · v161 CORRIDOR TRUTH`
 
 SOUTH SIGHTLINE v160: Osaka served v159 fails — slabs large overlap, south wall hides feet, sword detached clip, minimap N absent, weave debris obscure. Obstacle/platform/void/secret/alcove/rug/corner slabs shrunk (platform pedestal thin top at true height, feet contact kept), south bounds frame removed, wall chunks finer with instant ghost only on camera-to-feet sightline segment (beside route opaque, no radius), sword shorter with root/guard/hilt overlap and hand closer, saint scale 1.68→1.45, minimap N ↑ north marker persistent in panel+canvas (N toggles canvas only, panel/objective/N always), weave burst/trail/near-saint debris smaller lower fainter. Gameplay/collision/HUD truth untouched. Osaka v160 exact row + real-phone owed.
 

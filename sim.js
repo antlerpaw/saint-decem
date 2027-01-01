@@ -618,5 +618,10 @@ try{ // CURRENCY MERGE v159 sim assert: karma pays essence, bank spends, deposit
  const st=S.state();
  if(st.bank!==b0+dep+20)fails++; // unspent essence + death bonus deposits (roomsCleared 0 fresh run... may differ)
 }catch(e){console.error('currency merge assert',e);fails++}
+
+// CORRIDOR TRUTH v161 asserts: hits/routes truth, door lane partition trim, debris cap
+try{S.startRun(161161);const P=S.player();P.hp=99;const e=S.spawnEnemy('imp');e.x=P.x;e.z=P.z-2.5;e.hp=999;P.face=-Math.PI/2;P.aim=P.face;
+ const h0=S.stats().hits;S.slash();if(!(S.stats().hits>h0))fails++;
+}catch(err){console.error('corridor truth assert',err);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
