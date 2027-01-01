@@ -197,7 +197,8 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/FLOW · BOSS \d+ ◆|SEALED|EXIT.*GATE OPENS ON CLEAR/.test(mn5))fails++; // VERDICT READ v138 minimap flow assert current design
+ if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5))fails++; // UNFUCK v156 mapNext boss distance only, exit fact in objective only
+ if(/EXIT|GATE OPENS|FOLLOW CORRIDOR/.test(mn5))fails++; // UNFUCK v156 no duplicated objective fact in mapNext
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
  if(document.getElementById('scoreLine').innerHTML.length>60)fails++;

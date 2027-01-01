@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat155
-Stamp: `BUILD 2027-01-01 · v155 SYNERGIES`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat156
+Stamp: `BUILD 2027-01-01 · v156 UNFUCK`
+
+UNFUCK v156: Lena previous-versions audit, one targeted slice, no new systems. Keep giant level/gates/pack/verdict/rhythm/boss telegraph/pad, sightline-only ghost, no cages, verb changers, corridor walls, objective truth. Restore v122 HUD economy (caption pill compact auto-width, objective/mapNext one fact one place — exit/gate in objective, boss distance in mapNext), v128 enemy silhouette scale + distinct non-pink role palette (hound deep plum ink with blood mane, lancer slate blue, brute violet, shield blue), v131 saint slim hair twin tails only so bone coat back + gold/blood emblem read, grip fingers bigger, debris cap 44→24 and burst/flow cut, hazard pool smaller/darker. Osaka v156 exact row + real-phone owed.
 
 SYNERGIES v155: P3 aug synergies. Verb-changer pairs fuse into new behaviour, not numbers: BURNING WAVE (ROSE TRAIL + PETAL WAVE — the wave lays a burning rose trail along its path and ignites what it pierces), DARLING MARK (GUARD FAN + DARLING PULL — taunt-pulled enemies are marked with a gold diamond and the guard fan hunts marked first), DRAG THROUGH ROSES (ROSE TRAIL + DARLING PULL — dragged enemies burn faster crossing the trail), PIERCING FAN (PETAL WAVE + GUARD FAN — guard fan stars pierce the whole pack once each). Draft cards note SYNERGY with the partner aug, archive SYNERGIES ACTIVE lists fused pairs, no new HUD element and no popup. Osaka v155 exact row + real-phone owed.
 
