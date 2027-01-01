@@ -26,7 +26,7 @@ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;user-select:non
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.09)}}
 
 #combo{position:absolute;right:26px;top:22%;text-align:right;transform:rotate(2deg)}
-#comboNum{font-family:Impact,"Arial Narrow",sans-serif;font-size:74px;line-height:.9;color:#f2ead9;text-shadow:5px 5px 0 #c1121f}
+#comboNum{font-family:"Arial Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif /* FONT v152 condensed HUD sans no generic condensed slop */;font-size:74px;line-height:.9;color:#f2ead9;text-shadow:5px 5px 0 #c1121f}
 #comboLab{font-size:12px;letter-spacing:.3em;color:#d4a017}
 #left{position:absolute;left:22px;bottom:22px;padding:10px 14px;font-size:13px;line-height:1.65;min-width:230px}
 .bar{height:9px;background:#2a2026;border:1px solid rgba(242,234,217,.4);margin:3px 0 7px;position:relative}
@@ -42,13 +42,13 @@ letter-spacing:.14em;text-align:center;text-shadow:3px 3px 0 #000;white-space:no
 background:radial-gradient(ellipse at 50% 38%,rgba(193,18,31,.20),rgba(13,10,12,.88) 68%);padding:18px}
 .card{max-width:880px;width:100%;max-height:94vh;overflow:auto;padding:26px 30px;position:relative}
 .kicker{font-size:11px;letter-spacing:.42em;color:#d4a017}
-h1{font-family:Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:.88;letter-spacing:.03em;margin:8px 0}
+h1{font-family:"Arial Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif /* FONT v152 condensed HUD sans no generic condensed slop */;font-weight:400;line-height:.88;letter-spacing:.03em;margin:8px 0}
 h1 .saint{display:block;font-size:clamp(44px,9vw,92px);color:#f2ead9}
 h1 .decem{display:block;font-size:clamp(62px,13vw,132px);color:#c1121f;text-shadow:6px 6px 0 rgba(242,234,217,.18)}
 .tag{font-size:clamp(14px,2.4vw,20px);letter-spacing:.12em;margin:10px 0 4px}
 .sub{opacity:.82;font-size:13px;line-height:1.6}
 .bigstamp{position:absolute;top:22px;right:24px;color:#c1121f;border:3px solid #c1121f;padding:4px 12px;
-font-family:Impact,sans-serif;font-size:26px;transform:rotate(-8deg);letter-spacing:.1em}
+font-family:"Arial Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif;font-size:26px;transform:rotate(-8deg);letter-spacing:.1em}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin:18px 0;font-size:13px;line-height:1.55}
 .controls b{color:#d4a017;font-weight:700}
 button{pointer-events:auto;cursor:pointer;background:#c1121f;color:#f2ead9;border:2px solid #f2ead9;
@@ -61,7 +61,7 @@ button.ghost{background:transparent}
 color:#f2ead9;box-shadow:none;font-weight:400;letter-spacing:0}
 .choice:hover{background:rgba(193,18,31,.35);color:#f2ead9}
 .choice .key{color:#d4a017;font-size:11px;letter-spacing:.3em}
-.choice h3{font-family:Impact,sans-serif;font-weight:400;font-size:27px;letter-spacing:.05em;margin:7px 0;color:#fff}
+.choice h3{font-family:"Arial Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif;font-weight:400;font-size:27px;letter-spacing:.05em;margin:7px 0;color:#fff}
 .choice p{font-size:12.5px;line-height:1.55;opacity:.9}
 .choice .rare{color:#d4a017;font-size:11px;letter-spacing:.25em}
 .hidden{display:none!important}
@@ -81,18 +81,18 @@ background-image:radial-gradient(circle,#f2ead9 1px,transparent 1.4px);backgroun
 background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.55) 3px 4px)}
 #cutin{position:fixed;left:-4%;top:16%;z-index:14;pointer-events:none;transform:rotate(-4deg) translateX(-130%);
 background:#c1121f;color:#f2ead9;border:3px solid #f2ead9;box-shadow:10px 10px 0 #000;
-font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(30px,6vw,72px);letter-spacing:.05em;
+font-family:"Arial Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif /* FONT v152 condensed HUD sans no generic condensed slop */;font-size:clamp(30px,6vw,72px);letter-spacing:.05em;
 padding:6px 90px 6px 26px;transition:transform .13s cubic-bezier(.2,1.6,.4,1);white-space:nowrap}
 #cutin.on{transform:rotate(-4deg) translateX(0)}
 #cutin small{display:block;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.35em;color:#0d0a0c}
 #announcer{position:fixed;right:3%;top:11%;z-index:13;pointer-events:none;text-align:right;transform:rotate(2deg);
-font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(20px,3.4vw,42px);color:#d4a017;
+font-family:"Arial Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif /* FONT v152 condensed HUD sans no generic condensed slop */;font-size:clamp(20px,3.4vw,42px);color:#d4a017;
 text-shadow:3px 3px 0 #c1121f,6px 6px 0 #000;letter-spacing:.06em;opacity:0;transition:opacity .15s}
 #announcer.on{opacity:1}
 #wheel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);z-index:16;
 display:none;text-align:center;padding:20px 26px;pointer-events:none}
 #wheel.on{display:block}
-#wheel h2{font-family:Impact,sans-serif;font-weight:400;font-size:44px;color:#c1121f;letter-spacing:.06em}
+#wheel h2{font-family:"Arial Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif;font-weight:400;font-size:44px;color:#c1121f;letter-spacing:.06em}
 #wheel div{font-size:15px;line-height:1.9;letter-spacing:.14em;text-align:left}
 #wheel b{color:#d4a017}
 body.tear #gl{transform:translateX(7px) skewX(-1.6deg);filter:drop-shadow(5px 0 0 rgba(193,18,31,.75)) drop-shadow(-5px 0 0 rgba(212,160,23,.6))}
@@ -136,10 +136,10 @@ body.chroma #gl{filter:drop-shadow(4px 0 0 rgba(193,18,31,.8)) drop-shadow(-4px 
 .slot{padding:9px 12px;font-size:12px;letter-spacing:.1em;background:rgba(242,234,217,.07);
 border:2px solid #f2ead9;color:#f2ead9;box-shadow:4px 4px 0 #c1121f}
 .slot b{color:#d4a017}
-.sticker{position:fixed;z-index:5;pointer-events:none;font-family:Impact,sans-serif;letter-spacing:.08em;
+.sticker{position:fixed;z-index:5;pointer-events:none;font-family:"Arial Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif;letter-spacing:.08em;
 background:#f2ead9;color:#0d0a0c;padding:3px 10px;transform:rotate(-6deg);font-size:14px;opacity:.88}
 .sticker.r{background:#c1121f;color:#f2ead9;transform:rotate(5deg)}
-#augDraft{pointer-events:auto;position:fixed;left:50%;bottom:9%;transform:translateX(-50%) rotate(-1deg);z-index:15;display:none;padding:12px 18px;pointer-events:none;text-align:center}#augDraft.on{display:block}#augDraft h2{font-family:Impact,sans-serif;font-weight:400;color:#d4a017;letter-spacing:.08em;font-size:26px}#augDraft div{font-size:13px;line-height:1.8;letter-spacing:.1em}#augDraft b{color:#ffdf3d}
+#augDraft{pointer-events:auto;position:fixed;left:50%;bottom:9%;transform:translateX(-50%) rotate(-1deg);z-index:15;display:none;padding:12px 18px;pointer-events:none;text-align:center}#augDraft.on{display:block}#augDraft h2{font-family:"Arial Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif;font-weight:400;color:#d4a017;letter-spacing:.08em;font-size:26px}#augDraft div{font-size:13px;line-height:1.8;letter-spacing:.1em}#augDraft b{color:#ffdf3d}
 .card{clip-path:polygon(0 1.5%,3% 0,97% .8%,100% 4%,99.4% 96%,96% 100%,2% 99.2%,0 95%)}
 .card::before{content:"";position:absolute;top:-12px;left:42%;width:130px;height:26px;background:rgba(242,234,217,.55);transform:rotate(-3deg);z-index:2;pointer-events:none}
 #startBtn{font-size:clamp(20px,3.4vw,28px);padding:20px 34px;min-height:72px;flex:1 1 320px;touch-action:manipulation;animation:startPulse 1s infinite alternate}
@@ -604,7 +604,7 @@ button{border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .rouletteHead b{color:#ffdf3d;font-size:20px}
 .rouletteList{display:flex;flex-direction:column;gap:8px}
 .wheelPick{position:static;width:100%;min-height:58px;margin:0;padding:9px 12px;transform:none;flex-direction:row;align-items:center;text-align:left;gap:10px;border:2px solid rgba(242,234,217,.35);border-left:8px solid #c1121f;border-radius:10px;background:rgba(242,234,217,.07);font-size:14px}
-.wheelPick .num{font-family:Impact,sans-serif;font-size:20px;color:#c1121f;min-width:18px;text-align:center}
+.wheelPick .num{font-family:"Arial Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif;font-size:20px;color:#c1121f;min-width:18px;text-align:center}
 .wheelPick .ic{width:26px;height:26px;color:#d4a017}
 .wheelPick small{font-size:11.5px}
 .wheelPick .cost{margin-left:auto;color:#ffdf3d;font-weight:900;white-space:nowrap}
@@ -712,7 +712,7 @@ html,body{background:var(--ink)}
 .panel{background:rgba(10,9,11,.92);border:2px solid var(--silver);box-shadow:7px 7px 0 rgba(193,18,31,.55);clip-path:polygon(0 2%,2% 0,98% 1%,100% 5%,99% 97%,96% 100%,2% 99%,0 94%)}
 .screen{background:radial-gradient(circle at 50% 30%,rgba(193,18,31,.16),transparent 42%),#0a090b}
 #titleScr{background:linear-gradient(90deg,rgba(10,9,11,.94) 0 52%,rgba(10,9,11,.35) 78%,transparent)}
-h1,.choice h3,#wheel h2,#cutin,#announcer{font-family:Georgia,"Times New Roman",serif;font-weight:900}
+h1,.choice h3,#wheel h2,#cutin,#announcer{font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif /* FONT v152 dossier display serif visual kei */;font-weight:900}
 .kicker,#casebar,.sub,.controls{font-family:ui-monospace,Menlo,Consolas,monospace}
 h1 .decem{color:var(--blood);text-shadow:7px 7px 0 #000,14px 14px 0 rgba(31,138,138,.35)}
 .tag{color:var(--silver)} .kicker{color:var(--gold)}
@@ -764,19 +764,19 @@ button{border-radius:0;border:3px solid #f2ead9;background:#c1121f;color:#fff;bo
 button.ghost{background:#0a090b;color:#f2ead9;border-color:#c9cdd6}
 button:active{transform:translate(3px,3px);box-shadow:3px 3px 0 #000}
 #casebar,#left,#combo,#minimap,#caption{background:rgba(10,9,11,.88);border:2px solid #f2ead9;border-left:8px solid #c1121f;border-radius:0;box-shadow:5px 5px 0 rgba(0,0,0,.65);color:#f2ead9}
-#caption{font-family:Georgia,"Times New Roman",serif;font-weight:900;letter-spacing:.04em}
+#caption{font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif /* FONT v152 dossier display serif visual kei */;font-weight:900;letter-spacing:.04em}
 #caption.gold{color:#ffdf3d}#caption.red{color:#ff5a68}
-#comboNum{font-family:Georgia,"Times New Roman",serif;color:#fff;text-shadow:3px 3px 0 #c1121f}
+#comboNum{font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif /* FONT v152 dossier display serif visual kei */;color:#fff;text-shadow:3px 3px 0 #c1121f}
 .tbtn{border-radius:0;border:3px solid #f2ead9;background:rgba(10,9,11,.78);box-shadow:4px 4px 0 rgba(193,18,31,.8);font-family:ui-monospace,Menlo,Consolas,monospace}
 .tbtn:active{background:#c1121f}
 #stick{border-radius:0;border:3px solid #f2ead9;background:rgba(10,9,11,.5);box-shadow:5px 5px 0 rgba(0,0,0,.6)}
 #nub{border-radius:0;background:#f2ead9;border:3px solid #c1121f}
-.bigstamp{border:4px double #c1121f;color:#c1121f;background:rgba(242,234,217,.92);font-family:Georgia,"Times New Roman",serif;letter-spacing:.14em}
+.bigstamp{border:4px double #c1121f;color:#c1121f;background:rgba(242,234,217,.92);font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif /* FONT v152 dossier display serif visual kei */;letter-spacing:.14em}
 #buildStamp{background:#f2ead9;color:#141114;border:2px solid #141114;border-left:8px solid #c1121f;font-weight:700}
 #saintMark{border:3px solid #fff;box-shadow:0 0 0 3px #c1121f,0 0 24px #fff,0 0 44px rgba(255,223,61,.8)}
 #halftone{opacity:.16}
-#announcer{font-family:Georgia,"Times New Roman",serif;color:#fff;text-shadow:4px 4px 0 #c1121f,8px 8px 0 #000}
-#cutin{font-family:Georgia,"Times New Roman",serif;text-shadow:6px 6px 0 #c1121f}
+#announcer{font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif /* FONT v152 dossier display serif visual kei */;color:#fff;text-shadow:4px 4px 0 #c1121f,8px 8px 0 #000}
+#cutin{font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif /* FONT v152 dossier display serif visual kei */;text-shadow:6px 6px 0 #c1121f}
 .wheelPick{border-radius:0;border:2px solid #141114;background:#f2ead9;color:#141114}
 .wheelPick.sel{background:#141114;color:#f2ead9;border-color:#c1121f;box-shadow:6px 6px 0 #c1121f}
 
@@ -1159,7 +1159,7 @@ body.wheelopen #announcer,body.wheelopen #caption,body.wheelopen #combo,body.whe
 #chargeRow.heavy #chargeBar i,#chargeRow.ut1 #chargeBar i{background:#c1121f!important}
 #chargeRow.ut2 #chargeBar i{background:#141114!important}
 #chargeRow.need{border-color:#ff8a96!important}
-#verdictBtn{font:900 11px/1 monospace;letter-spacing:.08em;padding:7px 9px;border:2px solid rgba(242,234,217,.55);background:rgba(10,9,11,.85);color:#f2ead9;cursor:pointer;white-space:nowrap}#verdictBtn.ready{background:#ffdf3d;color:#141114;border-color:#141114;box-shadow:0 0 18px rgba(255,223,61,.75)}.tbtn[data-t="roulette"].ready{background:#ffdf3d;color:#141114;box-shadow:0 0 18px rgba(255,223,61,.85)} /* VERDICT TOUCH phone power button glows gold when castable, same ready law as desktop */#left .haloRow{flex-wrap:wrap}#rouletteBar{flex:1 1 90px;min-width:80px}#verdictBtn{flex:1 1 100%;min-height:0!important;padding:8px 10px!important;font-size:12px!important;letter-spacing:.14em!important;box-shadow:none!important;border-radius:10px}#verdictBtn.ready{background:#ffdf3d!important;color:#141114!important}
+#verdictBtn{font:900 11px/1 ui-monospace,Menlo,Consolas,monospace; /* FONT v152 mono numbers verdict */letter-spacing:.08em;padding:7px 9px;border:2px solid rgba(242,234,217,.55);background:rgba(10,9,11,.85);color:#f2ead9;cursor:pointer;white-space:nowrap}#verdictBtn.ready{background:#ffdf3d;color:#141114;border-color:#141114;box-shadow:0 0 18px rgba(255,223,61,.75)}.tbtn[data-t="roulette"].ready{background:#ffdf3d;color:#141114;box-shadow:0 0 18px rgba(255,223,61,.85)} /* VERDICT TOUCH phone power button glows gold when castable, same ready law as desktop */#left .haloRow{flex-wrap:wrap}#rouletteBar{flex:1 1 90px;min-width:80px}#verdictBtn{flex:1 1 100%;min-height:0!important;padding:8px 10px!important;font-size:12px!important;letter-spacing:.14em!important;box-shadow:none!important;border-radius:10px}#verdictBtn.ready{background:#ffdf3d!important;color:#141114!important}
 @media(min-width:701px){#minimap{width:212px!important}#left{width:248px!important;font-size:13px!important}#hp{font-size:17px;letter-spacing:.12em}}
 /* UI FIX verdict compact full width, halo bar breathes, minimap readable desktop */.xpRow{display:flex;align-items:center;gap:7px;font-weight:900;font-size:11px;color:#ffdf3d}#xpBar{flex:1;height:8px;border:1px solid rgba(242,234,217,.55);border-radius:999px;overflow:hidden;background:rgba(242,234,217,.08)}#xpBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d4a017,#ffdf3d)} /* XP BAR saint progression visible */#hud,#hud *{font-variant-numeric:tabular-nums}
 #combo{width:140px!important;height:92px!important;box-sizing:border-box!important;overflow:hidden!important}
@@ -1280,19 +1280,19 @@ body.mapoff #minimap{display:none!important}
 /* UI REDESIGN v128 stylish dossier UI cohesive title HUD minimap objective verdict draft archive pause, fixed size no clip jump portrait excellent; POPUPS KILLED v128 useless popups removed announcer cutin stamp toast floaters gone, essential draft verdict objective death pause only */
 #announcer,#cutin,#stampToast,.floater{display:none!important}
 #casebar,#hud .panel,#vitals,#minimap,#objective,#combo{background:linear-gradient(160deg,rgba(16,12,16,.92),rgba(28,10,16,.9))!important;border:1px solid rgba(242,234,217,.35)!important;border-left:4px solid #c1121f!important;border-radius:4px 14px 4px 14px!important;box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,223,61,.25)!important;color:#f2ead9!important;backdrop-filter:blur(3px)}
-#casebar{font-family:Georgia,serif!important;letter-spacing:.12em!important}
+#casebar{font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif!important;letter-spacing:.12em!important}
 #minimap{border-left:1px solid rgba(242,234,217,.35)!important;border-right:4px solid #c99700!important}
-#mapHead{color:#ffdf3d!important;font-family:Georgia,serif!important;letter-spacing:.14em!important}
-#objective{font-family:Georgia,serif!important;letter-spacing:.08em!important}
-#verdictBtn{border-radius:999px!important;background:linear-gradient(180deg,#2a0d14,#120a0e)!important;border:1px solid #c99700!important;color:#ffdf3d!important;font-family:Georgia,serif!important;letter-spacing:.12em!important;box-shadow:0 6px 20px rgba(0,0,0,.6),0 0 18px rgba(201,151,0,.35)!important}
+#mapHead{color:#ffdf3d!important;font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif!important;letter-spacing:.14em!important}
+#objective{font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif!important;letter-spacing:.08em!important}
+#verdictBtn{border-radius:999px!important;background:linear-gradient(180deg,#2a0d14,#120a0e)!important;border:1px solid #c99700!important;color:#ffdf3d!important;font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif!important;letter-spacing:.12em!important;box-shadow:0 6px 20px rgba(0,0,0,.6),0 0 18px rgba(201,151,0,.35)!important}
 #verdictBtn.ready{background:linear-gradient(180deg,#ffdf3d,#c99700)!important;color:#1a0d10!important}
-h1{font-family:Georgia,serif!important;letter-spacing:.06em!important;text-shadow:4px 4px 0 #c1121f,8px 8px 0 #000!important}
+h1{font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif!important;letter-spacing:.06em!important;text-shadow:4px 4px 0 #c1121f,8px 8px 0 #000!important}
 .choice,#augDraft .choice{background:linear-gradient(165deg,rgba(24,16,22,.96),rgba(40,12,20,.94))!important;border:1px solid rgba(242,234,217,.4)!important;border-top:4px solid #c1121f!important;border-radius:6px 18px 6px 18px!important;box-shadow:0 14px 34px rgba(0,0,0,.65)!important;color:#f2ead9!important}
-.choice h3{font-family:Georgia,serif!important;color:#ffdf3d!important;letter-spacing:.08em!important}
+.choice h3{font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif!important;color:#ffdf3d!important;letter-spacing:.08em!important}
 #archiveBox,#pauseArchiveBox,#pauseScr .panel,#draftScr .panel{background:linear-gradient(165deg,rgba(18,13,18,.97),rgba(34,11,18,.96))!important;border:1px solid rgba(242,234,217,.4)!important;border-top:4px solid #c99700!important;border-radius:6px 20px 6px 20px!important;box-shadow:0 18px 44px rgba(0,0,0,.7)!important;color:#f2ead9!important}
-button{border-radius:4px 12px 4px 12px!important;font-family:Georgia,serif!important;letter-spacing:.1em!important}
+button{border-radius:4px 12px 4px 12px!important;font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif!important;letter-spacing:.1em!important}
 #startBtn{background:linear-gradient(180deg,#c1121f,#7d0d18)!important;color:#fff!important;border:1px solid #ffdf3d!important;box-shadow:0 10px 28px rgba(193,18,31,.45)!important}
-#caption{font-family:Georgia,serif!important;letter-spacing:.08em!important}
+#caption{font-family:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif!important;letter-spacing:.08em!important}
 
 /* TRUE MODEL REMAKE v131 stylish slim UI thin dossier lines small panels negative space, popups stay dead, red arch stays gone */
 #casebar,#hud .panel,#vitals,#minimap,#objective,#combo{border-width:1px!important;border-left-width:2px!important;border-radius:2px 8px 2px 8px!important;box-shadow:0 4px 14px rgba(0,0,0,.5)!important;padding:5px 9px!important;font-size:11px!important;letter-spacing:.1em!important}
@@ -1341,6 +1341,11 @@ body:has(#archiveBox:not(.hidden)) #minimap,body:has(#pauseArchiveBox:not(.hidde
 body.mapoff #minimap{display:block!important;visibility:visible!important;opacity:1!important}
 body.mapoff #minimapCv{display:none!important}
 body.wheelopen #caption,body.wheelopen #combo,body.wheelopen #hud{visibility:visible!important}
+/* FONT v152 dossier type law display serif condensed HUD mono numbers consistent title HUD archive objective portrait legible */
+:root{--font-display:Didot,"Bodoni MT","Palatino Linotype",Georgia,serif;--font-hud:"Arial Narrow","Liberation Sans Narrow","Roboto Condensed",Helvetica,sans-serif;--font-mono:ui-monospace,Menlo,Consolas,monospace}
+h1,h2,.bigstamp,#title h1{font-family:var(--font-display)!important;letter-spacing:.04em}
+#hud,#objective,#minimap,#prompt,#caption,#archiveBox,#pauseArchiveBox,.tbtn,button{font-family:var(--font-hud)}
+#casebar,#hp,#combo,.num{font-family:var(--font-mono)}
 </style></head><body><svg width='0' height='0' style='position:absolute' aria-hidden='true'><defs><symbol id='i-petal' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3C21 9 21 16 16 22 11 16 11 9 16 3Z'/><path d='M16 22v7M10 26c4-3 8-3 12 0'/></symbol><symbol id='i-orb' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='8'/><path d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M25 7l-3 3'/></symbol><symbol id='i-halo' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='16' cy='13' rx='12' ry='6'/><ellipse cx='16' cy='13' rx='6' ry='2.6'/></symbol><symbol id='i-thorn' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 27C12 18 20 10 27 5M12 21l-5 1 3-5M18 15l-5 1 3-5M23 10l-4 1 2-4'/></symbol><symbol id='i-hand' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M10 28V13M15 28V8M20 28V10M25 28V15M10 20c-4-1-5-6-2-8 2 2 2 5 2 8ZM8 28h19'/></symbol><symbol id='i-tithe' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='11'/><path d='M16 9v14M20 12c-1-2-7-2-7 1 0 4 8 2 8 5 0 3-7 3-8 0'/></symbol><symbol id='i-verdict' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c5 6 5 13 0 19-5-6-5-13 0-19Z'/><path d='M6 27h20M10 23l6 4 6-4'/></symbol><symbol id='i-katana' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 27L23 9M23 9l4-5-1 6M9 19l4 4M5 27l-2 2'/></symbol><symbol id='i-claw' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4c3 8 3 16-2 24M16 3c3 9 3 17-2 25M25 4c3 8 3 16-2 24'/></symbol><symbol id='i-staff' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 12v17M16 12a6 6 0 1 1 6-6M22 6l4-3'/></symbol><symbol id='i-star' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l3 8 9-3-6 7 6 7-9-3-3 8-3-8-9 3 6-7-6-7 9 3Z'/></symbol><symbol id='i-jump' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V8M8 15l8-8 8 8M7 28h18'/></symbol><symbol id='i-weave' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 22c6-13 16-15 23-6M28 16l-7-1 3-6M6 27c7-4 14-4 20 0'/></symbol><symbol id='i-door' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M9 28V6h14v22M9 28h14M19 17h.1M16 3v3'/></symbol><symbol id='i-skull' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 20a8 8 0 1 1 16 0v6H8Z'/><circle cx='12' cy='16' r='2'/><circle cx='20' cy='16' r='2'/><path d='M13 26v3M19 26v3'/></symbol><symbol id='i-pulse' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 16h7l3-8 5 16 3-8h8'/></symbol><symbol id='i-karma' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3c4 6 8 9 8 15a8 8 0 1 1-16 0c0-6 4-9 8-15Z'/><path d='M16 14c2 3 4 4 4 7a4 4 0 1 1-8 0c0-3 2-4 4-7Z'/></symbol><symbol id='i-shield' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3l10 4v9c0 7-4 10-10 13C10 26 6 23 6 16V7Z'/><path d='M11 16l4 4 7-8'/></symbol><symbol id='i-die' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='22' height='22' rx='4'/><circle cx='11' cy='11' r='1.8'/><circle cx='21' cy='11' r='1.8'/><circle cx='16' cy='16' r='1.8'/><circle cx='11' cy='21' r='1.8'/><circle cx='21' cy='21' r='1.8'/></symbol><symbol id='i-lock' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='16' r='10'/><circle cx='16' cy='16' r='3'/><path d='M16 2v6M16 24v6M2 16h6M24 16h6'/></symbol><symbol id='i-ash' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 27c2-8 6-13 9-20 3 7 7 12 9 20M11 27h10M13 20h6'/></symbol><symbol id='i-seed' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V15M16 15C16 9 12 6 6 6c0 6 4 9 10 9ZM16 12c0-6 4-9 10-9 0 6-4 9-10 9Z'/></symbol><symbol id='i-archive' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 10h22v17H5zM3 10l3-5h20l3 5M12 16h8'/></symbol><symbol id='i-sound' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13v6h5l8 7V6l-8 7Z'/><path d='M22 11c3 3 3 7 0 10M25 8c5 5 5 11 0 16'/></symbol><symbol id='i-up' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 27V6M8 13l8-8 8 8'/></symbol><symbol id='i-rose' viewBox='0 0 32 32' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='16' cy='13' r='7'/><path d='M16 8a5 5 0 1 1-5 5 3.5 3.5 0 1 0 3.5-3.5M16 20v9M16 25c-4 0-6-2-7-5 4 0 6 2 7 5Z'/></symbol></defs></svg>
 <canvas id="collage" width="640" height="360"></canvas>
 <canvas id="gl" aria-label="SAINT DECEM 3D arena"></canvas>
@@ -1373,7 +1378,7 @@ body.wheelopen #caption,body.wheelopen #combo,body.wheelopen #hud{visibility:vis
 
 <div class="screen" id="titleScr"><div class="card panel">
  <svg class="silhouette" viewBox="0 0 300 460" aria-hidden="true"><circle cx="150" cy="58" r="42" fill="none" stroke="#d4a017" stroke-width="7" stroke-dasharray="190 74" transform="rotate(-18 150 58)"/><path d="M150 92 L104 170 L82 420 L132 356 L150 430 L176 350 L228 420 L198 168 Z" fill="#0d0a0c" stroke="#f2ead9" stroke-width="4"/><path d="M112 118 L70 52 L118 84 L132 30 L150 82 L176 28 L184 86 L232 48 L196 120 Q150 92 112 118Z" fill="#c1121f"/><path d="M188 190 L292 128 L300 140 L204 226Z" fill="#f2ead9"/><path d="M96 210 Q30 250 18 330 Q78 300 108 250Z" fill="#c1121f"/></svg>
- <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT · KEY DRAFT · HUD DEBLOAT · VERDICT RETURN · VERDICT SYSTEM · ROOM REDESIGN · VISUAL DOSSIER · RHYTHM COMBAT · PAD X CHARGE · KEY CHARGE BOTH-UP · CHARGE KEEP · OSAKA READ · ARCHIVE OPAQUE · CHARGE BIG READ · OSAKA MAP READ · CORRIDOR WALLS · GRAPHICS REMAKE · ANIMATION READ · BOSS MODELS · COMPLETE REDESIGN · ROOM TEMPLATES · TRUE MODEL REMAKE · READABILITY v132 · DOSSIER PARTICLES v133 · GRIP FADE v134 · BLADE CONTRAST v135 · FOREGROUND CAP v136 · ROOF GRIP PERSIST v137 --><div id="buildStamp">BUILD 2027-01-01 · v151 PAD PROMPTS</div>
+ <div class="bigstamp">OPEN</div><!-- lineage 4D REWRITE · UI+COMBAT · OSAKA FIT8 · WAKE LOCK · FOCUS GUARD · WAKE RETRY · PAD GUARD · CHARGE OWNER · PAD HANDOFF · CHARGE READ · MOUSE GUARD · UT READY TONE · MOUSE DECAY · RESIZE GUARD · MUTE GUARD · SHOP DRAFT GUARD · BOSS ECHO GUARD · TYPEWRITER GUARD · QUEUE GUARD · OVERLAY GUARD · SECOND RUN GUARD · PAUSE TYPE GUARD · CONNECTED LAYOUT · ARCHIVE SOLID GUARD · FLOOR GRAPH · ARCHIVE OPAQUE GUARD · GIANT LEVEL · DECEM VERDICT · BOSS GRAMMAR · HUD DIET · CORRIDOR FIX · HALO ECONOMY · MINIMAP FOG · CAMERA FIX · BOSS ITEM · ALTAR RADIUS · BACKTRACK · WALL MIX · GATE ON ENTRY · PHONE FIT · UI CLEAN · CAMERA · GATE TELEGRAPH · UT FIX · ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH · PEDESTAL CAPS · BIG UPDATE · OFFICER AURA · TIMER CASEBAR · VERDICT TOUCH · UI FIX · BRANCH MASTERY · XP BAR · HUD TRUTH · UI STABLE · CORRIDOR JUMP · VERDICT ONE · SEED HARDER · CRAZY FAST · SPEED FOV · PETAL PURPOSE · READABLE ROOMS · VERDICT RARE · FOV STABLE · BOSS GATES ARENA · ARENA PACK · ARENA REWORK · MAP TRUTH · VALIDATOR FLOW · CHALLENGE ROOMS · VARIED ROOMS · PACK FOLLOWS STAIRS · DOOR LANES · SWARM FIX · CARRY CLEAR · CORRIDOR PATH · CORRIDOR SAINT · GATES BACK · GATE CHECK · GATE HEIGHT · FEATURE WORLD · BOSS EXIT KEEP · CAMERA CLOSE · CONTROLS FIXED · STICK ANCHOR · TOUCH RELEASE · KEY RELEASE · LEVEL CHOICE · PAD DRAFT · KEY DRAFT · HUD DEBLOAT · VERDICT RETURN · VERDICT SYSTEM · ROOM REDESIGN · VISUAL DOSSIER · RHYTHM COMBAT · PAD X CHARGE · KEY CHARGE BOTH-UP · CHARGE KEEP · OSAKA READ · ARCHIVE OPAQUE · CHARGE BIG READ · OSAKA MAP READ · CORRIDOR WALLS · GRAPHICS REMAKE · ANIMATION READ · BOSS MODELS · COMPLETE REDESIGN · ROOM TEMPLATES · TRUE MODEL REMAKE · READABILITY v132 · DOSSIER PARTICLES v133 · GRIP FADE v134 · BLADE CONTRAST v135 · FOREGROUND CAP v136 · ROOF GRIP PERSIST v137 --><div id="buildStamp">BUILD 2027-01-01 · v152 SLAB FADE</div>
  <div class="kicker">CASE 001</div>
  <h1><span class="saint">SAINT</span><span class="decem">DECEM</span></h1>
  <div class="tag" style="color:#d4a017">DIE AGAIN, DARLING.</div><div class="tag">TEN SECONDS. SLASH. WEAVE.</div><div class="objectiveLine"><b>4 floors + boss</b> → <b>next cycle ∞</b> · 10◆ resonance</div>
@@ -1504,20 +1509,26 @@ function proj2(x,y,z){const m=VP,v=[x,y,z,1],o=[0,0,0,0];
  if(o[3]<=0.1)return null;return[(o[0]/o[3]*.5+.5)*cv2.width,(-o[1]/o[3]*.5+.5)*cv2.height,cv2.height/o[3]]}
 function draw(m,x,y,z,sx,sy,sz,ry,color,rx,rz){
  if(Math.abs(x-camPos[0])>62||z-camPos[2]>26||camPos[2]-z>78)return; /* MOBILE PERF distance cull */
- if(typeof P!=="undefined"&&P&&mode==="play"&&!actorDraw&&z+sz/2>P.z+.45&&y+sy/2>.16&&Math.abs(x-P.x)<30)return; /* EXIT MARK v149 foreground slab cull wider camera */ /* BLADE PIVOT v140 foreground lower cull south chunk legs props debris saint feet clear */ /* FOREGROUND ROUTE v139 lower third cull */ /* ROOF GRIP PERSIST v137 foreground bottom cull roof wall props south saint cutaway floor slab only kept */
+ /* TRUE OCCLUSION v152 broad foreground cull removed Lena rendering radius too big objects vanished world stays visible */ /* EXIT MARK v149 foreground slab cull wider camera superseded */ /* FOREGROUND ROUTE v139 lower third cull superseded */
  let fadeA=.96*(window.__drawAlpha===undefined?1:window.__drawAlpha); /* BLADE CONTRAST v135 debris translucent alpha */ /* CAMERA FADE objects front camera transparent */ /* ROOM REDESIGN wide foreground trim lintel gate panels fade depth-safe, actors never fade */
  /* OSAKA MAP READ debris fade widened */ /* OSAKA READ camera debris */
  /* ANIMATION READ v126 debris fade timing Osaka persist fix: flat low debris included (sy>.1), any box crossing camera-to-saint segment fades, alpha eases in ~0.3s and restores, actors never fade, fade walls only never floor slab */
- if(typeof P!=="undefined"&&P&&mode==="play"&&!actorDraw&&y+sy/2>.02){ /* FOREGROUND CAP v136 low debris included floor slab top only exempt all occluders arch roof spans gold debris no size height exclusion floor slab only exempt */
-  const vx=P.x-camPos[0],vz=P.z-camPos[2],vv=vx*vx+vz*vz||1;
-  const tt=clamp(((x-camPos[0])*vx+(z-camPos[2])*vz)/vv,0,1);
-  const dx=x-(camPos[0]+vx*tt),dz=z-(camPos[2]+vz*tt);
-  const near=(Math.hypot(dx,dz)<Math.max(sx,sz)/2+6.5&&tt>.01&&tt<1)||(z>P.z-.5&&Math.abs(x-P.x)<Math.max(9,sx/2+3)&&y<8.5); /* FOREGROUND CAP v136 arch roof foreground cap south of saint route never hidden */ /* BLADE CONTRAST v135 arch pillars fade fully foreground no near saint exclusion */ /* GRIP FADE v134 arch ribs lintel overhead fade never occlude saint, yellow gold debris foreground fade */
-  const target=near?.01:.96; /* BLADE CONTRAST v135 foreground alpha near zero */
-  const fk=Math.round(x*2)+","+Math.round(y*2)+","+Math.round(z*2)+","+Math.round(sx*2)+","+Math.round(sy*2)+","+Math.round(sz*2);
-  let fe=fadeMap.get(fk);if(!fe){fe={a:near?.01:.96};fadeMap.set(fk,fe);if(fadeMap.size>6000)fadeMap.clear()} /* BLADE CONTRAST v135 arch fade instant first frame no partial pillar */
-  fe.a+=(target-fe.a)*Math.min(1,Math.max(frameDt,.001)*30); /* BLADE CONTRAST v135 fade fast full */ /* GRIP FADE v134 fade ~0.18s */ /* ~0.3s to fade/restore */
-  fadeA=fe.a*(window.__drawAlpha===undefined?1:window.__drawAlpha);if(z>P.z-.5&&y<8.5)fadeA=Math.min(fadeA,window.__drawAlpha!==undefined?.1:Math.abs(x-P.x)<14?.12:.28)} /* FOREGROUND CAP v136 foreground alpha cap gold debris arch roof never opaque */ /* BLADE CONTRAST v135 debris translucent over fade */ /* ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH opaque walls, translucent only in front of camera */
+ if(typeof P!=="undefined"&&P&&mode==="play"&&!actorDraw&&y+sy/2>.5&&y-sy/2<5){ /* TRUE OCCLUSION v152 fade only when camera-to-saint segment intersects box footprint, no radius world stays */ /* FOREGROUND CAP v136 low debris included floor slab superseded */
+  const vx=P.x-camPos[0],vz=P.z-camPos[2];
+  const _cy=Math.abs(Math.cos(ry||0)),_sy2=Math.abs(Math.sin(ry||0));
+  const hx=(_cy*sx+_sy2*sz)/2+.35,hz=(_sy2*sx+_cy*sz)/2+.35; /* TRUE OCCLUSION v152 rotated footprint half extents saint halfwidth only */
+  let t0=0,t1=1,near=true;
+  for(const [c0,d,lo,hi] of [[camPos[0],vx,x-hx,x+hx],[camPos[2],vz,z-hz,z+hz]]){
+   if(Math.abs(d)<1e-6){if(c0<lo||c0>hi)near=false}
+   else{let ta=(lo-c0)/d,tb=(hi-c0)/d;if(ta>tb)[ta,tb]=[tb,ta];t0=Math.max(t0,ta);t1=Math.min(t1,tb);if(t0>t1)near=false}}
+  near=near&&t1>.04&&t0<.96&&(y+sy/2)>camPos[1]*(1-t0)-.2&&(y-sy/2)<camPos[1]+(3.4-camPos[1])*t1; /* TRUE OCCLUSION v152 height line camera to saint feet head, wall below sightline stays opaque */ /* TRUE OCCLUSION v152 between camera and saint only, beside route never fades */
+  const target=near?.14:.96; /* TRUE OCCLUSION v152 occluder ghost reads, never vanishes */
+  const fk=Math.round(x*2)+","+Math.round(y*2)+","+Math.round(z*2)+","+Math.round(sx*2)+","+Math.round(sy*2)+","+Math.round(sz*2)+color; /* TRUE OCCLUSION v152 fade key per box colour no cross box alpha fight */
+  let fe=fadeMap.get(fk);if(!fe){fe={a:target};fadeMap.set(fk,fe);if(fadeMap.size>6000)fadeMap.clear()}
+  fe.a+=(target-fe.a)*Math.min(1,Math.max(frameDt,.001)*30);
+  fadeA=fe.a*(window.__drawAlpha===undefined?1:window.__drawAlpha);
+  if((sx>=2.2||sz>=2.2)&&typeof enemies!=="undefined")for(const _e of enemies){if(_e.dead)continue;
+   if(_e.z<z+sz/2&&_e.z>z-sz/2-2.5&&Math.abs(_e.x-x)<sx/2+.3&&(_e.y||0)<y+sy/2){fadeA=Math.min(fadeA,.2);break}}} /* TRUE OCCLUSION v152 slab ghost only enemy directly behind footprint */ /* SLAB FADE v152 slab fades when occluding enemy legs route, saint-only cull was not enough */ /* FOREGROUND CAP v136 foreground alpha cap gold debris arch roof never opaque */ /* BLADE CONTRAST v135 debris translucent over fade */ /* ROOMS REBUILD · SPAWN DIRECTOR · COMBAT REBUILD · NO VOID · BROWSER FIX · SHOT FIX · WORLD FIX · FLOOR FIX · PROGRESSION · ART OVERHAUL · WALL FADE · DOOR ALIGN · AI DEPTH · OVERLAP FIX · VERDICT COST · STYLE VERDICT · TENSION UNLEASH opaque walls, translucent only in front of camera */
  if(window.__ms){const a=window.__ms;x=a[0]+(x-a[0])*a[2];z=a[1]+(z-a[1])*a[2];y*=a[2]*.9;sx*=a[2];sy*=a[2]*.9;sz*=a[2]} // CAMERA FAR MODELS SHORTER saint squash Y
  if(!glOK){const q=proj2(x,y,z);if(!q)return;
   const w=clamp(Math.max(sx,sz)*q[2]*.9,2,cv2.width*1.2),h=clamp(sy*q[2]*.9,2,cv2.height*1.2);
@@ -3334,12 +3345,12 @@ function drawZoneBody(t,isActive){const L=LV();
  box(0,.35,L.bz+1,L.bx*2+2,.7,.5,0,MID); /* north frame removed doors no clip */
  box(-L.bx-1,.35,0,.5,.7,L.bz*2+2,0,MID);box(L.bx+1,.35,0,.5,.7,L.bz*2+2,0,MID); /* palette semantics red danger gold interactive bone structure plum floor */
  // obstacles: real layout, real collision
- for(const b of L.obstacles){if(b[5]==="void"){box(b[0],.22,b[1],b[2],.44,b[3],0,"#241a20");
+ for(const b of L.obstacles){if(b[5]==="void"){box(b[0],.22,b[1],b[2],.44,b[3],0,"#4d2c3a") /* SLAB FADE v152 void pit lifted rim read */;
    box(b[0],.5,b[1],b[2]+.25,.14,b[3]+.25,0,"#5c1620");box(b[0],.62,b[1],Math.max(b[2],b[3])*.8,.1,.3,.78,BLOOD);box(b[0],.62,b[1],Math.max(b[2],b[3])*.8,.1,.3,-.78,BLOOD);continue} /* EXIT MARK v149 void flat pit no black slab occlude */ /* void ink red X */ /* void footprint mass cut corners */
   blob(b[0],b[1],Math.max(b[2],b[3])*.55);
   const oh=Math.min(b[4],1.45); /* low props never block models */
   box(b[0],oh/2,b[1],b[2],oh,b[3],0,WALL_L);box(b[0],oh*.42,b[1]+b[3]/2+.03,b[2]*.86,oh*.5,.07,0,"#5d5069"); /* READABLE ROOMS obstacles lighter, cover not void */ /* GRAPHICS REMAKE obstacle panelled front bevel */
-  box(b[0],oh+.11,b[1],b[2]+.3,.22,b[3]+.3,0,BONE);box(b[0],oh+.24,b[1],b[2]*.82,.07,b[3]*.82,0,"#3a3442");box(b[0],oh+.29,b[1],b[2]*.82,.05,.22,0,BLOOD);box(b[0],oh+.29,b[1],.22,.05,b[3]*.82,0,BLOOD); /* ROOM REDESIGN obstacle bone rim dark top blood cross, no flat red slab */
+  box(b[0],oh+.11,b[1],b[2]+.3,.22,b[3]+.3,0,BONE);box(b[0],oh+.24,b[1],b[2]*.82,.07,b[3]*.82,0,"#7d6c94") /* SLAB FADE v152 obstacle top lifted no black slab */;box(b[0],oh+.29,b[1],b[2]*.82,.05,.22,0,BLOOD);box(b[0],oh+.29,b[1],.22,.05,b[3]*.82,0,BLOOD); /* ROOM REDESIGN obstacle bone rim dark top blood cross, no flat red slab */
   for(const qx of[-1,1])for(const qz of[-1,1])box(b[0]+qx*(b[2]/2-.12),oh+.3,b[1]+qz*(b[3]/2-.12),.2,.34,.2,0,GOLD); /* GRAPHICS REMAKE obstacle gold corner studs */
   box(b[0],oh+.42,b[1],.34,.34,.34,t*1.5,PAPER)}
  // ROOM WALLS + DOORS + CORRIDORS: whole level, not an arena
@@ -3402,7 +3413,8 @@ function drawZoneBody(t,isActive){const L=LV();
     box(-.55,1.9,-1.5,.75,.75,.75,.6,BLOOD);box(.55,1.9,-1.5,.75,.75,.75,-.6,BLOOD);box(0,1.55,-1.5,.7,.7,.7,.78,BLOOD)}
    else{trimBox(0,.8,-1.5,3.4,1.6,1.5,0,WALL_L,GOLD);box(0,1.75,-1.5,3.6,.3,1.7,0,GOLD);
     for(const cx of[-1.1,0,1.1])box(cx,2.25,-1.5,.55,.55,.55,t*2+cx,GOLD)}}}
- for(const pf of platforms){box(pf.x,pf.h/2,pf.z,pf.w,pf.h,pf.d,0,"#262a33");box(pf.x,pf.h+.08,pf.z,pf.w+.3,.16,pf.d+.3,0,BONE);box(pf.x,pf.h+.18,pf.z,pf.w+.36,.07,pf.d+.36,0,"#3a3442") /* BIG UPDATE platform dark top, gold only saint/altar */;/* READABLE ROOMS platform dark supports removed */ /* platform bone gold supports */
+ for(const pf of platforms){box(pf.x,pf.h/2,pf.z,pf.w,pf.h,pf.d,0,"#55496b");box(pf.x,pf.h+.08,pf.z,pf.w+.3,.16,pf.d+.3,0,BONE);box(pf.x,pf.h+.18,pf.z,pf.w+.36,.07,pf.d+.36,0,"#7d6c94") /* SLAB FADE v152 platform lifted dossier top legs enemies read on it, no black slab */;/* READABLE ROOMS platform dark supports removed */ /* platform bone gold supports */
+  for(const _q of[-1,0,1])box(pf.x+_q*pf.w/3,pf.h+.23,pf.z,.16,.05,pf.d*.92,0,_q?BONE:GOLD); /* SLAB FADE v152 platform top inlay stripes route read */
   box(pf.x,pf.h+.4,pf.z,.26,.26,.26,t*2,BONE)} /* BIG UPDATE platform marker bone small */
  for(const hz of hazards){const on=hz.active!==false;
   for(let i=0;i<12;i++){const a=i/12*TAU;box(hz.x+Math.cos(a)*hz.r,.35,hz.z+Math.sin(a)*hz.r,.28,on?1.1:.35,.28,-a,on?"#ff2233":MID,0,.4)}
@@ -3442,9 +3454,9 @@ function drawZoneBody(t,isActive){const L=LV();
 function drawWeaponModel(t,bob,swing,hx,hz,ba){ /* TRUE MODEL REMAKE v131 drumstick weapons: stick-katana pair, finger sticks, tom staff */
  const glow=P.charging?(P.charge>.85?"#ffdf3d":P.charge>.35?GOLD:"#ffffff"):slowmo>0||unleashT>0?GOLD:"#ffffff"; /* FOREGROUND CAP v136 charged blade high contrast gold */
  if(curWeapon===0){ /* drumstick-katana pair: long thin blade stick + short offhand stick, rose bead guards */
-  box(hx,1.96+bob,hz,.72,.22,.22,-ba,INK,0,swing*.25);box(hx-Math.cos(ba)*.24,1.96+bob,hz-Math.sin(ba)*.24,.13,.32,.32,-ba,GOLD,0,swing*.25);box(hx+Math.cos(ba)*.24,1.96+bob,hz+Math.sin(ba)*.24,.13,.32,.32,-ba,GOLD,0,swing*.25); /* ALIGN WRAP v145 hilt shrink wrap fingers visible blade root attached */ /* HAND ANCHOR v141 grip through hand pivot bands both sides blade */box(hx+Math.cos(ba)*1.35,1.91+bob,hz+Math.sin(ba)*1.35,2.0,.17,.29,-ba,INK,0,swing*.25);box(hx+Math.cos(ba)*1.35,2.0+bob,hz+Math.sin(ba)*1.35,2.0,.11,.21,-ba,glow,0,swing*.25);box(hx+Math.cos(ba)*1.35,2.08+bob,hz+Math.sin(ba)*1.35,1.8,.05,.1,-ba,"#ffffff",0,swing*.25); /* BLADE PIVOT v140 blade root at hand pivot short read */ /* FOREGROUND CAP v136 blade outline ink underlay charged contrast no clip */ /* BLADE CONTRAST v135 blade root visible outside hair grip bands through hand */ /* GRIP FADE v134 grip through hand blade attached no float */
-  box(hx+Math.cos(ba)*2.42,1.96+bob,hz+Math.sin(ba)*2.42,.5,.14,.26,-ba,BLOOD,0,swing*.25+.35);
-  box(hx+Math.cos(ba)*.38,1.96+bob,hz+Math.sin(ba)*.38,.18,.56,.56,-ba,GOLD,0,.78);box(hx+Math.cos(ba)*.38,1.96+bob,hz+Math.sin(ba)*.38,.22,.22,.22,-ba,INK,0,.78); /* ALIGN WRAP v145 guard shrink hilt fingers no obscure */ /* SOLID GRIP v143 guard attached hand grip no detached shards */ /* HAND ANCHOR v141 guard at fingers grip pivot */ /* FOREGROUND CAP v136 guard outline grip clear */ /* BLADE CONTRAST v135 guard root outside hair */
+  box(hx,1.96+bob,hz,.6,.17,.17,-ba,"#6e0d18",0,swing*.25);box(hx-Math.cos(ba)*.26,1.96+bob,hz-Math.sin(ba)*.26,.12,.3,.3,-ba,GOLD,0,swing*.25); /* SLAB FADE v152 blood hilt skin fingers read against it, blade root after guard not through hand */ /* ALIGN WRAP v145 hilt shrink wrap fingers visible blade root attached */ /* HAND ANCHOR v141 grip through hand pivot bands both sides blade */box(hx+Math.cos(ba)*1.55,1.91+bob,hz+Math.sin(ba)*1.55,1.9,.17,.29,-ba,INK,0,swing*.25);box(hx+Math.cos(ba)*1.55,2.0+bob,hz+Math.sin(ba)*1.55,1.9,.11,.21,-ba,glow,0,swing*.25);box(hx+Math.cos(ba)*1.55,2.08+bob,hz+Math.sin(ba)*1.55,1.7,.05,.1,-ba,"#ffffff",0,swing*.25); /* BLADE PIVOT v140 blade root at hand pivot short read */ /* FOREGROUND CAP v136 blade outline ink underlay charged contrast no clip */ /* BLADE CONTRAST v135 blade root visible outside hair grip bands through hand */ /* GRIP FADE v134 grip through hand blade attached no float */
+  box(hx+Math.cos(ba)*2.6,1.96+bob,hz+Math.sin(ba)*2.6,.5,.14,.26,-ba,BLOOD,0,swing*.25+.35);
+  box(hx+Math.cos(ba)*.48,1.96+bob,hz+Math.sin(ba)*.48,.16,.52,.52,-ba,GOLD,0,.78);box(hx+Math.cos(ba)*.48,1.96+bob,hz+Math.sin(ba)*.48,.2,.2,.2,-ba,INK,0,.78); /* SLAB FADE v152 guard clear of fingers blade starts past hand */ /* ALIGN WRAP v145 guard shrink hilt fingers no obscure */ /* SOLID GRIP v143 guard attached hand grip no detached shards */ /* HAND ANCHOR v141 guard at fingers grip pivot */ /* FOREGROUND CAP v136 guard outline grip clear */ /* BLADE CONTRAST v135 guard root outside hair */
   box(hx-Math.cos(ba)*.52,1.9+bob,hz-Math.sin(ba)*.52,.5,.16,.16,-ba,"#5c3a1a"); /* pommel stick behind grip */
   const ox=P.x-Math.sin(P.face)*-.62+Math.cos(P.face)*.35,oz=P.z+Math.cos(P.face)*-.62+Math.sin(P.face)*.35,oa=ba-1.15;
   box(ox,1.78+bob,oz,.28,.28,.28,-oa,"#ffe3c2",0,.4);box(ox+Math.cos(oa)*.55,1.78+bob,oz+Math.sin(oa)*.55,1.35,.09,.09,-oa,"#8a5a2b",0,.2); /* GRIP FADE v134 offhand grip */
@@ -3476,7 +3488,7 @@ function drawSaint(t){window.__ms=[P.x,P.z,1.68]; /* ROOF GRIP PERSIST v137 sain
  const spd=clamp(Math.hypot(P.vx,P.vz)*.012,0,.35),lean=clamp(Math.hypot(P.vx,P.vz)/34,0,.3);
  // long slim legs: ink trousers, blood knee stripe, platform boots with gold toe
  for(const side of[-1,1]){const st=Math.sin(P.walk)*side;
-  S(st*.34,side*.17,.82,.2,1.35,.24,INK,st*.62,side*.05);
+  S(st*.34,side*.17,.82,.2,1.35,.24,"#3d3648",st*.62,side*.05);S(st*.4+.1,side*.17,.66,.07,.85,.26,BONE,st*.62); /* SLAB FADE v152 saint legs bone shin stripe read on slab floor */
   S(st*.42+.03,side*.17,.48,.23,.16,.27,BLOOD,st*.62);
   S(st*.5+.1,side*.17,.14,.52,.28,.3,inv?GOLD:"#141017");
   S(st*.5+.34,side*.17,.1,.2,.16,.3,GOLD)}
@@ -3515,8 +3527,8 @@ function drawSaint(t){window.__ms=[P.x,P.z,1.68]; /* ROOF GRIP PERSIST v137 sain
    seg(osx,2.1+bob,osz,gx,hy,gz,.34,"#ffffff");seg((osx+gx)/2,2.14+bob,(osz+gz)/2+.06,gx,hy,gz,.27,"#ffe3c2"); /* HAND WRAP v144 charge offhand arm continuous grip */
    box(gx,hy,gz,.4,.4,.4,-ba,"#ffe3c2",0,.4);box(gx,hy+.05,gz,.44,.14,.44,-ba,GOLD,0,.4)} /* ALIGN WRAP v145 charge offhand shrink wrap hilt */ /* SOLID GRIP v143 charge two hands solid arm grip */ /* HAND ANCHOR v141 charge two hands on grip */
   const qx=-Math.sin(ba),qz=Math.cos(ba); /* BLADE PIVOT v140 grip perpendicular finger wrap */
-  box(hx,hy,hz,.44,.44,.44,-ba,INK,0,.4);box(hx,hy+.02,hz,.38,.38,.38,-ba,"#ffe3c2",0,.4);box(hx,hy+.22,hz,.38,.1,.38,-ba,GOLD,0,.4); /* ALIGN WRAP v145 palm shrink hilt visible */ /* SOLID GRIP v143 palm solid grip centre */
-  for(let fi=0;fi<4;fi++){const fo=-.2+fi*.13;box(hx+Math.cos(ba)*fo+qx*.22,hy+.16,hz+Math.sin(ba)*fo+qz*.22,.11,.26,.22,-ba,fi%2?"#e8c39a":"#ffe3c2",0,.25);box(hx+Math.cos(ba)*fo-qx*.22,hy-.02,hz+Math.sin(ba)*fo-qz*.22,.11,.24,.2,-ba,"#d9ae7e",0,.25)}box(hx+Math.cos(ba)*.22+qx*.28,hy+.2,hz+Math.sin(ba)*.22+qz*.28,.26,.16,.16,-ba,"#ffe3c2",0,.5);box(hx,hy-.24,hz,.42,.13,.42,-ba,"#e8c39a",0,.4); /* ALIGN WRAP v145 fingers shrink wrap hilt visible south */ /* HAND WRAP v144 four finger wrap grip thumb palm under blade */
+  box(hx,hy,hz,.36,.36,.36,-ba,INK,0,.4);box(hx,hy+.02,hz,.3,.3,.3,-ba,"#ffe3c2",0,.4);box(hx,hy+.2,hz,.32,.09,.32,-ba,GOLD,0,.4); /* SLAB FADE v152 palm smaller fingers own the grip read */ /* ALIGN WRAP v145 palm shrink hilt visible */ /* SOLID GRIP v143 palm solid grip centre */
+  for(let fi=0;fi<4;fi++){const fo=-.21+fi*.14;box(hx+Math.cos(ba)*fo+qx*.2,hy+.17,hz+Math.sin(ba)*fo+qz*.2,.13,.3,.26,-ba,fi%2?"#e8c39a":"#fff0d6",0,.25);box(hx+Math.cos(ba)*fo+qx*.3,hy+.26,hz+Math.sin(ba)*fo+qz*.3,.13,.12,.12,-ba,BLOOD,0,.25);box(hx+Math.cos(ba)*fo-qx*.2,hy-.04,hz+Math.sin(ba)*fo-qz*.2,.13,.28,.24,-ba,"#d9ae7e",0,.25);if(fi<3)box(hx+Math.cos(ba)*(fo+.07)+qx*.24,hy+.17,hz+Math.sin(ba)*(fo+.07)+qz*.24,.035,.3,.2,-ba,INK,0,.25)}box(hx+Math.cos(ba)*.24+qx*.3,hy+.22,hz+Math.sin(ba)*.24+qz*.3,.3,.18,.18,-ba,"#fff0d6",0,.5);box(hx,hy-.22,hz,.38,.12,.38,-ba,"#e8c39a",0,.4); /* SLAB FADE v152 grip fingers readable ink separators blood nails wrap blood hilt */ /* ALIGN WRAP v145 fingers shrink wrap hilt visible south */ /* HAND WRAP v144 four finger wrap grip thumb palm under blade */
   box(hx-Math.cos(ba)*.3,hy,hz-Math.sin(ba)*.3,.28,.34,.34,-ba,"#ffe3c2",0,.4)} /* ALIGN WRAP v145 wrist shrink continuous */ /* SOLID GRIP v143 wrist into grip */
  if(Math.hypot(P.vx,P.vz)>17)for(let i=1;i<=3;i++){const gx=P.x-P.vx*.028*i,gz=P.z-P.vz*.028*i;box(gx,1.85+bob,gz,.5-i*.09,.95-i*.14,.72-i*.1,-P.face,i%2?BLOOD:BONE,lean)} /* ANIMATION POLISH v133 dash afterimage coat panels */
  if(P.slashAnim>0){const sp=1-P.slashAnim/.22;for(let i=0;i<7;i++){const ta=P.face+swing-i*.14*(swing>0?1:-1),tr=2.35-i*.15; /* ANIMATION READ v126 saint slash trail arc petals follow swing */
@@ -3532,7 +3544,7 @@ function drawSaint(t){window.__ms=[P.x,P.z,1.68]; /* ROOF GRIP PERSIST v137 sain
  window.__ms=null}
 function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smooth positions (no jump)
  /* TRUE MODEL REMAKE v131 NEW ENEMIES each role new body plan: rose hound quadruped, stilt walker, bell crab, mirror kite, needle dancer, lantern head, gate brute, standard bearer, old enemy geometry deleted */
- const fg=e.z>P.z+1.2?.68:e.z>P.z?.85:1;const s=(e.boss?1.42:e.brute?1.28:e.runner?1.02:1.16)*fg; /* GRIP FADE v134 foreground enemy scale cap never larger than saint */
+ const fg=e.z>P.z+1.2?.88:1; /* TRUE OCCLUSION v152 enemy scale perspective truth mild cap only */const s=(e.boss?1.42:e.brute?1.28:e.runner?1.02:1.16)*fg; /* GRIP FADE v134 foreground enemy scale cap never larger than saint */
  const spd=Math.hypot(e.vx||0,e.vz||0),flash=e.flash>0;
  const wind=e.state==="windup"?clamp(1-(e.stateT||0)/.6,0,1):0; /* ANIMATION READ v126 enemy windup telegraph pose crouch lean-back grows */
  const lunge=e.state==="lunge"?1:0,recoil=clamp((e.hitT||0)*4,0,1); /* ANIMATION READ v126 hit flash recoil pose */
@@ -3545,7 +3557,7 @@ function drawEnemy(e,t){window.__jitter=true; // 12fps enemy anim language, smoo
  if(e.state==="windup")for(let i=0;i<8;i++){const a=i/8*TAU+t*7;
   box(e.x+Math.cos(a)*1.35*s,.16,e.z+Math.sin(a)*1.35*s,.42,.13,.42,-a,e.stateT<P.perfectWin?GOLD:BLOOD)}
  const cf2=Math.cos(e.face),sf2=Math.sin(e.face);
- const E=(fo,so,y,sx,sy,sz,c,rx,rz)=>{if(!e.boss&&e.z>P.z+.55&&y<.32*s)return; /* HAND WRAP v144 enemy legs visible foreground no void legs */box(e.x+cf2*fo-sf2*so,y+e.y+bob,e.z+sf2*fo+cf2*so,sx,sy,sz,-e.face,c,rx||0,rz||0)};
+ const E=(fo,so,y,sx,sy,sz,c,rx,rz)=>{ /* TRUE OCCLUSION v152 enemy legs always drawn foreground no void legs */ /* HAND WRAP v144 enemy legs visible foreground no void legs */box(e.x+cf2*fo-sf2*so,y+e.y+bob,e.z+sf2*fo+cf2*so,sx,sy,sz,-e.face,c,rx||0,rz||0)};
  const eye=(fo,so,y,c)=>E(fo,so,y,.1*s,.14*s,.14*s,c||"#ffffff"); /* BLADE PIVOT v140 enemy eyes white not yellow blend */
  {const _oc=e.ally>0?GOLD:"#d8cdb4",_ow=(e.brute?.92:e.bell?.88:.68)*s,_oh=(e.lancer?3.2:e.sniper?3.05:e.bell?1.65:2.8)*s; /* SOLID GRIP v143 enemy palette frames slim corner ticks no obscure */
   for(const _sd of[-1,1]){box(e.x+_sd*_ow,_oh/2+e.y+bob,e.z-.08,.06,_oh,.06,0,_oc);box(e.x+_sd*(_ow-.24*s),_oh+e.y+bob,e.z-.08,.48*s,.06,.06,0,_oc);box(e.x+_sd*(_ow-.24*s),.1,e.z-.08,.48*s,.06,.06,0,_oc)}box(e.x,_oh+e.y+bob,e.z-.08,_ow*2,.06,.06,0,_oc);box(e.x,.1,e.z-.08,_ow*2,.06,.06,0,INK)} /* HAND WRAP v144 enemy outline full slim frame swarm merge separation */
@@ -3709,14 +3721,14 @@ function render(t){
  if(mode!=="title")drawSaint(t);
  else{const keep={...P};P.x=zoneOff(0)[0];P.z=zoneOff(0)[1]+2;P.face=-Math.PI/2;P.aim=P.face;drawSaint(t);Object.assign(P,keep)}
  actorDraw=false; /* OSAKA READ world fade resumes for props/orbs */
- for(const o of orbs){if(o.z>P.z+1.4)continue; /* FOREGROUND ROUTE v139 gold orbs lower third culled feet visible */window.__drawAlpha=o.z>P.z-.5?.3:1;const os=(.24+Math.min(.24,Math.sqrt(o.val)*.09))*(o.z>P.z+2?.55:1) /* FOREGROUND CAP v136 gold orbs foreground translucent */ /* GRIP FADE v134 gold orbs smaller foreground fade scale */ /* TRUE MODEL REMAKE v131 small essence orbs */;blob(o.x,o.z,os*.8);draw(OCT,o.x,o.y+Math.sin(t*6+o.x)*.15,o.z,os,os*1.45,os,t*4,GOLD);box(o.x,o.y+Math.sin(t*6+o.x)*.15,o.z,os*.38,os*.38,os*.38,t*6,BONE);window.__drawAlpha=1} /* FOREGROUND CAP v136 orb alpha reset */ /* essence combine bigger orb bone core visibility */
+ for(const o of orbs){window.__drawAlpha=(o.z>P.z&&Math.abs(o.x-P.x)<1.4)?.35:1; /* TRUE OCCLUSION v152 orbs stay visible alpha only in front of saint */const os=(.24+Math.min(.24,Math.sqrt(o.val)*.09)) /* FOREGROUND CAP v136 gold orbs foreground translucent */ /* GRIP FADE v134 gold orbs smaller foreground fade scale */ /* TRUE MODEL REMAKE v131 small essence orbs */;blob(o.x,o.z,os*.8);draw(OCT,o.x,o.y+Math.sin(t*6+o.x)*.15,o.z,os,os*1.45,os,t*4,GOLD);box(o.x,o.y+Math.sin(t*6+o.x)*.15,o.z,os*.38,os*.38,os*.38,t*6,BONE);window.__drawAlpha=1} /* FOREGROUND CAP v136 orb alpha reset */ /* essence combine bigger orb bone core visibility */
  for(const s of shots){box(s.x,1.5,s.z,s.star?.55:.85,s.star?.55:.14,.14,-Math.atan2(s.vz,s.vx),s.friendly?GOLD:"#ff2233",0,s.star?t*18:0);
   if(!s.friendly)box(s.x,1.5,s.z,.34,.34,.34,t*7,"#ffffff")} /* TOUHOU bullet white core readable */
  if(mode==="play"&&P.autoOrbit>0){const blades=1+P.autoOrbit,rr=2.6+.25*P.autoOrbit; /* VS auto orbit blades draw */
   for(let i=0;i<blades;i++){const a=elapsed*3.4+i/blades*TAU;
    box(P.x+Math.cos(a)*rr,1.45,P.z+Math.sin(a)*rr,1.05,.12,.3,-a,GOLD,0,.5)}}
- for(const p of parts){if(Math.hypot(p.x-camPos[0],p.z-camPos[2])<6)continue;if(p.z>P.z+.3)continue; /* FOREGROUND CAP v136 gold debris foreground culled all south */ /* GRIP FADE v134 foreground debris culled smaller yellow fade */ /* DOSSIER PARTICLES v133 thin petal paper spark draw shrink end of life */
-  const lf=clamp(1-p.t/p.life,0,1),ps=Math.min(p.size,.06)*(0.35+0.65*Math.min(1,lf*3));window.__drawAlpha=(p.z>P.z-.5?.04:.16)+.18*lf; /* FOREGROUND CAP v136 debris gold foreground alpha cap */ /* BLADE CONTRAST v135 debris translucent small shrink */
+ for(const p of parts){if(Math.hypot(p.x-camPos[0],p.z-camPos[2])<2.5)continue; /* TRUE OCCLUSION v152 debris stays visible no south cull camera proximity only */ /* DOSSIER PARTICLES v133 thin petal paper spark draw shrink end of life */
+  const lf=clamp(1-p.t/p.life,0,1),ps=Math.min(p.size,.06)*(0.35+0.65*Math.min(1,lf*3));window.__drawAlpha=((p.z>P.z&&Math.abs(p.x-P.x)<1.4)?.06:.2)+.22*lf; /* FOREGROUND CAP v136 debris gold foreground alpha cap */ /* BLADE CONTRAST v135 debris translucent small shrink */
   if(p.shape==="petal"){box(p.x,p.y,p.z,ps*3.4,ps*.32,ps*1.7,p.rot,p.color,Math.sin(p.t*9+p.ph)*.9,p.rot*.7);
    box(p.x,p.y+.015,p.z,ps*1.7,ps*.36,ps*.8,p.rot+.5,"#7a1220",Math.sin(p.t*9+p.ph)*.9,p.rot*.7)}
   else if(p.shape==="paper"){box(p.x,p.y,p.z,ps*3.0,ps*.26,ps*2.1,p.rot,p.color,p.rot*1.2,p.rot*.8)}
