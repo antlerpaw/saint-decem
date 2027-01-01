@@ -1343,5 +1343,34 @@ try{ // DOSSIER CODEX v183 sim assert: seen on spawn, filed on kill once, halo p
  S.renderArchive(box183,false);
  if(!/DOSSIER CODEX/.test(box183.innerHTML)||!/FILED/.test(box183.innerHTML)||!/BELL/.test(box183.innerHTML))fails++;
 }catch(e){console.error('dossier codex assert',e);fails++}
+try{ // ECHO SAINT v184 sim assert: baseline, death record, summon consume once, slash kill count, dissolve, legacy
+ S.forceEcho(null);S.startRun(184184);
+ const z184=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(z184,true);
+ if(S.echo().active||S.echo().pending||S.echo().runSummoned!==0){fails++;console.error('echo fail:','no echo recorded = exact baseline')} // no echo recorded = exact baseline
+ S.forceEcho({weapon:2,floor:3,cycle:1,kills:7});S.startRun(184185);const z184b=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(z184b,true);
+ const cap184=document.getElementById('caption').textContent;
+ if(!S.echo().active||S.echo().pending!==null||S.echo().runSummoned!==1){fails++;console.error('echo fail:','summon consumes pending once')} // summon consumes pending once
+ if(!/ECHO SAINT/.test(cap184)){fails++;console.error('echo fail:','caption taught once, filter allows ECHO')} // caption taught once, filter allows ECHO
+ if(S.enemies().some(e=>e.echo)){fails++;console.error('echo fail:','echo never in enemies, cannot be hit or seal gates')} // echo never in enemies, cannot be hit or seal gates
+ const P184=S.player();P184.hp=999;P184.invuln=9;
+ for(const e of S.enemies()){e.x+=60;e.z+=60} const foe184=S.spawnEnemy('brute');foe184.x=S.echo().x+1;foe184.z=S.echo().z;foe184.hp=1;foe184.maxHp=1;
+ const kills0=S.echo().runKills,lifeKills0=S.echo().meta.kills;
+ for(let t=0;t<150&&!foe184.dead;t++){P184.hp=999;P184.invuln=9;foe184.x=S.echo().x+1;foe184.z=S.echo().z;S.update(1/30)}
+ if(!foe184.dead||S.echo().runKills!==kills0+1||S.echo().meta.kills!==lifeKills0+1){fails++;console.error('echo fail:','echo slash kills and counts')} // echo slash kills and counts
+ for(let k=0;k<8;k++)for(const e of S.enemies())if(!e.dead&&!(e.ally>0))S.damageEnemy(e,9999,false,false); // imp dodge once, repeat until clear
+ S.update(1/30);
+ if(S.echo().active){fails++;console.error('echo fail:','dissolves when the zone is cleared')} // dissolves when the zone is cleared
+ S.forceEcho('legacy-junk');const box184={id:'box184',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box184,false);
+ if(!/ECHO SAINT/.test(box184.innerHTML)||!/PENDING: NONE/.test(box184.innerHTML)||!/CURRENT RUN/.test(box184.innerHTML)){fails++;console.error('echo fail:','legacy meta safe, archive section')} // legacy meta safe, archive section
+ S.forceEcho(null);S.startRun(184187);S.setWeapon(1);const rec184=S.echoRecordDeath();
+ if(!rec184||rec184.weapon!==1||rec184.floor!==1||rec184.cycle!==1||typeof rec184.kills!=='number'){fails++;console.error('echo fail:','death records weapon floor cycle kills')} // death records weapon floor cycle kills
+ if(!S.echo().pending||S.echo().pending.weapon!==1){fails++;console.error('echo fail: pending after record',S.echo().pending)}
+ S.forceEcho(null);S.startRun(184188);S.quitToTitle();
+ if(S.echo().pending!==null){fails++;console.error('echo fail:','quit records nothing')} // quit records nothing
+ S.startRun(184189);S.endRun(true);
+ if(S.echo().pending!==null){fails++;console.error('echo fail:','cash-out records nothing')} // cash-out records nothing
+ S.forceEcho(null);
+}catch(e){console.error('echo saint assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
