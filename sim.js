@@ -620,6 +620,29 @@ try{ // CURRENCY MERGE v159 sim assert: karma pays essence, bank spends, deposit
 }catch(e){console.error('currency merge assert',e);fails++}
 
 // CORRIDOR TRUTH v161 asserts: hits/routes truth, door lane partition trim, debris cap
+try{ // RUNNER CHASE v162 sim assert: ghost actor closes on still saint, catch costs boost, gates tier, far-end reward once
+ let ri=-1;for(const sd of [161161,161777,162161,163161,164161]){S.startRun(sd);S.setLevel(0);ri=S.state().floorRooms.indexOf('runner');
+  if(ri>=0){S.enterRoom(ri,false);if(S.state().chase)break;ri=-1}} // cleared zone never re-chases, find a live chase
+ if(ri<0)fails++;else{const P=S.player();P.hp=99999;P.invuln=99; // pack cannot eject saint mid-assert
+  let st=S.state();if(!st.chase||st.chase.done){console.error('chase fail enter',st.mode,st.roomType,st.chase);fails++}
+  const gap0=st.ghostGap;if(!(gap0>3&&gap0<20)){console.error('chase fail gap0',gap0,st.px,st.pz,st.chase);fails++}
+  for(let i=0;i<90;i++)S.update(1/60);
+  st=S.state();if(!(st.ghostGap<gap0-1)){console.error('chase fail still',gap0,st.ghostGap,st.mode,st.roomType,st.chase);fails++}
+  for(let i=0;i<600&&S.state().chase.catches<1;i++)S.update(1/60); // standing saint gets caught
+  st=S.state();if(st.chase.catches<1||st.speedBoost!==0||!(st.ghostGap>5)){console.error('chase fail catch',st.mode,st.roomType,st.chase,st.speedBoost,st.ghostGap);fails++}
+  S.enterRoom(ri,false); // chase resumes same zone, gates kept
+  const zo=S.zoneOff(ri);
+  for(const gt of S.state().gates){P.x=gt.gap;P.z=gt.z+1.2;P.vx=0;P.vz=-14;P.invuln=99;
+   for(let i=0;i<30&&!S.state().gates.find(g=>g.z===gt.z).passed;i++){S.setTouch(0,-1);S.update(1/60)}S.setTouch(0,0)}
+  st=S.state();if(st.chase.perfect<3){console.error('chase fail gates',st.mode,st.roomType,st.chase,st.gates);fails++}if(!(st.speedBoost>0))fails++;
+  const e0=S.state().essence;P.x=zo[0];P.z=zo[1]-S.state().bz+3;P.vz=-10;
+  for(let i=0;i<60;i++)S.update(1/60);
+  st=S.state();if(!st.chase.done||!(st.chase.reward>=4)||!(S.state().essence>e0)){console.error('chase fail far',e0,st.essence,st.mode,st.roomType,st.chase);fails++}
+  if(!((S.state().meta.chases||0)>=1))fails++;
+  S.drawMinimap();const obj=document.getElementById('objective').innerHTML;
+  if(/OUTRUN DARLING/.test(obj)&&st.chase.done)fails++;
+ }
+}catch(e){console.error('runner chase assert',e);fails++}
 try{S.startRun(161161);const P=S.player();P.hp=99;const e=S.spawnEnemy('imp');e.x=P.x;e.z=P.z-2.5;e.hp=999;P.face=-Math.PI/2;P.aim=P.face;
  const h0=S.stats().hits;S.slash();if(!(S.stats().hits>h0))fails++;
 }catch(err){console.error('corridor truth assert',err);fails++}

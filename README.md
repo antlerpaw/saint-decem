@@ -2,8 +2,12 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat161
-Stamp: `BUILD 2027-01-01 · v161 CORRIDOR TRUTH`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat162
+Stamp: `BUILD 2027-01-01 · v162 RUNNER CHASE`
+
+RUNNER CHASE v162 (on shipped v161 CORRIDOR TRUTH below; parallel local runner renumbered, corridor/grip/stats/debris preserved): P3 runner chase. Audit: ghost was a flat silhouette pinned to saint x with zone offset ignored, gap decayed on a timer regardless of movement, speedBoost never touched actual saint speed, gates were perfect-or-hurt, far end paid nothing. Now darling ghost is a world actor spawning south of the saint, steering through the corridor clamped to the zone, rubber-band vs saint cruise (far catch-up, near escape, mid slow close), grace ramp on entry and after catch; catch costs a petal and all speed boost, ghost thrown back south. Kills/resonance shove the ghost south and feed boost, and boost is now real saint move speed (+6% per point, cap 4). Gates tier by offset and crossing speed: perfect (<0.95) halo+speed+ghost knockback, clean, near-miss graze (pays, no thorn hurt), thorn (strips boost, ghost gains). Far-end reward paid once, scaled by perfect/clean/graze gates + measured gap minus catches/thorns, essence+halo+score, lifetime chases/perfect gates in archive, objective line OUTRUN DARLING in the existing objective element, minimap ghost dot, gate lintel colour reads tier. Runner still never seals; gates/pack/corridor/stairs loop untouched. Osaka v162 exact row + real-phone owed.
+
+CORRIDOR TRUTH v161: Osaka v160 fails — south wall feet, corridor stuck partition, sword grip, death hits0 routes0, debris. Root corridor: stale collider cache across floors/seeds invisible partition + centre-only door lane partition ends; fixed cache seed/level/loop, exact AABB lane trim, corridor bot stuck 530->1. South foreground tall wall band fade feet visible, grip lateral blade outward, hits increment on damage, debris hard cap. Osaka v161 exact row + real-phone owed.
 
 SOUTH SIGHTLINE v160: Osaka served v159 fails — slabs large overlap, south wall hides feet, sword detached clip, minimap N absent, weave debris obscure. Obstacle/platform/void/secret/alcove/rug/corner slabs shrunk (platform pedestal thin top at true height, feet contact kept), south bounds frame removed, wall chunks finer with instant ghost only on camera-to-feet sightline segment (beside route opaque, no radius), sword shorter with root/guard/hilt overlap and hand closer, saint scale 1.68→1.45, minimap N ↑ north marker persistent in panel+canvas (N toggles canvas only, panel/objective/N always), weave burst/trail/near-saint debris smaller lower fainter. Gameplay/collision/HUD truth untouched. Osaka v160 exact row + real-phone owed.
 
