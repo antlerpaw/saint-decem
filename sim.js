@@ -1298,5 +1298,29 @@ try{ // SETTLE TRUTH v181 sim assert: scaled payout exact, nemesis reachable, ad
  if(!/SHRINE/.test(box181.innerHTML))fails++;
  S.setVow(0);S.forceNemesis(null);
 }catch(e){console.error('settle truth assert',e);fails++}
+
+try{ // ALTAR REROLL v182 sim assert: escalating cost, fresh set, need charges nothing, archive, legacy
+ S.startRun(182182);S.enterRoom(1,true);
+ S.openAugDraft();S.pickAugDraft(-1);S.openAugDraft();S.pickAugDraft(-1);S.openAugDraft(); // two skips bank 36 essence
+ const before182=S.reroll().choices.slice();
+ if(S.rerollCost()!==12)fails++;
+ const ess0=S.state().essence;
+ if(S.rerollDraft()!==true)fails++;
+ if(S.state().essence!==ess0-12)fails++; // pay once exact
+ if(S.reroll().choices.some(id=>before182.includes(id)))fails++; // fresh set excludes previous
+ if(S.rerollCost()!==24)fails++; // escalates
+ if(S.rerollDraft()!==true)fails++; // 24 left, second reroll exact
+ if(S.rerollCost()!==36)fails++;
+ const choicesBefore182=S.reroll().choices.join(',');
+ if(S.rerollDraft()!==false)fails++; // insufficient refuses
+ if(S.rerollCost()!==36||S.reroll().choices.join(',')!==choicesBefore182)fails++; // need charges nothing, choices unchanged
+ if(S.reroll().run!==2||S.reroll().spent!==36)fails++;
+ S.pickAugDraft(-1); // skip closes
+ S.openAugDraft();if(S.rerollCost()!==12)fails++;S.pickAugDraft(-1); // cost resets next draft
+ const box182={id:'box182',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box182,false);
+ if(!/ALTAR REROLL/.test(box182.innerHTML)||!/LIFETIME/.test(box182.innerHTML))fails++;
+ if(S.reroll().meta.rerolls<2||S.reroll().meta.spent<36)fails++;
+}catch(e){console.error('altar reroll assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
