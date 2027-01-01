@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat153
-Stamp: `BUILD 2027-01-01 · v153 NO CAGES`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat154
+Stamp: `BUILD 2027-01-01 · v154 VERB CHANGERS`
+
+VERB CHANGERS v154: P3 aug verb-changers. Four new draft augs change verbs, not numbers: ROSE TRAIL (weave leaves a burning rose trail), PETAL WAVE (heavy hold-release fires a piercing petal wave), GUARD FAN (successful guard answers with a shuriken fan, 1.2s cooldown), DARLING PULL (taunt drags the pack to the saint, bosses resist, primes halo). Stack cap 2 each, first draft always offers a verb-changer, archive AUGS OWNED lists owned verb-changers, HUD unchanged. Osaka v154 exact row + real-phone owed.
 
 NO CAGES v153: Lena — why are there boxes around the enemies. Enemy outline frame/corner ticks, enemy ground tick ring, boss seal ring, saint ink edge strips and saint ground tick ring deleted entirely. Enemies/saint/boss read by model, palette, shadow, legs/feet only; no box cage, no debug outline. Validator asserts frame code absent. Osaka v153 exact row + real-phone owed.
 

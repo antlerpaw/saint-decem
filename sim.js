@@ -471,5 +471,52 @@ try{ // BOSS TELEGRAPH v150 sim assert: phase1 timer debt clamped, warn locks ai
   if(!S.state().bossDown||!S.state().doorOpen)fails++;
  }
 }catch(e){console.error('boss telegraph assert',e);fails++}
+
+try{ // VERB CHANGERS v154 sim assert: first draft verb, trail burns, wave pierces, guard fan, taunt pull, caps, archive
+ S.startRun(154154);S.setLevel(0);S.enterRoom(1,true);
+ const first=S.pickAugChoices();
+ if(!first.length||!first[0].verb)fails++; // first draft offers verb-changer first
+ const P=S.player();P.hp=P.maxHp=99;
+ // ROSE TRAIL: weave leaves nodes, crossing enemy burns
+ S.grantAug('verb-trail');S.grantAug('verb-trail');S.grantAug('verb-trail');
+ if(P.roseTrail!==2)fails++; // stack cap 2
+ P.dodgeCd=0;P.vx=0;P.vz=0;S.dodge();
+ if(S.roseTrail().length<7||S.state().verb.trailNodes<7)fails++;
+ const te=S.spawnEnemy('brute');te.hp=te.maxHp=999;const node=S.roseTrail()[3];te.x=node.x;te.z=node.z;te.state='recover';te.stateT=9;
+ const thp=te.hp;for(let i=0;i<30;i++)S.update(1/60);
+ if(!(te.hp<thp))fails++; // trail damage ticks
+ // PETAL WAVE: heavy fires piercing wave through two enemies beyond heavy range
+ S.grantAug('verb-wave');P.aim=0;P.face=0;P.slashCd=0;
+ const w1=S.spawnEnemy('brute'),w2=S.spawnEnemy('brute');
+ for(const [e,dx] of [[w1,6],[w2,9]]){e.hp=e.maxHp=999;e.x=P.x+dx;e.z=P.z;e.state='recover';e.stateT=9;e.vx=0;e.vz=0}
+ const sBefore=S.shots().length;S.heavyStrike();
+ if(!S.shots().slice(sBefore).some(x=>x.wave&&x.friendly))fails++;
+ const wh1=w1.hp,wh2=w2.hp;
+ for(let i=0;i<40;i++){w1.x=P.x+6;w1.z=P.z;w2.x=P.x+9;w2.z=P.z;S.update(1/60)}
+ if(!(w1.hp<wh1&&w2.hp<wh2))fails++; // pierce both, once each
+ // GUARD FAN: guarded hit answers stars, cooldown blocks second fan
+ S.grantAug('verb-guard');
+ for(let i=0;i<800;i++){S.update(1/60);if(S.state().augDraftOpen)S.pickAugDraft(0)} // past first-hit protection
+ P.hp=99;P.invuln=0;P.guarding=true;P.guardBroken=0;P.guardMeter=100;P.face=0;P.guardFanCd=0;
+ const ge=S.spawnEnemy('brute');ge.x=P.x+3;ge.z=P.z;
+ const stars0=S.shots().filter(x=>x.star&&x.friendly).length,hpG=P.hp;
+ S.hurtPlayer(ge);
+ const stars1=S.shots().filter(x=>x.star&&x.friendly).length;
+ if(!(stars1-stars0>=3)||P.hp!==hpG)fails++;
+ P.invuln=0;S.hurtPlayer(ge);
+ if(S.shots().filter(x=>x.star&&x.friendly).length!==stars1)fails++; // cooldown no spam
+ // DARLING PULL: taunt drags pack closer + primes halo
+ S.grantAug('verb-taunt');
+ const pe=S.spawnEnemy('brute');pe.hp=pe.maxHp=999;pe.x=P.x+8;pe.z=P.z;pe.state='chase';
+ const d0=Math.hypot(pe.x-P.x,pe.z-P.z),halo0=S.state().roulette;
+ S.saintTaunt();
+ const d1=Math.hypot(pe.x-P.x,pe.z-P.z);
+ if(!(d1<d0-.5))fails++;
+ if(!(S.state().roulette>halo0||halo0>=100))fails++;
+ if(S.state().verb.trail!==2||S.state().verb.wave!==1||S.state().verb.guard!==1||S.state().verb.taunt!==1)fails++;
+ const box={id:'verbbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box,false);
+ if(!/AUGS OWNED/.test(box.innerHTML)||!/ROSE TRAIL x3 \(VERB\)/.test(box.innerHTML))fails++;
+}catch(e){console.error('verb changers assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
