@@ -197,7 +197,7 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5))fails++; // UNFUCK v156 mapNext boss distance only, exit fact in objective only
+ if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆ · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5))fails++; // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
  if(/EXIT|GATE OPENS|FOLLOW CORRIDOR/.test(mn5))fails++; // UNFUCK v156 no duplicated objective fact in mapNext
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
@@ -896,5 +896,41 @@ try{ // BOSS RUSH v168 sim assert: kill increments, cycle bonus, record persists
  if(st.runBosses!==0||st.runBossScore!==0||st.runFastestBoss!==0)fails++;
  if(S.bossRush().bestCycle<2)fails++;
 }catch(e){console.error('boss rush assert',e);fails++}
+try{ // BOUNTY BOARD v174 sim assert: deterministic target, never boss/foyer, pay once, split no double, stairs expiry, archive legacy
+ S.setVow(0);
+ S.startRun(174174);let b=S.bounty();
+ if(!b||b.state!=='open'){console.error('bounty fail #1');fails++};
+ if(!['elite','combat','branch'].includes(b.zoneType)){console.error('bounty fail #2');fails++}; // never boss foyer altar shop
+ const zoneA=b.zone,kindA=b.kind,rewA=b.reward;
+ S.startRun(174174);b=S.bounty();
+ if(b.zone!==zoneA||b.kind!==kindA||b.reward!==rewA){console.error('bounty fail #3');fails++}; // same seed code same board
+ for(let lv=0;lv<5;lv++){S.setLevel(lv);const bb=S.bounty();if(bb.state!=='open'||!['elite','combat','branch'].includes(bb.zoneType)){console.error('bounty fail #4');fails++}} // every floor posts a fight-zone bounty
+ S.setLoop(1);S.setLevel(0);if(S.bounty().state!=='open'||S.bounty().cycle!==2){console.error('bounty fail #5');fails++};S.setLoop(0); // cycle board too
+ S.startRun(174174);b=S.bounty();S.enterRoom(b.zone,true);
+ let t=S.enemies().find(e=>e.bounty&&!e.dead);
+ if(!t||t.boss){console.error('bounty fail #6');fails++}; // marked target in posted zone, never boss
+ const ess0=S.state().essence,cl0=S.bounty().runClaimed,life0=S.bounty().meta.claimed;
+ if(t){t.affix='split';t.affix2=null;S.killEnemy(t); // split target: runners must not re-pay
+  if(S.bounty().state!=='claimed'||S.bounty().runClaimed!==cl0+1||S.bounty().meta.claimed!==life0+1){console.error('bounty fail #7');fails++}; // claimed once run + lifetime
+  if(S.state().essence-ess0<b.reward+6){console.error('bounty fail #8');fails++}; // posted reward + affix bonus paid (karma drip only adds)
+  const runners=S.enemies().filter(e=>e.splitSpawn&&!e.dead);
+  if(!runners.length||runners.some(e=>e.bounty)){console.error('bounty fail #9');fails++}; // split runners carry no mark
+  const ess1=S.state().essence;runners.forEach(r=>S.killEnemy(r));
+  if(S.bounty().runClaimed!==cl0+1||S.state().essence-ess1>=b.reward){console.error('bounty fail #10');fails++}; // no double pay
+  S.enterRoom(b.zone,true);if(S.enemies().some(e=>e.bounty&&!e.dead)){console.error('bounty fail #11');fails++};} // claimed never re-arms
+ // stairs expiry: fresh run, leave floor 1 without the kill
+ S.startRun(174175);const miss0=S.bounty().runMissed;
+ S.advanceLevel();if(S.state().augDraftOpen)S.pickAugDraft(0);
+ if(S.bounty().runMissed!==miss0+1){console.error('bounty fail #12');fails++}; // expired as missed, no carry
+ if(S.bounty().state!=='open'||S.bounty().floor!==2){console.error('bounty fail #13');fails++}; // next floor posts a fresh board
+ const bbox={id:'bountybox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(bbox,false);if(!/BOUNTY BOARD/.test(bbox.innerHTML)||!/CLAIMED/.test(bbox.innerHTML)){console.error('bounty fail #14');fails++}; // archive read
+ const savedB=JSON.parse(JSON.stringify(S.state().meta.bounty));
+ const nestedB=S.state().meta.bounty;for(const k of Object.keys(nestedB))delete nestedB[k]; // legacy save
+ const bbox2={id:'bountylegacy',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(bbox2,false);
+ if(S.state().meta.bounty.claimed!==0||S.state().meta.bounty.best!==0||!/BOUNTY BOARD/.test(bbox2.innerHTML)){console.error('bounty fail #15');fails++}; // legacy defaults
+ Object.assign(S.state().meta.bounty,savedB);
+}catch(e){console.error('bounty assert',e);{console.error('bounty fail #16');fails++}}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);

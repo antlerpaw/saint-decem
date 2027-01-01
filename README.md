@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat173
-Stamp: `BUILD 2027-01-01 · v173 DECEM DEPTH`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat174
+Stamp: `BUILD 2027-01-01 · v174 BOUNTY BOARD`
+
+BOUNTY BOARD v174 (P3 pick: courts HUNGER/THORN/BELL from v173 already cover floor-mutator space, so bounty is the non-duplicative slice): every floor posts one deterministic bounty on the elite guardian (bell from floor 3 / cycle 2, officer before; toughest fight-zone foe only if a floor ever had no elite zone — never boss, foyer, altar or shop), rolled from run seed + floor + cycle so a seed code reproduces the exact board. Taught once in the floor caption and carried in the existing mapNext line (target + reward, HERE in the bounty zone); the target wears a gold diamond marker offset opposite the affix diamonds — one in-world read, no cage, no frame, no new combat HUD, no popup. The kill pays once: essence scaled by floor/cycle (24 + 8/floor + 16/cycle, +6 affixed / +12 tier II), score through combo/vow/depth, and a modest halo feed that keeps verdict rare. Split runners, re-entry and respawns never double-pay; taking the stairs without the kill expires the bounty as missed with no carry exploit. Archive BOUNTY BOARD keeps current-run claimed/missed, lifetime claimed/missed and best single payout (legacy saves default safely); the death dossier names claimed/missed once. Osaka v174 exact row + real-phone owed.
 
 DECEM DEPTH v173 (Lena: too easy): floors and repeat loops now climb one difficulty ladder. Foe hp x1.18 floor1, x1.94 floor5, x2.24 cycle2 floor1, x3.30 cycle3 (cap x4.2); speed x1.12 floor5, x1.20 cycle2, x1.35 cycle3 (cap x1.45). Composition hardens: brutes join floor3 pools/squads, officers join cycle2 packs, affixed mini-elite brutes/bells from floor3, deep elite rooms get a second anchor, boss adds and boss hp/speed/pattern cadence scale per cycle, quotas climb (combat +8/cycle, branch +5, elite +7), fifth attack token and tighter windups from cycle2, crowd cap and wave surges grow, mercy hearts cost more each cycle, score pays +25%/cycle. Repeat loops rotate a Court mutator taught at cycle start: HUNGER (foes faster, mercy dearer), THORN (elite/brute deaths burst gapped thorn rings), BELL (officer/sniper/boss patterns faster). Archive DECEM DEPTH line names tier/court/multipliers. Floor1 cycle1 baseline unchanged, no new HUD/popup/cage. Osaka v173 exact row + real-phone owed.
 
