@@ -658,7 +658,8 @@ try{ // BOSS FOYER v163 sim assert: foyer every floor, never seals, no spawns, c
   if(!/FOYER/.test(document.getElementById('objective').innerHTML))fails++;
   // rest choice on even floors, draft on odd
   const pd=fs.foyerPedestals[floor%2],zo=S.zoneOff(6);P.hp=1;P.x=zo[0]+pd.x;P.z=zo[1]+pd.z;
-  S.update(1/30);
+  S.update(1/30);if(S.state().foyerChoice!==null)fails++; // ENTRY TRUTH v171 pedestal grace entry momentum never auto-chooses
+  for(let gt=0;gt<30;gt++)S.update(1/30); // grace passes, deliberate stand chooses
   const after=S.state();
   if(after.foyerChoice!==pd.kind||!after.floorLayout[6].cleared)fails++;
   if(pd.kind==='rest'&&P.hp<3)fails++;
