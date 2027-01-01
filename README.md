@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat158
-Stamp: `BUILD 2027-01-01 · v158 SLAB SHRINK`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat159
+Stamp: `BUILD 2027-01-01 · v159 CURRENCY MERGE`
+
+CURRENCY MERGE v159: P3 currency merge, one currency read — essence ◆ + halo meter + score. Audit found three spendable/parallel counters: essence (in-run, vanished at death), ashes (meta shop), karma (parallel score with its own death rank), plus a soul counter and $ shop price. Merged behaviourally, not renamed: karma counter and KARMA RANK deleted, every verb that paid karma now pays essence drip (30 karma = 1◆, remainder carried, boss = 30◆); ashes deleted as a currency, unspent essence deposits into a persistent ◆ BANK at run end (spend 40◆ in shop now or save for meta), meta shop costs in essence (250/150/200/200, scaling per level), legacy ash balances migrate ×10 into the bank at equal purchasing power; soul counter caption and SHOP $40 gone, all prices read ◆. Verdict cost 100 halo, shop 40◆, XP/petals/resonance/tension mechanics untouched. Osaka v159 exact row + real-phone owed.
 
 SLAB SHRINK v158: Osaka served v157 fails — cage scaffold slabs dominate, south wall occludes legs/grip, hand buried blade intersects minimap north. Platform/obstacle/secret slabs shrunk and muted, wall inset scaffold/gate cage bars/entry bars/alcove+spawn scaffold stripped to slim posts and seals, sightline fade now tests camera-to-legs/grip line including low skirting (segment only, no radius), minimap shrunk 216→168px (portrait 116px), blade shortened and hand pushed out of silhouette. Gameplay/collision/HUD truth untouched. Osaka v158 exact row + real-phone owed.
 

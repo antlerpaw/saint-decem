@@ -147,7 +147,7 @@ try{
 try{
  if(!/<span>ARCHIVE<\/span>/.test(html))fails++;
  if(!/DECEM VERDICT/.test(html)||!/flat full-halo/.test(html))fails++;
- if(!/doorChoice/.test(html)||!/SCORE RANK/.test(html)||!/KARMA RANK/.test(html))fails++;
+ if(!/doorChoice/.test(html)||!/SCORE RANK/.test(html)||/KARMA RANK/.test(html))fails++; // CURRENCY MERGE v159 one rank
  if(/C 1800/.test(html)||!/C 2000/.test(html))fails++;
  S.startRun(70707);S.setLevel(0);S.enterRoom(1,true);if(S.rouletteCosts().some(c=>c!==100))fails++;
 }catch(err){console.error('osaka fit2 assert',err);fails++}
@@ -165,7 +165,7 @@ try{
  S.gainHalo(37);const boxP={id:'pauseArchiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};S.renderArchive(boxP,true);
  if(!/THIS RUN/.test(boxP.innerHTML)||!/HALO \d+\/100/.test(boxP.innerHTML))fails++; // FIT5 pause THIS RUN currency labelled
  S.refreshTitleCounts();
- if(!/BEST ★ \d+ · STAMPS ✓ \d+ · ASHES \d+/.test(document.getElementById('bestLine').innerHTML))fails++; // FIT5 bestLine labels
+ if(!/BEST ★ \d+ · STAMPS ✓ \d+ · ◆ BANK \d+/.test(document.getElementById('bestLine').innerHTML))fails++; // CURRENCY MERGE v159 bestLine bank
  if(!/OSAKA FIT3/.test(html)||/NORTH-WEST/.test(html))fails++;
  S.teardownHUD();S.updateHUD(true);
  if(!/◆/.test(document.getElementById('essenceLine').innerHTML))fails++; // DOM-verified hudSet rewrites after teardown
@@ -206,7 +206,7 @@ try{
  S.endRun(false);
  const es5=document.getElementById('endStats').innerHTML;
  if(!/BANKED \d+<br>\+ KEPT \d+ \(½ of AT-RISK \d+\)<br>= SCORE \d+/.test(es5))fails++; // FIT7 kept fraction explicit derived
- if(!/BEST \d+/.test(es5)||!/ASHES EARNED/.test(es5)||!/TOTAL \d+/.test(es5))fails++;
+ if(!/BEST \d+/.test(es5)||!/◆ BANKED/.test(es5)||/ASHES EARNED/.test(es5)||!/TOTAL \d+/.test(es5))fails++; // CURRENCY MERGE v159 death banked
  if(!/BEST ★ \d+|NEW BEST/.test(document.getElementById('endSub').textContent))fails++;
  const boxT={id:'archiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(boxT,false);
@@ -604,5 +604,19 @@ try{ // SECRET v157 sim assert: exactly one sealed secret per floor, reward once
   if(!/SECRETS ◆ 1 FOUND/.test(box.innerHTML))fails++;
  }
 }catch(e){console.error('secret assert',e);fails++}
+
+try{ // CURRENCY MERGE v159 sim assert: karma pays essence, bank spends, deposit on death, verdict cost unchanged
+ S.startRun(159159);
+ const e0=S.state().essence,k0=S.state().karma;
+ S.gainKarma(29); if(S.state().essence!==e0||S.state().karma!==k0+29)fails++; // remainder carried, no pay yet
+ S.gainKarma(1); if(S.state().essence!==e0+1||S.state().karma!==0)fails++; // 30 karma = 1 essence
+ S.gainKarma(900); if(S.state().essence!==e0+31)fails++; // boss karma = 30 essence
+ if(JSON.stringify(S.metaCost())!==JSON.stringify([250,150,200,200]))fails++; // meta costs in essence
+ if(JSON.stringify(S.rouletteCosts())!==JSON.stringify([100,100,100,100]))fails++; // verdict cost semantics unchanged
+ const b0=S.state().bank,dep=S.state().essence;
+ S.endRun(false);
+ const st=S.state();
+ if(st.bank!==b0+dep+20)fails++; // unspent essence + death bonus deposits (roomsCleared 0 fresh run... may differ)
+}catch(e){console.error('currency merge assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
