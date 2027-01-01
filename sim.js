@@ -709,5 +709,32 @@ try{ // ELITE AFFIXES v164 sim assert: guardian affixed, four behaviours, boss e
  const box={id:'affbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(box,false);if(!/ELITE AFFIXES/.test(box.innerHTML))fails++;
 }catch(e){console.error('elite affixes assert',e);fails++}
+try{ // VOW HEAT v165 sim assert: baseline exact, heat difficulty, pay math, archive best
+ const guardAt=v=>{S.setVow(v);S.startRun(165165);S.setLevel(0);S.enterRoom(S.state().floorRooms.indexOf('elite'),true);return S.enemies().find(e=>e.elite&&!e.boss)};
+ const g0=guardAt(0),hp0=g0.maxHp,sp0=g0.speed;
+ if(S.vowPay()!==1||S.state().vow!==0)fails++; // vow 0 baseline pay exactly one
+ const g3=guardAt(3);
+ if(Math.abs(g3.maxHp/hp0-1.4)>.02)fails++; // guardian hp +40% at vow 3
+ if(Math.abs(g3.speed/sp0-1.25)>.02)fails++; // guardian speed +25% at vow 3 (same seed affix)
+ if(S.state().meta.vowTried<3)fails++; // highest attempted recorded at start
+ if(Math.abs(S.vowPay()-2.1)>.001)fails++;
+ // score pay: same addScore at vow 0 vs 3 (combo 0 both)
+ S.setVow(0);S.startRun(165166);const sc0=S.state().score;S.addScore(1000);const gain0=S.state().score-sc0;
+ S.setVow(3);S.startRun(165166);const sc3=S.state().score;S.addScore(1000);const gain3=S.state().score-sc3;
+ if(gain0!==1000||gain3!==2100)fails++; // score multiplier exact
+ // essence pay: orb at saint feet collected under update, vow 3 pays more than vow 0
+ const orbGain=v=>{S.setVow(v);S.startRun(165167);S.setLevel(0);S.enterRoom(1,true);const P=S.player();const e0=S.state().essence;for(let i=0;i<10;i++)S.spawnOrb(P.x,P.z,2);for(let t=0;t<90;t++)S.update(1/30);return S.state().essence-e0};
+ const og0=orbGain(0),og3=orbGain(3);
+ if(!(og0>0&&og3>og0*1.5))fails++; // essence multiplier applied at collect
+ // best cleared: fell floor boss at vow 2, end run records it
+ S.setVow(2);S.startRun(165168);S.setLevel(0);S.enterRoom(S.bossNodeIdx(),true);
+ const bb=S.enemies().find(e=>e.boss);bb.hp=.01;S.damageEnemy(bb,9999,false,true);
+ if(S.state().runVowCleared!==2)fails++;
+ S.endRun(false);
+ if(S.state().meta.vowBest<2)fails++;
+ const box={id:'vowbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box,false);if(!/VOW HEAT BEST CLEARED/.test(box.innerHTML))fails++;
+ S.setVow(0); // leave baseline for any later assert
+}catch(e){console.error('vow heat assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);

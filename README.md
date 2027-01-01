@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat164
-Stamp: `BUILD 2027-01-01 · v164 ELITE AFFIXES`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat165
+Stamp: `BUILD 2027-01-01 · v165 VOW HEAT`
+
+VOW HEAT v165 (P3 queue refill #1): pre-run heat ladder on the title only — tap ♨ VOW or press V to cycle 0 NONE / 1 EMBER / 2 BLOOD / 3 DECEM, choice persisted and locked for the whole run. Heat is real difficulty, not a label: every foe spawns faster and tougher (+8/+12%, +16/+25%, +25/+40% speed/hp, elite guardian hp included), bosses gain +6% speed and +12% hp per vow, officer patterns cycle faster, and essence mercy hearts cost ◆21/24/30 instead of ◆18. Pay is real too: essence orb value and every score gain multiply ×1.25/×1.6/×2.1 (essence-derived score paid once, never squared), bank deposit bonus pays the heat rate. Vow 0 multiplies by exactly one — baseline unchanged. Read lives in one place: title button/line, one run-start caption, death dossier, archive BEST CLEARED (floor boss felled at that vow) + HIGHEST TRIED + this run. No new combat HUD, no popup, no cage. Osaka v165 exact row + real-phone owed.
 
 ELITE AFFIXES v164 (queue refill, P3 was empty after boss foyer): elite guardians and officers now roll one deterministic affix per seed/floor/zone/spawn — GILDED (faster, death pays halo + essence orbs into the verdict loop), SPLIT (dies into two runners at the corpse, quota +2 so the gate stays sealed until they fall), VAMPIRIC (heals a quarter bar only when a hit actually lands; guard/weave deny the drink), THORNED (stagger sprays an 8-thorn ring with weave gaps). Bosses never roll an affix, so the foyer boss preview stays exact. Read is the existing marker diamond in affix colour, bigger; elite-room entry caption teaches the affix once; no new HUD, no popup, no cage. Lifetime affixes felled + this-run count in archive. Osaka v164 exact row + real-phone owed.
 
