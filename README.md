@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat165
-Stamp: `BUILD 2027-01-01 · v165 VOW HEAT`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat166
+Stamp: `BUILD 2027-01-01 · v166 WEAPON VARIANTS`
+
+WEAPON VARIANTS v166 (P3 queue refill #2): each weapon earns ONE mastery alt-heavy at 15 kills with that weapon in a run (existing mastery rank 1; meta mastery head-start counts). Behaviour, not numbers: DECEM KATANA heavy leaves SECOND CUT, a delayed second cut landing 0.35s later in the same stored arc; THORN CLAWS heavy becomes THROUGH LUNGE, the saint lunges through the pack and corridor hits land deep ahead of the normal arc; HALO STAFF heavy plants PLANTED RING, a shockwave hitting all around (behind included) that shoves the pack outward, bosses hold ground. Below mastery the heavy is the exact old CROWN FALLS — same arc, damage, lunge. One caption when mastery unlocks (or on first alt heavy if pre-unlocked), weapon-switch caption names the unlocked variant, archive WEAPON VARIANTS lists variant + progress/unlocked + lifetime kills per weapon (persisted in meta). No new combat HUD, no popup, no cage. Osaka v166 exact row + real-phone owed.
 
 VOW HEAT v165 (P3 queue refill #1): pre-run heat ladder on the title only — tap ♨ VOW or press V to cycle 0 NONE / 1 EMBER / 2 BLOOD / 3 DECEM, choice persisted and locked for the whole run. Heat is real difficulty, not a label: every foe spawns faster and tougher (+8/+12%, +16/+25%, +25/+40% speed/hp, elite guardian hp included), bosses gain +6% speed and +12% hp per vow, officer patterns cycle faster, and essence mercy hearts cost ◆21/24/30 instead of ◆18. Pay is real too: essence orb value and every score gain multiply ×1.25/×1.6/×2.1 (essence-derived score paid once, never squared), bank deposit bonus pays the heat rate. Vow 0 multiplies by exactly one — baseline unchanged. Read lives in one place: title button/line, one run-start caption, death dossier, archive BEST CLEARED (floor boss felled at that vow) + HIGHEST TRIED + this run. No new combat HUD, no popup, no cage. Osaka v165 exact row + real-phone owed.
 

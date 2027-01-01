@@ -736,5 +736,35 @@ try{ // VOW HEAT v165 sim assert: baseline exact, heat difficulty, pay math, arc
  S.renderArchive(box,false);if(!/VOW HEAT BEST CLEARED/.test(box.innerHTML))fails++;
  S.setVow(0); // leave baseline for any later assert
 }catch(e){console.error('vow heat assert',e);fails++}
+try{ // WEAPON VARIANTS v166 sim assert: threshold, baseline exact, alt heavies differ per weapon, archive
+ const stage=(w,mastery)=>{S.setVow(0);S.startRun(166166);S.setLevel(0);S.enterRoom(1,true);S.setWeapon(w);S.setMastery(w,mastery);const P=S.player();P.aim=0;P.face=0;P.vx=P.vz=0;return P};
+ const bruteAt=(P,dx,dz)=>{const e=S.spawnEnemy('brute');e.x=P.x+dx;e.z=P.z+dz;e.hp=e.maxHp=999;e.vx=e.vz=0;return e};
+ // katana baseline: heavy hits once, no delayed cut
+ let P=stage(0,0);let e=bruteAt(P,2.5,0);S.heavyStrike();const kb=e.hp;
+ for(let t=0;t<30;t++){P.vx=P.vz=0;S.update(1/30)}
+ const kbFinal=e.hp;if(!(kb<999)||S.pendingAlt()!==0)fails++; // baseline exact, no second cut queued (ambient auto-damage may tick in both arms)
+ // katana variant: second cut lands after delay
+ P=stage(0,15);e=bruteAt(P,2.5,0);S.heavyStrike();const kv=e.hp;
+ if(S.pendingAlt()!==1)fails++;
+ for(let t=0;t<30;t++){P.vx=P.vz=0;S.update(1/30)}
+ if(!(e.hp<kv&&e.hp<kbFinal-1))fails++; // delayed SECOND CUT damaged again, beyond baseline arm
+ // claws baseline deep target untouched, variant corridor hits it
+ P=stage(1,0);e=bruteAt(P,6.5,0);S.heavyStrike();if(e.hp!==999)fails++;
+ P=stage(1,15);e=bruteAt(P,6.5,0);const px0=P.x;S.heavyStrike();
+ if(!(e.hp<999))fails++; // THROUGH LUNGE corridor hit deep ahead
+ if(!(P.vx>10))fails++; // lunge-through velocity real
+ // staff baseline behind untouched, variant ring hits behind
+ P=stage(2,0);e=bruteAt(P,-3,0);S.heavyStrike();if(e.hp!==999)fails++;
+ P=stage(2,15);e=bruteAt(P,-3,0);S.heavyStrike();
+ if(!(e.hp<999))fails++; // PLANTED RING hits all around
+ // mastery threshold: 14 + one kill unlocks, lifetime counted
+ P=stage(0,14);const life0=S.state().weaponKills[0];
+ e=bruteAt(P,2.5,0);e.hp=.01;S.damageEnemy(e,9999,false,true);
+ if(!S.variantUnlocked(0)||S.state().weaponMastery[0]!==15)fails++;
+ if(S.state().weaponKills[0]!==life0+1)fails++; // lifetime kill persisted in meta
+ const box={id:'varbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box,false);if(!/WEAPON VARIANTS/.test(box.innerHTML)||!/SECOND CUT UNLOCKED/.test(box.innerHTML))fails++;
+ S.setWeapon(0);S.setMastery(0,0);S.setMastery(1,0);S.setMastery(2,0);
+}catch(e){console.error('weapon variants assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
