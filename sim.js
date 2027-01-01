@@ -1229,5 +1229,52 @@ try{ // REVENGE LEDGER v179 sim assert: mint files entry, replace keeps old, dee
  if(led.length!==12||led[0].name!=='N3')fails++;
  S.state().meta.nemesis.ledger=[];S.forceNemesis(null);
 }catch(e){console.error('ledger assert',e);fails++}
+try{ // GRAVE RECOVERY v180 sim assert: file withhold, reclaim once, replace lost, descend owed, baseline, legacy, archive
+ S.setVow(0);S.forceMutator(null);S.forceNemesis(null);
+ const dieG=(src,ess)=>{const P=S.player();src.hp=src.maxHp=99999;P.hp=999;P.maxHp=Math.max(P.maxHp,5);P.invuln=0;P.guarding=false;for(let t=0;t<420&&S.state().runT<12;t++){P.hp=999;S.update(1/30)}S.setEssence(ess);P.hp=1;P.invuln=0;P.guarding=false;S.hurtPlayer(src)};
+ // baseline: no grave, death carrying 8 files nothing (half 4 under minimum), deposit keeps all essence
+ S.forceGrave(null);const g0=S.grave();S.startRun(180180);S.enterRoom(1,true);
+ if(S.grave().run!==null)fails++; // no grave exact baseline
+ const bank0=S.grave().bank;dieG(S.spawnEnemy('brute'),8);
+ if(S.grave().meta.owed!==null)fails++; // under minimum files nothing
+ if(S.grave().bank-bank0<8)fails++; // deposit not withheld
+ // file: death carrying 100 on floor 1 withholds 50 from deposit
+ S.startRun(180181);S.enterRoom(1,true);const bank1=S.grave().bank;dieG(S.spawnEnemy('brute'),100);
+ let gv=S.grave();
+ if(!gv.meta.owed||gv.meta.owed.amount!==50||gv.meta.owed.floor!==1)fails++;
+ if(!/GRAVE FILED FLOOR 1 ◆50/.test(gv.note))fails++;
+ const dep=gv.bank-bank1; if(dep>=100||dep<50)fails++; // withheld: deposit under carried, bonus still paid
+ // reclaim once exact, second touch zero
+ S.startRun(180182);gv=S.grave();
+ if(!gv.run||gv.run.state!=='owed'||gv.run.amount!==50)fails++;
+ S.enterRoom(gv.zone,true);const pos=S.grave().pos,P2=S.player();P2.x=pos[0];P2.z=pos[1];
+ const ess0=S.state().essence,paid=S.graveTick();
+ if(paid!==50||S.state().essence-ess0!==50)fails++;
+ if(S.graveTick()!==0||S.grave().meta.owed!==null||S.grave().meta.reclaimed!==g0.meta.reclaimed+1)fails++;
+ // replace: file 50, die again carrying 40 before reclaim -> old lost, new 20
+ S.startRun(180183);S.enterRoom(1,true);dieG(S.spawnEnemy('lancer'),100);
+ S.startRun(180184);S.enterRoom(1,true);dieG(S.spawnEnemy('lancer'),40);
+ gv=S.grave();
+ if(!gv.meta.owed||gv.meta.owed.amount!==20||gv.meta.lost!==g0.meta.lost+1)fails++;
+ if(!/OLD GRAVE LOST ◆50/.test(gv.note)||!/GRAVE FILED FLOOR 1 ◆20/.test(gv.note))fails++;
+ // descend past grave floor: stays owed next run, marker gone this run
+ S.startRun(180185);gv=S.grave();S.enterRoom(gv.zone,true);
+ if(S.graveDescend()!==true||S.grave().run.state!=='left'||!S.grave().meta.owed||S.grave().meta.owed.amount!==20)fails++;
+ if(S.grave().pos!==null)fails++; // left grave shows no marker this run
+ S.startRun(180186);
+ if(!S.grave().run||S.grave().run.state!=='owed'||S.grave().run.amount!==20)fails++; // owed again next run
+ // cap: death carrying 400 files capped 60 (replacing the 20, lost grows)
+ S.enterRoom(1,true);dieG(S.spawnEnemy('brute'),400);
+ if(!S.grave().meta.owed||S.grave().meta.owed.amount!==60)fails++;
+ // legacy: malformed owed dropped, over-cap clamped
+ {const gm=S.state().meta.grave;gm.owed={floor:99,amount:9999,zone:'elite'};gm.reclaimed=-3;}
+ gv=S.grave(); if(!gv.meta.owed||gv.meta.owed.floor!==5||gv.meta.owed.amount!==60||gv.meta.reclaimed!==0)fails++;
+ S.state().meta.grave.owed='junk'; if(S.grave().meta.owed!==null)fails++;
+ {const gm=S.state().meta.grave;gm.owed={floor:2,cycle:1,zone:'combat',amount:33};gm.reclaimed=2;gm.lost=1;gm.filed=4;gm.essence=80;}
+ const gbox={id:'gbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(gbox,false);
+ if(!/GRAVE RECOVERY/.test(gbox.innerHTML)||!/FLOOR 2 CYCLE 1/.test(gbox.innerHTML)||!/RECLAIMED 2 LIFETIME/.test(gbox.innerHTML))fails++;
+ S.forceGrave(null);
+}catch(e){console.error('grave assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
