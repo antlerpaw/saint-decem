@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat169
-Stamp: `BUILD 2027-01-01 · v169 AFFIX TIER II`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat170
+Stamp: `BUILD 2027-01-01 · v170 SWAP VARIANTS`
+
+SWAP VARIANTS v170 (P3 queue refill candidate: swap-strike variants): the mid-chain weapon swap strike is no longer one generic radius — the incoming weapon owns its shape. Swapping to DECEM KATANA fires PETAL DRAW, a forward arc that crits (behind untouched); to THORN CLAWS, THORN CROSS hits all around, feeds combo per hit and lunges the saint in; to HALO STAFF, BELL TOLL is a wide launching ring that shoves the pack out (bosses hold ground). Line of sight is honoured (no striking through walls), a whiff keeps the 1.2s cooldown ready and uncounted instead of eating it, and a plain swap outside a chain still never strikes. Landed strikes count per weapon in the archive SWAP STRIKES record (lifetime + current run); old saves default safely. No new combat HUD, no popup, no cage. Osaka v170 exact row + real-phone owed.
 
 AFFIX TIER II v169 (P3 queue refill, last item): from cycle 2 onward every affixed elite — guardian and officers — carries a SECOND distinct affix, deterministic per seed/floor/zone/spawn like the first. Both behaviours compose from either slot: a GILDED+SPLIT elite pays halo+essence AND dies into two runners with the gate sealed, VAMPIRIC drinks and THORNED rings work as the second affix too, and gilded speed / vampiric bulk apply on grant. Read is a second smaller marker diamond offset in the second affix colour (no cage), the elite entry caption teaches both affixes once, the death caption names both and both payouts, and a tier II kill pays +500 bonus score through combo/vow. Archive ELITE AFFIXES gains lifetime TIER II felled + current-run tier II count; old saves default safely. Cycle 1 is the exact old single-affix game, bosses never carry affixes (foyer preview stays exact). No new combat HUD, no popup, no cage. Osaka v169 exact row + real-phone owed.
 

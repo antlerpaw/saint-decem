@@ -730,6 +730,34 @@ try{ // AFFIX TIER II v169 sim assert: cycle1 single, forced double composes gil
  const box={id:'aff2box',innerHTML:'',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(box,false);if(!/TIER II/.test(box.innerHTML))fails++;
 }catch(e){console.error('affix tier ii assert',e);fails++}
+try{ // SWAP VARIANTS v170 sim assert: incoming shape per weapon, whiff keeps cd, cd blocks, counts/archive
+ const stageSwap=(from)=>{S.setVow(0);S.startRun(170170);S.setLevel(3);S.enterRoom(1,true);S.setWeapon(from);const P=S.player();P.aim=0;P.face=0;P.vx=P.vz=0;P.chain=1;P.slashAnim=.2;return P};
+ const bruteSwap=(P,dx,dz)=>{const e=S.spawnEnemy('brute');e.x=P.x+dx;e.z=P.z+dz;e.hp=e.maxHp=999;e.vx=e.vz=0;return e};
+ // swap staff->katana: PETAL DRAW hits front far, behind untouched
+ let P=stageSwap(2);let front=bruteSwap(P,4.4,0),back=bruteSwap(P,-2.5,0);S.switchWeapon();
+ if(S.state().weapon!=='DECEM KATANA'||!(front.hp<999)||back.hp!==999)fails++;
+ if(S.state().runSwapStrikes[0]!==1||!(S.state().swapStrikeCd>0))fails++;
+ // cooldown blocks second strike damage
+ const hpCd=front.hp;P.chain=1;P.slashAnim=.2;S.switchWeapon(); // katana->claws on cd: no strike
+ if(front.hp!==hpCd||S.state().runSwapStrikes[1]!==0)fails++;
+ // swap katana->claws: THORN CROSS hits behind close, combo+lunge
+ P=stageSwap(0);back=bruteSwap(P,-2.5,0);const combo0=S.state().combo;S.switchWeapon();
+ if(S.state().weapon!=='THORN CLAWS'||!(back.hp<999)||S.state().runSwapStrikes[1]!==1)fails++;
+ if(!(S.state().combo>combo0)||!(P.vx>3))fails++;
+ // swap claws->staff: BELL TOLL hits behind far and shoves out
+ P=stageSwap(1);back=bruteSwap(P,-4.8,0);S.switchWeapon();
+ if(S.state().weapon!=='HALO STAFF'||!(back.hp<999)||S.state().runSwapStrikes[2]!==1)fails++;
+ if(!(back.vx<-3))fails++; // shoved away from saint
+ // whiff: no enemy in shape, cooldown stays ready, uncounted
+ P=stageSwap(2);const far=bruteSwap(P,-4.4,0);S.switchWeapon(); // katana draw whiffs behind-only pack
+ if(far.hp!==999||S.state().swapStrikeCd>0||S.state().runSwapStrikes[0]!==0)fails++;
+ // not mid-chain: plain swap never strikes
+ P=stageSwap(0);P.chain=0;P.slashAnim=0;back=bruteSwap(P,-2,0);S.switchWeapon();
+ if(back.hp!==999||S.state().runSwapStrikes[1]!==0)fails++;
+ const box={id:'swapbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box,false);if(!/SWAP STRIKES/.test(box.innerHTML)||!/PETAL DRAW/.test(box.innerHTML))fails++;
+ S.setWeapon(0);S.setLevel(0);
+}catch(e){console.error('swap variants assert',e);fails++}
 try{ // VOW HEAT v165 sim assert: baseline exact, heat difficulty, pay math, archive best
  const guardAt=v=>{S.setVow(v);S.startRun(165165);S.setLevel(0);S.enterRoom(S.state().floorRooms.indexOf('elite'),true);return S.enemies().find(e=>e.elite&&!e.boss)};
  const g0=guardAt(0),hp0=g0.maxHp,sp0=g0.speed;
