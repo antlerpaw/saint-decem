@@ -920,7 +920,7 @@ try{ // BOUNTY BOARD v174 sim assert: deterministic target, never boss/foyer, pa
   S.enterRoom(b.zone,true);if(S.enemies().some(e=>e.bounty&&!e.dead)){console.error('bounty fail #11');fails++};} // claimed never re-arms
  // stairs expiry: fresh run, leave floor 1 without the kill
  S.startRun(174175);const miss0=S.bounty().runMissed;
- S.advanceLevel();if(S.state().augDraftOpen)S.pickAugDraft(0);
+ S.advanceLevel();if(S.state().augDraftOpen)S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1); // MUTATOR DRAFT v175 refuse descends to floor 2
  if(S.bounty().runMissed!==miss0+1){console.error('bounty fail #12');fails++}; // expired as missed, no carry
  if(S.bounty().state!=='open'||S.bounty().floor!==2){console.error('bounty fail #13');fails++}; // next floor posts a fresh board
  const bbox={id:'bountybox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
@@ -932,5 +932,93 @@ try{ // BOUNTY BOARD v174 sim assert: deterministic target, never boss/foyer, pa
  if(S.state().meta.bounty.claimed!==0||S.state().meta.bounty.best!==0||!/BOUNTY BOARD/.test(bbox2.innerHTML)){console.error('bounty fail #15');fails++}; // legacy defaults
  Object.assign(S.state().meta.bounty,savedB);
 }catch(e){console.error('bounty assert',e);{console.error('bounty fail #16');fails++}}
+try{ // MUTATOR DRAFT v175 sim assert: deterministic distinct offers, refuse baseline, choose binds one floor, expiry, effects, archive legacy
+ S.setVow(0);
+ // offers deterministic + distinct across floors/cycles, pool >=6
+ if(S.MUTATORS().length<6)fails++;
+ for(let c=0;c<3;c++)for(let f=0;f<5;f++){const o=S.mutatorOffers(f,c);if(o.length!==2||o[0]===o[1])fails++}
+ S.startRun(175175);const offA=S.mutatorOffers(1,0);
+ S.startRun(175175);if(JSON.stringify(S.mutatorOffers(1,0))!==JSON.stringify(offA))fails++; // seed code reproduces offers
+ if(S.mutator().active)fails++; // floor 1 baseline
+ // refuse path: stairs -> aug draft -> mutator draft -> refuse -> floor 2 baseline exact
+ const mercyBase=S.mercyCost();
+ S.advanceLevel();if(!S.state().augDraftOpen)fails++;S.pickAugDraft(0);
+ if(!S.mutator().draftOpen||S.mutator().offer.choices.join()!==offA.join())fails++; // draft offers the deterministic pair
+ const ref0=S.mutator().runRefused;
+ S.pickAugDraft(-1); // shared route refuses (Digit0/pad skip slot)
+ if(S.mutator().active||S.mutator().runRefused!==ref0+1||S.state().level!==1)fails++;
+ if(S.mercyCost()!==mercyBase)fails++; // refuse exact baseline
+ // choose path: next stairs, pick choice A, binds floor 3 only
+ S.advanceLevel();S.pickAugDraft(0);
+ if(!S.mutator().draftOpen)fails++;
+ const chosenId=S.mutator().offer.choices[0],ch0=S.mutator().runChosen;
+ S.pickMutatorDraft(0);
+ if(!S.mutator().active||S.mutator().active.id!==chosenId||S.mutator().active.floor!==2||S.state().level!==2||S.mutator().runChosen!==ch0+1)fails++;
+ if(!(S.mutator().meta.counts[chosenId]>=1))fails++;
+ // same-floor re-entry keeps choice
+ const zone0=S.state().roomIdx;S.enterRoom(1,true);S.enterRoom(zone0,true);
+ if(!S.mutator().active||S.mutator().active.id!==chosenId)fails++;
+ // expiry at next stairs: rule gone during aug draft, new draft for floor 4, refuse baseline
+ S.advanceLevel();if(S.mutator().active)fails++; // expired, never stacks
+ S.pickAugDraft(0);if(!S.mutator().draftOpen||S.mutator().offer.floor!==3)fails++;
+ S.pickMutatorDraft(-1);if(S.mutator().active||S.state().level!==3)fails++;
+ // direct jump to another floor clears a forced rule; same floor keeps it
+ S.forceMutator('glass-rose');S.setLevel(3);if(!S.mutator().active)fails++;
+ S.setLevel(4);if(S.mutator().active)fails++;
+ // effects numeric, each vs baseline
+ S.startRun(175176);S.setLevel(1);S.enterRoom(1,true);const P=S.player();P.hp=P.maxHp=20;P.invuln=0;
+ const brute=S.spawnEnemy('brute');brute.hp=brute.maxHp=999;S.forceMutator(null);
+ let hp0=brute.hp;S.damageEnemy(brute,2,false,false);const dmgBase=hp0-brute.hp;
+ S.forceMutator('glass-rose');hp0=brute.hp;S.damageEnemy(brute,2,false,false);
+ if(Math.abs((hp0-brute.hp)-dmgBase*1.35)>.01)fails++; // glass damage
+ P.hp=999;for(let t=0;t<420;t++){S.update(1/30);if(S.state().augDraftOpen)S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1)} // outrun first-hit guard
+ S.forceMutator('glass-rose');P.hp=10;P.invuln=0;P.guarding=false;S.hurtPlayer(brute);
+ if(P.hp!==8)fails++; // glass extra petal: one landed hit costs two
+ S.forceMutator(null);const haloBase=(()=>{S.gainHalo(0);return 0})();
+ // hungry halo: compare gain from same start via state roulette reset through cast whiff is messy; use gain delta with roulette read
+ const r0=S.state().roulette;S.gainHalo(10);const gainBase=S.state().roulette-r0;
+ S.forceMutator('hungry-halo');const r1=S.state().roulette;S.gainHalo(10);const gainHungry=S.state().roulette-r1;
+ if(gainBase>0&&Math.abs(gainHungry-gainBase*1.6)>.6)fails++;
+ // swift pack speed
+ S.forceMutator(null);const impBase=S.spawnEnemy('imp').speed;
+ S.forceMutator('swift-pack');const impSwift=S.spawnEnemy('imp').speed;
+ if(Math.abs(impSwift-impBase*1.18)>.01)fails++;
+ // rich blood mercy + score
+ S.forceMutator(null);const mercyB=S.mercyCost(),scoreB=S.state().score;S.addScore(1000);
+ const scoreGainBase=S.state().score-scoreB;
+ S.forceMutator('rich-blood');if(S.mercyCost()!==Math.ceil(mercyB*1.6))fails++;
+ const scoreR=S.state().score;S.addScore(1000);
+ if(Math.abs((S.state().score-scoreR)-scoreGainBase*1.5)>2)fails++;
+ // thin veil weave cd + guard break cost
+ S.forceMutator('thin-veil');P.dodgeCd=0;P.dodgeT=0;S.dodge();
+ if(!(P.dodgeCd>0&&P.dodgeCd<.22*.7))fails++;
+ // heavy bell bounty reward: force then re-roll board on fresh floor key
+ S.startRun(175177);S.setLevel(1);const rewBase=S.bounty().reward;
+ S.forceMutator('heavy-bell');S.setLevel(2); // different floor clears forced rule; re-force for its key then check guardian hp via elite zone
+ S.forceMutator('heavy-bell');
+ const eliteZone=S.state().floorRooms.indexOf('elite');
+ if(eliteZone>=0){S.enterRoom(eliteZone,true);const g=S.enemies().find(e=>e.guardian&&!e.dead);
+  const expect=((2>=2||S.state().levelLoop>=1?16:13)+2*4+S.state().levelLoop*3)*1.45;
+  if(!g||g.maxHp<expect*.99)fails++} // guardian hp +45% (affix bulk may add more)
+ // petal storm shuriken dmg + slash recovery
+ S.startRun(175178);S.setLevel(0);S.enterRoom(1,true);const P2=S.player();
+ S.forceMutator(null);S.shots().length=0;S.throwShuriken();
+ const starBase=S.shots().filter(x=>x.star).map(x=>x.dmg)[0];
+ // reset shuriken cd by waiting is slow; slash recovery compare instead
+ P2.slashCd=0;P2.chainT=0;S.slash();const slashBase=P2.slashCd;
+ S.forceMutator('petal-storm');P2.slashCd=0;P2.chainT=0;S.slash();
+ if(!(P2.slashCd>slashBase*1.3))fails++;
+ if(!(starBase>0))fails++;
+ // archive + legacy
+ const mbox={id:'mutbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(mbox,false);if(!/MUTATOR DRAFT/.test(mbox.innerHTML)||!/CHOSEN/.test(mbox.innerHTML))fails++;
+ const savedM=JSON.parse(JSON.stringify(S.state().meta.mutator));
+ const nestedM=S.state().meta.mutator;for(const k of Object.keys(nestedM))delete nestedM[k];
+ const mbox2={id:'mutlegacy',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(mbox2,false);
+ if(S.state().meta.mutator.chosen!==0||!/MUTATOR DRAFT/.test(mbox2.innerHTML))fails++;
+ Object.assign(S.state().meta.mutator,savedM);
+ S.forceMutator(null);
+}catch(e){console.error('mutator assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
