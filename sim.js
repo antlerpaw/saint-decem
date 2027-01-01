@@ -674,5 +674,40 @@ try{ // BOSS FOYER v163 sim assert: foyer every floor, never seals, no spawns, c
   S.renderArchive(box,false);if(!/BOSS FOYERS/.test(box.innerHTML))fails++;
  }
 }catch(e){console.error('boss foyer assert',e);fails++}
+try{ // ELITE AFFIXES v164 sim assert: guardian affixed, four behaviours, boss exempt, archive
+ S.startRun(164164);S.setLevel(0);
+ const ei=S.state().floorRooms.indexOf('elite');S.enterRoom(ei,true);
+ const guard=S.enemies().find(e=>e.elite&&!e.boss);
+ if(!guard||!S.AFFIXES().includes(guard.affix))fails++; // elite guardian always affixed from pool
+ S.enterRoom(S.bossNodeIdx(),true);const bb=S.enemies().find(e=>e.boss);
+ if(!bb||bb.affix)fails++; // boss never affixed, foyer preview exact
+ // gilded: death pays halo + orbs
+ S.startRun(164165);S.setLevel(0);S.enterRoom(S.state().floorRooms.indexOf('elite'),true);
+ let e=S.enemies().find(x=>x.elite&&!x.boss);e.affix=null;S.applyAffix(e,'gilded');
+ const halo0=S.state().roulette,orbs0=S.state().orbs;e.hp=.01;S.damageEnemy(e,99,false,true);
+ if(!(S.state().roulette>halo0||S.state().orbs>orbs0))fails++;
+ if(S.state().runAffixes!==1)fails++;
+ // split: death spawns two runners, quota +2
+ S.startRun(164166);S.setLevel(0);S.enterRoom(S.state().floorRooms.indexOf('elite'),true);
+ e=S.enemies().find(x=>x.elite&&!x.boss);e.affix=null;S.applyAffix(e,'split');
+ const q0=S.state().roomQuota,run0=S.enemies().filter(x=>x.splitSpawn&&!x.dead).length;
+ e.hp=.01;S.damageEnemy(e,99,false,true);
+ if(S.state().roomQuota!==q0+2)fails++;
+ if(S.enemies().filter(x=>x.splitSpawn&&!x.dead).length!==run0+2)fails++;
+ // vampiric: landed hit heals, guarded hit does not
+ S.startRun(164167);S.setLevel(0);S.enterRoom(S.state().floorRooms.indexOf('elite'),true);
+ e=S.enemies().find(x=>x.elite&&!x.boss);e.affix=null;S.applyAffix(e,'vampiric');
+ const P=S.player();for(let t=0;t<500;t++)S.update(1/30); // pass first-hit protection window
+ e.hp=e.maxHp*.4;const ehp0=e.hp;P.invuln=0;P.guarding=false;S.hurtPlayer(e);
+ if(!(e.hp>ehp0))fails++;
+ // thorned: stagger sprays ring
+ S.startRun(164168);S.setLevel(0);S.enterRoom(S.state().floorRooms.indexOf('elite'),true);
+ e=S.enemies().find(x=>x.elite&&!x.boss);e.affix=null;S.applyAffix(e,'thorned');
+ e.hp=e.maxHp;e.poise=99;const thorn0=S.shots().filter(x=>x.pattern==='thorn').length;
+ S.damageEnemy(e,.01,false,false);
+ if(S.shots().filter(x=>x.pattern==='thorn').length<thorn0+8)fails++;
+ const box={id:'affbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box,false);if(!/ELITE AFFIXES/.test(box.innerHTML))fails++;
+}catch(e){console.error('elite affixes assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);

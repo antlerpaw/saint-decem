@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat163
-Stamp: `BUILD 2027-01-01 · v163 BOSS FOYER`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat164
+Stamp: `BUILD 2027-01-01 · v164 ELITE AFFIXES`
+
+ELITE AFFIXES v164 (queue refill, P3 was empty after boss foyer): elite guardians and officers now roll one deterministic affix per seed/floor/zone/spawn — GILDED (faster, death pays halo + essence orbs into the verdict loop), SPLIT (dies into two runners at the corpse, quota +2 so the gate stays sealed until they fall), VAMPIRIC (heals a quarter bar only when a hit actually lands; guard/weave deny the drink), THORNED (stagger sprays an 8-thorn ring with weave gaps). Bosses never roll an affix, so the foyer boss preview stays exact. Read is the existing marker diamond in affix colour, bigger; elite-room entry caption teaches the affix once; no new HUD, no popup, no cage. Lifetime affixes felled + this-run count in archive. Osaka v164 exact row + real-phone owed.
 
 BOSS FOYER v163 (P3 boss foyer, last P3 queue item): every floor spine now runs combat/elite/runner zones -> BOSS FOYER -> boss (spine 8 zones + 2 detours, boss distance truth updated). Foyer is a non-combat antechamber that never seals: quota 0, no spawns/hazards, boss door open so the choice is skippable and backtrackable until taken once. Dossier slab in boss colour with pattern spokes + objective/floaters name the exact floor boss and pattern before entry (preview = actual boss, sim-asserted). Two pedestals flank the entry axis: ♥ REST +2 petals + halo, or ⬆ DRAFT aug choice; taking one clears the foyer, the other vanishes, lifetime foyer/rest/draft counts in archive. Gates/pack/corridor/stairs/verdict untouched. Osaka v163 exact row + real-phone owed.
 
