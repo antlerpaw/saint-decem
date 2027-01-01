@@ -709,6 +709,27 @@ try{ // ELITE AFFIXES v164 sim assert: guardian affixed, four behaviours, boss e
  const box={id:'affbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(box,false);if(!/ELITE AFFIXES/.test(box.innerHTML))fails++;
 }catch(e){console.error('elite affixes assert',e);fails++}
+try{ // AFFIX TIER II v169 sim assert: cycle1 single, forced double composes gilded+split, counts, boss exempt
+ S.startRun(169169);S.setLevel(0);S.enterRoom(S.state().floorRooms.indexOf('elite'),true);
+ let e=S.enemies().find(x=>x.elite&&!x.boss);
+ if(!e||!e.affix||e.affix2)fails++; // cycle 1 exact single affix
+ e.affix=null;e.affix2=null;S.applyAffix(e,'gilded','split');
+ if(e.affix!=='gilded'||e.affix2!=='split'||!S.hasAffix(e,'split')||S.affixNames(e)!=='GILDED+SPLIT')fails++;
+ const halo0=S.state().roulette,q0=S.state().roomQuota,run0=S.enemies().filter(x=>x.splitSpawn&&!x.dead).length,sc0=S.state().score;
+ e.hp=.01;S.damageEnemy(e,99,false,true);
+ if(!(S.state().roulette>halo0))fails++; // gilded half pays
+ if(S.state().roomQuota!==q0+2||S.enemies().filter(x=>x.splitSpawn&&!x.dead).length!==run0+2)fails++; // split half spawns, gate sealed
+ if(S.state().runAffixes!==2||S.state().runAffix2!==1)fails++; // both count, double tracked
+ if(!(S.state().score>sc0))fails++; // tier II bonus score
+ // second pick deterministic distinct when forced generically
+ S.startRun(169170);S.setLevel(0);S.enterRoom(S.state().floorRooms.indexOf('elite'),true);
+ e=S.enemies().find(x=>x.elite&&!x.boss);e.affix=null;e.affix2=null;S.applyAffix(e,'thorned',true);
+ if(!e.affix2||e.affix2===e.affix)fails++;
+ S.enterRoom(S.bossNodeIdx(),true);const bb=S.enemies().find(x=>x.boss);
+ if(!bb||bb.affix||bb.affix2)fails++; // boss never tier II, foyer preview exact
+ const box={id:'aff2box',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box,false);if(!/TIER II/.test(box.innerHTML))fails++;
+}catch(e){console.error('affix tier ii assert',e);fails++}
 try{ // VOW HEAT v165 sim assert: baseline exact, heat difficulty, pay math, archive best
  const guardAt=v=>{S.setVow(v);S.startRun(165165);S.setLevel(0);S.enterRoom(S.state().floorRooms.indexOf('elite'),true);return S.enemies().find(e=>e.elite&&!e.boss)};
  const g0=guardAt(0),hp0=g0.maxHp,sp0=g0.speed;
