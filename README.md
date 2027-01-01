@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat159
-Stamp: `BUILD 2027-01-01 · v159 CURRENCY MERGE`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat160
+Stamp: `BUILD 2027-01-01 · v160 SOUTH SIGHTLINE`
+
+SOUTH SIGHTLINE v160: Osaka served v159 fails — slabs large overlap, south wall hides feet, sword detached clip, minimap N absent, weave debris obscure. Obstacle/platform/void/secret/alcove/rug/corner slabs shrunk (platform pedestal thin top at true height, feet contact kept), south bounds frame removed, wall chunks finer with instant ghost only on camera-to-feet sightline segment (beside route opaque, no radius), sword shorter with root/guard/hilt overlap and hand closer, saint scale 1.68→1.45, minimap N ↑ north marker persistent in panel+canvas (N toggles canvas only, panel/objective/N always), weave burst/trail/near-saint debris smaller lower fainter. Gameplay/collision/HUD truth untouched. Osaka v160 exact row + real-phone owed.
 
 CURRENCY MERGE v159: P3 currency merge, one currency read — essence ◆ + halo meter + score. Audit found three spendable/parallel counters: essence (in-run, vanished at death), ashes (meta shop), karma (parallel score with its own death rank), plus a soul counter and $ shop price. Merged behaviourally, not renamed: karma counter and KARMA RANK deleted, every verb that paid karma now pays essence drip (30 karma = 1◆, remainder carried, boss = 30◆); ashes deleted as a currency, unspent essence deposits into a persistent ◆ BANK at run end (spend 40◆ in shop now or save for meta), meta shop costs in essence (250/150/200/200, scaling per level), legacy ash balances migrate ×10 into the bank at equal purchasing power; soul counter caption and SHOP $40 gone, all prices read ◆. Verdict cost 100 halo, shop 40◆, XP/petals/resonance/tension mechanics untouched. Osaka v159 exact row + real-phone owed.
 
