@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat166
-Stamp: `BUILD 2027-01-01 · v166 WEAPON VARIANTS`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat167
+Stamp: `BUILD 2027-01-01 · v167 SEED CODE`
+
+SEED CODE v167 (P3 queue refill #1): every run has a short shareable seed code, DECEM-XXXXXX (Crockford base32, no lookalike letters), encoding the exact run seed — same code, same floors, same pack. The title shows the NEXT code before you play (DAILY shows its code too), RANDOM rerolls it, and the seed entry row locks a typed code for the next run (Enter or the ENTER SEED button; tap-friendly input). Sharing works by link too: ?seed=DECEM-XXXXXX loads that exact run, and legacy numeric ?seed= links keep working. A bad code is rejected on the title with the next seed unchanged — no crash, no silent reroll. The death dossier names the run code, and the archive SEED BOARD keeps your best score per seed code (top 8, with floor reached and vow), updated on death or clear; old numeric seed bests migrate onto the board. No combat HUD change, no popup, no cage. Osaka v167 exact row + real-phone owed.
 
 WEAPON VARIANTS v166 (P3 queue refill #2): each weapon earns ONE mastery alt-heavy at 15 kills with that weapon in a run (existing mastery rank 1; meta mastery head-start counts). Behaviour, not numbers: DECEM KATANA heavy leaves SECOND CUT, a delayed second cut landing 0.35s later in the same stored arc; THORN CLAWS heavy becomes THROUGH LUNGE, the saint lunges through the pack and corridor hits land deep ahead of the normal arc; HALO STAFF heavy plants PLANTED RING, a shockwave hitting all around (behind included) that shoves the pack outward, bosses hold ground. Below mastery the heavy is the exact old CROWN FALLS — same arc, damage, lunge. One caption when mastery unlocks (or on first alt heavy if pre-unlocked), weapon-switch caption names the unlocked variant, archive WEAPON VARIANTS lists variant + progress/unlocked + lifetime kills per weapon (persisted in meta). No new combat HUD, no popup, no cage. Osaka v166 exact row + real-phone owed.
 

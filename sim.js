@@ -766,5 +766,30 @@ try{ // WEAPON VARIANTS v166 sim assert: threshold, baseline exact, alt heavies 
  S.renderArchive(box,false);if(!/WEAPON VARIANTS/.test(box.innerHTML)||!/SECOND CUT UNLOCKED/.test(box.innerHTML))fails++;
  S.setWeapon(0);S.setMastery(0,0);S.setMastery(1,0);S.setMastery(2,0);
 }catch(e){console.error('weapon variants assert',e);fails++}
+try{ // SEED CODE v167 sim assert: codec roundtrip, invalid rejected pending unchanged, entered code deterministic layout, board records top8
+ const rt=[1000,2077,166166,424242,900000999,123456789];
+ for(const v of rt){const c=S.seedCode(v);if(!/^DECEM-[0-9A-Z]{6}$/.test(c)||S.seedFromCode(c)!==v){console.error('seed assert fail #1');fails++}} // roundtrip exact
+ if(S.seedFromCode(S.seedCode(424242).toLowerCase())!==424242){console.error('seed assert fail #2');fails++}; // case forgiven
+ if(S.seedFromCode('DECEM-!!!!!!')!==0||S.seedFromCode('DECEM-ABC')!==0||S.seedFromCode('DECEM-ZZZZZZ')!==0||S.seedFromCode('')!==0){console.error('seed assert fail #3');fails++}; // invalid rejected
+ S.setVow(0);
+ const pendBefore=S.pendingSeed();
+ if(S.applySeedCode('DECEM-!!!!!!')!==false||S.pendingSeed()!==pendBefore){console.error('seed assert fail #4');fails++}; // bad code leaves next seed unchanged
+ const codeA=S.seedCode(424242),codeB=S.seedCode(987654);
+ const floorHash=code=>{if(!S.applySeedCode(code))return 'applyfail';S.startRun();S.setLevel(0);S.enterRoom(1,true);const st=S.state();return JSON.stringify([st.runSeed,st.floorRooms,st.platformsList,st.hazardsList,st.propsList,S.enemies().map(e=>[e.type,Math.round(e.x*10),Math.round(e.z*10)])])};
+ const h1=floorHash(codeA),h2=floorHash(codeA),h3=floorHash(codeB);
+ if(h1!==h2){console.error('seed assert fail #5');fails++}; // same code same layout and pack
+ if(h1===h3){console.error('seed assert fail #6');fails++}; // different code different run
+ if(S.state().seedCode!==codeB){console.error('seed assert fail #7');fails++}; // state names the run code
+ // board: score on codeA, death records it, weaker replay never overwrites
+ S.applySeedCode(codeA);S.startRun();S.setLevel(2);S.addScore(5000000);S.endRun(false); // huge score survives top8 prune vs earlier sim boards
+ let row=S.seedBoard().find(e=>e.code===codeA);
+ if(!row||!(row.score>0)||row.floor!==3){console.error('seed assert fail #8');fails++}; // board row score and floor truth
+ const bestA=row?row.score:-1;
+ S.applySeedCode(codeA);S.startRun();S.addScore(10);S.endRun(false);
+ row=S.seedBoard().find(e=>e.code===codeA);
+ if(!row||row.score!==bestA){console.error('seed assert fail #9');fails++}; // best per code kept
+ const box={id:'seedbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box,false);if(!/SEED BOARD/.test(box.innerHTML)||!box.innerHTML.includes(codeA)){console.error('seed assert fail #10');fails++}; // archive board read
+}catch(e){console.error('seed code assert',e);{console.error('seed assert fail #11');fails++}}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
