@@ -1089,5 +1089,43 @@ try{ // NEMESIS DEBT v176 sim assert: death records killer, floor1 spawn marked 
  if(S.state().meta.nemesis.settled!==0||!/NEMESIS/.test(nbox2.innerHTML))fails++;
  S.forceNemesis(null);
 }catch(e){console.error('nemesis assert',e);fails++}
+try{ // OSAKA TRUTH v177 sim assert: killing bullet credits named foe and boss, one clock, N map persists
+ S.setVow(0);S.forceMutator(null);S.forceNemesis(null);
+ const dieToShot=(shot)=>{const P=S.player();P.hp=999;P.maxHp=Math.max(P.maxHp,5);P.invuln=0;P.guarding=false;for(let t=0;t<420&&S.state().runT<12;t++){P.hp=999;S.update(1/30)}P.hp=1;P.invuln=0;P.guarding=false;S.hurtPlayer(shot)};
+ // sniper bullet death records sniper debt, dossier names it
+ S.startRun(177177);S.enterRoom(1,true);
+ dieToShot({x:0,z:0,srcKind:'sniper',srcBoss:false,srcBossName:null,srcNemesis:false});
+ let owed=S.nemesis().meta.owed;
+ if(!owed||owed.kind!=='sniper'||!/THE SNIPER$/.test(owed.name))fails++;
+ if(!/THE SNIPER/.test(document.getElementById('endSub').textContent)&&!/SNIPER/.test(document.getElementById('endStats').textContent))fails++;
+ // boss pattern bullet death records boss by name
+ S.startRun(177178);S.enterRoom(1,true);
+ dieToShot({x:0,z:0,pattern:'ring',srcKind:'boss',srcBoss:true,srcBossName:'THORN MOTHER',srcNemesis:false});
+ owed=S.nemesis().meta.owed;
+ if(!owed||!owed.boss||owed.name!=='THORN MOTHER')fails++;
+ // nemesis bullet death deepens
+ S.forceNemesis({kind:'bell',name:S.nemesisName('bell',3),floor:1,cycle:1,times:1,boss:false});
+ S.startRun(177179);S.enterRoom(1,true);
+ dieToShot({x:0,z:0,srcKind:'bell',srcBoss:false,srcBossName:null,srcNemesis:true});
+ owed=S.nemesis().meta.owed;
+ if(!owed||owed.kind!=='bell'||owed.times!==2)fails++;
+ // room death mints nothing, previous debt stands
+ S.startRun(177180);S.enterRoom(1,true);
+ dieToShot({x:0,z:0});
+ owed=S.nemesis().meta.owed;
+ if(!owed||owed.kind!=='bell'||owed.times!==2)fails++;
+ S.forceNemesis(null);
+ // one clock: case note has no count-up time, casebar carries countdown
+ S.startRun(177181);S.enterRoom(1,true);S.updateHUD(true);
+ if(/\u25f7|\d+:\d\d/.test(document.getElementById('caseNote').textContent))fails++;
+ if(!/\u23f1\d+:\d\d/.test(document.getElementById('caseName').textContent))fails++;
+ // N map toggle persists choice
+ const before=S.mapOn();S.toggleMap();
+ if(S.mapOn()===before)fails++;
+ S.drawMinimap();
+ if(S.mapOn()&&/MAP OFF/.test(document.getElementById('mapN').textContent))fails++;
+ if(!S.mapOn()&&!/MAP OFF/.test(document.getElementById('mapN').textContent))fails++;
+ S.toggleMap();if(S.mapOn()!==before)fails++; // restore
+}catch(e){console.error('osaka truth assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
