@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat157
-Stamp: `BUILD 2027-01-01 · v157 SECRET`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat158
+Stamp: `BUILD 2027-01-01 · v158 SLAB SHRINK`
+
+SLAB SHRINK v158: Osaka served v157 fails — cage scaffold slabs dominate, south wall occludes legs/grip, hand buried blade intersects minimap north. Platform/obstacle/secret slabs shrunk and muted, wall inset scaffold/gate cage bars/entry bars/alcove+spawn scaffold stripped to slim posts and seals, sightline fade now tests camera-to-legs/grip line including low skirting (segment only, no radius), minimap shrunk 216→168px (portrait 116px), blade shortened and hand pushed out of silhouette. Gameplay/collision/HUD truth untouched. Osaka v158 exact row + real-phone owed.
 
 SECRET v157: P3 secret system. Exactly one sealed cracked-rose secret per floor in a fight zone (never boss/altar/shop), told by a petal trail on the floor leading to a dossier slab with blood cracks and a gold rose heart. Walking over it only teaches the verb (caption SECRET — SLASH THE CRACKED ROSE, previously the SECRET caption was filtered out entirely); slash or shuriken opens it once. Reward rotates per floor and feeds the loop: aug draft choice, full-halo VERDICT ready, +3 petals (overflow score), or essence orbs + XP, plus karma/score. Minimap never spoils it before discovery and marks the cell gold ◆ only after; archive SECRETS records this-run and lifetime counts. HUD economy, gates/pack/verdict/rhythm/boss telegraph/pad prompts untouched. Osaka v157 exact row + real-phone owed.
 
