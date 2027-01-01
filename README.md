@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat150
-Stamp: `BUILD 2026-12-31 · v150 BOSS TELEGRAPH`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat151
+Stamp: `BUILD 2027-01-01 · v151 PAD PROMPTS`
+
+PAD PROMPTS v151: contextual prompt truth (draft/pause/title/end name their own verbs, combat prompt never lies over a menu), Start starts a run from title/end, A/B resume pause, Back toggles map like N, left stick flick navigates both drafts one step per recentre, D-pad guard/shuriken/taunt finally prompted on title and in play. Fake-pad probe verified; real controller still owed.
 
 
 GIANT LEVEL + DECEM VERDICT (Lena order, research + DAO + element audit):
