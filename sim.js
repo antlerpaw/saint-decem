@@ -532,6 +532,7 @@ try{ // SYNERGIES v155 sim assert: pairs fire, singles do not
  if(S.roseTrail().length!==0)fails++; // wave alone no trail
  S.grantAug('verb-trail');
  if(!S.state().verb.syn.includes('burning-wave'))fails++; // pair activates
+ const _zo=S.zoneOff(1);P.x=_zo[0]-6;P.z=_zo[1];P.vx=0;P.vz=0; // stage centre-west so wave range is not eaten by east wall
  const we=S.spawnEnemy('brute');we.hp=we.maxHp=999;we.x=P.x+6;we.z=P.z;we.state='recover';we.stateT=9;we.vx=0;we.vz=0;
  P.aim=0;P.face=0;P.slashCd=0;S.heavyStrike();
  for(let i=0;i<40;i++){we.x=P.x+6;we.z=P.z;S.update(1/60)}
