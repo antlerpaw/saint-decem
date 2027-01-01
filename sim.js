@@ -791,5 +791,42 @@ try{ // SEED CODE v167 sim assert: codec roundtrip, invalid rejected pending unc
  const box={id:'seedbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(box,false);if(!/SEED BOARD/.test(box.innerHTML)||!box.innerHTML.includes(codeA)){console.error('seed assert fail #10');fails++}; // archive board read
 }catch(e){console.error('seed code assert',e);{console.error('seed assert fail #11');fails++}}
+try{ // BOSS RUSH v168 sim assert: kill increments, cycle bonus, record persists, fastest, legacy meta
+ S.setVow(0);
+ const killBoss=()=>{if(S.state().augDraftOpen)S.pickAugDraft(0);S.enterRoom(S.bossNodeIdx(),true);let b=S.enemies().find(e=>e.boss&&!e.dead);if(!b){S.setLevel(S.state().level);S.enterRoom(S.bossNodeIdx(),true);b=S.enemies().find(e=>e.boss&&!e.dead)}if(!b)return false;S.player().hp=999;for(let t=0;t<45;t++)S.update(1/30);for(let k=0;k<12&&!b.dead;k++){S.damageEnemy(b,999999,true,true);for(let t=0;t<10;t++)S.update(1/30)}if(S.state().augDraftOpen)S.pickAugDraft(0);return b.dead}; // shield/block staging: hit until filed
+ S.startRun(168168);S.setLevel(0);
+ const life0=S.bossRush().lifetime,score0=S.state().score;
+ if(!killBoss())fails++;
+ let st=S.state();
+ if(st.runBosses!==1||S.bossRush().lifetime!==life0+1)fails++; // kill increments run + lifetime
+ if(!(st.runFastestBoss>0.5))fails++; // fight clock measured the kill
+ if(!(st.runBossScore>=3000))fails++; // score split tracked, cycle1 baseline 3000xdie
+ if(!(st.score>score0))fails++;
+ // deeper cycle pays bonus: final floor boss, advance into cycle 2, kill again
+ S.setLevel(4);if(!killBoss())fails++;
+ S.advanceLevel();if(S.state().augDraftOpen)S.pickAugDraft(0); // cycle 2 begins (levelLoop 1) after final floor, draft pick lands next floor
+ if(S.state().levelLoop!==1)fails++;
+ S.setLevel(0);const rushBefore=S.state().runBossScore;
+ if(!killBoss())fails++;
+ st=S.state();
+ if(st.runBosses!==3)fails++;
+ if(!(st.runBossScore-rushBefore>=3250))fails++; // cycle2 boss = 3000xdie + 250 bonus (die>=1)
+ S.endRun(false);
+ const rec=S.bossRush();
+ if(rec.bestCycle<2||rec.mostBosses<3||!(rec.fastest>0)||!(rec.bestRushScore>=st.runBossScore))fails++; // record banked on death
+ const box2={id:'rushbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box2,false);if(!/BOSS RUSH/.test(box2.innerHTML)||!/BEST CYCLE/.test(box2.innerHTML))fails++; // archive read
+ // legacy save: no bossRush in meta loads with defaults, record restored after
+ const savedRec=JSON.parse(JSON.stringify(S.state().meta.bossRush));
+ const nested=S.state().meta.bossRush;for(const k of Object.keys(nested))delete nested[k]; // legacy save: record fields missing entirely
+ const box3={id:'rushlegacy',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box3,false);
+ if(!S.state().meta.bossRush||S.state().meta.bossRush.lifetime!==0||S.state().meta.bossRush.bestCycle!==0||!/BOSS RUSH/.test(box3.innerHTML))fails++; // legacy defaults
+ Object.assign(S.state().meta.bossRush,savedRec);
+ // new run resets rush counters, record persists
+ S.startRun(168169);st=S.state();
+ if(st.runBosses!==0||st.runBossScore!==0||st.runFastestBoss!==0)fails++;
+ if(S.bossRush().bestCycle<2)fails++;
+}catch(e){console.error('boss rush assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);

@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat167
-Stamp: `BUILD 2027-01-01 · v167 SEED CODE`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat168
+Stamp: `BUILD 2027-01-01 · v168 BOSS RUSH`
+
+BOSS RUSH v168 (P3 queue refill #1): the endless cycles finally keep score. Every boss felled counts into a per-run rush line — bosses felled, cycle reached, fastest boss kill (fight clock starts when the boss takes the floor), and the boss score split. Boss score now scales with the cycle: the old 3000×die stays exact on cycle 1, and each deeper cycle adds +250 per cycle level on every boss, so cycle 2 bosses pay +250, cycle 3 +500, and so on. The persistent archive BOSS RUSH record keeps best cycle reached, most bosses felled in one run, fastest boss kill, lifetime bosses felled (counted at the kill, so a crash never eats one), and best rush score; it banks on death or clear and old saves load with safe defaults. The filed cutin names the rush count, cycle and kill time, the death dossier names bosses felled / cycle / fastest once, and the archive shows the record in one place. The boss escape window also resets per boss now — it used to carry across bosses and runs, so a fresh boss could escape on a stale clock. No new combat HUD element, no popup, no cage. Osaka v168 exact row + real-phone owed.
 
 SEED CODE v167 (P3 queue refill #1): every run has a short shareable seed code, DECEM-XXXXXX (Crockford base32, no lookalike letters), encoding the exact run seed — same code, same floors, same pack. The title shows the NEXT code before you play (DAILY shows its code too), RANDOM rerolls it, and the seed entry row locks a typed code for the next run (Enter or the ENTER SEED button; tap-friendly input). Sharing works by link too: ?seed=DECEM-XXXXXX loads that exact run, and legacy numeric ?seed= links keep working. A bad code is rejected on the title with the next seed unchanged — no crash, no silent reroll. The death dossier names the run code, and the archive SEED BOARD keeps your best score per seed code (top 8, with floor reached and vow), updated on death or clear; old numeric seed bests migrate onto the board. No combat HUD change, no popup, no cage. Osaka v167 exact row + real-phone owed.
 
