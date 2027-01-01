@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat156
-Stamp: `BUILD 2027-01-01 · v156 UNFUCK`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat157
+Stamp: `BUILD 2027-01-01 · v157 SECRET`
+
+SECRET v157: P3 secret system. Exactly one sealed cracked-rose secret per floor in a fight zone (never boss/altar/shop), told by a petal trail on the floor leading to a dossier slab with blood cracks and a gold rose heart. Walking over it only teaches the verb (caption SECRET — SLASH THE CRACKED ROSE, previously the SECRET caption was filtered out entirely); slash or shuriken opens it once. Reward rotates per floor and feeds the loop: aug draft choice, full-halo VERDICT ready, +3 petals (overflow score), or essence orbs + XP, plus karma/score. Minimap never spoils it before discovery and marks the cell gold ◆ only after; archive SECRETS records this-run and lifetime counts. HUD economy, gates/pack/verdict/rhythm/boss telegraph/pad prompts untouched. Osaka v157 exact row + real-phone owed.
 
 UNFUCK v156: Lena previous-versions audit, one targeted slice, no new systems. Keep giant level/gates/pack/verdict/rhythm/boss telegraph/pad, sightline-only ghost, no cages, verb changers, corridor walls, objective truth. Restore v122 HUD economy (caption pill compact auto-width, objective/mapNext one fact one place — exit/gate in objective, boss distance in mapNext), v128 enemy silhouette scale + distinct non-pink role palette (hound deep plum ink with blood mane, lancer slate blue, brute violet, shield blue), v131 saint slim hair twin tails only so bone coat back + gold/blood emblem read, grip fingers bigger, debris cap 44→24 and burst/flow cut, hazard pool smaller/darker. Osaka v156 exact row + real-phone owed.
 

@@ -376,6 +376,8 @@ try{ // FEATURE WORLD sim assert: secret in a nonzero-offset zone is found stand
   S.enterRoom(i,true);const sp=S.state().secretPos;if(!sp)continue;
   const pl=S.player();pl.x=sp.x+zo[0];pl.z=sp.z+zo[1];pl.y=0;pl.vx=0;pl.vz=0;
   for(let t=0;t<5;t++)S.update(1/30);
+  if(S.state().secretFound)fails++; // SECRET v157 standing on it never auto-claims
+  pl.x=sp.x+zo[0]-2;pl.z=sp.z+zo[1];pl.aim=0;pl.face=0;pl.slashCd=0;S.slash();
   found=S.state().secretFound}
  if(!found)fails++;
 }catch(err){console.error('feature world assert',err);fails++}
@@ -583,5 +585,24 @@ try{ // SYNERGIES v155 sim assert: pairs fire, singles do not
  S.renderArchive(box,false);
  if(!/SYNERGIES ACTIVE/.test(box.innerHTML)||!/PIERCING FAN/.test(box.innerHTML))fails++; // archive lists active synergy
 }catch(e){console.error('synergies assert',e);fails++}
+
+try{ // SECRET v157 sim assert: exactly one sealed secret per floor, reward once, map/archive truth
+ for(let floor=0;floor<5;floor++){S.startRun(157000+floor);S.setLevel(floor);
+  const sz=S.state().secretZone;if(sz<1)fails++;
+  let sealed=0;for(let i=0;i<S.state().zones.length;i++){S.enterRoom(i,true);const si=S.state().secretInfo;if(si&&si.sealed)sealed++;if(i!==sz&&si)fails++}
+  if(sealed!==1)fails++;
+  S.enterRoom(sz,true);const st=S.state();if(!st.secretInfo||st.secretInfo.reward!==['draft','verdict','petals','essence'][floor%4])fails++;
+  const P=S.player();P.hp=1;const zo=S.zoneOff(sz),sp=st.secretPos;
+  P.x=sp.x+zo[0]-2;P.z=sp.z+zo[1];P.aim=0;P.face=0;P.slashCd=0;S.slash();
+  if(!S.state().secretFound||S.state().runSecrets!==1)fails++;
+  if(floor===1&&S.state().roulette<100)fails++;
+  if(floor===2&&P.hp<4)fails++;
+  if(floor===0&&!S.state().augDraftOpen)fails++;
+  if(floor===0)S.pickAugDraft(-1);
+  const before=S.state().runSecrets;if(S.openSecret('again')!==false||S.state().runSecrets!==before)fails++;
+  const box={id:'secbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};S.renderArchive(box,false);
+  if(!/SECRETS ◆ 1 FOUND/.test(box.innerHTML))fails++;
+ }
+}catch(e){console.error('secret assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
