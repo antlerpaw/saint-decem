@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat171
-Stamp: `BUILD 2027-01-01 · v171 ENTRY TRUTH`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat172
+Stamp: `BUILD 2027-01-01 · v172 PIT FLOORS`
+
+PIT FLOORS v172 (Lena: "Turn those X floors in the rooms into either pits or just change the room shape"): the void floor cutouts that define CROSS/DIAMOND/OCTAGON/L/T/DONUT/BRIDGE/BOWTIE/KEYHOLE/CIRCLE/TRIANGLE rooms are now recessed stepped pits — rim trim, depth shadow, bone/gold studs at the bottom — instead of raised slabs stamped with a red X. Footprint, collision and room shape are unchanged, so routes, gates and enemy pathing keep their truth; the pit is a chasm nobody enters. The centre floor emblem X became a rose diamond, the district corner X inlay became parallel dossier bars, and obstacle-top crosses became a single blood stripe with a gold diamond. No X floor markings remain. Osaka exact row + real-phone owed.
 
 ENTRY TRUTH v171 (Osaka v169 row): title auto-start no longer eats entry. Mouse or touch pointerdown on the seed input, seed row, archive sheet, meta shop or any interactive target owns its pointer — clicking the seed field focuses and types instead of starting the run, and reading or scrolling the archive never starts a run while it is open. Foyer pedestals arm after a short entry grace, so entry momentum can never auto-choose REST/DRAFT before the saint reads the choice; a deliberate stand after the grace still chooses once. The archive sheet now starts below the build stamp and opens at its header (retained scroll reset), so the archive title and stamp are never clipped on desktop or portrait. Osaka v171 exact row + real-phone owed.
 
