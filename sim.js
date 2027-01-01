@@ -197,7 +197,7 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆ · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5))fails++; // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
+ if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5))fails++; // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
  if(/EXIT|GATE OPENS|FOLLOW CORRIDOR/.test(mn5))fails++; // UNFUCK v156 no duplicated objective fact in mapNext
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
@@ -1043,7 +1043,7 @@ try{ // NEMESIS DEBT v176 sim assert: death records killer, floor1 spawn marked 
  const plain=S.spawnEnemy('brute');
  if(!(nems[0].maxHp>plain.maxHp*1.4&&nems[0].speed>plain.speed*1.05))fails++; // tougher hp and speed
  const mnN=document.getElementById('mapNext').textContent;
- if(!/SETTLE THE DEBT/.test(mnN)||mnN.indexOf(debtName)<0)fails++;
+ if(!/SETTLE \+\d+◆/.test(mnN)||mnN.indexOf(debtName)<0)fails++;
  // re-entry never duplicates
  S.enterRoom(zone+1<S.state().floorRooms.length?zone+1:0,true);S.enterRoom(zone,true);
  if(S.enemies().filter(e=>e.nemesis&&!e.dead).length!==1)fails++;
@@ -1276,5 +1276,27 @@ try{ // GRAVE RECOVERY v180 sim assert: file withhold, reclaim once, replace los
  if(!/GRAVE RECOVERY/.test(gbox.innerHTML)||!/FLOOR 2 CYCLE 1/.test(gbox.innerHTML)||!/RECLAIMED 2 LIFETIME/.test(gbox.innerHTML))fails++;
  S.forceGrave(null);
 }catch(e){console.error('grave assert',e);fails++}
+
+try{ // SETTLE TRUTH v181 sim assert: scaled payout exact, nemesis reachable, adds pause, archive dedupe
+ S.forceNemesis({kind:'brute',name:'TEST THE BRUTE',floor:1,cycle:1,times:2,boss:false});
+ S.startRun(181181);S.setVow(3);const z181=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(z181,true);
+ const P181=S.player(),nem181=S.enemies().find(e=>e.nemesis&&!e.dead);
+ if(!nem181)fails++;else{
+  if(Math.hypot(nem181.x-P181.x,nem181.z-P181.z)>9)fails++;
+  const alive0=S.enemies().filter(e=>!e.dead).length;
+  for(let t=0;t<180;t++){P181.hp=999;P181.invuln=9;S.update(1/30)}
+  if(S.enemies().filter(e=>!e.dead).length>alive0+1)fails++;
+  const ess0=S.state().essence;nem181.hp=.01;S.damageEnemy(nem181,999,false,false);
+  const expect=Math.round((45+20)*S.vowPay());
+  if(S.state().essence-ess0<expect)fails++;
+  const led181=S.ledger();const settled181=led181[led181.length-1];
+  if(!settled181||settled181.reward!==expect)fails++;
+ }
+ const box181={id:'box181',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box181,false);
+ if((box181.innerHTML.match(/SWAP STRIKES/g)||[]).length!==1)fails++;
+ if(!/SHRINE/.test(box181.innerHTML))fails++;
+ S.setVow(0);S.forceNemesis(null);
+}catch(e){console.error('settle truth assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
