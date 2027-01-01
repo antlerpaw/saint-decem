@@ -1194,5 +1194,40 @@ try{ // TROPHY DRAFT v178 sim assert: offers distinct deterministic, refuse base
  S.renderArchive(tbox2,false);
  if(S.state().meta.trophy.drafted!==0||!/TROPHIES/.test(tbox2.innerHTML))fails++;
 }catch(e){console.error('trophy assert',e);fails++}
+try{ // REVENGE LEDGER v179 sim assert: mint files entry, replace keeps old, deepen in place, settle stamps + bonus once, archive, legacy cap
+ S.setVow(0);S.forceMutator(null);
+ const dieToL=(src)=>{const P=S.player();src.hp=src.maxHp=99999;P.hp=999;P.maxHp=Math.max(P.maxHp,5);P.invuln=0;P.guarding=false;for(let t=0;t<420&&S.state().runT<12;t++){P.hp=999;S.update(1/30)}P.hp=1;P.invuln=0;P.guarding=false;S.hurtPlayer(src)};
+ S.forceNemesis(null);S.state().meta.nemesis.ledger=[];
+ S.startRun(179179);S.enterRoom(1,true);
+ dieToL(S.spawnEnemy('brute'));
+ let led=S.ledger();
+ if(led.length!==1||led[0].status!=='owed'||led[0].kind!=='brute'||led[0].reward!==45)fails++; // filed: pay 30 + bonus 15
+ const firstName=led[0].name;
+ S.startRun(179180);S.enterRoom(1,true);
+ dieToL(S.spawnEnemy('lancer'));
+ led=S.ledger();
+ if(led.length!==2||led[0].name!==firstName||led[0].status!=='replaced'||led[1].status!=='owed'||led[1].kind!=='lancer')fails++; // replaced kept, new owed
+ // deepen in place: die to the lancer nemesis
+ S.startRun(179181);const zl=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(zl,true);
+ const nemL=S.enemies().find(e=>e.nemesis&&!e.dead);
+ if(!nemL)fails++; else dieToL(nemL);
+ led=S.ledger();
+ if(led.length!==2||led[1].times!==2||led[1].status!=='owed'||led[1].reward!==65)fails++; // deepened: pay 45 + bonus 20
+ // settle stamps + pays total once
+ S.startRun(179182);const zs=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(zs,true);
+ const nemS=S.enemies().find(e=>e.nemesis&&!e.dead);
+ const essL=S.state().essence;nemS.hp=.01;S.damageEnemy(nemS,999,false,false);
+ led=S.ledger();
+ if(led[1].status!=='settled'||led[1].reward!==65||S.state().essence-essL<65)fails++;
+ if(S.nemesisSettle(nemS)!==0)fails++; // bonus once only
+ const lbox={id:'ledbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(lbox,false);
+ if(!/REVENGE LEDGER/.test(lbox.innerHTML)||!/SETTLED · 65/.test(lbox.innerHTML)||!/REPLACED/.test(lbox.innerHTML))fails++;
+ // legacy: malformed + over-cap ledger sanitized
+ S.state().meta.nemesis.ledger=[null,{bad:1},...Array.from({length:15},(_,i)=>({name:'N'+i,kind:'imp',floor:1,cycle:1,times:1,status:'settled',reward:45}))];
+ led=S.ledger();
+ if(led.length!==12||led[0].name!=='N3')fails++;
+ S.state().meta.nemesis.ledger=[];S.forceNemesis(null);
+}catch(e){console.error('ledger assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
