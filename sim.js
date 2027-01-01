@@ -872,7 +872,7 @@ try{ // BOSS RUSH v168 sim assert: kill increments, cycle bonus, record persists
  if(!(st.score>score0))fails++;
  // deeper cycle pays bonus: final floor boss, advance into cycle 2, kill again
  S.setLevel(4);if(!killBoss())fails++;
- S.advanceLevel();if(S.state().augDraftOpen)S.pickAugDraft(0); // cycle 2 begins (levelLoop 1) after final floor, draft pick lands next floor
+ S.advanceLevel();if(S.state().augDraftOpen)S.pickAugDraft(0);if(S.trophy().draftOpen)S.pickTrophyDraft(-1);if(S.mutator().draftOpen)S.pickMutatorDraft(-1); // TROPHY DRAFT v178 boss stairs chain drained, refuse baseline cycle 2 begins (levelLoop 1) after final floor, draft pick lands next floor
  if(S.state().levelLoop!==1)fails++;
  S.setLevel(0);const rushBefore=S.state().runBossScore;
  if(!killBoss())fails++;
@@ -1127,5 +1127,72 @@ try{ // OSAKA TRUTH v177 sim assert: killing bullet credits named foe and boss, 
  if(!S.mapOn()&&!/MAP OFF/.test(document.getElementById('mapN').textContent))fails++;
  S.toggleMap();if(S.mapOn()!==before)fails++; // restore
 }catch(e){console.error('osaka truth assert',e);fails++}
+try{ // TROPHY DRAFT v178 sim assert: offers distinct deterministic, refuse baseline, pick run-long, cap, effects, archive legacy
+ S.setVow(0);S.forceNemesis(null);
+ S.startRun(177177);const offA=S.trophyOffers();
+ if(offA.length!==3||new Set(offA).size!==3)fails++; // three distinct offers
+ S.startRun(177177);if(JSON.stringify(S.trophyOffers())!==JSON.stringify(offA))fails++; // seed reproduces offers
+ if(Object.keys(S.trophy().owned).length)fails++; // fresh run baseline, no trophy
+ // boss floor stairs: aug -> trophy -> refuse -> mutator refuse -> cycle floor 1 baseline
+ S.setLevel(4);S.advanceLevel();if(!S.state().augDraftOpen)fails++;S.pickAugDraft(0);
+ if(!S.trophy().draftOpen||JSON.stringify(S.trophy().offer.choices)!==JSON.stringify(offA))fails++; // trophy draft owns panel after aug
+ const ref0=S.trophy().runRefused,ess0=S.state().essence;
+ S.pickAugDraft(-1); // shared route refuses
+ if(S.trophy().draftOpen||S.trophy().runRefused!==ref0+1||Object.keys(S.trophy().owned).length)fails++; // refuse exact baseline
+ if(S.state().essence!==ess0)fails++; // refuse pays nothing
+ if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ if(S.state().level!==0)fails++; // descended into next cycle floor 1
+ // pick path: boss stairs again, take first trophy, run-long across floors
+ S.setLevel(4);S.advanceLevel();S.pickAugDraft(0);
+ if(!S.trophy().draftOpen)fails++;
+ const pickId=S.trophy().offer.choices[0],dr0=S.trophy().runDrafted;
+ S.pickTrophyDraft(0);
+ if(S.trophy().owned[pickId]!==1||S.trophy().runDrafted!==dr0+1)fails++;
+ if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ S.advanceLevel();S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ if(S.trophy().owned[pickId]!==1)fails++; // run-long, survives stairs
+ if(S.trophy().draftOpen)fails++; // non-boss floor earns no trophy draft
+ // cap: grant to 2, third refused, capped leaves offers
+ S.grantTrophy(pickId);if(S.trophy().owned[pickId]!==2||S.grantTrophy(pickId)!==0)fails++;
+ if(S.trophyOffers().includes(pickId))fails++;
+ // effects behavioural: bell toll, rosary mark+burst, hollow crown, grave seal, mirror, metronome
+ S.startRun(177178);S.enterRoom(1,true);const P=S.player();P.hp=999;
+ S.grantTrophy('bell-tongue');
+ const foe=S.spawnEnemy('brute');foe.x=P.x+2;foe.z=P.z;foe.hp=foe.maxHp=999;
+ P.guarding=true;P.face=0;P.invuln=0;const tollSrc=S.spawnEnemy('imp');tollSrc.x=P.x+2;tollSrc.z=P.z;
+ for(let t=0;t<420;t++)S.update(1/30); // outrun first-hit guard
+ foe.x=P.x+2;foe.z=P.z;tollSrc.x=P.x+2;tollSrc.z=P.z;P.hp=999;P.guarding=true;P.face=0;P.invuln=0;P.guardMeter=100;P.guardBroken=0;
+ S.hurtPlayer(tollSrc);
+ if(!(foe.staggerT>0))fails++; // bell tongue staggered neighbour on guard
+ S.grantTrophy('thorn-rosary');
+ for(const e of S.enemies()){e.x+=200;e.z+=200}
+ const marked=S.spawnEnemy('imp');marked.x=P.x+1.5;marked.z=P.z;marked.hp=marked.maxHp=30;marked.dodged=1;
+ const neighbour=S.spawnEnemy('brute');neighbour.x=marked.x+2;neighbour.z=marked.z;neighbour.hp=neighbour.maxHp=50;
+ P.dodgeCd=0;S.dodge();
+ if(!(marked.rosaryUntil>0))fails++; // weave marked nearest foe
+ const nbHp=neighbour.hp;S.damageEnemy(marked,999,false,false);
+ if(!(neighbour.hp<nbHp))fails++; // marked kill burst hit neighbour
+ S.grantTrophy('hollow-crown');while(S.state().augDraftOpen)S.pickAugDraft(-1);if(S.state().roulette>=100)S.castVerdict();P.hp=1;const halo0=S.state().roulette;
+ const prey=S.spawnEnemy('runner');prey.hp=.01;prey.dodged=1;S.damageEnemy(prey,999,false,false);
+ if(!(S.state().roulette>halo0))fails++; // hollow crown kill at 1 petal fed halo
+ P.hp=2;P.maxHp=5;S.grantTrophy('grave-seal');
+ for(let k=0;k<3;k++){const el=S.spawnEnemy('officer');el.elite=true;el.hp=.01;S.damageEnemy(el,999,false,false)}
+ if(P.hp!==3)fails++; // grave seal third elite kill restored petal
+ S.grantTrophy('mirror-seal');
+ const atk=S.spawnEnemy('brute');atk.x=P.x+2;atk.z=P.z;atk.hp=atk.maxHp=50;atk.state='windup';atk.stateT=.05;
+ const atkHp=atk.hp;P.dodgeCd=0;S.dodge();
+ if(!(atk.hp<atkHp))fails++; // mirror seal reflected into attacker
+ S.grantTrophy('ashen-metronome');
+ const echoFoe=S.spawnEnemy('brute');echoFoe.x=P.x+2.5;echoFoe.z=P.z;echoFoe.hp=echoFoe.maxHp=999;P.aim=0;
+ for(let k=0;k<4;k++){P.slashCd=0;P.guardBroken=0;S.slash();for(let t=0;t<20;t++)S.update(1/30)}
+ if(S.trophy().metro<4)fails++; // metronome counted swings, echo queued on fourth
+ // archive + legacy
+ const tbox={id:'trophbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(tbox,false);if(!/TROPHIES/.test(tbox.innerHTML)||!/OWNED:/.test(tbox.innerHTML)||!/DRAFTED \d+ LIFETIME/.test(tbox.innerHTML))fails++;
+ const nestedT=S.state().meta.trophy;for(const k of Object.keys(nestedT))delete nestedT[k];
+ const tbox2={id:'trophlegacy',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(tbox2,false);
+ if(S.state().meta.trophy.drafted!==0||!/TROPHIES/.test(tbox2.innerHTML))fails++;
+}catch(e){console.error('trophy assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
