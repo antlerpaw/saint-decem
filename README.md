@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat154
-Stamp: `BUILD 2027-01-01 · v154 VERB CHANGERS`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat155
+Stamp: `BUILD 2027-01-01 · v155 SYNERGIES`
+
+SYNERGIES v155: P3 aug synergies. Verb-changer pairs fuse into new behaviour, not numbers: BURNING WAVE (ROSE TRAIL + PETAL WAVE — the wave lays a burning rose trail along its path and ignites what it pierces), DARLING MARK (GUARD FAN + DARLING PULL — taunt-pulled enemies are marked with a gold diamond and the guard fan hunts marked first), DRAG THROUGH ROSES (ROSE TRAIL + DARLING PULL — dragged enemies burn faster crossing the trail), PIERCING FAN (PETAL WAVE + GUARD FAN — guard fan stars pierce the whole pack once each). Draft cards note SYNERGY with the partner aug, archive SYNERGIES ACTIVE lists fused pairs, no new HUD element and no popup. Osaka v155 exact row + real-phone owed.
 
 VERB CHANGERS v154: P3 aug verb-changers. Four new draft augs change verbs, not numbers: ROSE TRAIL (weave leaves a burning rose trail), PETAL WAVE (heavy hold-release fires a piercing petal wave), GUARD FAN (successful guard answers with a shuriken fan, 1.2s cooldown), DARLING PULL (taunt drags the pack to the saint, bosses resist, primes halo). Stack cap 2 each, first draft always offers a verb-changer, archive AUGS OWNED lists owned verb-changers, HUD unchanged. Osaka v154 exact row + real-phone owed.
 

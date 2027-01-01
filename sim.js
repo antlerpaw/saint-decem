@@ -518,5 +518,69 @@ try{ // VERB CHANGERS v154 sim assert: first draft verb, trail burns, wave pierc
  S.renderArchive(box,false);
  if(!/AUGS OWNED/.test(box.innerHTML)||!/ROSE TRAIL x3 \(VERB\)/.test(box.innerHTML))fails++;
 }catch(e){console.error('verb changers assert',e);fails++}
+try{ // SYNERGIES v155 sim assert: pairs fire, singles do not
+ // BURNING WAVE: wave alone lays no trail, +trail lays trail and ignites
+ S.startRun(155155);S.setLevel(0);S.enterRoom(1,true);
+ let P=S.player();P.hp=P.maxHp=99;
+ S.grantAug('verb-wave');
+ if(S.state().verb.syn.includes('burning-wave'))fails++; // single aug no synergy
+ P.aim=0;P.face=0;P.slashCd=0;S.heavyStrike();
+ for(let i=0;i<30;i++)S.update(1/60);
+ if(S.roseTrail().length!==0)fails++; // wave alone no trail
+ S.grantAug('verb-trail');
+ if(!S.state().verb.syn.includes('burning-wave'))fails++; // pair activates
+ const we=S.spawnEnemy('brute');we.hp=we.maxHp=999;we.x=P.x+6;we.z=P.z;we.state='recover';we.stateT=9;we.vx=0;we.vz=0;
+ P.aim=0;P.face=0;P.slashCd=0;S.heavyStrike();
+ for(let i=0;i<40;i++){we.x=P.x+6;we.z=P.z;S.update(1/60)}
+ if(!(S.roseTrail().length>0))fails++; // burning wave laid trail
+ if(!(we.igniteT>0||we.hp<999-1.5))fails++; // ignited pierced enemy
+ // PIERCING FAN + DARLING MARK + DRAG: singles first
+ S.startRun(155156);S.setLevel(0);S.enterRoom(1,true);
+ P=S.player();P.hp=P.maxHp=99;
+ S.grantAug('verb-taunt');
+ const me=S.spawnEnemy('brute');me.hp=me.maxHp=999;me.x=P.x+8;me.z=P.z;me.state='chase';
+ S.saintTaunt();
+ if(me.fanMarkT>0||me.draggedT>0)fails++; // taunt alone marks/drags nothing
+ S.grantAug('verb-guard');S.grantAug('verb-trail');
+ if(!S.state().verb.syn.includes('darling-mark')||!S.state().verb.syn.includes('drag-roses'))fails++;
+ for(let i=0;i<300;i++){S.update(1/60);if(S.state().augDraftOpen)S.pickAugDraft(0)} // taunt cd + first-hit protection pass
+ P.hp=99;me.x=P.x+8;me.z=P.z;me.state='chase';me.fanMarkT=0;me.draggedT=0;
+ S.saintTaunt();
+ if(!(me.fanMarkT>0))fails++; // darling mark marks pulled
+ if(!(me.draggedT>0))fails++; // drag roses arms dragged burn
+ // dragged burn faster: enemy on trail, dragged vs not, same window
+ P.dodgeCd=0;P.vx=0;P.vz=0;S.dodge();
+ const node=S.roseTrail()[3];
+ const de=S.spawnEnemy('brute');de.hp=de.maxHp=9999;de.x=node.x;de.z=node.z;de.state='recover';de.stateT=9;de.draggedT=9;de.trailCd=0;
+ const dh0=de.hp;for(let i=0;i<30;i++){de.x=node.x;de.z=node.z;de.draggedT=9;S.update(1/60)}
+ const dragLoss=dh0-de.hp;
+ de.hp=9999;de.draggedT=0;de.trailCd=0;
+ for(let i=0;i<30;i++){de.x=node.x;de.z=node.z;de.draggedT=0;S.update(1/60)}
+ if(!(dragLoss>(9999-de.hp)*1.3))fails++; // dragged burns measurably faster
+ // PIERCING FAN: guard alone stars die on first hit, +wave stars pierce two
+ S.startRun(155157);S.setLevel(0);S.enterRoom(1,true);
+ P=S.player();P.hp=P.maxHp=99;
+ S.grantAug('verb-guard');
+ for(let i=0;i<800;i++){S.update(1/60);if(S.state().augDraftOpen)S.pickAugDraft(0)}
+ P.hp=99;P.invuln=0;P.guarding=true;P.guardBroken=0;P.guardMeter=100;P.face=0;P.guardFanCd=0;
+ const ge=S.spawnEnemy('brute');ge.hp=ge.maxHp=999;ge.x=P.x+3;ge.z=P.z;
+ S.hurtPlayer(ge);
+ if(S.shots().some(x=>x.star&&x.friendly&&x.pierce))fails++; // guard alone no pierce
+ S.grantAug('verb-wave');
+ if(!S.state().verb.syn.includes('piercing-fan'))fails++;
+ P.invuln=0;P.guardFanCd=0;P.guarding=true;P.guardMeter=100;ge.x=P.x+3;ge.z=P.z;
+ const sb=S.shots().length;S.hurtPlayer(ge);
+ const fan=S.shots().slice(sb).filter(x=>x.star&&x.friendly);
+ if(!fan.length||!fan.every(x=>x.pierce&&Array.isArray(x.hitSet)))fails++; // fan stars pierce
+ const f1=S.spawnEnemy('brute'),f2=S.spawnEnemy('brute');
+ for(const e of [f1,f2]){e.hp=e.maxHp=999;e.state='recover';e.stateT=9;e.vx=0;e.vz=0}
+ f1.x=P.x+5;f1.z=P.z;f2.x=P.x+8;f2.z=P.z;
+ const fh=[f1.hp,f2.hp];
+ for(let i=0;i<50;i++){f1.x=P.x+5;f1.z=P.z;f2.x=P.x+8;f2.z=P.z;S.update(1/60)}
+ if(!(f1.hp<fh[0]&&f2.hp<fh[1]))fails++; // piercing fan hits through pack
+ const box={id:'synbox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box,false);
+ if(!/SYNERGIES ACTIVE/.test(box.innerHTML)||!/PIERCING FAN/.test(box.innerHTML))fails++; // archive lists active synergy
+}catch(e){console.error('synergies assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
