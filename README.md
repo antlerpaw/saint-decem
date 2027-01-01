@@ -2,8 +2,10 @@
 
 Official Antler & Paw Labs product. Portrait roguelike slasher, Slapjam #4.
 
-Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat162
-Stamp: `BUILD 2027-01-01 · v162 RUNNER CHASE`
+Play: https://antlerpaw.github.io/saint-decem/?v=4duicombat163
+Stamp: `BUILD 2027-01-01 · v163 BOSS FOYER`
+
+BOSS FOYER v163 (P3 boss foyer, last P3 queue item): every floor spine now runs combat/elite/runner zones -> BOSS FOYER -> boss (spine 8 zones + 2 detours, boss distance truth updated). Foyer is a non-combat antechamber that never seals: quota 0, no spawns/hazards, boss door open so the choice is skippable and backtrackable until taken once. Dossier slab in boss colour with pattern spokes + objective/floaters name the exact floor boss and pattern before entry (preview = actual boss, sim-asserted). Two pedestals flank the entry axis: ♥ REST +2 petals + halo, or ⬆ DRAFT aug choice; taking one clears the foyer, the other vanishes, lifetime foyer/rest/draft counts in archive. Gates/pack/corridor/stairs/verdict untouched. Osaka v163 exact row + real-phone owed.
 
 RUNNER CHASE v162 (on shipped v161 CORRIDOR TRUTH below; parallel local runner renumbered, corridor/grip/stats/debris preserved): P3 runner chase. Audit: ghost was a flat silhouette pinned to saint x with zone offset ignored, gap decayed on a timer regardless of movement, speedBoost never touched actual saint speed, gates were perfect-or-hurt, far end paid nothing. Now darling ghost is a world actor spawning south of the saint, steering through the corridor clamped to the zone, rubber-band vs saint cruise (far catch-up, near escape, mid slow close), grace ramp on entry and after catch; catch costs a petal and all speed boost, ghost thrown back south. Kills/resonance shove the ghost south and feed boost, and boost is now real saint move speed (+6% per point, cap 4). Gates tier by offset and crossing speed: perfect (<0.95) halo+speed+ghost knockback, clean, near-miss graze (pays, no thorn hurt), thorn (strips boost, ghost gains). Far-end reward paid once, scaled by perfect/clean/graze gates + measured gap minus catches/thorns, essence+halo+score, lifetime chases/perfect gates in archive, objective line OUTRUN DARLING in the existing objective element, minimap ghost dot, gate lintel colour reads tier. Runner still never seals; gates/pack/corridor/stairs loop untouched. Osaka v162 exact row + real-phone owed.
 

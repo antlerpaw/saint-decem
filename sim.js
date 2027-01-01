@@ -279,13 +279,13 @@ try{
   if(floor===0)S.startRun(20261230);S.setLevel(floor); // one run, five floors: boss rotation distinct
   const st=S.state(),lay=st.floorLayout;
   if(lay.length!==st.floorRooms.length)fails++;
-  if(st.floorRooms[6]!=='boss'||S.bossNodeIdx()!==6)fails++;
+  if(st.floorRooms[6]!=='foyer'||st.floorRooms[7]!=='boss'||S.bossNodeIdx()!==7)fails++; // BOSS FOYER v163 foyer before boss
   if(st.detours!==2)fails++;detourTotal+=st.detours;
-  if(S.bossDist(0)!==6)fails++;
+  if(!(S.bossDist(0)>=4&&S.bossDist(0)<=7)||S.bossDist(6)!==1)fails++; // BOSS FOYER v163 boss graph distance truth shortcut loop may shorten spine, foyer always one step from boss
   const seen=new Set();
   for(let i=0;i<lay.length;i++){
    const k=lay[i].gx+','+lay[i].gy;if(seen.has(k))fails++;seen.add(k);
-   if(i>0&&i<7&&lay[i].dir!=='N')turns++;
+   if(i>0&&i<8&&lay[i].dir!=='N')turns++;
    for(const j of lay[i].links){
     if(Math.abs(lay[i].gx-lay[j].gx)+Math.abs(lay[i].gy-lay[j].gy)!==1)fails++;
     if(!lay[j].links.includes(i))fails++;}
@@ -303,7 +303,7 @@ try{
    if(!s2.layout||!s2.layout.ok)layoutFails++;
   }
   // boss room: roster boss with pattern on every floor
-  S.enterRoom(6,true);
+  S.enterRoom(7,true); // BOSS FOYER v163 boss room index 7
   const be=S.enemies().find(e=>e.boss);
   if(!be||!be.bossDef||!be.bossDef.pattern||!(be.hp>0))fails++;
   else bossNames.push(be.bossDef.name);
@@ -647,5 +647,32 @@ try{ // RUNNER CHASE v162 sim assert: ghost actor closes on still saint, catch c
 try{S.startRun(161161);const P=S.player();P.hp=99;const e=S.spawnEnemy('imp');e.x=P.x;e.z=P.z-2.5;e.hp=999;P.face=-Math.PI/2;P.aim=P.face;
  const h0=S.stats().hits;S.slash();if(!(S.stats().hits>h0))fails++;
 }catch(err){console.error('corridor truth assert',err);fails++}
+try{ // BOSS FOYER v163 sim assert: foyer every floor, never seals, no spawns, choice once, boss preview truth
+ for(let floor=0;floor<5;floor++){S.startRun(163000+floor);S.setLevel(floor);
+  const st=S.state();if(st.floorRooms.filter(x=>x==='foyer').length!==1||st.floorRooms[6]!=='foyer')fails++;
+  S.enterRoom(6,true);const fs=S.state(),P=S.player();
+  if(fs.roomType!=='foyer'||!fs.doorOpen||fs.roomQuota!==0||fs.spawnQueue!==0)fails++; // never seals, non-combat
+  if(S.zoneLocked(6))fails++;
+  if(!fs.foyerBoss||!fs.foyerBoss.name||!fs.foyerBoss.pattern)fails++;
+  const obj=document.getElementById('objective').innerHTML;S.drawMinimap();
+  if(!/FOYER/.test(document.getElementById('objective').innerHTML))fails++;
+  // rest choice on even floors, draft on odd
+  const pd=fs.foyerPedestals[floor%2],zo=S.zoneOff(6);P.hp=1;P.x=zo[0]+pd.x;P.z=zo[1]+pd.z;
+  S.update(1/30);
+  const after=S.state();
+  if(after.foyerChoice!==pd.kind||!after.floorLayout[6].cleared)fails++;
+  if(pd.kind==='rest'&&P.hp<3)fails++;
+  if(pd.kind==='draft'&&!after.augDraftOpen)fails++;
+  if(pd.kind==='draft')S.pickAugDraft(-1);
+  // second pedestal pays nothing: choice once
+  const other=fs.foyerPedestals[1-floor%2],hp0=P.hp;P.x=zo[0]+other.x;P.z=zo[1]+other.z;S.update(1/30);
+  if(S.state().foyerChoice!==pd.kind||P.hp!==hp0)fails++;
+  // boss preview matches actual boss
+  S.enterRoom(7,true);const be=S.enemies().find(e=>e.boss);
+  if(!be||be.bossDef.name!==fs.foyerBoss.name||be.bossDef.pattern!==fs.foyerBoss.pattern)fails++;
+  const box={id:'foybox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+  S.renderArchive(box,false);if(!/BOSS FOYERS/.test(box.innerHTML))fails++;
+ }
+}catch(e){console.error('boss foyer assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
