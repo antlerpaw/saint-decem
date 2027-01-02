@@ -1175,7 +1175,7 @@ try{ // TROPHY DRAFT v178 sim assert: offers distinct deterministic, refuse base
  if(!(marked.rosaryUntil>0))fails++; // weave marked nearest foe
  const nbHp=neighbour.hp;S.damageEnemy(marked,999,false,false);
  if(!(neighbour.hp<nbHp))fails++; // marked kill burst hit neighbour
- S.grantTrophy('hollow-crown');while(S.state().augDraftOpen)S.pickAugDraft(-1);S.setChoir(0);S.gainHalo(-300);P.hp=1; /* GOLDEN HOUR v196 golden halo drip can cap the ring and a verdict whiff spends zero, drain below cap deterministically */const halo0=S.state().roulette; // BARE SAINT v192 bare halo can cap the ring and a full choir would cast free, silence choir so the cast really spends below cap
+ S.grantTrophy('hollow-crown');while(S.state().augDraftOpen)S.pickAugDraft(-1);S.gainHalo(-300);P.hp=1; /* GOLDEN HOUR v196 golden halo drip can cap the ring and a verdict whiff spends zero, drain below cap deterministically */const halo0=S.state().roulette; // BARE SAINT v192 bare halo can cap the ring so the cast really spends below cap
  const prey=S.spawnEnemy('runner');prey.hp=.01;prey.dodged=1;S.damageEnemy(prey,999,false,false);
  if(!(S.state().roulette>halo0))fails++; // hollow crown kill at 1 petal fed halo
  P.hp=2;P.maxHp=5;S.grantTrophy('grave-seal');
@@ -1656,44 +1656,30 @@ try{ // THORN CROWN v190 sim assert: bare head baseline, stairs card wear/set-as
  if(!/THORN CROWN/.test(box190b.innerHTML)||!/WORN 0 LIFETIME · SURVIVED 0 · SHATTERED 0 · ◆0 BLED · \+0 HALO/.test(box190b.innerHTML)){fails++;console.error('crown fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
  S.forceCrown(null);
 }catch(e){console.error('thorn crown assert',e);fails++}
-try{ // CHOIR OF THORNS v191 sim assert: baseline paid need, streak to full, free cast spends exact halo, guard keeps, landed petal silences, archive legacy
- S.setWeapon(0);S.startRun(191191);S.setVow(0);
- const cap191=()=>document.getElementById('caption').textContent,P191=S.player();
- if(S.choir().streak!==0||S.choir().full){fails++;console.error('choir fail:','silent baseline',S.choir())} // baseline
- for(let t=0;t<420&&S.state().runT<12;t++){P191.hp=999;P191.invuln=99;S.update(1/30)} // pass first-hit weave window
- S.roseTitheClear();S.communionClear(); // ASHEN COMMUNION v200 staging isolation: count off so communion heal orb or caption cannot feed exact asserts // ROSE TITHE v197 staging isolation: tenth-kill tithe caption cannot overwrite the choir full caption
- S.choirHit();S.enemies().length=0; // staging auto-kills may have raised voices, silence to zero and clear the pack so no on-kill chain adds a voice
- const kill191=()=>{const e=S.spawnEnemy('imp');e.x=P191.x+2;e.z=P191.z;S.killEnemy(e)};
- for(let i=0;i<6;i++)kill191();
- if(S.choir().streak!==6){fails++;console.error('choir fail:','six kills six voices',S.choir())} // streak
- if(!/CHOIR 6\/12/.test(cap191())){fails++;console.error('choir fail:','halfway caption exact teach',cap191())} // halfway caption
- for(let i=0;i<6;i++)kill191();
- if(!S.choir().full||S.choir().streak!==12||S.choir().runFull<1){fails++;console.error('choir fail:','twelve no-hit kills full choir',S.choir())} // full
- if(!/FULL CHOIR — NEXT VERDICT FREE/.test(cap191())){fails++;console.error('choir fail:','full caption names free verdict',cap191())} // full caption
- kill191();
- if(S.choir().streak!==12){fails++;console.error('choir fail:','full choir holds, never overflows',S.choir())} // cap
- S.enemies().length=0;const halo191=S.state().roulette; // empty room: free verdict whiffs, no kill halo feed to mask the spend
+try{ // VERDICT HOLDS v201 sim assert: no-hit kills grant no free verdict, NEED below price, paid cast at full halo spends exact, archive has no removed section
+ S.setWeapon(0);S.startRun(201201);S.setVow(0);
+ const cap201=()=>document.getElementById('caption').textContent,P201=S.player();
+ for(let t=0;t<420&&S.state().runT<12;t++){P201.hp=999;P201.invuln=99;S.update(1/30)} // pass first-hit weave window
+ S.roseTitheClear();S.communionClear();S.enemies().length=0; // staging isolation: tithe/communion captions cannot feed exact asserts
+ const kill201=()=>{const e=S.spawnEnemy('imp');e.x=P201.x+6;e.z=P201.z;S.killEnemy(e)};
+ for(let i=0;i<13;i++)kill201(); // thirteen no-hit kills: more than the removed twelve-voice threshold
+ if(/FREE VERDICT|FULL CHOIR/.test(cap201())){fails++;console.error('verdict holds fail:','no-hit kills taught a free verdict',cap201())} // no free teach
+ S.enemies().length=0;S.gainHalo(-1000);S.gainHalo(147); // about fifty halo, below the base hundred price
+ const halo201=S.state().roulette,cost201=S.verdictCost();
+ if(!(halo201<cost201)){fails++;console.error('verdict holds fail:','staging halo below price',halo201,cost201)} // staging truth
  S.castVerdict();
- if(S.state().roulette!==halo191){fails++;console.error('choir fail:','free verdict whiff spends zero halo exact, no refund',halo191,S.state().roulette)} // free exact
- if(!/CHOIR SPENT, NO HALO BACK/.test(cap191())){fails++;console.error('choir fail:','whiff caption spent choir truth',cap191())} // whiff caption
- if(S.choir().runFree!==1){fails++;console.error('choir fail:','free cast counted once',S.choir())} // counted
- // guard keeps the choir, landed petal silences it
- S.setChoir(3);
- const brute191=S.spawnEnemy('brute');brute191.hp=brute191.maxHp=9999;brute191.x=P191.x+8;brute191.z=P191.z;
- P191.hp=50;P191.maxHp=Math.max(P191.maxHp,50);P191.invuln=0;P191.guarding=true;P191.guardBroken=0;P191.guardMeter=100;P191.face=0;
- S.hurtPlayer(brute191);
- if(S.choir().streak!==3){fails++;console.error('choir fail:','guard block keeps the choir singing',S.choir())} // guard saves
- P191.invuln=0;P191.guarding=false;S.hurtPlayer(brute191);
- if(S.choir().streak!==0||S.choir().runSilenced<1){fails++;console.error('choir fail:','landed petal silences',S.choir())} // silence
- if(!/CHOIR SILENCED \(3\)/.test(cap191())){fails++;console.error('choir fail:','silence rides hurt caption exact',cap191())} // silence caption
- const box191={id:'box191',innerHTML:'',classList:{toggle(){},contains:()=>false}};
- S.renderArchive(box191,false);
- if(!/CHOIR OF THORNS/.test(box191.innerHTML)||!/FULL \d+ LIFETIME · FREE VERDICTS \d+ · SILENCED \d+ · BEST STREAK \d+/.test(box191.innerHTML)){fails++;console.error('choir fail:','archive section lifetime record')} // archive lifetime
- S.forceChoir('legacy-junk');const box191b={id:'box191b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
- S.renderArchive(box191b,false);
- if(!/CHOIR OF THORNS/.test(box191b.innerHTML)||!/FULL 0 LIFETIME · FREE VERDICTS 0 · SILENCED 0 · BEST STREAK 0/.test(box191b.innerHTML)){fails++;console.error('choir fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
- S.forceChoir(null);
-}catch(e){console.error('choir of thorns assert',e);fails++}
+ if(S.state().roulette!==halo201){fails++;console.error('verdict holds fail:','below-price cast spent halo',halo201,S.state().roulette)} // NEED spends nothing
+ if(!/NEED \d+ HALO/.test(cap201())){fails++;console.error('verdict holds fail:','NEED caption exact',cap201())} // need caption
+ S.gainHalo(1000); // full halo ring
+ if(S.state().roulette!==100){fails++;console.error('verdict holds fail:','full halo staging',S.state().roulette)} // full staging
+ const cost201b=S.verdictCost();S.castVerdict(); // empty room whiff: pays price, refunds forty
+ const expect201=Math.min(100,100-cost201b+40);
+ if(Math.abs(S.state().roulette-expect201)>0.001){fails++;console.error('verdict holds fail:','paid cast spends exact price minus whiff refund',expect201,S.state().roulette,cost201b)} // paid exact
+ if(!/VERDICT WHIFF — 40 HALO BACK/.test(cap201())){fails++;console.error('verdict holds fail:','whiff caption paid truth',cap201())} // whiff caption
+ const box201={id:'box201',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box201,false);
+ if(/CHOIR OF THORNS|FREE VERDICTS/.test(box201.innerHTML)){fails++;console.error('verdict holds fail:','archive still carries removed section')} // archive clean
+}catch(e){console.error('verdict holds assert',e);fails++}
 try{ // BARE SAINT v192 sim assert: floor1 baseline, stairs arm + teach, untouched clear pays exact halo once, crown touch breaks, reroll touch breaks, archive legacy
  S.setWeapon(0);S.startRun(192192);S.setVow(0);
  const cap192=()=>document.getElementById('caption').textContent;
