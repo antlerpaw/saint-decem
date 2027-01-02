@@ -197,7 +197,7 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5)&&!/^🔔 BELL CURFEW \d+:\d\d LEFT · CLEAR \+\d+◆$/.test(mn5)&&!/^🌹 PETAL PROCESSION — NO WEAVE · CLEAR \+\d+◆$/.test(mn5)&&!/^☀ GOLDEN HOUR \d+s · KILLS BLEED \+◆\d+ ORB$/.test(mn5)&&!/^🌹 ROSE TITHE \d+\/10 · 10TH KILL DROPS \+◆\d+$/.test(mn5)&&!/^🕯 ASHEN COMMUNION \d+\/25 · 25TH KILL \+1 PETAL \+◆\d+$/.test(mn5)&&!/^† THORN VIGIL — NO GUARD · CLEAR \+\d+ HALO$/.test(mn5))fails++; // ASHEN COMMUNION v200 communion count owns generic mapNext slot under bounty curfew vigil procession // THORN VIGIL v198 vigil owns generic mapNext slot under curfew // ROSE TITHE v197 tithe count owns generic mapNext slot under bounty // GOLDEN HOUR v196 timed hour owns generic mapNext slot under nemesis and grave // BELL CURFEW v193 curfew owns generic mapNext slot under bare while bell stands // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
+ if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5)&&!/^🔔 BELL CURFEW \d+:\d\d LEFT · CLEAR \+\d+◆ · LAST 0:20 KILLS \+3 HALO$/.test(mn5)&&!/^🌹 PETAL PROCESSION — NO WEAVE · CLEAR \+\d+◆$/.test(mn5)&&!/^☀ GOLDEN HOUR \d+s · KILLS BLEED \+◆\d+ ORB$/.test(mn5)&&!/^🌹 ROSE TITHE \d+\/10 · 10TH KILL DROPS \+◆\d+$/.test(mn5)&&!/^🕯 ASHEN COMMUNION \d+\/25 · 25TH KILL \+1 PETAL \+◆\d+$/.test(mn5)&&!/^† THORN VIGIL — NO GUARD · CLEAR \+\d+ HALO$/.test(mn5))fails++; // ASHEN COMMUNION v200 communion count owns generic mapNext slot under bounty curfew vigil procession // THORN VIGIL v198 vigil owns generic mapNext slot under curfew // ROSE TITHE v197 tithe count owns generic mapNext slot under bounty // GOLDEN HOUR v196 timed hour owns generic mapNext slot under nemesis and grave // BELL CURFEW v193 curfew owns generic mapNext slot under bare while bell stands // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
  if(/EXIT|GATE OPENS|FOLLOW CORRIDOR/.test(mn5))fails++; // UNFUCK v156 no duplicated objective fact in mapNext
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
@@ -1945,5 +1945,39 @@ try{ // ASHEN COMMUNION v200 sim assert: count posted 0/25 pay25, 24 kills no co
  if(!/ASHEN COMMUNION/.test(box200b.innerHTML)||!/0 COMMUNIONS LIFETIME · 0 PETALS RESTORED · ◆0 DROPPED/.test(box200b.innerHTML)){fails++;console.error('communion fail:','legacy junk meta safe, archive defaults')} // legacy
  S.forceCommunion(null);
 }catch(e){fails++;console.error('communion fail:','exception',e&&e.stack||e)}
+try{ // VESPER BELL v202 sim assert: pre-window kill exact baseline, window opens once at twenty seconds with caption and line exact, kill bleeds three halo on top of baseline, full ring no overheal, rung bell exact old floor, archive legacy
+ const cap202=()=>document.getElementById('caption').textContent;
+ S.setWeapon(0);S.startRun(202202);S.setVow(0);S.player().invuln=99;S.goldenTick(31);S.communionClear();
+ const P202=S.player(),par202=S.curfew().live.par;
+ S.setCurfewT(par202-25);S.gainHalo(-1000);S.gainHalo(147); // about fifty halo, twenty five seconds to par
+ const v202=S.vesper();
+ if(v202.live||v202.runWindows!==0){fails++;console.error('vesper fail:','pre-window not live',v202)} // pre-window
+ if(!/^🔔 BELL CURFEW 0:25 LEFT · CLEAR \+30◆ · LAST 0:20 KILLS \+3 HALO$/.test(v202.line)){fails++;console.error('vesper fail:','teach-ahead line exact',v202.line)} // teach ahead
+ const h202a=S.state().roulette,imp202a=S.spawnEnemy('imp');imp202a.x=P202.x+6;imp202a.z=P202.z;S.killEnemy(imp202a);
+ if(Math.abs((S.state().roulette-h202a)-0.782)>0.001||S.vesper().runKills!==0){fails++;console.error('vesper fail:','pre-window kill baseline halo only',h202a,S.state().roulette,S.vesper())} // baseline
+ S.curfewTick(6); // nineteen seconds left: window opens
+ const v202b=S.vesper();
+ if(!v202b.live||v202b.runWindows!==1){fails++;console.error('vesper fail:','window opens once inside twenty',v202b)} // opens
+ if(!/VESPER BELL — KILLS BLEED \+3 HALO UNTIL PAR/.test(cap202())){fails++;console.error('vesper fail:','opening caption exact',cap202())} // caption
+ if(!/^🔔 VESPER BELL 0:19 LEFT · KILLS \+3 HALO · CLEAR \+30◆$/.test(v202b.line)){fails++;console.error('vesper fail:','vesper line exact',v202b.line)} // line
+ S.curfewTick(1);
+ if(S.vesper().runWindows!==1){fails++;console.error('vesper fail:','window never reopens same floor',S.vesper())} // once
+ const h202b=S.state().roulette,imp202b=S.spawnEnemy('imp');imp202b.x=P202.x+6;imp202b.z=P202.z;S.killEnemy(imp202b);
+ if(Math.abs((S.state().roulette-h202b)-3.782)>0.001||S.vesper().runKills!==1||S.vesper().runHalo!==3){fails++;console.error('vesper fail:','vesper kill bleeds three halo on baseline',h202b,S.state().roulette,S.vesper())} // bleed exact
+ S.vesperKill(imp202b);
+ if(S.vesper().runKills!==1||S.vesper().runHalo!==3){fails++;console.error('vesper fail:','second hook no double pay',S.vesper())} // once
+ S.gainHalo(1000);const imp202c=S.spawnEnemy('imp');imp202c.x=P202.x+6;imp202c.z=P202.z;S.killEnemy(imp202c);
+ if(S.state().roulette!==100||S.vesper().runKills!==2||S.vesper().runHalo!==3){fails++;console.error('vesper fail:','full ring no overheal counted exact',S.state().roulette,S.vesper())} // full
+ S.setCurfewT(par202+1);S.curfewTick(0.1);S.gainHalo(-1000);S.gainHalo(147);
+ const h202c=S.state().roulette,imp202d=S.spawnEnemy('imp');imp202d.x=P202.x+6;imp202d.z=P202.z;S.killEnemy(imp202d);
+ if(S.vesper().live||Math.abs((S.state().roulette-h202c)-0.782)>0.001||S.vesper().runKills!==2){fails++;console.error('vesper fail:','rung bell exact old floor',h202c,S.state().roulette,S.vesper())} // rung baseline
+ const box202={id:'box202',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box202,false);
+ if(!/VESPER BELL/.test(box202.innerHTML)||!/\d+ WINDOWS LIFETIME · \d+ KILLS · \+\d+ HALO/.test(box202.innerHTML)){fails++;console.error('vesper fail:','archive section lifetime record')} // archive
+ S.forceVesper('legacy-junk');const box202b={id:'box202b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box202b,false);
+ if(!/VESPER BELL/.test(box202b.innerHTML)||!/0 WINDOWS LIFETIME · 0 KILLS · \+0 HALO/.test(box202b.innerHTML)){fails++;console.error('vesper fail:','legacy junk meta safe, archive defaults')} // legacy
+ S.forceVesper(null);
+}catch(e){fails++;console.error('vesper fail:','exception',e&&e.stack||e)}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
