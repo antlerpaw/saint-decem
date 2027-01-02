@@ -197,7 +197,7 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5)&&!/^🔔 BELL CURFEW \d+:\d\d LEFT · CLEAR \+\d+◆$/.test(mn5)&&!/^🌹 PETAL PROCESSION — NO WEAVE · CLEAR \+\d+◆$/.test(mn5)&&!/^☀ GOLDEN HOUR \d+s · KILLS BLEED \+◆\d+ ORB$/.test(mn5)&&!/^🌹 ROSE TITHE \d+\/10 · 10TH KILL DROPS \+◆\d+$/.test(mn5))fails++; // ROSE TITHE v197 tithe count owns generic mapNext slot under bounty // GOLDEN HOUR v196 timed hour owns generic mapNext slot under nemesis and grave // BELL CURFEW v193 curfew owns generic mapNext slot under bare while bell stands // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
+ if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5)&&!/^🔔 BELL CURFEW \d+:\d\d LEFT · CLEAR \+\d+◆$/.test(mn5)&&!/^🌹 PETAL PROCESSION — NO WEAVE · CLEAR \+\d+◆$/.test(mn5)&&!/^☀ GOLDEN HOUR \d+s · KILLS BLEED \+◆\d+ ORB$/.test(mn5)&&!/^🌹 ROSE TITHE \d+\/10 · 10TH KILL DROPS \+◆\d+$/.test(mn5)&&!/^† THORN VIGIL — NO GUARD · CLEAR \+\d+ HALO$/.test(mn5))fails++; // THORN VIGIL v198 vigil owns generic mapNext slot under curfew // ROSE TITHE v197 tithe count owns generic mapNext slot under bounty // GOLDEN HOUR v196 timed hour owns generic mapNext slot under nemesis and grave // BELL CURFEW v193 curfew owns generic mapNext slot under bare while bell stands // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
  if(/EXIT|GATE OPENS|FOLLOW CORRIDOR/.test(mn5))fails++; // UNFUCK v156 no duplicated objective fact in mapNext
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
@@ -1525,6 +1525,7 @@ try{ // THORN CONFESSIONAL v188 sim assert: no curse no card no pay baseline, sh
  S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
  for(let i=0;i<4;i++)S.applyShrine(); // four shrines file all four curses, glass included
  if(S.confessional().curses.length!==4){fails++;console.error('confess fail:','four shrine curses carried',S.confessional())} // curses gained
+ S.vigilClear(); // THORN VIGIL v198 staging isolation: vigil cleared so its halo cannot feed the confessional exact delta
  const halo188=S.state().roulette,expect188=Math.round((Math.min(100,halo188+32)-halo188)*10)/10,expect188Total=Math.round((Math.min(100,halo188+32+25)-halo188)*10)/10; // BARE SAINT v192 clean stairs pick left the fast live, bare +25 rides the same floor clear after confessional
  S.player().hp=999;S.player().invuln=99;S.advanceLevel();
  if(Math.round((S.state().roulette-halo188)*10)/10!==expect188Total||S.confessional().runKeptFloors!==1||S.confessional().runKeptHalo!==expect188){fails++;console.error('confess fail:','kept curses pay exact halo delta',halo188,S.state().roulette,expect188,S.confessional())} // keep pay exact
@@ -1631,7 +1632,8 @@ try{ // THORN CROWN v190 sim assert: bare head baseline, stairs card wear/set-as
  if(!/CROWN CRACKED 2\/3 THORNS/.test(cap190())){fails++;console.error('crown fail:','crack rides hurt caption exact',cap190())} // crack caption
  for(let i=0;i<40;i++)S.crownKill({x:P190.x+3,z:P190.z,ally:0});
  if(S.crown().live.bled!==30){fails++;console.error('crown fail:','bleed cap thirty a floor',S.crown())} // cap
- S.clearOrbs();const halo190=S.state().roulette,expect190=Math.round((Math.min(100,halo190+20)-halo190)*10)/10;
+ S.clearOrbs();S.vigilClear(); // THORN VIGIL v198 staging isolation: vigil cleared so its halo cannot feed the crown survive exact delta
+ const halo190=S.state().roulette,expect190=Math.round((Math.min(100,halo190+20)-halo190)*10)/10;
  P190.hp=999;P190.invuln=99;S.advanceLevel();
  if(S.crown().live!==null||S.crown().runSurvived!==1||Math.round((S.state().roulette-halo190)*10)/10!==expect190){fails++;console.error('crown fail:','survive pays ten halo per thorn left exact',halo190,S.state().roulette,expect190,S.crown())} // survive pay
  if(!new RegExp('CROWN \\+'+expect190+' HALO \\(2 THORNS · ◆30 BLED\\)').test(cap190())){fails++;console.error('crown fail:','floor clear caption exact halo thorns bled',cap190())} // survive caption
@@ -1865,5 +1867,31 @@ try{ // ROSE TITHE v197 sim assert: floor1 tithe posted pay15, nine kills drop n
  if(!/ROSE TITHE/.test(box197b.innerHTML)||!/0 TITHES DROPPED LIFETIME · 0 ORBS COLLECTED · ◆0 GAINED/.test(box197b.innerHTML)){fails++;console.error('tithe fail:','legacy junk meta safe, archive defaults')} // legacy
  S.forceRoseTithe(null);
 }catch(e){fails++;console.error('tithe fail:','exception',e&&e.stack||e)}
+try{ // THORN VIGIL v198 sim assert: floor1 vigil posted +20 halo, guard breaks once counted, broken stairs pay 0, clean floor2 pays exact +25 clamped delta, archive legacy
+ const cap198=()=>document.getElementById('caption').textContent;
+ S.setWeapon(0);S.startRun(198198);S.setVow(0);S.player().hp=999;S.player().invuln=99;S.goldenTick(31);
+ const v198=S.thornVigil();
+ if(!v198.live||v198.live.floor!==1||!v198.standing||v198.pay!==20){fails++;console.error('vigil fail:','floor one vigil posted pay 20 halo',v198)} // posted
+ if(!/^† THORN VIGIL — NO GUARD · CLEAR \+20 HALO$/.test(v198.line)){fails++;console.error('vigil fail:','mapNext line exact rule and pay',v198.line)} // teach line
+ if(S.vigilGuard()!==1||!S.thornVigil().live.broken||S.thornVigil().runBroken!==1){fails++;console.error('vigil fail:','one guard breaks once counted',S.thornVigil())} // break
+ if(!/THORN VIGIL BROKEN — ONE GUARD/.test(cap198())){fails++;console.error('vigil fail:','break caption exact',cap198())} // caption
+ if(S.vigilGuard()!==0||S.thornVigil().runBroken!==1){fails++;console.error('vigil fail:','second guard no double count',S.thornVigil())} // once
+ const halo198=S.state().halo;
+ S.advanceLevel();S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1); // broken floor1 pays 0, floor2 vigil pay25
+ if(S.thornVigil().runKept!==0||S.thornVigil().runHalo!==0){fails++;console.error('vigil fail:','broken vigil stairs pay zero',S.thornVigil())} // broken zero
+ if(!S.thornVigil().live||S.thornVigil().live.floor!==2||S.thornVigil().pay!==25||!S.thornVigil().standing){fails++;console.error('vigil fail:','floor two vigil posted pay 25 standing',S.thornVigil())} // floor2
+ S.startRun(198199);S.setVow(0);S.player().hp=999;S.player().invuln=99;S.goldenTick(31); // clean floor1: vigil is the only halo settle on a floor one advance
+ const halo198b=S.state().roulette,expect198=Math.round((Math.min(100,halo198b+20)-halo198b)*10)/10;
+ S.advanceLevel();const clear198=cap198();S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ if(S.thornVigil().runKept!==1||S.thornVigil().runHalo!==expect198||S.state().roulette!==halo198b+expect198){fails++;console.error('vigil fail:','clean vigil pays exact clamped delta',halo198b,expect198,S.state().roulette,S.thornVigil())} // clamped exact
+ if(!new RegExp('VIGIL \\+'+expect198+' HALO').test(clear198)){fails++;console.error('vigil fail:','floor clear caption names exact vigil halo',clear198)} // caption exact
+ const box198={id:'box198',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box198,false);
+ if(!/THORN VIGIL/.test(box198.innerHTML)||!/KEPT \d+ LIFETIME · BROKEN \d+ · \+[\d.]+ HALO PAID/.test(box198.innerHTML)){fails++;console.error('vigil fail:','archive section lifetime record')} // archive
+ S.forceVigil('legacy-junk');const box198b={id:'box198b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box198b,false);
+ if(!/THORN VIGIL/.test(box198b.innerHTML)||!/KEPT 0 LIFETIME · BROKEN 0 · \+0 HALO PAID/.test(box198b.innerHTML)){fails++;console.error('vigil fail:','legacy junk meta safe, archive defaults')} // legacy
+ S.forceVigil(null);
+}catch(e){fails++;console.error('vigil fail:','exception',e&&e.stack||e)}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
