@@ -2074,5 +2074,31 @@ try{ // THORN PROCESSION v205 sim assert: count in sealed room, halfway teach ex
  if(!/0 PROCESSIONS LIFETIME · ◆0 BONUS · BEST ROOM 0\/10/.test(box205b.innerHTML)){fails++;console.error('thorn fail:','legacy junk meta safe, archive defaults')} // legacy
  S.forceThornProc(null);
 }catch(e){fails++;console.error('thorn fail:','exception',e&&e.stack||e)}
+try{ // SAINT'S PROCESSION v206 sim assert: visited count truth, one-left teach exact, complete caption, stairs pay taught bonus once, incomplete baseline, archive legacy
+ const cap206=()=>document.getElementById('caption').textContent;
+ S.setWeapon(0);S.startRun(206206);S.setVow(0);S.setEssence(10);S.player().hp=9999;S.player().invuln=99;S.goldenTick(31);
+ const total206=S.saintsProcession().total;
+ if(!(total206>3)||S.saintsProcession().pay!==30||S.saintsProcession().complete){fails++;console.error('saintproc fail:','floor one pay thirty not complete at start',S.saintsProcession())} // posted
+ for(let i206=0;i206<total206-1;i206++){S.enterRoom(i206,true);S.player().hp=9999;S.player().invuln=99}
+ if(S.saintsProcession().remaining!==1||S.saintsProcession().visited!==total206-1||S.state().essence!==10){fails++;console.error('saintproc fail:','one room left no pay before stairs',S.saintsProcession(),S.state().essence)} // one left
+ if(!/SAINT'S PROCESSION — ONE ROOM LEFT · VISIT ALL \+◆30 AT STAIRS/.test(cap206())){fails++;console.error('saintproc fail:','one-left caption teaches exact bonus',cap206())} // teach
+ if(S.saintsProcession().line!=="✦ SAINT'S PROCESSION "+(total206-1)+"/"+total206+" ROOMS · VISIT ALL +◆30 AT STAIRS"){fails++;console.error('saintproc fail:','mapNext line exact count pay',S.saintsProcession().line)} // line
+ S.enterRoom(total206-1,true);S.player().hp=9999;S.player().invuln=99;
+ if(!S.saintsProcession().complete||S.state().essence!==10){fails++;console.error('saintproc fail:','complete on last room pay waits stairs',S.saintsProcession(),S.state().essence)} // complete
+ if(!/SAINT'S PROCESSION COMPLETE — EVERY ROOM · STAIRS \+◆30/.test(cap206())){fails++;console.error('saintproc fail:','completion caption exact bonus',cap206())} // complete caption
+ const note206=S.saintProcDescend();
+ if(S.state().essence!==40||note206!==" · ✦ PROCESSION +◆30"||S.saintsProcession().runFloors!==1||S.saintsProcession().runBonus!==30){fails++;console.error('saintproc fail:','stairs pay taught thirty once',S.state().essence,note206,S.saintsProcession())} // settle
+ if(S.saintProcDescend()!==""||S.state().essence!==40){fails++;console.error('saintproc fail:','second settle pays nothing',S.state().essence)} // no double
+ // incomplete floor: exact baseline
+ S.setWeapon(0);S.startRun(206206);S.setVow(0);S.setEssence(10);S.enterRoom(1,true);S.player().hp=9999;S.player().invuln=99;
+ if(S.saintsProcession().complete||S.saintProcDescend()!==""||S.state().essence!==10||S.saintsProcession().runFloors!==0){fails++;console.error('saintproc fail:','incomplete floor exact baseline',S.saintsProcession(),S.state().essence)} // baseline
+ const box206={id:'box206',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box206,false);
+ if(!/SAINT'S PROCESSION/.test(box206.innerHTML)||!/\d+ FLOORS COMPLETED LIFETIME · ◆\d+ BONUS · BEST \d+ ROOMS VISITED/.test(box206.innerHTML)){fails++;console.error('saintproc fail:','archive section lifetime record')} // archive
+ S.forceSaintProc('legacy-junk');const box206b={id:'box206b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box206b,false);
+ if(!/0 FLOORS COMPLETED LIFETIME · ◆0 BONUS · BEST 0 ROOMS VISITED/.test(box206b.innerHTML)){fails++;console.error('saintproc fail:','legacy junk meta safe, archive defaults')} // legacy
+ S.forceSaintProc(null);
+}catch(e){fails++;console.error('saintproc fail:','exception',e&&e.stack||e)}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
