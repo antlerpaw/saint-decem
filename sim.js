@@ -1415,5 +1415,55 @@ try{ // WEAPON OATH v185 sim assert: arm teach, double mastery, descend pay, swa
  if(!/WEAPON OATH/.test(box185b.innerHTML)||!/KEPT 0 LIFETIME · BROKEN 0/.test(box185b.innerHTML)){fails++;console.error('oath fail:','legacy junk meta safe, archive defaults')} // legacy junk meta safe, archive defaults
  S.forceOath(null);
 }catch(e){console.error('weapon oath assert',e);fails++}
+try{ // PETAL WAGER v186 sim assert: stairs offer, too poor, place withdraw place, guard saves, landed petal loses, clean pays double, refuse baseline, quit forfeit, legacy
+ S.setWeapon(0);S.startRun(186186);S.setVow(0);S.setEssence(100);
+ if(S.wager().live!==null||S.wager().stake!==40){fails++;console.error('wager fail:','no wager baseline, stake half capped 40',S.wager())} // no wager baseline stake cap
+ S.advanceLevel(); // floor 1 stairs, oath +20, draft pending floor 2
+ if(!S.state().augDraftOpen||S.state().pendingFloor!==1){fails++;console.error('wager fail:','stairs draft pending floor 2',S.state().pendingFloor)} // stairs draft pending floor 2
+ if(!/PETAL WAGER/.test(document.getElementById('augDraft').innerHTML)){fails++;console.error('wager fail:','wager card on stairs draft')} // wager card on stairs draft
+ S.setEssence(10);
+ if(S.toggleWager()!==false||S.state().essence!==10||S.wager().live!==null){fails++;console.error('wager fail:','too poor charges nothing',S.state().essence,S.wager())} // too poor charges nothing
+ S.setEssence(100);
+ if(S.toggleWager()!==true||S.state().essence!==60||!S.wager().live||S.wager().live.stake!==40||S.wager().live.floor!==2||S.wager().runPlaced!==1){fails++;console.error('wager fail:','place stake 40 deducted',S.state().essence,S.wager())} // place stake 40 deducted
+ if(!/PETAL WAGER ◆40 — NEXT FLOOR NO-HIT · CLEAN PAYS ◆80/.test(document.getElementById('caption').textContent)){fails++;console.error('wager fail:','placement caption teaches double',document.getElementById('caption').textContent)} // placement caption teaches double
+ if(S.toggleWager()!==true||S.state().essence!==100||S.wager().live!==null||S.wager().runPlaced!==0){fails++;console.error('wager fail:','withdraw refunds exact un-counted',S.state().essence,S.wager())} // withdraw refunds exact
+ S.toggleWager(); // place again, essence 60
+ S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ if(!S.wager().live||S.state().level!==1){fails++;console.error('wager fail:','wager live on floor 2 after pick locks it',S.wager(),S.state().level)} // wager live floor 2
+ const z186=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(z186,true);
+ const P186=S.player();for(let t=0;t<420&&S.state().runT<12;t++){P186.hp=999;P186.invuln=99;S.update(1/30)} // pass first-hit weave window
+ const foe186=S.spawnEnemy('brute');foe186.x=P186.x+2;foe186.z=P186.z;
+ P186.hp=5;P186.maxHp=Math.max(P186.maxHp,5);P186.invuln=0;P186.guarding=true;P186.guardBroken=0;P186.guardMeter=100;P186.face=0;
+ S.hurtPlayer(foe186);
+ if(!S.wager().live||P186.hp!==5){fails++;console.error('wager fail:','guard block saves wager, no petal lost',P186.hp,S.wager())} // guard saves wager
+ P186.invuln=0;P186.guarding=false;S.hurtPlayer(foe186);
+ if(S.wager().live!==null||S.wager().runLost!==1||S.wager().runNet!==-40||P186.hp!==4){fails++;console.error('wager fail:','landed petal loses stake',P186.hp,S.wager())} // landed petal loses stake
+ if(!/WAGER ◆40 LOST/.test(document.getElementById('caption').textContent)){fails++;console.error('wager fail:','loss rides hurt caption',document.getElementById('caption').textContent)} // loss rides hurt caption
+ // clean floor pays double: stairs to floor 3 draft, place, descend floor 3 untouched
+ P186.hp=999;P186.invuln=99;S.advanceLevel();
+ if(S.state().pendingFloor!==2){fails++;console.error('wager fail:','stairs to floor 3 draft',S.state().pendingFloor)} // stairs floor 3 draft
+ S.setEssence(80);S.toggleWager(); // stake 40, essence 40
+ if(S.state().essence!==40||S.wager().live.floor!==3){fails++;console.error('wager fail:','second wager floor 3 stake 40',S.state().essence,S.wager())} // second wager placed
+ S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ const ess186=S.state().essence,won186=S.wager().meta.won;
+ S.advanceLevel(); // floor 3 clean: wager +80, oath floor3 +30
+ if(S.state().essence!==ess186+110||S.wager().runWon!==1||S.wager().meta.won!==won186+1||S.wager().runNet!==0){fails++;console.error('wager fail:','clean pays double 80 plus oath 30',ess186,S.state().essence,S.wager())} // clean pays double exact
+ if(!/WAGER WON \+80◆/.test(document.getElementById('caption').textContent)){fails++;console.error('wager fail:','floor clear caption exact double',document.getElementById('caption').textContent)} // floor clear caption double
+ // refuse baseline: this draft no wager placed, pick changes no wager state
+ const ess186b=S.state().essence;S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ if(S.wager().live!==null||S.wager().runPlaced!==2){fails++;console.error('wager fail:','refused wager exact baseline',S.wager())} // refused baseline
+ // quit forfeits live stake
+ S.advanceLevel();S.setEssence(60);S.toggleWager(); // stake 30 pending next floor
+ S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ const lost186=S.wager().runLost;S.quitToTitle();
+ if(S.wager().live!==null||S.wager().runLost!==lost186+1){fails++;console.error('wager fail:','quit forfeits live stake',S.wager())} // quit forfeits
+ const box186={id:'box186',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box186,false);
+ if(!/PETAL WAGER/.test(box186.innerHTML)||!/PLACED \d+ LIFETIME · WON \d+ · LOST \d+ · NET ◆-?\d+/.test(box186.innerHTML)){fails++;console.error('wager fail:','archive section lifetime record')} // archive lifetime
+ S.forceWager('legacy-junk');const box186b={id:'box186b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box186b,false);
+ if(!/PETAL WAGER/.test(box186b.innerHTML)||!/PLACED 0 LIFETIME · WON 0 · LOST 0 · NET ◆0/.test(box186b.innerHTML)){fails++;console.error('wager fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
+ S.forceWager(null);
+}catch(e){console.error('petal wager assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
