@@ -1465,5 +1465,53 @@ try{ // PETAL WAGER v186 sim assert: stairs offer, too poor, place withdraw plac
  if(!/PETAL WAGER/.test(box186b.innerHTML)||!/PLACED 0 LIFETIME · WON 0 · LOST 0 · NET ◆0/.test(box186b.innerHTML)){fails++;console.error('wager fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
  S.forceWager(null);
 }catch(e){console.error('petal wager assert',e);fails++}
+try{ // BLOOD MOON v187 sim assert: seeded floor 2-4 same seed same moon, non-moon baseline, bleed per landed hit cap, drain 40s never kills, clear pays big exact, archive legacy
+ S.setWeapon(0);S.startRun(187187);S.setVow(0);
+ const mf187=S.moon().level;
+ if(mf187<1||mf187>3||S.moon().floor!==mf187+1){fails++;console.error('moon fail:','moon floor 2-4 seeded',S.moon())} // moon floor seeded
+ if(S.moon().active!==(S.state().level===mf187)){fails++;console.error('moon fail:','active only on moon floor',S.moon(),S.state().level)} // active truth
+ S.startRun(187187);
+ if(S.moon().level!==mf187){fails++;console.error('moon fail:','same seed same moon',mf187,S.moon())} // same seed same moon
+ // non-moon baseline: no bleed, no drain
+ const off187=mf187===1?2:1;S.setLevel(off187,true);
+ const z187=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(z187,true);
+ const foe187=S.spawnEnemy('brute');foe187.hp=foe187.maxHp=9999;foe187.x=S.player().x+2;foe187.z=S.player().z;
+ S.damageEnemy(foe187,1,false,false);
+ if(S.moon().runBled!==0){fails++;console.error('moon fail:','non-moon floor exact baseline no bleed',S.moon())} // baseline no bleed
+ S.player().hp=5;S.player().maxHp=Math.max(S.player().maxHp,5);
+ if(S.moonTick(999)!==0||S.player().hp!==5){fails++;console.error('moon fail:','non-moon floor no drain',S.player().hp)} // baseline no drain
+ // moon floor: bleed per landed hit, cap 12 per foe
+ S.setLevel(mf187,true);
+ if(!S.moon().active){fails++;console.error('moon fail:','moon active on its floor',S.moon())} // moon active
+ const seen187=S.moon().meta.seen;
+ S.setLevel(mf187,true);
+ if(S.moon().meta.seen!==seen187){fails++;console.error('moon fail:','seen filed once per cycle',seen187,S.moon().meta)} // seen once
+ const foe187b=S.spawnEnemy('brute');foe187b.hp=foe187b.maxHp=9999;foe187b.x=S.player().x+2;foe187b.z=S.player().z;
+ for(let i=0;i<3;i++)S.damageEnemy(foe187b,1,false,false);
+ if(S.moon().runBled!==3){fails++;console.error('moon fail:','three landed hits bleed three orbs',S.moon())} // bleed per hit
+ for(let i=0;i<15;i++)S.damageEnemy(foe187b,1,false,false);
+ if(S.moon().runBled!==12){fails++;console.error('moon fail:','per foe bleed cap twelve',S.moon())} // bleed cap
+ // drain: 40s clock, one petal, never kills
+ S.player().hp=5;S.player().invuln=0;
+ if(S.moonTick(39)!==0||S.player().hp!==5){fails++;console.error('moon fail:','no drain before forty seconds',S.player().hp,S.moon().drainIn)} // drain clock
+ if(S.moonTick(2)!==1||S.player().hp!==4||S.moon().runDrained!==1){fails++;console.error('moon fail:','drain one petal at forty seconds',S.player().hp,S.moon())} // drain petal
+ if(!/BLOOD MOON DRAIN/.test(document.getElementById('caption').textContent)){fails++;console.error('moon fail:','drain caption one read',document.getElementById('caption').textContent)} // drain caption
+ S.player().hp=1;
+ if(S.moonTick(41)!==0||S.player().hp!==1){fails++;console.error('moon fail:','drain never kills last petal holds',S.player().hp)} // never kills
+ // clear pays big exact: moon 40+10*floor plus oath 15+5*floor, vow 0
+ S.player().hp=999;S.player().invuln=99;S.setEssence(0);
+ const pay187=S.moon().pay,oath187=15+5*(mf187+1);
+ if(pay187!==40+10*(mf187+1)){fails++;console.error('moon fail:','moon pay formula',pay187,mf187)} // pay formula
+ S.advanceLevel();
+ if(S.state().essence!==pay187+oath187||S.moon().runCleared!==1||S.moon().runBonus!==pay187){fails++;console.error('moon fail:','clear pays moon plus oath exact',S.state().essence,pay187,oath187,S.moon())} // clear pays exact
+ if(!new RegExp('BLOOD MOON \\+'+pay187+'◆').test(document.getElementById('caption').textContent)){fails++;console.error('moon fail:','floor clear caption exact moon pay',document.getElementById('caption').textContent)} // caption exact pay
+ const box187={id:'box187',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box187,false);
+ if(!/BLOOD MOON/.test(box187.innerHTML)||!/SEEN \d+ LIFETIME · CLEARED \d+ · ◆\d+ BLED/.test(box187.innerHTML)){fails++;console.error('moon fail:','archive section lifetime record')} // archive lifetime
+ S.forceMoon('legacy-junk');const box187b={id:'box187b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box187b,false);
+ if(!/BLOOD MOON/.test(box187b.innerHTML)||!/SEEN 0 LIFETIME · CLEARED 0 · ◆0 BLED · 0 PETALS DRAINED · ◆0 BONUS/.test(box187b.innerHTML)){fails++;console.error('moon fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
+ S.forceMoon(null);
+}catch(e){console.error('blood moon assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
