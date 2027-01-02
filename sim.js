@@ -1172,7 +1172,7 @@ try{ // TROPHY DRAFT v178 sim assert: offers distinct deterministic, refuse base
  if(!(marked.rosaryUntil>0))fails++; // weave marked nearest foe
  const nbHp=neighbour.hp;S.damageEnemy(marked,999,false,false);
  if(!(neighbour.hp<nbHp))fails++; // marked kill burst hit neighbour
- S.grantTrophy('hollow-crown');while(S.state().augDraftOpen)S.pickAugDraft(-1);if(S.state().roulette>=100)S.castVerdict();P.hp=1;const halo0=S.state().roulette;
+ S.grantTrophy('hollow-crown');while(S.state().augDraftOpen)S.pickAugDraft(-1);S.setChoir(0);if(S.state().roulette>=100)S.castVerdict();P.hp=1;const halo0=S.state().roulette; // BARE SAINT v192 bare halo can cap the ring and a full choir would cast free, silence choir so the cast really spends below cap
  const prey=S.spawnEnemy('runner');prey.hp=.01;prey.dodged=1;S.damageEnemy(prey,999,false,false);
  if(!(S.state().roulette>halo0))fails++; // hollow crown kill at 1 petal fed halo
  P.hp=2;P.maxHp=5;S.grantTrophy('grave-seal');
@@ -1523,9 +1523,9 @@ try{ // THORN CONFESSIONAL v188 sim assert: no curse no card no pay baseline, sh
  S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
  for(let i=0;i<4;i++)S.applyShrine(); // four shrines file all four curses, glass included
  if(S.confessional().curses.length!==4){fails++;console.error('confess fail:','four shrine curses carried',S.confessional())} // curses gained
- const halo188=S.state().roulette,expect188=Math.round((Math.min(100,halo188+32)-halo188)*10)/10;
+ const halo188=S.state().roulette,expect188=Math.round((Math.min(100,halo188+32)-halo188)*10)/10,expect188Total=Math.round((Math.min(100,halo188+32+25)-halo188)*10)/10; // BARE SAINT v192 clean stairs pick left the fast live, bare +25 rides the same floor clear after confessional
  S.player().hp=999;S.player().invuln=99;S.advanceLevel();
- if(Math.round((S.state().roulette-halo188)*10)/10!==expect188||S.confessional().runKeptFloors!==1||S.confessional().runKeptHalo!==expect188){fails++;console.error('confess fail:','kept curses pay exact halo delta',halo188,S.state().roulette,expect188,S.confessional())} // keep pay exact
+ if(Math.round((S.state().roulette-halo188)*10)/10!==expect188Total||S.confessional().runKeptFloors!==1||S.confessional().runKeptHalo!==expect188){fails++;console.error('confess fail:','kept curses pay exact halo delta',halo188,S.state().roulette,expect188,S.confessional())} // keep pay exact
  if(!new RegExp('CONFESSIONAL \\+'+expect188+' HALO \\(4 CURSES KEPT\\)').test(cap188())){fails++;console.error('confess fail:','floor clear caption exact halo',cap188())} // caption exact halo
  if(!/data-confess/.test(draft188())||!/THORN CONFESSIONAL/.test(draft188())){fails++;console.error('confess fail:','stairs draft shows confessional card')} // card shown
  // confess loop: cost 25/40/55/70 exact, too poor once, glass reversal when glass is newest
@@ -1684,5 +1684,38 @@ try{ // CHOIR OF THORNS v191 sim assert: baseline paid need, streak to full, fre
  if(!/CHOIR OF THORNS/.test(box191b.innerHTML)||!/FULL 0 LIFETIME · FREE VERDICTS 0 · SILENCED 0 · BEST STREAK 0/.test(box191b.innerHTML)){fails++;console.error('choir fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
  S.forceChoir(null);
 }catch(e){console.error('choir of thorns assert',e);fails++}
+try{ // BARE SAINT v192 sim assert: floor1 baseline, stairs arm + teach, untouched clear pays exact halo once, crown touch breaks, reroll touch breaks, archive legacy
+ S.setWeapon(0);S.startRun(192192);S.setVow(0);
+ const cap192=()=>document.getElementById('caption').textContent;
+ if(S.bare().live!==null||S.bare().active){fails++;console.error('bare fail:','floor one no fast baseline',S.bare())} // baseline
+ S.advanceLevel(); // floor1 clear, stairs draft pending floor2 arms the fast
+ if(!S.state().augDraftOpen||!S.bare().live||S.bare().live.touched!==""||S.bare().live.floor!==2){fails++;console.error('bare fail:','stairs draft arms untouched fast floor2',S.bare(),S.state().pendingFloor)} // armed
+ if(!/BARE SAINT — touch no side card/.test(document.getElementById('augDraft').innerHTML)){fails++;console.error('bare fail:','draft line teaches fast before any touch')} // teach
+ S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ if(!S.bare().active){fails++;console.error('bare fail:','bare floor active after clean pick',S.bare())} // active
+ const halo192=S.state().roulette,expect192=Math.round((Math.min(100,halo192+25)-halo192)*10)/10,note192=S.bareDescend();
+ if(S.state().roulette!==halo192+expect192||note192!==" · ✦ BARE SAINT +"+expect192+" HALO"||S.bare().runKept!==1){fails++;console.error('bare fail:','bare clear pays exact clamped halo once',halo192,S.state().roulette,note192,S.bare())} // pay exact
+ if(S.bareDescend()!==""||S.bare().runKept!==1){fails++;console.error('bare fail:','second descend pays nothing, no double',S.bare())} // once
+ S.advanceLevel(); // stairs to floor3, fresh fast
+ if(!S.bare().live||S.bare().live.touched!==""){fails++;console.error('bare fail:','fresh fast next stairs',S.bare())} // rearm
+ S.toggleCrown(); // crown card touch breaks it
+ if(S.bare().live.touched!=="CROWN"||S.bare().runBroken!==1){fails++;console.error('bare fail:','crown touch breaks fast counted once',S.bare())} // break crown
+ if(!/BARE FAST BROKEN — touched CROWN/.test(document.getElementById('augDraft').innerHTML)){fails++;console.error('bare fail:','draft line re-reads broken at once')} // broken line
+ S.toggleCrown(); // set aside again, still one break
+ if(S.bare().runBroken!==1){fails++;console.error('bare fail:','second touch never double counts',S.bare())} // once
+ S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ const halo192b=S.state().roulette;
+ if(S.bare().active||S.bareDescend()!==""||S.state().roulette!==halo192b){fails++;console.error('bare fail:','broken fast pays zero exact old floor',S.bare(),halo192b,S.state().roulette)} // broken zero
+ S.advanceLevel(); // stairs to floor4
+ S.rerollDraft(); // reroll touch breaks, paid or refused alike
+ if(!S.bare().live||S.bare().live.touched!=="REROLL"||S.bare().runBroken!==2){fails++;console.error('bare fail:','reroll touch breaks fast',S.bare())} // break reroll
+ S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ const box192={id:'box192',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box192,false);
+ if(!/BARE SAINT/.test(box192.innerHTML)||!/KEPT \d+ LIFETIME · BROKEN \d+ · \+\d+(\.\d+)? HALO PAID/.test(box192.innerHTML)){fails++;console.error('bare fail:','archive section lifetime record')} // archive
+ S.forceBare('legacy-junk');const box192b={id:'box192b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box192b,false);
+ if(!/BARE SAINT/.test(box192b.innerHTML)||!/KEPT 0 LIFETIME · BROKEN 0 · \+0 HALO PAID/.test(box192b.innerHTML)){fails++;console.error('bare fail:','legacy junk meta safe, archive defaults')} // legacy
+}catch(e){fails++;console.error('bare fail:','exception',e&&e.stack||e)}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
