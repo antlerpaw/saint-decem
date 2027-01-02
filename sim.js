@@ -1647,5 +1647,42 @@ try{ // THORN CROWN v190 sim assert: bare head baseline, stairs card wear/set-as
  if(!/THORN CROWN/.test(box190b.innerHTML)||!/WORN 0 LIFETIME · SURVIVED 0 · SHATTERED 0 · ◆0 BLED · \+0 HALO/.test(box190b.innerHTML)){fails++;console.error('crown fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
  S.forceCrown(null);
 }catch(e){console.error('thorn crown assert',e);fails++}
+try{ // CHOIR OF THORNS v191 sim assert: baseline paid need, streak to full, free cast spends exact halo, guard keeps, landed petal silences, archive legacy
+ S.setWeapon(0);S.startRun(191191);S.setVow(0);
+ const cap191=()=>document.getElementById('caption').textContent,P191=S.player();
+ if(S.choir().streak!==0||S.choir().full){fails++;console.error('choir fail:','silent baseline',S.choir())} // baseline
+ for(let t=0;t<420&&S.state().runT<12;t++){P191.hp=999;P191.invuln=99;S.update(1/30)} // pass first-hit weave window
+ S.choirHit();S.enemies().length=0; // staging auto-kills may have raised voices, silence to zero and clear the pack so no on-kill chain adds a voice
+ const kill191=()=>{const e=S.spawnEnemy('imp');e.x=P191.x+2;e.z=P191.z;S.killEnemy(e)};
+ for(let i=0;i<6;i++)kill191();
+ if(S.choir().streak!==6){fails++;console.error('choir fail:','six kills six voices',S.choir())} // streak
+ if(!/CHOIR 6\/12/.test(cap191())){fails++;console.error('choir fail:','halfway caption exact teach',cap191())} // halfway caption
+ for(let i=0;i<6;i++)kill191();
+ if(!S.choir().full||S.choir().streak!==12||S.choir().runFull<1){fails++;console.error('choir fail:','twelve no-hit kills full choir',S.choir())} // full
+ if(!/FULL CHOIR — NEXT VERDICT FREE/.test(cap191())){fails++;console.error('choir fail:','full caption names free verdict',cap191())} // full caption
+ kill191();
+ if(S.choir().streak!==12){fails++;console.error('choir fail:','full choir holds, never overflows',S.choir())} // cap
+ S.enemies().length=0;const halo191=S.state().roulette; // empty room: free verdict whiffs, no kill halo feed to mask the spend
+ S.castVerdict();
+ if(S.state().roulette!==halo191){fails++;console.error('choir fail:','free verdict whiff spends zero halo exact, no refund',halo191,S.state().roulette)} // free exact
+ if(!/CHOIR SPENT, NO HALO BACK/.test(cap191())){fails++;console.error('choir fail:','whiff caption spent choir truth',cap191())} // whiff caption
+ if(S.choir().runFree!==1){fails++;console.error('choir fail:','free cast counted once',S.choir())} // counted
+ // guard keeps the choir, landed petal silences it
+ S.setChoir(3);
+ const brute191=S.spawnEnemy('brute');brute191.hp=brute191.maxHp=9999;brute191.x=P191.x+8;brute191.z=P191.z;
+ P191.hp=50;P191.maxHp=Math.max(P191.maxHp,50);P191.invuln=0;P191.guarding=true;P191.guardBroken=0;P191.guardMeter=100;P191.face=0;
+ S.hurtPlayer(brute191);
+ if(S.choir().streak!==3){fails++;console.error('choir fail:','guard block keeps the choir singing',S.choir())} // guard saves
+ P191.invuln=0;P191.guarding=false;S.hurtPlayer(brute191);
+ if(S.choir().streak!==0||S.choir().runSilenced<1){fails++;console.error('choir fail:','landed petal silences',S.choir())} // silence
+ if(!/CHOIR SILENCED \(3\)/.test(cap191())){fails++;console.error('choir fail:','silence rides hurt caption exact',cap191())} // silence caption
+ const box191={id:'box191',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box191,false);
+ if(!/CHOIR OF THORNS/.test(box191.innerHTML)||!/FULL \d+ LIFETIME · FREE VERDICTS \d+ · SILENCED \d+ · BEST STREAK \d+/.test(box191.innerHTML)){fails++;console.error('choir fail:','archive section lifetime record')} // archive lifetime
+ S.forceChoir('legacy-junk');const box191b={id:'box191b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box191b,false);
+ if(!/CHOIR OF THORNS/.test(box191b.innerHTML)||!/FULL 0 LIFETIME · FREE VERDICTS 0 · SILENCED 0 · BEST STREAK 0/.test(box191b.innerHTML)){fails++;console.error('choir fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
+ S.forceChoir(null);
+}catch(e){console.error('choir of thorns assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
