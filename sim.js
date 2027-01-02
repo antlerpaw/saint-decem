@@ -1513,5 +1513,45 @@ try{ // BLOOD MOON v187 sim assert: seeded floor 2-4 same seed same moon, non-mo
  if(!/BLOOD MOON/.test(box187b.innerHTML)||!/SEEN 0 LIFETIME · CLEARED 0 · ◆0 BLED · 0 PETALS DRAINED · ◆0 BONUS/.test(box187b.innerHTML)){fails++;console.error('moon fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
  S.forceMoon(null);
 }catch(e){console.error('blood moon assert',e);fails++}
+try{ // THORN CONFESSIONAL v188 sim assert: no curse no card no pay baseline, shrine curses, confess cost exact escalates, too poor charges nothing, glass reversal, kept curses pay exact halo, archive legacy
+ S.setWeapon(0);S.startRun(188188);S.setVow(0);S.setEssence(200);
+ const draft188=()=>document.getElementById('augDraft').innerHTML,cap188=()=>document.getElementById('caption').textContent;
+ if(S.confessional().curses.length!==0||S.confessCost()!==25){fails++;console.error('confess fail:','baseline no curse cost twenty-five',S.confessional())} // baseline
+ S.player().hp=999;S.player().invuln=99;S.advanceLevel();
+ if(/data-confess/.test(draft188())){fails++;console.error('confess fail:','no curse no card exact baseline')} // no card baseline
+ if(/CONFESSIONAL/.test(cap188())||S.confessional().runKeptFloors!==0){fails++;console.error('confess fail:','zero curses no keep pay no note',cap188(),S.confessional())} // no pay baseline
+ S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ for(let i=0;i<4;i++)S.applyShrine(); // four shrines file all four curses, glass included
+ if(S.confessional().curses.length!==4){fails++;console.error('confess fail:','four shrine curses carried',S.confessional())} // curses gained
+ const halo188=S.state().roulette,expect188=Math.round((Math.min(100,halo188+32)-halo188)*10)/10;
+ S.player().hp=999;S.player().invuln=99;S.advanceLevel();
+ if(Math.round((S.state().roulette-halo188)*10)/10!==expect188||S.confessional().runKeptFloors!==1||S.confessional().runKeptHalo!==expect188){fails++;console.error('confess fail:','kept curses pay exact halo delta',halo188,S.state().roulette,expect188,S.confessional())} // keep pay exact
+ if(!new RegExp('CONFESSIONAL \\+'+expect188+' HALO \\(4 CURSES KEPT\\)').test(cap188())){fails++;console.error('confess fail:','floor clear caption exact halo',cap188())} // caption exact halo
+ if(!/data-confess/.test(draft188())||!/THORN CONFESSIONAL/.test(draft188())){fails++;console.error('confess fail:','stairs draft shows confessional card')} // card shown
+ // confess loop: cost 25/40/55/70 exact, too poor once, glass reversal when glass is newest
+ let glass188=false,poor188=false;
+ while(S.confessional().curses.length){
+  const cost188=S.confessCost(),newest188=S.confessional().curses[S.confessional().curses.length-1];
+  if(!poor188){S.setEssence(cost188-1);
+   if(S.confess()!==false||S.state().essence!==cost188-1||S.confessional().curses.length!==4){fails++;console.error('confess fail:','too poor charges nothing',S.state().essence,S.confessional())} // too poor
+   if(!new RegExp('NEED ◆'+cost188+' · HAVE ◆'+(cost188-1)).test(cap188())){fails++;console.error('confess fail:','too poor caption exact need have',cap188())} // too poor caption
+   poor188=true;S.setEssence(500)}
+  const ess188=S.state().essence,hp188=S.player().maxHp,dmg188=S.player().dmg,n188=S.confessional().curses.length;
+  if(S.confess()!==true||S.state().essence!==ess188-cost188||S.confessional().curses.length!==n188-1){fails++;console.error('confess fail:','confess exact cost removes newest',cost188,S.state().essence,S.confessional())} // confess exact
+  if(!new RegExp('CONFESSED .* — -'+cost188+'◆').test(cap188())){fails++;console.error('confess fail:','confession caption curse and exact cost',cap188())} // confession caption
+  if(newest188==='glass'){glass188=true;
+   if(S.player().maxHp!==hp188+1||Math.abs(S.player().dmg-dmg188/1.25)>1e-9){fails++;console.error('confess fail:','glass reversal petal and damage',hp188,S.player().maxHp,dmg188,S.player().dmg)}} // glass reversal
+  if(S.confessional().curses.length&&!/data-confess/.test(draft188())){fails++;console.error('confess fail:','card re-renders draft stays open')} // re-render
+ }
+ if(!glass188||S.confessional().runConfessed!==4||S.confessional().runSpent!==190||S.confessCost()!==85){fails++;console.error('confess fail:','four confessions spent exact escalating',S.confessional(),S.confessCost())} // escalates exact
+ if(/data-confess/.test(draft188())){fails++;console.error('confess fail:','last curse confessed card gone')} // card gone
+ const box188={id:'box188',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box188,false);
+ if(!/THORN CONFESSIONAL/.test(box188.innerHTML)||!/CONFESSED \d+ LIFETIME · \d+ KEPT-FLOORS · \+[\d.]+ HALO PAID · ◆\d+ SPENT/.test(box188.innerHTML)){fails++;console.error('confess fail:','archive section lifetime record')} // archive lifetime
+ S.forceConfess('legacy-junk');const box188b={id:'box188b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box188b,false);
+ if(!/THORN CONFESSIONAL/.test(box188b.innerHTML)||!/CONFESSED 0 LIFETIME · 0 KEPT-FLOORS · \+0 HALO PAID · ◆0 SPENT/.test(box188b.innerHTML)){fails++;console.error('confess fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
+ S.forceConfess(null);
+}catch(e){console.error('thorn confessional assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
