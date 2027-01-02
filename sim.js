@@ -2040,5 +2040,39 @@ try{ // SAINT'S LEDGER v204 sim assert: taught exact in mapNext while carrying, 
  if(!/0 FLOORS PAID LIFETIME · ◆0 INTEREST · BEST \+◆0/.test(box204b.innerHTML)){fails++;console.error('ledger fail:','legacy junk meta safe, archive defaults')} // legacy
  S.forceLedger(null);
 }catch(e){fails++;console.error('ledger fail:','exception',e&&e.stack||e)}
+try{ // THORN PROCESSION v205 sim assert: count in sealed room, halfway teach exact, tenth pays taught bonus once, leaving resets, paid room no repay, non-sealed baseline, archive legacy
+ const cap205=()=>document.getElementById('caption').textContent;
+ S.setWeapon(0);S.startRun(205205);S.setVow(0);S.setEssence(10);S.enterRoom(1,true);S.player().hp=9999;S.player().invuln=99;S.goldenTick(31);
+ const t205=S.thornProcession();
+ if(!t205.sealed||t205.kills!==0||t205.pay!==20||t205.runProcs!==0){fails++;console.error('thorn fail:','sealed room count zero pay twenty floor one',t205)} // posted
+ const P205=S.player();
+ for(let k=0;k<4;k++)S.thornProcKill({x:P205.x+6,z:P205.z,ally:0});
+ if(S.thornProcession().kills!==4||S.state().essence!==10){fails++;console.error('thorn fail:','four kills no pay exact baseline',S.thornProcession(),S.state().essence)} // baseline
+ S.thornProcKill({x:P205.x+6,z:P205.z,ally:0});
+ if(S.thornProcession().kills!==5||!/THORN PROCESSION 5\/10 — STAY IN THIS ROOM · 10TH KILL \+◆20/.test(cap205())){fails++;console.error('thorn fail:','halfway caption teaches exact bonus and stay rule',cap205(),S.thornProcession())} // halfway
+ if(S.thornProcession().line!=="† THORN PROCESSION 5/10 IN THIS ROOM · 10TH KILL +◆20 · LEAVING RESETS"){fails++;console.error('thorn fail:','mapNext line exact count pay reset rule',S.thornProcession().line)} // teach line
+ for(let k=0;k<4;k++)S.thornProcKill({x:P205.x+6,z:P205.z,ally:0});
+ if(S.thornProcession().kills!==9||S.state().essence!==10||S.thornProcession().runProcs!==0){fails++;console.error('thorn fail:','nine kills still no pay',S.thornProcession(),S.state().essence)} // nine baseline
+ const imp205b={x:P205.x+6,z:P205.z,ally:0};S.thornProcKill(imp205b);
+ if(S.thornProcession().kills!==10||S.state().essence!==30||S.thornProcession().runProcs!==1||S.thornProcession().runBonus!==20||!S.thornProcession().paidHere){fails++;console.error('thorn fail:','tenth kill pays taught twenty once',S.thornProcession(),S.state().essence)} // tenth exact
+ if(!/THORN PROCESSION — 10 KILLS, ONE ROOM · \+◆20/.test(cap205())){fails++;console.error('thorn fail:','pay caption exact bonus',cap205())} // pay caption
+ S.thornProcKill(imp205b);
+ for(let k=0;k<10;k++)S.thornProcKill({x:P205.x+6,z:P205.z,ally:0});
+ if(S.state().essence!==30||S.thornProcession().runProcs!==1){fails++;console.error('thorn fail:','paid room never repays, no double count',S.state().essence,S.thornProcession())} // no farm
+ // leaving before ten resets: fresh run, five kills room1, move to another sealed room, count restarts
+ S.setWeapon(0);S.startRun(205205);S.setVow(0);S.setEssence(10);S.enterRoom(1,true);S.player().hp=9999;S.player().invuln=99;S.goldenTick(31);
+ for(let k=0;k<5;k++)S.thornProcKill({x:S.player().x+6,z:S.player().z,ally:0});
+ if(S.thornProcession().kills!==5){fails++;console.error('thorn fail:','fresh run recounts five',S.thornProcession())} // recount
+ for(let i205=2;i205<8;i205++){S.enterRoom(i205,true);if(S.thornProcession().sealed)break}S.player().hp=9999;S.player().invuln=99;
+ S.thornProcKill({x:S.player().x+6,z:S.player().z,ally:0});
+ if(S.thornProcession().kills!==1||S.state().essence!==10){fails++;console.error('thorn fail:','leaving resets count, new room starts at one no pay',S.thornProcession(),S.state().essence)} // leaving resets
+ const box205={id:'box205',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box205,false);
+ if(!/THORN PROCESSION/.test(box205.innerHTML)||!/\d+ PROCESSIONS LIFETIME · ◆\d+ BONUS · BEST ROOM \d+\/10/.test(box205.innerHTML)){fails++;console.error('thorn fail:','archive section lifetime record')} // archive
+ S.forceThornProc('legacy-junk');const box205b={id:'box205b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box205b,false);
+ if(!/0 PROCESSIONS LIFETIME · ◆0 BONUS · BEST ROOM 0\/10/.test(box205b.innerHTML)){fails++;console.error('thorn fail:','legacy junk meta safe, archive defaults')} // legacy
+ S.forceThornProc(null);
+}catch(e){fails++;console.error('thorn fail:','exception',e&&e.stack||e)}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
