@@ -1604,5 +1604,48 @@ try{ // SAINT'S MIRROR v189 sim assert: walk-past/rest baseline, smash essence+s
  if(!/DUELS WON 0 LIFETIME · SMASHED 0 · ◆0 GAINED · 0 TROPHIES TAKEN/.test(box189b.innerHTML)){fails++;console.error('mirror fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
  S.forceMirror(null);
 }catch(e){console.error('saint mirror assert',e);fails++}
+try{ // THORN CROWN v190 sim assert: bare head baseline, stairs card wear/set-aside, crowned kills bleed cap, landed petals crack then shatter, survive pays exact halo, archive legacy
+ S.setWeapon(0);S.startRun(190190);S.setVow(0);S.setEssence(200);
+ const draft190=()=>document.getElementById('augDraft').innerHTML,cap190=()=>document.getElementById('caption').textContent,P190=S.player();
+ if(S.crown().live!==null||S.crown().active){fails++;console.error('crown fail:','bare head baseline',S.crown())} // baseline
+ P190.hp=999;P190.invuln=99;S.advanceLevel();
+ if(/THORN CROWN/.test(cap190())){fails++;console.error('crown fail:','no crown no floor clear note',cap190())} // no note baseline
+ if(!/data-crown/.test(draft190())||!/THORN CROWN/.test(draft190())){fails++;console.error('crown fail:','stairs draft shows crown card')} // card shown
+ if(S.toggleCrown()!==true||!S.crown().live||S.crown().live.thorns!==3||S.crown().live.floor!==2){fails++;console.error('crown fail:','wear three thorns next floor',S.crown())} // wear
+ if(!/THORN CROWN WORN — KILLS BLEED ◆1 · 3 THORNS · \+10 HALO\/THORN/.test(cap190())){fails++;console.error('crown fail:','wear caption exact teach',cap190())} // wear caption
+ if(S.toggleCrown()!==true||S.crown().live!==null||S.crown().runWorn!==0){fails++;console.error('crown fail:','set aside un-counts exact old floor',S.crown())} // set aside
+ if(S.toggleCrown()!==true){fails++;console.error('crown fail:','re-wear before pick')} // re-wear
+ S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ if(!S.crown().active){fails++;console.error('crown fail:','crown active on chosen floor',S.crown(),S.state().level)} // active
+ for(let t=0;t<420&&S.state().runT<12;t++){P190.hp=999;P190.invuln=99;S.update(1/30)} // pass first-hit weave window
+ const bled190=S.crown().live.bled,kills190=S.crown().live.kills; // staging auto-arms may already have bled pack kills, assert the delta
+ const imp190=S.spawnEnemy('imp');imp190.x=P190.x+2;imp190.z=P190.z;S.killEnemy(imp190);
+ if(S.crown().live.kills!==kills190+1||S.crown().live.bled!==bled190+1||S.crown().runBled!==bled190+1){fails++;console.error('crown fail:','crowned kill bleeds one orb',S.crown())} // kill bleed
+ const brute190=S.spawnEnemy('brute');brute190.hp=brute190.maxHp=9999;brute190.x=P190.x+8;brute190.z=P190.z;
+ P190.hp=50;P190.maxHp=Math.max(P190.maxHp,50);P190.invuln=0;P190.guarding=false;S.hurtPlayer(brute190);
+ if(!S.crown().live||S.crown().live.thorns!==2){fails++;console.error('crown fail:','landed petal cracks one thorn',S.crown())} // crack
+ if(!/CROWN CRACKED 2\/3 THORNS/.test(cap190())){fails++;console.error('crown fail:','crack rides hurt caption exact',cap190())} // crack caption
+ for(let i=0;i<40;i++)S.crownKill({x:P190.x+3,z:P190.z,ally:0});
+ if(S.crown().live.bled!==30){fails++;console.error('crown fail:','bleed cap thirty a floor',S.crown())} // cap
+ const halo190=S.state().roulette,expect190=Math.round((Math.min(100,halo190+20)-halo190)*10)/10;
+ P190.hp=999;P190.invuln=99;S.advanceLevel();
+ if(S.crown().live!==null||S.crown().runSurvived!==1||Math.round((S.state().roulette-halo190)*10)/10!==expect190){fails++;console.error('crown fail:','survive pays ten halo per thorn left exact',halo190,S.state().roulette,expect190,S.crown())} // survive pay
+ if(!new RegExp('CROWN \\+'+expect190+' HALO \\(2 THORNS · ◆30 BLED\\)').test(cap190())){fails++;console.error('crown fail:','floor clear caption exact halo thorns bled',cap190())} // survive caption
+ // shatter path: wear again, three landed petals
+ if(S.toggleCrown()!==true){fails++;console.error('crown fail:','wear again next stairs')} // wear again
+ S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ for(let i=0;i<3;i++){P190.hp=50;P190.invuln=0;P190.guarding=false;S.hurtPlayer(brute190)}
+ if(S.crown().live!==null||S.crown().runShattered!==1){fails++;console.error('crown fail:','third landed petal shatters',S.crown())} // shatter
+ if(!/THORN CROWN SHATTERED/.test(cap190())){fails++;console.error('crown fail:','shatter rides hurt caption',cap190())} // shatter caption
+ P190.hp=999;P190.invuln=99;S.advanceLevel();
+ if(/CROWN \+/.test(cap190())){fails++;console.error('crown fail:','shattered crown pays no survive halo',cap190())} // no pay shattered
+ const box190={id:'box190',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box190,false);
+ if(!/THORN CROWN/.test(box190.innerHTML)||!/WORN \d+ LIFETIME · SURVIVED \d+ · SHATTERED \d+ · ◆\d+ BLED · \+\d+(\.\d+)? HALO/.test(box190.innerHTML)){fails++;console.error('crown fail:','archive section lifetime record')} // archive lifetime
+ S.forceCrown('legacy-junk');const box190b={id:'box190b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box190b,false);
+ if(!/THORN CROWN/.test(box190b.innerHTML)||!/WORN 0 LIFETIME · SURVIVED 0 · SHATTERED 0 · ◆0 BLED · \+0 HALO/.test(box190b.innerHTML)){fails++;console.error('crown fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
+ S.forceCrown(null);
+}catch(e){console.error('thorn crown assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
