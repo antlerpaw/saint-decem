@@ -1596,7 +1596,7 @@ try{ // SAINT'S MIRROR v189 sim assert: walk-past/rest baseline, smash essence+s
  if(!S.zoneLocked(6)||S.state().doorOpen){fails++;console.error('mirror fail:','foyer seals during duel',S.zoneLocked(6),S.state().doorOpen)} // foyer seals
  const ess189=S.state().essence,runEss189=S.mirror().runEssence,foe189=S.enemies().find(e=>e.mirrorSaint);
  S.damageEnemy(foe189,9999,false,false);
- if(S.mirror().duel||S.mirror().runWon!==1||S.mirror().runEssence!==runEss189+mir.enemy.pay||S.state().essence<ess189+mir.enemy.pay){fails++;console.error('mirror fail:','duel kill pays exact essence once',S.state().essence,ess189,mir.enemy.pay,S.mirror())} // kill pays once
+ if(S.mirror().duel||S.mirror().runWon!==1||S.mirror().runEssence!==runEss189+mir.enemy.pay+S.mirrorVigil().runEssence||S.state().essence<ess189+mir.enemy.pay){fails++;console.error('mirror fail:','duel kill pays exact essence once plus vigil bonus',S.state().essence,ess189,mir.enemy.pay,S.mirror(),S.mirrorVigil())} // MIRROR VIGIL v203 unguarded duel kill total exact
  if(!S.trophy().draftOpen){fails++;console.error('mirror fail:','duel kill opens trophy draft',S.trophy())} // trophy draft opens
  if(S.zoneLocked(6)||!S.state().doorOpen){fails++;console.error('mirror fail:','boss door opens after duel',S.zoneLocked(6),S.state().doorOpen)} // door opens
  S.pickTrophyDraft(0);
@@ -1979,5 +1979,42 @@ try{ // VESPER BELL v202 sim assert: pre-window kill exact baseline, window open
  if(!/VESPER BELL/.test(box202b.innerHTML)||!/0 WINDOWS LIFETIME · 0 KILLS · \+0 HALO/.test(box202b.innerHTML)){fails++;console.error('vesper fail:','legacy junk meta safe, archive defaults')} // legacy
  S.forceVesper(null);
 }catch(e){fails++;console.error('vesper fail:','exception',e&&e.stack||e)}
+try{ // MIRROR VIGIL v203 sim assert: taught exact at mirror, unguarded win pays bonus exact total once, one guard breaks and pays exact old duel, smash baseline, archive legacy
+ const cap203=()=>document.getElementById('caption').textContent;
+ const stand203=(kind)=>{const pd=S.state().foyerPedestals.find(q=>q.kind===kind),zo=S.zoneOff(6),P=S.player();
+  P.x=zo[0]+pd.x;P.z=zo[1]+pd.z;for(let i=0;i<40;i++){S.update(1/30);if(S.state().foyerChoice)break}};
+ // unguarded win: bonus exact
+ S.setWeapon(0);S.startRun(203203);S.setVow(0);S.setEssence(50);S.enterRoom(6,true);S.player().hp=999;S.player().invuln=99;
+ if(S.mirrorVigil().pay!==25){fails++;console.error('mirror vigil fail:','pay twenty five floor one cycle one vow zero',S.mirrorVigil())} // pay formula
+ stand203('duel');
+ if(!S.mirrorVigil().live||S.mirrorVigil().pay!==25){fails++;console.error('mirror vigil fail:','armed live at duel start',S.mirrorVigil())} // armed
+ if(!/NO GUARD \+◆25/.test(cap203())){fails++;console.error('mirror vigil fail:','duel caption teaches exact bonus',cap203())} // teach
+ S.updateHUD(true);
+ if(!/NO GUARD \+◆25/.test(document.getElementById('mapNext').textContent)){fails++;console.error('mirror vigil fail:','mapNext vigil exact',document.getElementById('mapNext').textContent)} // mapNext
+ const ess203=S.state().essence,pay203=S.mirror().enemy.pay,foe203=S.enemies().find(e=>e.mirrorSaint);
+ S.damageEnemy(foe203,9999,false,false);
+ if(S.state().essence!==ess203+pay203+25+1||S.mirror().runEssence!==pay203+25||S.mirrorVigil().runKept!==1||S.mirrorVigil().runEssence!==25){fails++;console.error('mirror vigil fail:','unguarded win pays exact total once',S.state().essence,ess203,pay203,S.mirrorVigil())} // kept exact
+ if(S.mirror().runEssence!==pay203+25){fails++;console.error('mirror vigil fail:','kill ledger exact total, relic caption may follow',S.mirror())} // ledger total exact, floater carries it in game
+ if(S.trophy().draftOpen)S.pickTrophyDraft(0);
+ // broken: one guard, exact old duel pay
+ S.setWeapon(0);S.startRun(203203);S.setVow(0);S.setEssence(50);S.enterRoom(6,true);S.player().hp=999;S.player().invuln=99;stand203('duel');
+ if(S.mirrorVigilGuard()!==1||S.mirrorVigil().live||!S.mirrorVigil().broken||S.mirrorVigil().runBroken!==1){fails++;console.error('mirror vigil fail:','one guard breaks once',S.mirrorVigil())} // break
+ if(S.mirrorVigilGuard()!==0||S.mirrorVigil().runBroken!==1){fails++;console.error('mirror vigil fail:','second guard no recount',S.mirrorVigil())} // once
+ if(!/MIRROR VIGIL BROKEN/.test(cap203())){fails++;console.error('mirror vigil fail:','break caption exact',cap203())} // break caption
+ const ess203b=S.state().essence,pay203b=S.mirror().enemy.pay,foe203b=S.enemies().find(e=>e.mirrorSaint);
+ S.damageEnemy(foe203b,9999,false,false);
+ if(S.state().essence!==ess203b+pay203b+1||S.mirror().runEssence!==pay203b||S.mirrorVigil().runKept!==0||S.mirrorVigil().runEssence!==0){fails++;console.error('mirror vigil fail:','broken pays exact old duel',S.state().essence,ess203b,pay203b,S.mirrorVigil())} // broken baseline
+ if(S.trophy().draftOpen)S.pickTrophyDraft(0);
+ // smash baseline: no vigil armed or paid
+ S.setWeapon(0);S.startRun(203203);S.setVow(0);S.setEssence(100);S.enterRoom(6,true);stand203('smash');
+ if(S.state().essence!==140||S.mirrorVigil().live||S.mirrorVigil().runKept!==0||S.mirrorVigil().runEssence!==0){fails++;console.error('mirror vigil fail:','smash exact baseline no vigil',S.state().essence,S.mirrorVigil())} // smash baseline
+ const box203={id:'box203',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box203,false);
+ if(!/MIRROR VIGIL/.test(box203.innerHTML)||!/\d+ KEPT LIFETIME · \d+ BROKEN · ◆\d+ BONUS/.test(box203.innerHTML)){fails++;console.error('mirror vigil fail:','archive section lifetime record')} // archive
+ S.forceMirrorVigil('legacy-junk');const box203b={id:'box203b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box203b,false);
+ if(!/0 KEPT LIFETIME · 0 BROKEN · ◆0 BONUS/.test(box203b.innerHTML)){fails++;console.error('mirror vigil fail:','legacy junk meta safe, archive defaults')} // legacy
+ S.forceMirrorVigil(null);
+}catch(e){fails++;console.error('mirror vigil fail:','exception',e&&e.stack||e)}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
