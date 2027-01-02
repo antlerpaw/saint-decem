@@ -1763,5 +1763,43 @@ try{ // PETAL PROCESSION v194 sim assert: floor1 walks pay35, real weave breaks 
  S.renderArchive(box194b,false);
  if(!/PETAL PROCESSION/.test(box194b.innerHTML)||!/KEPT 0 LIFETIME · BROKEN 0 · ◆0 BONUS/.test(box194b.innerHTML)){fails++;console.error('procession fail:','legacy junk meta safe, archive defaults')} // legacy
 }catch(e){fails++;console.error('procession fail:','exception',e&&e.stack||e)}
+try{ // DARLING DUEL v195 sim assert: foyer race posted pay40, threshold outrun pays exact once, touch cuts in seals duel kill pays exact once, pedestal yields baseline, archive legacy
+ const cap195=()=>document.getElementById('caption').textContent;
+ const stand195=(kind)=>{const pd=S.state().foyerPedestals.find(q=>q.kind===kind),zo=S.zoneOff(6),P=S.player();
+  P.x=zo[0]+pd.x;P.z=zo[1]+pd.z;for(let i=0;i<40;i++){S.update(1/30);if(S.state().foyerChoice)break}};
+ // outrun: race posted, sprint to threshold pays exact once
+ S.setWeapon(0);S.startRun(195195);S.setVow(0);S.setEssence(10);S.enterRoom(6,true);S.player().hp=999;S.player().invuln=99;
+ const d195=S.darling();
+ if(!d195.live||d195.live.state!=="racing"||d195.outrunPay!==40||d195.duelPay!==25){fails++;console.error('darling fail:','race posted pays 40/25',d195)} // posted
+ {const P=S.player();P.x=d195.live.mx;P.z=d195.live.mz;S.darlingTick(1/30)}
+ if(S.darling().live.state!=="outrun"||S.state().essence!==50||S.darling().runOutrun!==1||S.darling().runEssence!==40){fails++;console.error('darling fail:','outrun pays exact 40 once',S.darling(),S.state().essence)} // outrun exact
+ if(!/DARLING OUTRUN — \+◆40/.test(cap195())){fails++;console.error('darling fail:','outrun caption exact',cap195())} // caption
+ S.darlingTick(1/30);
+ if(S.state().essence!==50||S.darling().runOutrun!==1){fails++;console.error('darling fail:','second tick no double pay',S.darling())} // once
+ // cut-in: grace waits, then she homes and touch seals the duel, kill pays exact once and opens boss door
+ S.startRun(195195);S.setVow(0);S.setEssence(10);S.enterRoom(6,true);S.player().hp=999;S.player().invuln=99;
+ S.darlingTick(0.5);
+ if(S.darling().live.state!=="racing"||S.darling().enemy){fails++;console.error('darling fail:','grace waits no duel',S.darling())} // grace
+ for(let i=0;i<200&&S.darling().live.state==="racing";i++)S.darlingTick(.1);
+ const dd195=S.darling();
+ if(dd195.live.state!=="duel"||!dd195.enemy||dd195.enemy.pay!==25||S.state().doorOpen){fails++;console.error('darling fail:','touch cuts in seals foyer duel pay25',dd195,S.state().doorOpen)} // cut-in
+ if(!/DARLING CUTS IN/.test(cap195())){fails++;console.error('darling fail:','cut-in caption',cap195())} // caption
+ const foe195=S.enemies().find(e=>e.darlingFoe),ess195=S.state().essence;
+ S.damageEnemy(foe195,9999,false,false);
+ if(S.darling().live.state!=="won"||S.darling().runWon!==1||S.darling().runEssence!==25||S.state().essence<ess195+25||!S.state().doorOpen){fails++;console.error('darling fail:','duel kill pays exact 25 once door opens',S.darling(),S.state().essence,ess195)} // kill exact
+ S.darlingKill(foe195);
+ if(S.darling().runWon!==1||S.darling().runEssence!==25){fails++;console.error('darling fail:','second kill no double pay',S.darling())} // once
+ // yield: pedestal choice is exact old foyer, no pay no duel
+ S.startRun(195195);S.setVow(0);S.setEssence(10);S.enterRoom(6,true);S.player().hp=1;stand195('rest');
+ if(S.state().foyerChoice!=='rest'||S.darling().live.state!=="yielded"||S.darling().runOutrun+S.darling().runWon!==0||S.state().essence!==10){fails++;console.error('darling fail:','pedestal yields exact baseline',S.darling(),S.state().essence)} // yield baseline
+ // archive + legacy junk
+ const box195={id:'box195',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box195,false);
+ if(!/DARLING DUEL/.test(box195.innerHTML)||!/OUTRUN \d+ LIFETIME · CUT IN \d+ · DUELS WON \d+ · ◆\d+ GAINED/.test(box195.innerHTML)){fails++;console.error('darling fail:','archive section lifetime record')} // archive
+ S.forceDarling('legacy-junk');const box195b={id:'box195b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box195b,false);
+ if(!/DARLING DUEL/.test(box195b.innerHTML)||!/OUTRUN 0 LIFETIME · CUT IN 0 · DUELS WON 0 · ◆0 GAINED/.test(box195b.innerHTML)){fails++;console.error('darling fail:','legacy junk meta safe, archive defaults')} // legacy
+ S.forceDarling(null);
+}catch(e){fails++;console.error('darling fail:','exception',e&&e.stack||e)}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
