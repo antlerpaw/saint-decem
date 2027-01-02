@@ -1403,7 +1403,7 @@ try{ // WEAPON OATH v185 sim assert: arm teach, double mastery, descend pay, swa
  if(S.state().weaponMastery[0]!==m185+1){fails++;console.error('oath fail:','sworn weapon after break still +1',m185,S.state().weaponMastery)} // sworn weapon after break still +1
  const ess185b=S.state().essence,kept185b=S.oath().meta.kept;
  S.advanceLevel();
- if(S.state().essence!==ess185b+80||S.oath().meta.kept!==kept185b){fails++;console.error('oath fail:','broken descend oath pays 0, curfew floor2 pays 35 plus procession 45',ess185b,S.state().essence)} // broken descend pays 0
+ if(S.state().essence!==ess185b+90||S.oath().meta.kept!==kept185b){fails++;console.error('oath fail:','broken descend oath pays 0, curfew floor2 pays 35 plus procession 45 plus ledger interest 10 on carried 101',ess185b,S.state().essence)} // SAINT'S LEDGER v204 staging carried essence earns exact interest at stairs
  if(S.state().augDraftOpen)S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
  const box185={id:'box185',innerHTML:'',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(box185,false);
@@ -2016,5 +2016,29 @@ try{ // MIRROR VIGIL v203 sim assert: taught exact at mirror, unguarded win pays
  if(!/0 KEPT LIFETIME · 0 BROKEN · ◆0 BONUS/.test(box203b.innerHTML)){fails++;console.error('mirror vigil fail:','legacy junk meta safe, archive defaults')} // legacy
  S.forceMirrorVigil(null);
 }catch(e){fails++;console.error('mirror vigil fail:','exception',e&&e.stack||e)}
+try{ // SAINT'S LEDGER v204 sim assert: taught exact in mapNext while carrying, interest tenth capped thirty at stairs first, under line exact baseline, archive legacy
+ const cap204=()=>document.getElementById('caption').textContent;
+ S.setWeapon(0);S.startRun(204204);S.setVow(0);S.setEssence(150);S.enterRoom(1,true);S.player().hp=999;S.player().invuln=99;
+ if(S.saintsLedger().interest!==15||!S.saintsLedger().live){fails++;console.error('ledger fail:','interest fifteen on one fifty',S.saintsLedger())} // formula
+ if(S.ledgerInterest(99)!==0||S.ledgerInterest(100)!==10||S.ledgerInterest(999)!==30){fails++;console.error('ledger fail:','threshold and cap exact',S.ledgerInterest(99),S.ledgerInterest(100),S.ledgerInterest(999))} // threshold cap
+ S.updateHUD(true);
+ // mapNext may be owned by a higher rule on this floor; ledger line itself must be exact, slot order asserted in validate
+ if(S.saintsLedger().line!=="📒 SAINT'S LEDGER ◆150 CARRIED · CLEAR +◆15 INTEREST"){fails++;console.error('ledger fail:','line exact',S.saintsLedger().line)} // teach exact
+ if(S.ledgerTick()!==1||!/SAINT'S LEDGER — ◆150 CARRIED · CLEAR THIS FLOOR \+◆15 INTEREST/.test(cap204())){fails++;console.error('ledger fail:','crossing caption teaches exact once',cap204())} // crossing teach
+ if(S.ledgerTick()!==0){fails++;console.error('ledger fail:','crossing caption no repeat same floor')} // once per floor
+ const ess204=S.state().essence;
+ const note204=S.ledgerDescend();
+ if(S.state().essence!==ess204+15||note204!==" · 📒 LEDGER +◆15"||S.saintsLedger().runFloors!==1||S.saintsLedger().runInterest!==15){fails++;console.error('ledger fail:','settle pays taught interest once',S.state().essence,ess204,note204,S.saintsLedger())} // settle exact
+ // under the line: exact baseline, no note, no pay
+ S.setWeapon(0);S.startRun(204204);S.setVow(0);S.setEssence(99);S.enterRoom(1,true);
+ if(S.saintsLedger().live||S.saintsLedger().interest!==0||S.ledgerDescend()!==""||S.state().essence!==99||S.saintsLedger().runFloors!==0){fails++;console.error('ledger fail:','under line exact baseline',S.state().essence,S.saintsLedger())} // baseline
+ const box204={id:'box204',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box204,false);
+ if(!/SAINT'S LEDGER/.test(box204.innerHTML)||!/\d+ FLOORS PAID LIFETIME · ◆\d+ INTEREST · BEST \+◆\d+/.test(box204.innerHTML)){fails++;console.error('ledger fail:','archive section lifetime record')} // archive
+ S.forceLedger('legacy-junk');const box204b={id:'box204b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box204b,false);
+ if(!/0 FLOORS PAID LIFETIME · ◆0 INTEREST · BEST \+◆0/.test(box204b.innerHTML)){fails++;console.error('ledger fail:','legacy junk meta safe, archive defaults')} // legacy
+ S.forceLedger(null);
+}catch(e){fails++;console.error('ledger fail:','exception',e&&e.stack||e)}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
