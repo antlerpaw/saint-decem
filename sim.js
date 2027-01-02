@@ -197,7 +197,7 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5)&&!/^🔔 BELL CURFEW \d+:\d\d LEFT · CLEAR \+\d+◆$/.test(mn5)&&!/^🌹 PETAL PROCESSION — NO WEAVE · CLEAR \+\d+◆$/.test(mn5))fails++; // BELL CURFEW v193 curfew owns generic mapNext slot under bare while bell stands // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
+ if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5)&&!/^🔔 BELL CURFEW \d+:\d\d LEFT · CLEAR \+\d+◆$/.test(mn5)&&!/^🌹 PETAL PROCESSION — NO WEAVE · CLEAR \+\d+◆$/.test(mn5)&&!/^☀ GOLDEN HOUR \d+s · KILLS BLEED \+◆\d+ ORB$/.test(mn5))fails++; // GOLDEN HOUR v196 timed hour owns generic mapNext slot under nemesis and grave // BELL CURFEW v193 curfew owns generic mapNext slot under bare while bell stands // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
  if(/EXIT|GATE OPENS|FOLLOW CORRIDOR/.test(mn5))fails++; // UNFUCK v156 no duplicated objective fact in mapNext
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
@@ -1172,7 +1172,7 @@ try{ // TROPHY DRAFT v178 sim assert: offers distinct deterministic, refuse base
  if(!(marked.rosaryUntil>0))fails++; // weave marked nearest foe
  const nbHp=neighbour.hp;S.damageEnemy(marked,999,false,false);
  if(!(neighbour.hp<nbHp))fails++; // marked kill burst hit neighbour
- S.grantTrophy('hollow-crown');while(S.state().augDraftOpen)S.pickAugDraft(-1);S.setChoir(0);if(S.state().roulette>=100)S.castVerdict();P.hp=1;const halo0=S.state().roulette; // BARE SAINT v192 bare halo can cap the ring and a full choir would cast free, silence choir so the cast really spends below cap
+ S.grantTrophy('hollow-crown');while(S.state().augDraftOpen)S.pickAugDraft(-1);S.setChoir(0);S.gainHalo(-300);P.hp=1; /* GOLDEN HOUR v196 golden halo drip can cap the ring and a verdict whiff spends zero, drain below cap deterministically */const halo0=S.state().roulette; // BARE SAINT v192 bare halo can cap the ring and a full choir would cast free, silence choir so the cast really spends below cap
  const prey=S.spawnEnemy('runner');prey.hp=.01;prey.dodged=1;S.damageEnemy(prey,999,false,false);
  if(!(S.state().roulette>halo0))fails++; // hollow crown kill at 1 petal fed halo
  P.hp=2;P.maxHp=5;S.grantTrophy('grave-seal');
@@ -1430,6 +1430,7 @@ try{ // PETAL WAGER v186 sim assert: stairs offer, too poor, place withdraw plac
  S.toggleWager(); // place again, essence 60
  S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
  if(!S.wager().live||S.state().level!==1){fails++;console.error('wager fail:','wager live on floor 2 after pick locks it',S.wager(),S.state().level)} // wager live floor 2
+ S.goldenTick(31); // GOLDEN HOUR v196 staging isolation: hour expired so golden orbs cannot feed xp draft or halo into wager exact asserts
  const z186=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(z186,true);
  const P186=S.player();for(let t=0;t<420&&S.state().runT<12;t++){P186.hp=999;P186.invuln=99;S.update(1/30)} // pass first-hit weave window
  const foe186=S.spawnEnemy('brute');foe186.x=P186.x+2;foe186.z=P186.z;
@@ -1440,7 +1441,7 @@ try{ // PETAL WAGER v186 sim assert: stairs offer, too poor, place withdraw plac
  if(S.wager().live!==null||S.wager().runLost!==1||S.wager().runNet!==-40||P186.hp!==4){fails++;console.error('wager fail:','landed petal loses stake',P186.hp,S.wager())} // landed petal loses stake
  if(!/WAGER ◆40 LOST/.test(document.getElementById('caption').textContent)){fails++;console.error('wager fail:','loss rides hurt caption',document.getElementById('caption').textContent)} // loss rides hurt caption
  // clean floor pays double: stairs to floor 3 draft, place, descend floor 3 untouched
- P186.hp=999;P186.invuln=99;S.advanceLevel();
+ S.clearOrbs();P186.hp=999;P186.invuln=99;S.advanceLevel(); // GOLDEN HOUR v196 no orb vacuum level up draft or essence inside wager exact advance
  if(S.state().pendingFloor!==2){fails++;console.error('wager fail:','stairs to floor 3 draft',S.state().pendingFloor)} // stairs floor 3 draft
  S.setEssence(80);S.toggleWager(); // stake 40, essence 40
  if(S.state().essence!==40||S.wager().live.floor!==3){fails++;console.error('wager fail:','second wager floor 3 stake 40',S.state().essence,S.wager())} // second wager placed
@@ -1617,6 +1618,7 @@ try{ // THORN CROWN v190 sim assert: bare head baseline, stairs card wear/set-as
  if(S.toggleCrown()!==true){fails++;console.error('crown fail:','re-wear before pick')} // re-wear
  S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
  if(!S.crown().active){fails++;console.error('crown fail:','crown active on chosen floor',S.crown(),S.state().level)} // active
+ S.goldenTick(31); // GOLDEN HOUR v196 staging isolation: hour expired so golden orbs cannot feed halo drip into crown survive exact assert
  for(let t=0;t<420&&S.state().runT<12;t++){P190.hp=999;P190.invuln=99;S.update(1/30)} // pass first-hit weave window
  const bled190=S.crown().live.bled,kills190=S.crown().live.kills; // staging auto-arms may already have bled pack kills, assert the delta
  const imp190=S.spawnEnemy('imp');imp190.x=P190.x+2;imp190.z=P190.z;S.killEnemy(imp190);
@@ -1627,7 +1629,7 @@ try{ // THORN CROWN v190 sim assert: bare head baseline, stairs card wear/set-as
  if(!/CROWN CRACKED 2\/3 THORNS/.test(cap190())){fails++;console.error('crown fail:','crack rides hurt caption exact',cap190())} // crack caption
  for(let i=0;i<40;i++)S.crownKill({x:P190.x+3,z:P190.z,ally:0});
  if(S.crown().live.bled!==30){fails++;console.error('crown fail:','bleed cap thirty a floor',S.crown())} // cap
- const halo190=S.state().roulette,expect190=Math.round((Math.min(100,halo190+20)-halo190)*10)/10;
+ S.clearOrbs();const halo190=S.state().roulette,expect190=Math.round((Math.min(100,halo190+20)-halo190)*10)/10;
  P190.hp=999;P190.invuln=99;S.advanceLevel();
  if(S.crown().live!==null||S.crown().runSurvived!==1||Math.round((S.state().roulette-halo190)*10)/10!==expect190){fails++;console.error('crown fail:','survive pays ten halo per thorn left exact',halo190,S.state().roulette,expect190,S.crown())} // survive pay
  if(!new RegExp('CROWN \\+'+expect190+' HALO \\(2 THORNS · ◆30 BLED\\)').test(cap190())){fails++;console.error('crown fail:','floor clear caption exact halo thorns bled',cap190())} // survive caption
@@ -1801,5 +1803,34 @@ try{ // DARLING DUEL v195 sim assert: foyer race posted pay40, threshold outrun 
  if(!/DARLING DUEL/.test(box195b.innerHTML)||!/OUTRUN 0 LIFETIME · CUT IN 0 · DUELS WON 0 · ◆0 GAINED/.test(box195b.innerHTML)){fails++;console.error('darling fail:','legacy junk meta safe, archive defaults')} // legacy
  S.forceDarling(null);
 }catch(e){fails++;console.error('darling fail:','exception',e&&e.stack||e)}
+try{ // GOLDEN HOUR v196 sim assert: floor1 hour posted pay3, kill bleeds one exact orb, collect exact delta, expiry caption, kill after drops nothing, floor2 pay4, archive legacy
+ const cap196=()=>document.getElementById('caption').textContent;
+ S.setWeapon(0);S.startRun(196196);S.setVow(0);S.setEssence(10);S.player().hp=999;S.player().invuln=99;
+ const g196=S.golden();
+ if(!g196.live||g196.live.floor!==1||!g196.standing||g196.pay!==3){fails++;console.error('golden fail:','floor one hour posted pay 3',g196)} // posted
+ if(!/GOLDEN HOUR \d+s · KILLS BLEED \+◆3 ORB/.test(g196.line)){fails++;console.error('golden fail:','mapNext line exact pay',g196.line)} // teach line
+ const P196=S.player(),imp196=S.spawnEnemy('imp');imp196.x=P196.x+6;imp196.z=P196.z;S.killEnemy(imp196);
+ const g196b=S.golden();
+ if(g196b.runKills!==1||g196b.orbs.length!==1||g196b.orbs[0].val!==3){fails++;console.error('golden fail:','kill during hour drops one gold orb worth 3',g196b)} // drop exact
+ S.goldenKill(imp196);
+ if(S.golden().runKills!==1||S.golden().orbs.length!==1){fails++;console.error('golden fail:','second hook no double drop',S.golden())} // once
+ S.goldenStage();const ess196=S.state().essence,orb196=S.golden().orbs[0];P196.x=orb196.x;P196.z=orb196.z;
+ for(let t=0;t<90&&S.golden().runOrbs<1;t++)S.update(1/30);
+ if(S.golden().runOrbs!==1||S.golden().runEssence!==3||S.state().essence!==ess196+3){fails++;console.error('golden fail:','collect pays exact 3 delta',ess196,S.state().essence,S.golden())} // collect exact
+ S.goldenTick(31);
+ if(!S.golden().live.expired||S.golden().standing){fails++;console.error('golden fail:','hour expires at thirty play seconds',S.golden())} // expiry
+ if(!/GOLDEN HOUR OVER — KILLS BLEED NO MORE/.test(cap196())){fails++;console.error('golden fail:','expiry caption exact',cap196())} // caption
+ const imp196b=S.spawnEnemy('imp');imp196b.x=P196.x+6;imp196b.z=P196.z;S.killEnemy(imp196b);
+ if(S.golden().runKills!==1||S.golden().orbs.length!==0){fails++;console.error('golden fail:','kill after hour drops no bonus exact baseline',S.golden())} // after baseline
+ S.advanceLevel();S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1); // floor2 hour pay4
+ if(!S.golden().live||S.golden().live.floor!==2||S.golden().pay!==4||!S.golden().standing){fails++;console.error('golden fail:','floor two hour posted pay 4',S.golden())} // floor2
+ const box196={id:'box196',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box196,false);
+ if(!/GOLDEN HOUR/.test(box196.innerHTML)||!/HOURS \d+ LIFETIME · \d+ KILLS · \d+ ORBS COLLECTED · ◆\d+ GAINED/.test(box196.innerHTML)){fails++;console.error('golden fail:','archive section lifetime record')} // archive
+ S.forceGolden('legacy-junk');const box196b={id:'box196b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box196b,false);
+ if(!/GOLDEN HOUR/.test(box196b.innerHTML)||!/HOURS 0 LIFETIME · 0 KILLS · 0 ORBS COLLECTED · ◆0 GAINED/.test(box196b.innerHTML)){fails++;console.error('golden fail:','legacy junk meta safe, archive defaults')} // legacy
+ S.forceGolden(null);
+}catch(e){fails++;console.error('golden fail:','exception',e&&e.stack||e)}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
