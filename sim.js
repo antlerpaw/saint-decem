@@ -197,7 +197,7 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5)&&!/^🔔 BELL CURFEW \d+:\d\d LEFT · CLEAR \+\d+◆$/.test(mn5))fails++; // BELL CURFEW v193 curfew owns generic mapNext slot under bare while bell stands // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
+ if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5)&&!/^🔔 BELL CURFEW \d+:\d\d LEFT · CLEAR \+\d+◆$/.test(mn5)&&!/^🌹 PETAL PROCESSION — NO WEAVE · CLEAR \+\d+◆$/.test(mn5))fails++; // BELL CURFEW v193 curfew owns generic mapNext slot under bare while bell stands // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
  if(/EXIT|GATE OPENS|FOLLOW CORRIDOR/.test(mn5))fails++; // UNFUCK v156 no duplicated objective fact in mapNext
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
@@ -1384,7 +1384,7 @@ try{ // WEAPON OATH v185 sim assert: arm teach, double mastery, descend pay, swa
  if(!foe185.dead||S.state().weaponMastery[0]!==m185+2||S.oath().runKills!==1){fails++;console.error('oath fail:','sworn kill mastery +2',m185,S.state().weaponMastery)} // sworn kill mastery +2
  const ess185=S.state().essence,kept185=S.oath().meta.kept;
  S.advanceLevel();
- if(S.state().essence!==ess185+50||S.oath().runKept!==1||S.oath().meta.kept!==kept185+1||S.oath().runBonus!==20){fails++;console.error('oath fail:','descend intact pays oath 20 plus curfew 30 kept recorded',ess185,S.state().essence,S.oath())} // descend intact pays 15+5*floor=20 kept recorded
+ if(S.state().essence!==ess185+85||S.oath().runKept!==1||S.oath().meta.kept!==kept185+1||S.oath().runBonus!==20){fails++;console.error('oath fail:','descend intact pays oath 20 plus curfew 30 plus procession 35 kept recorded',ess185,S.state().essence,S.oath())} // descend intact pays 15+5*floor=20 kept recorded
  if(!/OATH KEPT \+20◆/.test(document.getElementById('caption').textContent)){fails++;console.error('oath fail:','floor clear caption exact bonus',document.getElementById('caption').textContent)} // floor clear caption exact bonus
  if(S.state().augDraftOpen)S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
  if(!S.oath().sworn||S.oath().sworn.floor!==2||!S.oath().sworn.intact||S.oath().sworn.weapon!==0){fails++;console.error('oath fail:','new floor re-arms fresh oath',S.oath())} // new floor re-arms fresh oath
@@ -1400,7 +1400,7 @@ try{ // WEAPON OATH v185 sim assert: arm teach, double mastery, descend pay, swa
  if(S.state().weaponMastery[0]!==m185+1){fails++;console.error('oath fail:','sworn weapon after break still +1',m185,S.state().weaponMastery)} // sworn weapon after break still +1
  const ess185b=S.state().essence,kept185b=S.oath().meta.kept;
  S.advanceLevel();
- if(S.state().essence!==ess185b+35||S.oath().meta.kept!==kept185b){fails++;console.error('oath fail:','broken descend oath pays 0, curfew floor2 pays 35',ess185b,S.state().essence)} // broken descend pays 0
+ if(S.state().essence!==ess185b+80||S.oath().meta.kept!==kept185b){fails++;console.error('oath fail:','broken descend oath pays 0, curfew floor2 pays 35 plus procession 45',ess185b,S.state().essence)} // broken descend pays 0
  if(S.state().augDraftOpen)S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
  const box185={id:'box185',innerHTML:'',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(box185,false);
@@ -1447,7 +1447,7 @@ try{ // PETAL WAGER v186 sim assert: stairs offer, too poor, place withdraw plac
  S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
  const ess186=S.state().essence,won186=S.wager().meta.won;
  S.advanceLevel(); // floor 3 clean: wager +80, oath floor3 +30
- if(S.state().essence!==ess186+150||S.wager().runWon!==1||S.wager().meta.won!==won186+1||S.wager().runNet!==0){fails++;console.error('wager fail:','clean pays double 80 plus oath 30 plus curfew 40',ess186,S.state().essence,S.wager())} // clean pays double exact
+ if(S.state().essence!==ess186+205||S.wager().runWon!==1||S.wager().meta.won!==won186+1||S.wager().runNet!==0){fails++;console.error('wager fail:','clean pays double 80 plus oath 30 plus curfew 40 plus procession 55',ess186,S.state().essence,S.wager())} // clean pays double exact
  if(!/WAGER WON \+80◆/.test(document.getElementById('caption').textContent)){fails++;console.error('wager fail:','floor clear caption exact double',document.getElementById('caption').textContent)} // floor clear caption double
  // refuse baseline: this draft no wager placed, pick changes no wager state
  const ess186b=S.state().essence;S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
@@ -1503,7 +1503,7 @@ try{ // BLOOD MOON v187 sim assert: seeded floor 2-4 same seed same moon, non-mo
  const pay187=S.moon().pay,oath187=15+5*(mf187+1);
  if(pay187!==40+10*(mf187+1)){fails++;console.error('moon fail:','moon pay formula',pay187,mf187)} // pay formula
  S.advanceLevel();
- if(S.state().essence!==pay187+oath187+S.curfewPayFor(mf187+1)||S.moon().runCleared!==1||S.moon().runBonus!==pay187){fails++;console.error('moon fail:','clear pays moon plus oath plus curfew exact',S.state().essence,pay187,oath187,S.moon())} // clear pays exact
+ if(S.state().essence!==pay187+oath187+S.curfewPayFor(mf187+1)+S.procPayFor(mf187+1)||S.moon().runCleared!==1||S.moon().runBonus!==pay187){fails++;console.error('moon fail:','clear pays moon plus oath plus curfew plus procession exact',S.state().essence,pay187,oath187,S.moon())} // clear pays exact
  if(!new RegExp('BLOOD MOON \\+'+pay187+'◆').test(document.getElementById('caption').textContent)){fails++;console.error('moon fail:','floor clear caption exact moon pay',document.getElementById('caption').textContent)} // caption exact pay
  const box187={id:'box187',innerHTML:'',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(box187,false);
@@ -1740,5 +1740,28 @@ try{ // BELL CURFEW v193 sim assert: floor1 par posted, draft never eats clock, 
  S.renderArchive(box193b,false);
  if(!/BELL CURFEW/.test(box193b.innerHTML)||!/KEPT 0 LIFETIME · MISSED 0 · ◆0 BONUS · BEST MARGIN 0s/.test(box193b.innerHTML)){fails++;console.error('curfew fail:','legacy junk meta safe, archive defaults')} // legacy
 }catch(e){fails++;console.error('curfew fail:','exception',e&&e.stack||e)}
+try{ // PETAL PROCESSION v194 sim assert: floor1 walks pay35, real weave breaks once, broken pays zero, clean floor pays exact once, archive legacy
+ S.setWeapon(0);S.startRun(194194);S.setVow(0);
+ const pr194=S.procession();
+ if(!pr194.live||pr194.live.floor!==1||pr194.pay!==35||!pr194.standing){fails++;console.error('procession fail:','floor one walks pay 35',pr194)} // posted
+ S.player().dodgeCd=0;S.dodge(); // real weave breaks
+ if(!S.procession().live.broken||S.procession().standing||S.procession().runBroken!==1){fails++;console.error('procession fail:','one weave breaks once',S.procession())} // break
+ if(!/PETAL PROCESSION BROKEN — ONE WEAVE/.test(document.getElementById('caption').textContent)){fails++;console.error('procession fail:','break caption exact',document.getElementById('caption').textContent)} // caption
+ S.player().dodgeCd=0;S.dodge();
+ if(S.procession().runBroken!==1){fails++;console.error('procession fail:','second weave no double count',S.procession())} // once
+ const ess194=S.state().essence;
+ if(S.procDescend()!==""||S.state().essence!==ess194){fails++;console.error('procession fail:','broken pays zero exact old floor',S.procession(),ess194,S.state().essence)} // broken zero
+ S.advanceLevel();S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1); // floor2 walks pay45
+ if(!S.procession().live||S.procession().live.floor!==2||S.procession().pay!==45||!S.procession().standing){fails++;console.error('procession fail:','floor two walks pay 45',S.procession())} // floor2
+ const ess194b=S.state().essence,note194=S.procDescend();
+ if(S.state().essence!==ess194b+45||note194!==" · 🌹 PROCESSION +45◆"||S.procession().runKept!==1){fails++;console.error('procession fail:','no-weave pays exact 45 once',ess194b,S.state().essence,note194,S.procession())} // pay exact
+ if(S.procDescend()!==""||S.procession().runKept!==1){fails++;console.error('procession fail:','second descend pays nothing, no double',S.procession())} // once
+ const box194={id:'box194',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box194,false);
+ if(!/PETAL PROCESSION/.test(box194.innerHTML)||!/KEPT \d+ LIFETIME · BROKEN \d+ · ◆\d+ BONUS/.test(box194.innerHTML)){fails++;console.error('procession fail:','archive section lifetime record')} // archive
+ S.forceProc('legacy-junk');const box194b={id:'box194b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box194b,false);
+ if(!/PETAL PROCESSION/.test(box194b.innerHTML)||!/KEPT 0 LIFETIME · BROKEN 0 · ◆0 BONUS/.test(box194b.innerHTML)){fails++;console.error('procession fail:','legacy junk meta safe, archive defaults')} // legacy
+}catch(e){fails++;console.error('procession fail:','exception',e&&e.stack||e)}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
