@@ -197,7 +197,7 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5)&&!/^🔔 BELL CURFEW \d+:\d\d LEFT · CLEAR \+\d+◆$/.test(mn5)&&!/^🌹 PETAL PROCESSION — NO WEAVE · CLEAR \+\d+◆$/.test(mn5)&&!/^☀ GOLDEN HOUR \d+s · KILLS BLEED \+◆\d+ ORB$/.test(mn5))fails++; // GOLDEN HOUR v196 timed hour owns generic mapNext slot under nemesis and grave // BELL CURFEW v193 curfew owns generic mapNext slot under bare while bell stands // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
+ if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5)&&!/^🔔 BELL CURFEW \d+:\d\d LEFT · CLEAR \+\d+◆$/.test(mn5)&&!/^🌹 PETAL PROCESSION — NO WEAVE · CLEAR \+\d+◆$/.test(mn5)&&!/^☀ GOLDEN HOUR \d+s · KILLS BLEED \+◆\d+ ORB$/.test(mn5)&&!/^🌹 ROSE TITHE \d+\/10 · 10TH KILL DROPS \+◆\d+$/.test(mn5))fails++; // ROSE TITHE v197 tithe count owns generic mapNext slot under bounty // GOLDEN HOUR v196 timed hour owns generic mapNext slot under nemesis and grave // BELL CURFEW v193 curfew owns generic mapNext slot under bare while bell stands // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
  if(/EXIT|GATE OPENS|FOLLOW CORRIDOR/.test(mn5))fails++; // UNFUCK v156 no duplicated objective fact in mapNext
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
@@ -1431,6 +1431,7 @@ try{ // PETAL WAGER v186 sim assert: stairs offer, too poor, place withdraw plac
  S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
  if(!S.wager().live||S.state().level!==1){fails++;console.error('wager fail:','wager live on floor 2 after pick locks it',S.wager(),S.state().level)} // wager live floor 2
  S.goldenTick(31); // GOLDEN HOUR v196 staging isolation: hour expired so golden orbs cannot feed xp draft or halo into wager exact asserts
+ S.roseTitheClear(); // ROSE TITHE v197 staging isolation: count cleared so tithe orbs cannot feed essence or xp into exact asserts
  const z186=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(z186,true);
  const P186=S.player();for(let t=0;t<420&&S.state().runT<12;t++){P186.hp=999;P186.invuln=99;S.update(1/30)} // pass first-hit weave window
  const foe186=S.spawnEnemy('brute');foe186.x=P186.x+2;foe186.z=P186.z;
@@ -1619,6 +1620,7 @@ try{ // THORN CROWN v190 sim assert: bare head baseline, stairs card wear/set-as
  S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
  if(!S.crown().active){fails++;console.error('crown fail:','crown active on chosen floor',S.crown(),S.state().level)} // active
  S.goldenTick(31); // GOLDEN HOUR v196 staging isolation: hour expired so golden orbs cannot feed halo drip into crown survive exact assert
+ S.roseTitheClear(); // ROSE TITHE v197 staging isolation: count cleared so tithe orbs cannot feed essence or xp into exact asserts
  for(let t=0;t<420&&S.state().runT<12;t++){P190.hp=999;P190.invuln=99;S.update(1/30)} // pass first-hit weave window
  const bled190=S.crown().live.bled,kills190=S.crown().live.kills; // staging auto-arms may already have bled pack kills, assert the delta
  const imp190=S.spawnEnemy('imp');imp190.x=P190.x+2;imp190.z=P190.z;S.killEnemy(imp190);
@@ -1654,6 +1656,7 @@ try{ // CHOIR OF THORNS v191 sim assert: baseline paid need, streak to full, fre
  const cap191=()=>document.getElementById('caption').textContent,P191=S.player();
  if(S.choir().streak!==0||S.choir().full){fails++;console.error('choir fail:','silent baseline',S.choir())} // baseline
  for(let t=0;t<420&&S.state().runT<12;t++){P191.hp=999;P191.invuln=99;S.update(1/30)} // pass first-hit weave window
+ S.roseTitheClear(); // ROSE TITHE v197 staging isolation: tenth-kill tithe caption cannot overwrite the choir full caption
  S.choirHit();S.enemies().length=0; // staging auto-kills may have raised voices, silence to zero and clear the pack so no on-kill chain adds a voice
  const kill191=()=>{const e=S.spawnEnemy('imp');e.x=P191.x+2;e.z=P191.z;S.killEnemy(e)};
  for(let i=0;i<6;i++)kill191();
@@ -1832,5 +1835,35 @@ try{ // GOLDEN HOUR v196 sim assert: floor1 hour posted pay3, kill bleeds one ex
  if(!/GOLDEN HOUR/.test(box196b.innerHTML)||!/HOURS 0 LIFETIME · 0 KILLS · 0 ORBS COLLECTED · ◆0 GAINED/.test(box196b.innerHTML)){fails++;console.error('golden fail:','legacy junk meta safe, archive defaults')} // legacy
  S.forceGolden(null);
 }catch(e){fails++;console.error('golden fail:','exception',e&&e.stack||e)}
+try{ // ROSE TITHE v197 sim assert: floor1 tithe posted pay15, nine kills drop nothing, tenth drops one exact orb, collect exact delta, twentieth drops again, floor2 pay20 count reset, archive legacy
+ const cap197=()=>document.getElementById('caption').textContent;
+ S.setWeapon(0);S.startRun(197197);S.setVow(0);S.setEssence(10);S.player().hp=999;S.player().invuln=99;S.goldenTick(31);
+ const t197=S.roseTithe();
+ if(!t197.live||t197.live.floor!==1||!t197.counting||t197.pay!==15||t197.live.kills!==0){fails++;console.error('tithe fail:','floor one tithe posted pay 15 count zero',t197)} // posted
+ if(!/^🌹 ROSE TITHE 0\/10 · 10TH KILL DROPS \+◆15$/.test(t197.line)){fails++;console.error('tithe fail:','mapNext line exact count and pay',t197.line)} // teach line
+ const P197=S.player();
+ for(let k=0;k<9;k++){const imp=S.spawnEnemy('imp');imp.x=P197.x+6;imp.z=P197.z;S.killEnemy(imp)}
+ if(S.roseTithe().live.kills!==9||S.roseTithe().orbs.length!==0||S.roseTithe().runDropped!==0){fails++;console.error('tithe fail:','nine kills drop nothing exact baseline',S.roseTithe())} // nine baseline
+ const imp197=S.spawnEnemy('imp');imp197.x=P197.x+6;imp197.z=P197.z;S.killEnemy(imp197);
+ const t197b=S.roseTithe();
+ if(t197b.live.kills!==10||t197b.runDropped!==1||t197b.orbs.length!==1||t197b.orbs[0].val!==15){fails++;console.error('tithe fail:','tenth kill drops one tithe orb worth 15',t197b)} // tenth exact
+ if(!/ROSE TITHE — COLLECT \+◆15 BEFORE THE STAIRS/.test(cap197())){fails++;console.error('tithe fail:','drop caption exact value and deadline',cap197())} // caption
+ S.roseTitheKill(imp197);
+ if(S.roseTithe().live.kills!==10||S.roseTithe().orbs.length!==1){fails++;console.error('tithe fail:','second hook no double count',S.roseTithe())} // once
+ S.roseTitheStage();const ess197=S.state().essence,orb197=S.roseTithe().orbs[0];P197.x=orb197.x;P197.z=orb197.z;
+ for(let t=0;t<90&&S.roseTithe().runOrbs<1;t++)S.update(1/30);
+ if(S.roseTithe().runOrbs!==1||S.roseTithe().runEssence!==15||S.state().essence!==ess197+15){fails++;console.error('tithe fail:','collect pays exact 15 delta',ess197,S.state().essence,S.roseTithe())} // collect exact
+ for(let k=0;k<10;k++){const imp=S.spawnEnemy('imp');imp.x=P197.x+6;imp.z=P197.z;S.killEnemy(imp)}
+ if(S.roseTithe().live.kills!==20||S.roseTithe().runDropped!==2||S.roseTithe().orbs.length!==1||S.roseTithe().orbs[0].val!==15){fails++;console.error('tithe fail:','twentieth kill drops a second tithe',S.roseTithe())} // twentieth
+ S.advanceLevel();S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1); // floor2 tithe pay20, count reset, uncollected orb dies at stairs
+ if(!S.roseTithe().live||S.roseTithe().live.floor!==2||S.roseTithe().pay!==20||S.roseTithe().live.kills!==0||S.roseTithe().orbs.length!==0){fails++;console.error('tithe fail:','floor two tithe posted pay 20 count reset orb lost at stairs',S.roseTithe())} // floor2
+ const box197={id:'box197',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box197,false);
+ if(!/ROSE TITHE/.test(box197.innerHTML)||!/\d+ TITHES DROPPED LIFETIME · \d+ ORBS COLLECTED · ◆\d+ GAINED/.test(box197.innerHTML)){fails++;console.error('tithe fail:','archive section lifetime record')} // archive
+ S.forceRoseTithe('legacy-junk');const box197b={id:'box197b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box197b,false);
+ if(!/ROSE TITHE/.test(box197b.innerHTML)||!/0 TITHES DROPPED LIFETIME · 0 ORBS COLLECTED · ◆0 GAINED/.test(box197b.innerHTML)){fails++;console.error('tithe fail:','legacy junk meta safe, archive defaults')} // legacy
+ S.forceRoseTithe(null);
+}catch(e){fails++;console.error('tithe fail:','exception',e&&e.stack||e)}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
