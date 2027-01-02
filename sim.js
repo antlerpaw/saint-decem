@@ -197,7 +197,7 @@ try{
 try{
  S.startRun(11111);S.setLevel(0);S.enterRoom(1,true);S.drawMinimap();
  const mn5=document.getElementById('mapNext').textContent;
- if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5)&&!/^🔔 BELL CURFEW \d+:\d\d LEFT · CLEAR \+\d+◆$/.test(mn5)&&!/^🌹 PETAL PROCESSION — NO WEAVE · CLEAR \+\d+◆$/.test(mn5)&&!/^☀ GOLDEN HOUR \d+s · KILLS BLEED \+◆\d+ ORB$/.test(mn5)&&!/^🌹 ROSE TITHE \d+\/10 · 10TH KILL DROPS \+◆\d+$/.test(mn5)&&!/^† THORN VIGIL — NO GUARD · CLEAR \+\d+ HALO$/.test(mn5))fails++; // THORN VIGIL v198 vigil owns generic mapNext slot under curfew // ROSE TITHE v197 tithe count owns generic mapNext slot under bounty // GOLDEN HOUR v196 timed hour owns generic mapNext slot under nemesis and grave // BELL CURFEW v193 curfew owns generic mapNext slot under bare while bell stands // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
+ if(!S.state().doorOpen&&!/^BOSS \d+ ◆$/.test(mn5)&&!/^◆ BOUNTY (THE BELL|THE OFFICER) \+\d+◆( \+AFFIX)? · (ELITE GUARDIAN|HERE — GOLD DIAMOND)$/.test(mn5)&&!/^🔔 BELL CURFEW \d+:\d\d LEFT · CLEAR \+\d+◆$/.test(mn5)&&!/^🌹 PETAL PROCESSION — NO WEAVE · CLEAR \+\d+◆$/.test(mn5)&&!/^☀ GOLDEN HOUR \d+s · KILLS BLEED \+◆\d+ ORB$/.test(mn5)&&!/^🌹 ROSE TITHE \d+\/10 · 10TH KILL DROPS \+◆\d+$/.test(mn5)&&!/^🕯 ASHEN COMMUNION \d+\/25 · 25TH KILL \+1 PETAL \+◆\d+$/.test(mn5)&&!/^† THORN VIGIL — NO GUARD · CLEAR \+\d+ HALO$/.test(mn5))fails++; // ASHEN COMMUNION v200 communion count owns generic mapNext slot under bounty curfew vigil procession // THORN VIGIL v198 vigil owns generic mapNext slot under curfew // ROSE TITHE v197 tithe count owns generic mapNext slot under bounty // GOLDEN HOUR v196 timed hour owns generic mapNext slot under nemesis and grave // BELL CURFEW v193 curfew owns generic mapNext slot under bare while bell stands // BOUNTY BOARD v174 open bounty owns generic mapNext slot, boss distance in casebar // UNFUCK v156 mapNext boss distance only, exit fact in objective only
  if(/EXIT|GATE OPENS|FOLLOW CORRIDOR/.test(mn5))fails++; // UNFUCK v156 no duplicated objective fact in mapNext
  if(/◀ LEFT/.test(mn5)&&!S.state().doorOpen)fails++;
  S.updateHUD(true);
@@ -1434,7 +1434,7 @@ try{ // PETAL WAGER v186 sim assert: stairs offer, too poor, place withdraw plac
  S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
  if(!S.wager().live||S.state().level!==1){fails++;console.error('wager fail:','wager live on floor 2 after pick locks it',S.wager(),S.state().level)} // wager live floor 2
  S.goldenTick(31); // GOLDEN HOUR v196 staging isolation: hour expired so golden orbs cannot feed xp draft or halo into wager exact asserts
- S.roseTitheClear(); // ROSE TITHE v197 staging isolation: count cleared so tithe orbs cannot feed essence or xp into exact asserts
+ S.roseTitheClear();S.communionClear(); // ASHEN COMMUNION v200 staging isolation: count off so communion heal orb or caption cannot feed exact asserts // ROSE TITHE v197 staging isolation: count cleared so tithe orbs cannot feed essence or xp into exact asserts
  const z186=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(z186,true);
  const P186=S.player();for(let t=0;t<420&&S.state().runT<12;t++){P186.hp=999;P186.invuln=99;S.update(1/30)} // pass first-hit weave window
  const foe186=S.spawnEnemy('brute');foe186.x=P186.x+2;foe186.z=P186.z;
@@ -1624,7 +1624,7 @@ try{ // THORN CROWN v190 sim assert: bare head baseline, stairs card wear/set-as
  S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
  if(!S.crown().active){fails++;console.error('crown fail:','crown active on chosen floor',S.crown(),S.state().level)} // active
  S.goldenTick(31); // GOLDEN HOUR v196 staging isolation: hour expired so golden orbs cannot feed halo drip into crown survive exact assert
- S.roseTitheClear(); // ROSE TITHE v197 staging isolation: count cleared so tithe orbs cannot feed essence or xp into exact asserts
+ S.roseTitheClear();S.communionClear(); // ASHEN COMMUNION v200 staging isolation: count off so communion heal orb or caption cannot feed exact asserts // ROSE TITHE v197 staging isolation: count cleared so tithe orbs cannot feed essence or xp into exact asserts
  for(let t=0;t<420&&S.state().runT<12;t++){P190.hp=999;P190.invuln=99;S.update(1/30)} // pass first-hit weave window
  const bled190=S.crown().live.bled,kills190=S.crown().live.kills; // staging auto-arms may already have bled pack kills, assert the delta
  const imp190=S.spawnEnemy('imp');imp190.x=P190.x+2;imp190.z=P190.z;S.killEnemy(imp190);
@@ -1661,7 +1661,7 @@ try{ // CHOIR OF THORNS v191 sim assert: baseline paid need, streak to full, fre
  const cap191=()=>document.getElementById('caption').textContent,P191=S.player();
  if(S.choir().streak!==0||S.choir().full){fails++;console.error('choir fail:','silent baseline',S.choir())} // baseline
  for(let t=0;t<420&&S.state().runT<12;t++){P191.hp=999;P191.invuln=99;S.update(1/30)} // pass first-hit weave window
- S.roseTitheClear(); // ROSE TITHE v197 staging isolation: tenth-kill tithe caption cannot overwrite the choir full caption
+ S.roseTitheClear();S.communionClear(); // ASHEN COMMUNION v200 staging isolation: count off so communion heal orb or caption cannot feed exact asserts // ROSE TITHE v197 staging isolation: tenth-kill tithe caption cannot overwrite the choir full caption
  S.choirHit();S.enemies().length=0; // staging auto-kills may have raised voices, silence to zero and clear the pack so no on-kill chain adds a voice
  const kill191=()=>{const e=S.spawnEnemy('imp');e.x=P191.x+2;e.z=P191.z;S.killEnemy(e)};
  for(let i=0;i<6;i++)kill191();
@@ -1928,5 +1928,36 @@ try{ // READ GUARD v199 sim assert: spam stalls, varied verb breaks, breaker ful
  if(!/READ GUARD/.test(box199b.innerHTML)||!/0 READS BUILT LIFETIME · 0 BROKEN · 0 FLANKER PUNISHERS/.test(box199b.innerHTML)){fails++;console.error('read fail:','legacy junk meta safe, archive defaults')}
  S.forceRead(null);
 }catch(e){fails++;console.error('read fail:','exception',e&&e.stack||e)}
+try{ // ASHEN COMMUNION v200 sim assert: count posted 0/25 pay25, 24 kills no communion, 25th heals one petal and drops exact orb, collect exact delta, petals-full 50th caption exact no overheal, archive legacy
+ const cap200=()=>document.getElementById('caption').textContent;
+ S.setWeapon(0);S.startRun(200200);S.setVow(0);S.setEssence(10);S.player().invuln=99;S.goldenTick(31);
+ const c200=S.communion();
+ if(c200.kills!==0||c200.count!==0||c200.pay!==25||c200.runCommunions!==0){fails++;console.error('communion fail:','run starts count zero pay 25',c200)} // posted
+ if(!/^🕯 ASHEN COMMUNION 0\/25 · 25TH KILL \+1 PETAL \+◆25$/.test(c200.line)){fails++;console.error('communion fail:','mapNext line exact count and pay',c200.line)} // teach line
+ const P200=S.player();P200.hp=P200.maxHp-1;
+ for(let k=0;k<24;k++){const imp=S.spawnEnemy('imp');imp.x=P200.x+6;imp.z=P200.z;S.killEnemy(imp)}
+ if(S.communion().kills!==24||S.communion().orbs.length!==0||S.communion().runCommunions!==0||P200.hp!==P200.maxHp-1){fails++;console.error('communion fail:','twenty four kills no communion exact baseline',S.communion(),P200.hp)} // 24 baseline
+ const imp200=S.spawnEnemy('imp');imp200.x=P200.x+6;imp200.z=P200.z;S.killEnemy(imp200);
+ const c200b=S.communion();
+ if(c200b.kills!==25||c200b.runCommunions!==1||c200b.runPetals!==1||c200b.orbs.length!==1||c200b.orbs[0].val!==25||P200.hp!==P200.maxHp){fails++;console.error('communion fail:','twenty fifth kill heals one petal drops orb worth 25',c200b,P200.hp,P200.maxHp)} // 25th exact
+ if(!/ASHEN COMMUNION — \+1 PETAL · COLLECT \+◆25 BEFORE THE STAIRS/.test(cap200())){fails++;console.error('communion fail:','healed caption exact value and deadline',cap200())} // caption healed
+ S.communionKill(imp200);
+ if(S.communion().kills!==25||S.communion().orbs.length!==1){fails++;console.error('communion fail:','second hook no double count',S.communion())} // once
+ S.communionStage();const ess200=S.state().essence,orb200=S.communion().orbs[0];P200.x=orb200.x;P200.z=orb200.z;
+ for(let t=0;t<90&&S.communion().runOrbs<1;t++)S.update(1/30);
+ if(S.communion().runOrbs!==1||S.state().essence!==ess200+25){fails++;console.error('communion fail:','collect pays exact 25 delta',ess200,S.state().essence,S.communion())} // collect exact
+ for(let k=0;k<25;k++){const imp=S.spawnEnemy('imp');imp.x=P200.x+6;imp.z=P200.z;S.killEnemy(imp)}
+ if(S.communion().kills!==50||S.communion().runCommunions!==2||S.communion().runPetals!==1||S.communion().orbs.length!==1||S.communion().orbs[0].val!==25||P200.hp!==P200.maxHp){fails++;console.error('communion fail:','fiftieth kill petals full no overheal orb still drops',S.communion(),P200.hp)} // full
+ if(!/ASHEN COMMUNION — PETALS FULL · COLLECT \+◆25 BEFORE THE STAIRS/.test(cap200())){fails++;console.error('communion fail:','petals full caption exact',cap200())} // caption full
+ S.advanceLevel();S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1); // count persists across floors, uncollected orb dies at stairs
+ if(S.communion().kills!==50||S.communion().orbs.length!==0){fails++;console.error('communion fail:','count persists across floors orb lost at stairs',S.communion())} // floor persist
+ const box200={id:'box200',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box200,false);
+ if(!/ASHEN COMMUNION/.test(box200.innerHTML)||!/\d+ COMMUNIONS LIFETIME · \d+ PETALS RESTORED · ◆\d+ DROPPED/.test(box200.innerHTML)){fails++;console.error('communion fail:','archive section lifetime record')} // archive
+ S.forceCommunion('legacy-junk');const box200b={id:'box200b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box200b,false);
+ if(!/ASHEN COMMUNION/.test(box200b.innerHTML)||!/0 COMMUNIONS LIFETIME · 0 PETALS RESTORED · ◆0 DROPPED/.test(box200b.innerHTML)){fails++;console.error('communion fail:','legacy junk meta safe, archive defaults')} // legacy
+ S.forceCommunion(null);
+}catch(e){fails++;console.error('communion fail:','exception',e&&e.stack||e)}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
