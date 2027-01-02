@@ -1553,5 +1553,56 @@ try{ // THORN CONFESSIONAL v188 sim assert: no curse no card no pay baseline, sh
  if(!/THORN CONFESSIONAL/.test(box188b.innerHTML)||!/CONFESSED 0 LIFETIME · 0 KEPT-FLOORS · \+0 HALO PAID · ◆0 SPENT/.test(box188b.innerHTML)){fails++;console.error('confess fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
  S.forceConfess(null);
 }catch(e){console.error('thorn confessional assert',e);fails++}
+try{ // SAINT'S MIRROR v189 sim assert: walk-past/rest baseline, smash essence+static exactly once, duel stats scale with augs, duel kill opens trophy draft once, legacy archive defaults
+ const cap189=()=>document.getElementById('caption').textContent;
+ const stand189=(kind)=>{const pd=S.state().foyerPedestals.find(q=>q.kind===kind),zo=S.zoneOff(6),P=S.player();
+  P.x=zo[0]+pd.x;P.z=zo[1]+pd.z;for(let i=0;i<40;i++){S.update(1/30);if(S.state().foyerChoice)break}};
+ // baseline: walk-past centre line chooses nothing, rest exact old game
+ S.setWeapon(0);S.startRun(189189);S.setVow(0);S.enterRoom(6,true);
+ if(S.state().foyerPedestals.length!==4){fails++;console.error('mirror fail:','four foyer pedestals',S.state().foyerPedestals)} // four choices
+ {const zo=S.zoneOff(6),P=S.player();P.hp=999;P.invuln=99;P.x=zo[0];P.z=zo[1]+6.5;for(let i=0;i<40;i++)S.update(1/30);
+  if(S.state().foyerChoice!==null||S.mirror().duel||S.mirror().runSmashed!==0){fails++;console.error('mirror fail:','walk-past centre chooses nothing baseline',S.state().foyerChoice,S.mirror())}} // walk-past baseline
+ S.startRun(189189);S.setVow(0);S.enterRoom(6,true);S.player().hp=1;stand189('rest');
+ if(S.state().foyerChoice!=='rest'||S.player().hp<3||S.mirror().runWon+S.mirror().runSmashed!==0){fails++;console.error('mirror fail:','rest baseline unchanged',S.state().foyerChoice,S.mirror())} // rest baseline
+ // smash: exact essence + static once, second smash impossible
+ S.startRun(189189);S.setVow(0);S.setEssence(100);S.enterRoom(6,true);
+ const pay189=S.mirrorSmashPay();
+ if(pay189!==40){fails++;console.error('mirror fail:','smash pay forty at vow zero',pay189)} // smash pay
+ stand189('smash');
+ if(S.state().essence!==100+pay189||!S.state().runCurses.includes('static')||S.mirror().runSmashed!==1){fails++;console.error('mirror fail:','smash essence and static exactly',S.state().essence,S.state().runCurses,S.mirror())} // smash exact
+ if(!new RegExp('MIRROR SMASHED — \\+◆'+pay189+' · STATIC CURSE').test(cap189())){fails++;console.error('mirror fail:','smash caption exact',cap189())} // smash caption
+ stand189('smash');stand189('duel');
+ if(S.state().essence!==100+pay189||S.mirror().runSmashed!==1||S.mirror().duel){fails++;console.error('mirror fail:','second smash and late duel impossible, choice once',S.state().essence,S.mirror())} // once only
+ // smash while static already carried: no double curse, caption says so
+ S.startRun(189189);S.setVow(0);S.setEssence(0);
+ for(let i=0;i<4&&!S.state().runCurses.includes('static');i++)S.applyShrine();
+ S.enterRoom(6,true);stand189('smash');
+ if(S.state().runCurses.filter(c=>c==='static').length!==1||!/STATIC ALREADY CARRIED, NO DOUBLE CURSE/.test(cap189())){fails++;console.error('mirror fail:','static already carried no double',S.state().runCurses,cap189())} // no double curse
+ // duel stats scale with augs
+ const s0=S.mirrorStats(0,0),s10=S.mirrorStats(10,0);
+ if(!(s10.hp>s0.hp&&s10.speed>s0.speed&&s10.dmg>s0.dmg&&s10.pay>s0.pay)){fails++;console.error('mirror fail:','duel stats scale with augs',s0,s10)} // aug scaling
+ // duel: spawn sealed, kill pays once and opens trophy draft, pick proceeds
+ S.setWeapon(0);S.startRun(189189);S.setVow(0);S.setEssence(50);
+ for(const a of S.AUGS().slice(0,5))S.grantAug(a.id);
+ S.enterRoom(6,true);S.player().hp=999;S.player().invuln=99;stand189('duel');
+ const mir=S.mirror();
+ if(!mir.duel||!mir.enemy||mir.enemy.augs<5){fails++;console.error('mirror fail:','duel spawns mirror wearing augs',mir)} // duel spawn
+ if(!S.zoneLocked(6)||S.state().doorOpen){fails++;console.error('mirror fail:','foyer seals during duel',S.zoneLocked(6),S.state().doorOpen)} // foyer seals
+ const ess189=S.state().essence,runEss189=S.mirror().runEssence,foe189=S.enemies().find(e=>e.mirrorSaint);
+ S.damageEnemy(foe189,9999,false,false);
+ if(S.mirror().duel||S.mirror().runWon!==1||S.mirror().runEssence!==runEss189+mir.enemy.pay||S.state().essence<ess189+mir.enemy.pay){fails++;console.error('mirror fail:','duel kill pays exact essence once',S.state().essence,ess189,mir.enemy.pay,S.mirror())} // kill pays once
+ if(!S.trophy().draftOpen){fails++;console.error('mirror fail:','duel kill opens trophy draft',S.trophy())} // trophy draft opens
+ if(S.zoneLocked(6)||!S.state().doorOpen){fails++;console.error('mirror fail:','boss door opens after duel',S.zoneLocked(6),S.state().doorOpen)} // door opens
+ S.pickTrophyDraft(0);
+ if(S.trophy().draftOpen||S.mirror().runTrophies!==1){fails++;console.error('mirror fail:','trophy pick proceeds and counts',S.trophy(),S.mirror())} // pick proceeds
+ // archive + legacy junk
+ const box189={id:'box189',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box189,false);
+ if(!/SAINT'S MIRROR/.test(box189.innerHTML)||!/DUELS WON \d+ LIFETIME · SMASHED \d+ · ◆\d+ GAINED · \d+ TROPHIES TAKEN/.test(box189.innerHTML)){fails++;console.error('mirror fail:','archive section lifetime record')} // archive lifetime
+ S.forceMirror('legacy-junk');const box189b={id:'box189b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box189b,false);
+ if(!/DUELS WON 0 LIFETIME · SMASHED 0 · ◆0 GAINED · 0 TROPHIES TAKEN/.test(box189b.innerHTML)){fails++;console.error('mirror fail:','legacy junk meta safe, archive defaults')} // legacy junk safe
+ S.forceMirror(null);
+}catch(e){console.error('saint mirror assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
