@@ -259,7 +259,7 @@ try{
  S.startRun(141414);S.setLevel(0);S.enterRoom(1,true);S.endRun(true);
  const box7c={id:'archiveBox',innerHTML:'',classList:{toggle(){},contains:()=>false}};
  S.renderArchive(box7c,false);
- if(/KEPT/.test(box7c.innerHTML))fails++; // cashed: no kept fraction
+ if(/\+ KEPT \d+/.test(box7c.innerHTML))fails++; // cashed: no kept fraction (WEAPON OATH v185 archive KEPT lifetime is a different record)
  if(!/CASE CLOSED/.test(box7c.innerHTML))fails++;
 }catch(err){console.error('osaka fit7 assert',err);fails++}
 // OSAKA FIT8 asserts: archive overlap, hud clip pile, saint telegraph door pathing
@@ -826,7 +826,7 @@ try{ // WEAPON VARIANTS v166 sim assert: threshold, baseline exact, alt heavies 
  P=stage(2,15);e=bruteAt(P,-3,0);S.heavyStrike();
  if(!(e.hp<999))fails++; // PLANTED RING hits all around
  // mastery threshold: 14 + one kill unlocks, lifetime counted
- P=stage(0,14);const life0=S.state().weaponKills[0];
+ P=stage(0,14);S.oathBreak();const life0=S.state().weaponKills[0]; // WEAPON OATH v185 broken oath staging keeps the exact +1 threshold baseline, doubling proven in the v185 block
  e=bruteAt(P,2.5,0);e.hp=.01;S.damageEnemy(e,9999,false,true);
  if(!S.variantUnlocked(0)||S.state().weaponMastery[0]!==15)fails++;
  if(S.state().weaponKills[0]!==life0+1)fails++; // lifetime kill persisted in meta
@@ -1372,5 +1372,48 @@ try{ // ECHO SAINT v184 sim assert: baseline, death record, summon consume once,
  if(S.echo().pending!==null){fails++;console.error('echo fail:','cash-out records nothing')} // cash-out records nothing
  S.forceEcho(null);
 }catch(e){console.error('echo saint assert',e);fails++}
+try{ // WEAPON OATH v185 sim assert: arm teach, double mastery, descend pay, swap break, broken zero, death quit, legacy
+ S.setWeapon(0);S.startRun(185185);S.setVow(0);
+ const cap185=document.getElementById('caption').textContent;
+ if(!S.oath().sworn||S.oath().sworn.weapon!==0||!S.oath().sworn.intact||S.oath().sworn.floor!==1){fails++;console.error('oath fail:','armed floor 1 to held katana',S.oath())} // armed floor 1 to held katana
+ if(!/OATH KATANA — KEEP IT ALL FLOOR/.test(cap185)){fails++;console.error('oath fail:','run-start caption teaches oath',cap185)} // run-start caption teaches oath
+ const z185=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(z185,true);
+ const P185=S.player();P185.hp=999;P185.invuln=99;
+ const kill185=()=>{const f=S.spawnEnemy('brute');f.hp=1;f.maxHp=1;f.x=P185.x+1;f.z=P185.z;S.damageEnemy(f,9999,false,false);return f};
+ let m185=S.state().weaponMastery[0];const foe185=kill185();
+ if(!foe185.dead||S.state().weaponMastery[0]!==m185+2||S.oath().runKills!==1){fails++;console.error('oath fail:','sworn kill mastery +2',m185,S.state().weaponMastery)} // sworn kill mastery +2
+ const ess185=S.state().essence,kept185=S.oath().meta.kept;
+ S.advanceLevel();
+ if(S.state().essence!==ess185+20||S.oath().runKept!==1||S.oath().meta.kept!==kept185+1||S.oath().runBonus!==20){fails++;console.error('oath fail:','descend intact pays 15+5*floor=20 kept recorded',ess185,S.state().essence,S.oath())} // descend intact pays 15+5*floor=20 kept recorded
+ if(!/OATH KEPT \+20◆/.test(document.getElementById('caption').textContent)){fails++;console.error('oath fail:','floor clear caption exact bonus',document.getElementById('caption').textContent)} // floor clear caption exact bonus
+ if(S.state().augDraftOpen)S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ if(!S.oath().sworn||S.oath().sworn.floor!==2||!S.oath().sworn.intact||S.oath().sworn.weapon!==0){fails++;console.error('oath fail:','new floor re-arms fresh oath',S.oath())} // new floor re-arms fresh oath
+ const z185b=S.state().floorRooms.findIndex(t=>t==='combat'||t==='elite');S.enterRoom(z185b,true);P185.hp=999;P185.invuln=99;
+ S.switchWeapon();
+ if(S.oath().sworn.intact||S.oath().runBroken!==1){fails++;console.error('oath fail:','real swap breaks oath',S.oath())} // real swap breaks oath
+ if(!/OATH BROKEN/.test(document.getElementById('caption').textContent)){fails++;console.error('oath fail:','break caption',document.getElementById('caption').textContent)} // break caption
+ m185=S.state().weaponMastery[1];kill185();
+ if(S.state().weaponMastery[1]!==m185+1){fails++;console.error('oath fail:','broken oath kill mastery +1 exact baseline',m185,S.state().weaponMastery)} // broken oath kill mastery +1 exact baseline
+ S.switchWeapon(); // back to katana, still broken, no re-swear same floor
+ if(S.oath().sworn.intact){fails++;console.error('oath fail:','no re-swear same floor')} // no re-swear same floor
+ m185=S.state().weaponMastery[0];kill185();
+ if(S.state().weaponMastery[0]!==m185+1){fails++;console.error('oath fail:','sworn weapon after break still +1',m185,S.state().weaponMastery)} // sworn weapon after break still +1
+ const ess185b=S.state().essence,kept185b=S.oath().meta.kept;
+ S.advanceLevel();
+ if(S.state().essence!==ess185b||S.oath().meta.kept!==kept185b){fails++;console.error('oath fail:','broken descend pays 0',ess185b,S.state().essence)} // broken descend pays 0
+ if(S.state().augDraftOpen)S.pickAugDraft(0);if(S.mutator().draftOpen)S.pickMutatorDraft(-1);
+ const box185={id:'box185',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box185,false);
+ if(!/WEAPON OATH/.test(box185.innerHTML)||!/SWORN: KATANA/.test(box185.innerHTML)||!/KEPT \d+ LIFETIME/.test(box185.innerHTML)){fails++;console.error('oath fail:','archive section current oath and lifetime')} // archive section current oath and lifetime
+ const kept185c=S.oath().meta.kept,ess185c=S.state().essence;
+ S.endRun(false);
+ if(S.oath().sworn!==null||S.oath().meta.kept!==kept185c||S.state().essence!==ess185c){fails++;console.error('oath fail:','death pays no keep bonus, oath resets')} // death pays no keep bonus, oath resets
+ S.setWeapon(0);S.startRun(185186);S.setVow(0);S.quitToTitle();
+ if(S.oath().sworn!==null||S.oath().meta.kept!==kept185c){fails++;console.error('oath fail:','quit pays no keep bonus, oath resets')} // quit pays no keep bonus, oath resets
+ S.forceOath('legacy-junk');const box185b={id:'box185b',innerHTML:'',classList:{toggle(){},contains:()=>false}};
+ S.renderArchive(box185b,false);
+ if(!/WEAPON OATH/.test(box185b.innerHTML)||!/KEPT 0 LIFETIME · BROKEN 0/.test(box185b.innerHTML)){fails++;console.error('oath fail:','legacy junk meta safe, archive defaults')} // legacy junk meta safe, archive defaults
+ S.forceOath(null);
+}catch(e){console.error('weapon oath assert',e);fails++}
 console.log(JSON.stringify({rooms,doors,spawns,bossFights,shapes:shapes.size,bosses:[...bosses],bossCount:bosses.size,fails,layoutFails,featureOverlaps,minGateSep:+minGateSep.toFixed(2),minSpawnClear:+minSpawnClear.toFixed(2),repairs,build:S.build,stats:S.stats(),roster:S.BOSS_ROSTER.length}));
 process.exit(fails||layoutFails?1:0);
